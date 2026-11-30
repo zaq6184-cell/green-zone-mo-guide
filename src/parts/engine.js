@@ -1558,7 +1558,8 @@ async function aiIndex(buf, tokOf){
   const add = (i, s, t) => { const v = enc(s); if (v){ own.push(i); vecs.push(v); txt.push(t); } };
   for (let i = 0; i < IDX.length; i++){
     const e = IDX[i]; if (AI_SKIP.has(e.kind)) continue;
-    add(i, e.title, '');
+    /* the title with the entry's own search words (30 Nov 2026: one more of 268 searches right first, none moved; nothing new to download) */
+    add(i, e.title + (e.kw ? ' · ' + e.kw : ''), '');
     let cur = [], words = 0;
     const flush = () => { if (cur.length){ const t = cur.join(' · '); add(i, e.title + ': ' + t, t); cur = []; words = 0; } };
     for (const p of (e.body || '').split(' · ')){ cur.push(p); words += p.split(' ').length; if (words > 40) flush(); }
