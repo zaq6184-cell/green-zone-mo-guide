@@ -262,7 +262,7 @@ const SP_PAGE = 'https://linktr.ee/hkldoctors_starterpack', SP_FARM = 'https://l
         'Farmasi HKL: the pharmacy\'s own link page (the antimicrobial request form, the HKL drug list, the dilution guides, the animal source list, the pharmacy quick references). Some of its files open only with an MOH sign-in',
         'Medication Safety HKL: the high alert and LASA policies, posters and the administration time guideline',
         'Medication errors can also be reported online to MOH (MERS)'],
-        links:[[SP_FARM, 'Farmasi HKL'], [SP_MED, 'Medication Safety HKL'], [SP_PAGE, 'HKL doctors starter pack'], ['https://mers.moh.gov.my', 'MERS (MOH)']],
+        links:[[SP_FARM, 'Farmasi HKL'], [SP_MED, 'Medication Safety HKL'], [SP_PAGE, 'HKL doctors starter pack'], ['https://sites.google.com/moh.gov.my/mers-bapfkkm/home', 'MERS (MOH)']],
         gap:C('The three link pages, read 12 Nov 2026')}
     },
     see:[['#new-hkl', 'New to HKL'], ['#pharmacy', 'ED pharmacy drug list'], ['#safe-practice--rx', 'Prescriptions the pharmacy accepts']],

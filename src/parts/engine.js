@@ -75,8 +75,9 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 26 Nov 2026';
+const APP_VER = 'Version 8, updated 30 Nov 2026';
 const V8 = [
+  [`Search that knows the words you type`, `Search now finds the ebook's pathways by the words doctors type, not only by their titles: "palpitations", "loin pain", "cough and fever", "weakness on one side", "swollen calf". These are search words only; the pages are unchanged. The outside links and the national CPG shelf stay below the guide's own pages, so "stroke" opens CVA and TIA first, not the stroke registry. A Malay word is no longer "corrected" into a different word ("bengkak kaki" was searched as "bengal kaki"), nor, once smart search has downloaded, a real English word, "and", "dan" and "which" no longer stop a search, and "suturing" finds "suture". On 40 new searches written by someone who had not seen the guide, and not used to choose any of this, a right page comes first for 22 (18 before) and in the top three for 27 (24 before); none got worse. Searches written as a sentence ("thirsty peeing a lot") still often find nothing. The dengue alert now carries Selangor's week 47 figures, and the MOH medication error reporting link on Prescribing at HKL opens its current page.`, [['#home', 'Home'], ['#prescribing', 'Prescribing at HKL']], ['#prescribing']],
   [`Four Green Zone topics from open teaching sites, and 3D you can turn`, `Wounds (assessment, closure, stitches out, the digital block and local anaesthetic toxicity), the red eye and eye injuries, nosebleeds and the ear and nose, and the red flags in dizziness, headache and back pain: built from WikEM, RCEMLearning, LITFL and St Emlyn's, which allow reuse, in the guide's own words, every number read on its page and checked again by a second reader. Malaysian sources lead where they speak: the anaesthesia safety guideline (2024), the glaucoma, nasopharyngeal carcinoma and stroke CPGs, and the NAG by link. Where the sources differ, each step gives both. New calculators: the local anaesthetic maximum dose and tetanus after a wound. New 3D scenes you can turn: a figure for the rule of nines in the burns calculator (tap a part to count it), a finger for the digital block, the eye in section, and the nose and where it bleeds.`, [['#wounds', 'Wounds'], ['#eye-red', 'Red eye'], ['#nosebleed-ent', 'Nosebleed, ear and nose'], ['#red-flags', 'Red flags'], ['#calc-burns', 'Burns: the 3D figure']]],
   [`Current alerts, the asthma CPG's corrected oxygen targets, and national guideline links`, `The home page shows current public health alerts, each dated, with its source and a tap to the guide's own page: dengue rising in Selangor, a rabies death after a dog bite without post-exposure prophylaxis, and the northeast monsoon floods. Each alert hides itself once it is out of date. The asthma CPG entry follows the CPG's corrected web version: oxygen to a target saturation of 94% and above, moderate SpO2 90 to 94%, and SpO2 94% and above under room air for improvement. Cellulitis, pneumonia, animal bites, urosepsis, leptospirosis and the diabetic foot link to the National Antimicrobial Guideline's updated topics (links only: its terms allow no copying). Suspected Nipah adds the national guideline of January 2026, in the guide's own words with its sections and pages, and the abbreviation list names its circular (Bil.4/2024). What differs from the department's documents is under Still to confirm.`, [['#home', 'Home'], ['#asthma-cpg', 'Asthma CPG'], ['#infection-alerts--nipah', 'Suspected Nipah']], ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg']],
   [`Calmer screens: sources named, calculators that open on themselves, and a quieter night`, `A calculator now names its source as Source: (NEWS2 said "Not in the source" above its own citation), and keeps "Not in the source" for what its source leaves out. On a phone a calculator opens on its own banner, short units sit inside their boxes, and once you have typed, a slim bar above the tab bar keeps the result in reach while it is off screen. The antidotes, abbreviations and antimicrobial guides now follow one page pattern, with their names in the top bar; search results sit under quiet heads with counts, in the same order; the Now tile on the home page opens on one line; and at night the outcome colours are the same hues, quieter. Settings has a new switch to try: Compact tab bar while scrolling (off). No clinical content changed.`, [['#calc-news2', 'NEWS2'], ['#antidotes', 'Antidotes'], ['#home', 'Home']]],
@@ -1214,9 +1215,40 @@ function pathWords(p){
 /* Words people type for an entry beyond its own text (the 12 Nov 2026 review): a whole-word match on an entry's kw counts like
    its title, so "chest pain" finds the ACS pathway, "asthma" the ebook's asthma pathway, "dengue" the CPG first (it leads the
    topic since 12 Nov 2026), and "MC" the medical certificate lines rather than every "mcg" */
-const KW_MORE = {acs:'chest pain', asthma:'asthma wheeze', 'missed-fractures':'fracture', 'dengue-cpg':'dengue', emacc:'MC medical certificate sick leave', 'safe-practice':'MC medical certificate sick leave'};
+const KW_MORE = {'red-flags':'headache', acs:'chest pain', asthma:'asthma wheeze', 'missed-fractures':'fracture', 'dengue-cpg':'dengue', emacc:'MC medical certificate sick leave', 'safe-practice':'MC medical certificate sick leave'};
+/* Search words for the ebook's pathways (30 Nov 2026, at Krishna's "All seven"): the ebook's pages are short and name the
+   diagnosis, not the words a doctor types ("palpitations", "loin pain" and "cough" appear in none of them). Each is a search
+   word only, never content (rule 8): s, another name for the same thing; p, a presentation that points to the page. The list is
+   in SEARCH-WORDS.md for Krishna's eye. Measured on 268 searches (src/search-set.js). */
+const KW_PATH = {
+  'abdominal-pain':{s:'abdo pain tummy pain stomach ache belly pain'},
+  gastroenteritis:{s:'gastro stomach flu', p:'diarrhoea vomiting loose stools food poisoning'},
+  biliary:{s:'gallstones gallbladder cholecystitis biliary colic', p:'right upper quadrant ruq'},
+  cellulitis:{s:'skin infection', p:'red swollen leg'},
+  'renal-colic':{s:'kidney stone ureteric colic urolithiasis', p:'loin pain flank pain haematuria blood in urine'},
+  'mild-tbi':{s:'head injury concussion head trauma', p:'fall hit head'},
+  'behavioural-disturbance':{s:'agitation aggressive violent', p:'agitated'},
+  acs:{s:'heart attack nstemi stemi angina'},
+  anaphylaxis:{s:'allergic reaction allergy', p:'angioedema swollen lips adrenaline'},
+  asthma:{s:'wheeze wheezing asthma attack'},
+  pneumonia:{s:'chest infection lrti', p:'cough fever'},
+  'stroke-tia':{s:'stroke mini stroke', p:'weakness on one side numbness facial droop slurred speech'},
+  dvt:{s:'leg clot blood clot', p:'calf swelling swollen calf swollen leg'},
+  'heart-failure':{s:'ccf chf fluid overload', p:'swollen ankles orthopnoea breathless'},
+  'hypertensive-urgency':{s:'high blood pressure hypertension'},
+  hyperglycaemia:{s:'high sugar high glucose hhs'},
+  hypoglycaemia:{s:'hypo low sugar low glucose'},
+  pain:{s:'analgesia painkiller'},
+  'paracetamol-overdose':{s:'panadol overdose'},
+  svt:{s:'tachycardia', p:'palpitations racing heart fast heart rate'},
+  syncope:{s:'faint fainted fainting blackout'},
+  'scrotal-pain':{s:'testicular pain testis testicle torsion'},
+  'blood-tests':{p:'tube bottle'},
+  'animal-bites':{s:'dog bite cat bite', p:'scratch'}
+};
 const kwDone = new Set();
-const applyKw = () => Object.entries(KW_MORE).forEach(([id, w]) => { if (P[id] && !kwDone.has(id)){ kwDone.add(id); P[id].kw = ((P[id].kw || '') + ' ' + w).trim(); } });
+const applyKw = () => [...Object.entries(KW_MORE), ...Object.entries(KW_PATH).map(([id, k]) => [id + ' ', [k.s, k.p].filter(Boolean).join(' ')])].forEach(([id0, w]) => {
+  const id = id0.trim(); if (P[id] && !kwDone.has(id0)){ kwDone.add(id0); P[id].kw = ((P[id].kw || '') + ' ' + w).trim(); } });
 applyKw(); MORE_DO.push(applyKw);
 const IDX = [];
 /* Each entry's search lines: the entry, and on a rule or guideline whose first question is a menu, each of its topics */
@@ -1255,7 +1287,10 @@ const HAY = {get:id => (HAY_ || (HAY_ = new Map(Object.entries(P).map(([i, p]) =
 /* Terms match at the start of a word, so "tent" finds the waiting tent but not "persistent" */
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const termRe = (w, loose) => new RegExp((loose ? '()' : '(^|[^a-z0-9])') + reEsc(w), 'i');
-function terms(q){ return q.toLowerCase().split(/\s+/).filter(Boolean); }
+/* Small words that only join others are left out while another word remains (30 Nov 2026: "and" matched the start of
+   hundreds of words, so "fever and cough" found nothing; "dan" is the Malay "and") */
+const STOPW = new Set('a an and dan the of for with which what very my is'.split(' '));
+function terms(q){ const t = q.toLowerCase().split(/\s+/).filter(Boolean), k = t.filter(w => !STOPW.has(w)); return k.length ? k : t; }
 function search(q, loose){
   const ts = terms(q);
   if (!ts.length) return [];
@@ -1263,18 +1298,22 @@ function search(q, loose){
   return IDX.map(e => {
     let s = 0;
     for (let i = 0; i < ts.length; i++){
-      const inT = res[i].test(e.title), inB = res[i].test(e.body);
-      if (!inT && !inB) return null;
+      /* An entry's own search words (kw) find it too, not only lift it (30 Nov 2026: "palpitations" found nothing) */
+      const inT = res[i].test(e.title), inB = res[i].test(e.body), inK = !!e.kw && res[i].test(e.kw);
+      if (!inT && !inB && !inK) return null;
       /* A title that starts with the word scores most; a one- or two-letter start only counts in full as a whole word ("MC", not "McIsaac") */
       const t0 = e.title.toLowerCase();
       if (t0.startsWith(ts[i])) s += ts[i].length > 2 || new RegExp('^' + reEsc(ts[i]) + '($|[^a-z0-9])').test(t0) ? 7 : 3; else if (inT) s += 5;
       /* An entry's own search words (kw): a whole-word match counts like a title word, a little less when the title matched too */
-      if (e.kw && new RegExp('(^|[^a-z0-9])' + reEsc(ts[i]) + '($|[^a-z0-9])', 'i').test(e.kw)) s += inT ? 3 : 5;
+      if (e.kw && new RegExp('(^|[^a-z0-9])' + reEsc(ts[i]) + '($|[^a-z0-9])', 'i').test(e.kw)) s += inT ? 3 : 5; else if (inK) s += 2;
       if (inB) s += 1;
     }
     if (e.kind === 'Pathway' || e.kind === 'Guideline') s += .5;
     /* An ED pharmacy drug comes after the pathways, rules and guidelines that mention it (the list keeps its own order) */
     if (e.kind === 'Drug' || e.kind === 'Dilution' || e.kind === 'Antimicrobial' || e.kind === 'Antidote') s = Math.min(s, 1);
+    /* The CPG shelf and the ED links page are outside the guide: after its own pages and the drug lists, as smart search
+       already orders them (30 Nov 2026: "stroke" opened the stroke registry's link first, the ebook's CVA and TIA eighth) */
+    if (e.kind === 'National CPG' || e.kind === 'Link') s = Math.min(s, .9);
     return {e, s};
   }).filter(Boolean).sort((a, b) => (b.s - a.s) || (a.e.href.includes('--') - b.e.href.includes('--'))).slice(0, 14).map(r => r.e);
 }
@@ -1299,6 +1338,7 @@ const ALIASES = [
   ['jangkitan kulit', 'cellulitis'], ['keracunan', 'poisoning'], ['terlebih dos', 'overdose'],
   /* 13 Nov 2026, from 30 Malay searches: each points at the guide's own words */
   ['muntah darah', 'gi bleed'], ['berak hitam', 'gi bleed'], ['lemah sebelah badan', 'stroke'], ['lemah sebelah', 'stroke'], ['buah pinggang', 'kidney'], ['kaki bengkak', 'swollen leg'],
+  ['bengkak kaki', 'swollen leg'], ['kencing berdarah', 'blood in urine'], ['batuk', 'cough'], ['berdebar', 'palpitations'], ['gula tinggi', 'high sugar'], ['bahan kimia', 'chemical'], ['sakit kepala', 'headache'], ['sakit belakang', 'back pain'], ['ctb', 'ct brain'], ['demam', 'fever'],
   ['luka terbakar', 'burn'], ['melecur', 'burn'], ['terlebih makan ubat', 'overdose'], ['makan ubat berlebihan', 'overdose'], ['buku lali', 'ankle'], ['tertelan syiling', 'coin'], ['tertelan', 'swallowed'],
   /* everyday words and brands */
   ['stomach ache', 'abdominal pain'], ['tummy ache', 'abdominal pain'], ['heart attack', 'acute coronary syndrome'], ['kidney stone', 'renal colic'],
@@ -1312,7 +1352,7 @@ const ALIASES = [
   /* 18 Nov 2026: the department's names for the EM Watch form and its video call */
   ['pink form', 'em watch form'], ['borang pink', 'em watch form'], ['google meet', 'em watch'],
   /* abbreviations */
-  ['sob', 'breathless'], ['pcm', 'paracetamol'], ['htn', 'hypertensive'], ['loc', 'loss of consciousness'], ['cva', 'stroke'], ['dm', 'diabetes'],
+  ['sob', 'breathless'], ['pcm', 'paracetamol'], ['htn', 'hypertensive'], ['loc', 'loss of consciousness'], ['dm', 'diabetes'],
   ['fb', 'foreign body'], ['hpt', 'hypertensive'], ['ugib', 'bleeding'], ['age', 'gastroenteritis', 1], ['pe', 'pulmonary embolism', 1], ['od', 'overdose', 1], ['mi', 'myocardial infarction', 1]
 ].map(([a, to, caps]) => ({a, to, caps:!!caps, re:new RegExp('(^|\\s)' + reEsc(caps ? a.toUpperCase() : a) + '(?=\\s|$)', caps ? '' : 'i')}));
 const US_UK = [[/([^a])emi(a|c)/, '$1aemi$2'], [/^hem(a|o)/, 'haem$1'], [/^edema/, 'oedema'], [/^esophag/, 'oesophag'], [/^diarrhea/, 'diarrhoea'], [/^pediat/, 'paediat'],
@@ -1373,8 +1413,16 @@ function findMore(q){
   /* American spellings, then misspellings: only when nothing matched */
   const ts = terms(q), uk = ts.map(ukOf);
   if (uk.some((w, i) => w !== ts[i])){ const r = find(uk.join(' ')); if (r.r.length) return {...out, r:r.r, loose:r.loose, fixed:uk.join(' ')}; }
-  const fx = uk.map(w => w.length >= 4 && /^[a-z]+$/.test(w) && !known(w) ? (nearest(w) || w) : w);
+  /* A real word the guide does not use is not a misspelling (30 Nov 2026: "bengkak kaki" became "bengal kaki", "loin pain"
+     "coin pain", "crushing chest pain" "causing chest pain"): a Malay word, or a whole English word in smart search's own word
+     list once it has downloaded, is left out instead of corrected, and the other words are searched */
+  const real = w => MS_WORDS.has(w) || !!(AI.words && AI.words.has(w));
+  /* not a real word: its ending first ("suturing" is the guide's "suture"), then the nearest spelling */
+  const stemOf = w => { const st = w.length > 5 && w.replace(/(ings?|ed)$/, ''); return st && st !== w && st.length >= 4 && known(st) ? st : null; };
+  const fx = uk.map(w => w.length >= 4 && /^[a-z]+$/.test(w) && !known(w) ? (real(w) ? w : stemOf(w) || nearest(w) || w) : w);
   if (fx.some((w, i) => w !== uk[i])){ const r = find(fx.join(' ')); if (r.r.length) return {...out, r:r.r, loose:r.loose, fixed:fx.join(' ')}; }
+  const kept = fx.filter(w => !(/^[a-z]+$/.test(w) && !known(w) && real(w)));
+  if (kept.length && kept.length < fx.length){ const r = find(kept.join(' ')); if (r.r.length && !r.loose) return {...out, r:r.r, loose:false, fixed:kept.join(' ')}; }
   return out;
 }
 /* ================= Smart search (13 Nov 2026) =================
@@ -1527,6 +1575,7 @@ async function aiLoad(){
     const [vr, buf] = await Promise.all([aiGet('vocab.txt'), aiBin('model')]);
     const pieces = (await vr.text()).split('\n');
     Object.assign(AI, await aiIndex(buf, V => { if (pieces.length !== V) throw new Error('word pieces'); return aiTok(new Map(pieces.map((t, i) => [t, i]))); }));
+    AI.words = new Set(pieces.filter(t => /^[a-z]{4,}$/.test(t))); /* whole English words: a real word is never "corrected" */
   } catch(e){ AI.state = 'failed'; AI.err = String(e && e.message || e); }
   aiNote();
   if (!$('#pal').hidden && $('#gq').value.trim() && !askCtl) renderPal(); /* never over a question being asked, or its answer */
@@ -1570,6 +1619,9 @@ function aiScores(M, q){
   return {best, at};
 }
 /* Words and meaning together. Returns null when smart search has nothing to add (not ready, digits, too short). */
+/* a typed word that is one of an entry's own search words, whole ("palpitations" on SVT), is as sure as its title, when no other
+   of the next three has every word among its own search words too (then meaning decides between them, as before) */
+const wholeIn = (w, t) => !!t && new RegExp('(^|[^a-z0-9])' + reEsc(w) + '($|[^a-z0-9])', 'i').test(t);
 function smartFind(q, kw){
   if (prefs.ai === 'off' || /\d/.test(q) || q.replace(/[^a-z]/gi, '').length < 3) return null;
   /* a Malay search goes to the Malay model once it is ready; until then, and for everything else, the English one */
@@ -1588,13 +1640,13 @@ function smartFind(q, kw){
   const own = near.filter(i => !side(i)), closest = own.length ? best[own[0]] : 0;
   /* Words that are sure keep their order (every typed word in the top result's title, or a Malay or everyday word the
      guide knows); meaning then only adds what they missed, after them */
-  const sure = kw.r.length && (!kw.fixed || fixUsed) && ((kw.al && kw.al.has(kw.r[0].href)) || (!kw.loose && ts.every(w => termRe(w).test(kw.r[0].title))));
+  const sure = kw.r.length && (!kw.fixed || fixUsed) && ((kw.al && kw.al.has(kw.r[0].href)) || (!kw.loose && (ts.every(w => termRe(w).test(kw.r[0].title)) || (ts.every(w => wholeIn(w, kw.r[0].kw)) && !kw.r.slice(1, 4).some(e => ts.every(w => wholeIn(w, e.kw)))))));
   let order;
   if (sure) order = [...kw.r.map(e => pos.get(e)).filter(i => i !== undefined), ...near.filter(i => !kw.r.includes(IDX[i]))].slice(0, 14);
   else {
     const pts = new Map();
     /* a word found in a title counts for more than one found only in the text ("fainted" is in Code Blue's text; Syncope is what is meant) */
-    kw.r.forEach((e, k) => { const i = pos.get(e); if (i !== undefined) pts.set(i, Math.max(0, best[i]) + (kw.fixed && !fixUsed ? .06 : ts.some(w => termRe(w).test(e.title)) ? .18 : .06) / (1 + k * .5)); });
+    kw.r.forEach((e, k) => { const i = pos.get(e); if (i !== undefined) pts.set(i, Math.max(0, best[i]) + (kw.fixed && !fixUsed ? .06 : ts.some(w => termRe(w).test(e.title) || wholeIn(w, e.kw)) ? .18 : .06) / (1 + k * .5)); });
     near.forEach(i => { if (!pts.has(i)) pts.set(i, best[i]); });
     /* the guide's own pages first, then the drug lists, shelf and links, each by score */
     order = [...pts.entries()].sort((a, b) => (side(a[0]) - side(b[0])) || (b[1] - a[1])).slice(0, 14).map(([i]) => i);
@@ -1753,9 +1805,9 @@ document.addEventListener('visibilitychange', () => nowTick());
    moh.gov.my); the dengue line on JKN Selangor's own report. Drawn from the page's first part; nothing is stored. */
 const ALERTS = [
   {k:'dengue', s:'Dengue, Selangor', at:'#dengue-cpg', atl:'Dengue CPG, 4th edition', ats:'Dengue CPG',
-   t:'Dengue is rising in Selangor: 34,820 cases in weeks 1 to 45 of 2026, 70.7% more than the same weeks of 2025, and 33 deaths against 6.',
-   d:'Week 45, 8 to 14 Nov 2026', src:'JKN Selangor, situation report ME45/2026', sl:'JKN Selangor',
-   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME45_26.pdf', until:'2026-12-06'},
+   t:'Dengue in Selangor: 36,420 cases in weeks 1 to 47 of 2026, 71.9% more than the same weeks of 2025, and 35 deaths against 6.',
+   d:'Week 47, 22 to 28 Nov 2026', src:'JKN Selangor, situation report ME47/2026', sl:'JKN Selangor',
+   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME47_26.pdf', until:'2026-12-13'},
   {k:'rabies', s:'Rabies, Kedah', at:'#animal-bites', atl:'Animal bites and rabies', ats:'Animal bites',
    t:'Rabies: a man in Kedah died in September 2026 after a stray dog bite in August. He had been seen at a health facility and was not given post-exposure prophylaxis.',
    d:'27 Sep 2026', src:'Kedah State Health Department, as reported by Bernama in The Star', sl:'The Star',

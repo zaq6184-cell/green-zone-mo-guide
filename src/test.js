@@ -1037,7 +1037,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await go(p, '#mau-admission', 450);
     ok(await p.evaluate(() => [...document.querySelectorAll('#run [role="tab"], #run .ptab-bar button')].some(x => /2025 criteria/.test(x.textContent)) && /2025 criteria tab/.test(P['mau-admission'].nodes.crit.hint)), 'MAU: the 2025 criteria from General Medicine are a dated tab beside the 2022 checklist');
     ok(await p.evaluate(() => P['gz-rules'].nodes.gzm.opts.length === 13 && P['yellow-zone'].nodes.hd && P['abdominal-pain'].dept.some(d => /Bil\. 9\/2024/.test(d.src) && d.fig === 'memo-kpk-ectopic') && P['infection-alerts'].nodes.nipah.fig === 'memo-2026-nipah'
-      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 26 Nov 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
+      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 30 Nov 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
     ok(await p.evaluate(() => Object.entries({'measles':'#infection-alerts', 'campak':'#infection-alerts', 'dispatch book':'#blood-tests', 'winspirin':'#prescribing', 'phq-9':'#referral-rules'}).every(([q, h]) => { const r = findMore(q), a = (r.r || r)[0]; return !!a && a.href.startsWith(h); })), 'search: measles, campak, dispatch book, winspirin and PHQ-9 open their new steps');
     if (guardRe('announcements')) { const re = new RegExp(guardRe('announcements')), art = fs.readFileSync(path.join(__dirname, '..', 'green-zone-pathways.html'), 'utf8'), idx = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
       ok(!re.test(art) && !re.test(idx) && await p.evaluate(r => !new RegExp(r).test(JSON.stringify(P) + JSON.stringify(MEMOS) + document.body.textContent), guardRe('announcements')), 'no patient, password, link or registration number from these documents is anywhere in the guide, page or data'); }
@@ -1597,9 +1597,12 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     const top3 = q => aq.evaluate(q => { const kw = findMore(q), sm = smartFind(q, kw); return (sm ? sm.r : kw.r).slice(0, 3).map(e => e.href + ' ' + e.title); }, q);
     const first = q => aq.evaluate(q => { const kw = findMore(q), sm = smartFind(q, kw); return ((sm ? sm.r : kw.r)[0] || {}).href; }, q);
     ok(await aq.evaluate(() => AI.state === 'ready' && AI.n > 3000) && aiReq.some(u => /ai\/model\.bin$/.test(u)) && aiReq.some(u => /ai\/vocab\.txt$/.test(u)), 'smart search: the first search downloads the model, and the guide\'s passages are read on the phone');
-    ok(/Smart search: closest in meaning first/.test(await aq.textContent('#gai').catch(() => '')) && (await top3('fainted')).some(t => /syncope/i.test(t)), 'smart search: "fainted" finds syncope, and the palette says meaning sorted it');
+    /* since 30 Nov 2026 "fainted" is one of Syncope's own search words, so words find it first; "fell and hit head" is still sorted by meaning */
+    const faint = await top3('fainted'); await aq.fill('#gq', 'fell and hit head'); await aq.waitForTimeout(300);
+    const fellMsg = /Smart search: closest in meaning first/.test(await aq.textContent('#gai').catch(() => ''));
+    ok(/syncope/i.test(faint[0] || '') && fellMsg && /brain injury|head/i.test((await top3('fell and hit head'))[0] || ''), 'smart search: "fainted" finds syncope first, and "fell and hit head", sorted by meaning, says so in the palette');
     await aq.screenshot({path:out + '/p-smart.png'});
-    const want = {'fell and hit head':/head/i, 'ankle sprain':/ankle/i, 'red swollen leg':/dvt|leg/i, 'platelet low':/dengue/i, 'renal failure':/ckd|kidney|nephro|dialysis/i, 'allergic reaction':/anaphylaxis/i, 'old lady fall':/hip|fall/i, 'short of breath':/asthma|breathless|copd/i};
+    const want = {'fell and hit head':/head/i, 'ankle sprain':/ankle/i, 'red swollen leg':/dvt|leg|cellulitis/i, 'platelet low':/dengue/i, 'renal failure':/ckd|kidney|nephro|dialysis/i, 'allergic reaction':/anaphylaxis/i, 'old lady fall':/hip|fall/i, 'short of breath':/asthma|breathless|copd/i};
     const misses = [];
     for (const [q, re] of Object.entries(want)) if (!(await top3(q)).some(t => re.test(t))) misses.push(q);
     ok(misses.length === 0, 'smart search: everyday words find their pages (head injury, ankle, DVT, dengue, CKD, anaphylaxis, hip fracture, asthma)' + (misses.length ? ': missed ' + misses.join(', ') : ''));
@@ -1618,6 +1621,27 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     const msMiss = [];
     for (const [q, re] of Object.entries(msWant)) if (!(await top3(q)).some(t => re.test(t))) msMiss.push(q);
     ok(msMiss.length === 0 && await aq.evaluate(() => smartFind('alahan teruk', findMore('alahan teruk')).ms === true), 'smart search: Malay searches go to the Malay model and find their pages' + (msMiss.length ? ': missed ' + msMiss.join(', ') : ''));
+    /* The search review of 30 Nov 2026 (src/search-set.js): 268 on-shift searches, 82 of them written by two readers who never
+       saw the code (the second set untuned). The counts may not fall below that day's, and each search right first that day stays right first. */
+    {
+      const SS = require('./search-set.js');
+      const rank = await aq.evaluate(sets => {
+        const one = ([q, ok]) => {
+          const kw = findMore(q), sm = smartFind(q, kw), r = (sm ? sm.r : kw.r).map(e => e.href);
+          const dcs = drugsFor([kw.fixed || q, ...kw.also]);
+          if (dcs.length && dcs.length <= 2 && ok.some(o => /^(antidotes|antibiotics|dilution|pharmacy)$/.test(o))) return 1;
+          const i = r.findIndex(h => ok.some(o => h === '#' + o || h.startsWith('#' + o + '--')));
+          return i < 0 ? 99 : i + 1;
+        };
+        return {own:sets.own.map(x => [x[0], one(x)]), heldout:sets.heldout.map(x => [x[0], one(x)]), fresh:sets.fresh.map(x => [x[0], one(x)])};
+      }, {own:SS.own, heldout:SS.heldout, fresh:SS.fresh});
+      for (const k of ['own', 'heldout', 'fresh']){
+        const r1 = rank[k].filter(x => x[1] === 1).length, r3 = rank[k].filter(x => x[1] <= 3).length;
+        ok(r1 >= SS.floor[k][0] && r3 >= SS.floor[k][1], `search review (${k}, ${rank[k].length} searches): ${r1} right first and ${r3} in the top three, at least ${SS.floor[k][0]} and ${SS.floor[k][1]}`);
+      }
+      const all = new Map([...rank.own, ...rank.heldout, ...rank.fresh]), lost = SS.first.filter(q => all.get(q) !== 1);
+      ok(lost.length === 0, 'search review: every search right first on 30 Nov 2026 still is' + (lost.length ? ': ' + lost.map(q => q + ' (' + all.get(q) + ')').join(', ') : ''));
+    }
     await aq.evaluate(() => { closePal(false); openSettings(); }); await aq.waitForTimeout(150);
     ok(/Ready on this device/.test(await aq.textContent('#st-aistate')), 'smart search: Settings says it is ready on this device');
     await aq.click('#st-ai [data-val="off"]'); await aq.evaluate(() => closeSettings(false));
@@ -2569,13 +2593,13 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(dk.ink !== lt && /gradient/.test(dk.bg) && dk.wide, 'current alerts at night: the pearl card takes the night tokens, and nothing scrolls sideways' + (dk.ink !== lt ? '' : ' ' + JSON.stringify([dk, lt])));
     /* A line past its date hides itself (Malaysia time), and the card hides when none is in date */
     const dt = await q.evaluate(() => { const keys = () => [...document.querySelectorAll('#alerts .al-r')].map(r => r.dataset.alk).join(), real = Date.now, r = {};
-      Date.now = () => Date.parse('2026-12-06T15:59:00Z'); renderAlerts(); r.last = keys();   /* 6 Dec, 11.59 pm in Malaysia: the dengue line's last minute */
-      Date.now = () => Date.parse('2026-12-06T16:01:00Z'); renderAlerts(); r.next = keys(); r.n = document.querySelector('#alerts .al-h .tag').textContent; /* 7 Dec, 12.01 am */
+      Date.now = () => Date.parse('2026-12-13T15:59:00Z'); renderAlerts(); r.last = keys();   /* 13 Dec, 11.59 pm in Malaysia: the dengue line's last minute */
+      Date.now = () => Date.parse('2026-12-13T16:01:00Z'); renderAlerts(); r.next = keys(); r.n = document.querySelector('#alerts .al-h .tag').textContent; /* 14 Dec, 12.01 am */
       Date.now = real;
       renderAlerts('2027-03-31'); r.flood = keys();
       renderAlerts('2027-04-01'); r.none = document.querySelector('#alerts').hidden && !document.querySelector('#alerts').innerHTML;
       return r; });
-    ok(dt.last === 'dengue,rabies,flood' && dt.next === 'rabies,flood' && /2$/.test(dt.n) && dt.flood === 'flood' && dt.none, 'current alerts: a line hides itself after its date in Malaysia time (the dengue line goes at midnight on 6 Dec 2026), and the card hides when none is in date' + (dt.next === 'rabies,flood' && dt.none ? '' : ' ' + JSON.stringify(dt)));
+    ok(dt.last === 'dengue,rabies,flood' && dt.next === 'rabies,flood' && /2$/.test(dt.n) && dt.flood === 'flood' && dt.none, 'current alerts: a line hides itself after its date in Malaysia time (the dengue line goes at midnight on 13 Dec 2026), and the card hides when none is in date' + (dt.next === 'rabies,flood' && dt.none ? '' : ' ' + JSON.stringify(dt)));
     /* Its pills open the guide's own pages, the second part's dengue CPG too */
     await q.evaluate(() => { renderAlerts('2026-11-26'); if (!document.querySelector('#alerts').classList.contains('open')) document.querySelector('#alerts .al-more').click(); });
     await q.click('#alerts a.al-go[href="#animal-bites"]'); await settle(700);
@@ -2622,7 +2646,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(/Surat Pekeliling Ketua Pengarah Kesihatan Bil\.4\/2024/.test(kb.t) && /19 April 2024/.test(kb.t) && !/prints no issuer/.test(kb.t) && kb.a && kb.c, 'abbreviations: the source line names circular Bil.4/2024 of 19 April 2024 with its link, and Still to confirm keeps only the do-not-use list');
 
     /* What's new: one round naming every entry whose content changed */
-    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 26 Nov 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^Four Green Zone topics/.test(V8[0][0]) && V8[0][2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
+    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 30 Nov 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^Search that knows the words you type/.test(V8[0][0]) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
     await ctx.close();
 
     /* On a wide screen the card shows each source's full name, the pill's full label and every line in full */

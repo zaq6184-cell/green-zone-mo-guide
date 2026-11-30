@@ -26,7 +26,7 @@ const VIEWS = ['top', 'home', 'search', 'tour', 'video', 'journey', 'learn', 'ru
 const CALC_IDS = (() => { const e = fs.readFileSync(path.join(dir, 'engine.js'), 'utf8'), b = e.slice(e.indexOf('const CALCS = {'), e.indexOf('\n};', e.indexOf('const CALCS = {'))); return [...b.matchAll(/^  ([a-z0-9]+):\{t:'/gm)].map(m => m[1]); })();
 const okHref = h => {
   if (/^https:\/\/drive\.google\.com\/(file\/d\/[\w-]+\/view|uc\?export=download&id=[\w-]+)$/.test(h)) return true; /* a source document's PDF in Drive, to open or download */
-  if (/^https:\/\/linktr\.ee\/(hkldoctors_starterpack|pusat_sumber_farmasi|medsafehkl)$/.test(h) || h === 'https://mers.moh.gov.my') return true; /* the hospital's own link pages (starter pack round, 12 Nov 2026) and MOH's error reporting */
+  if (/^https:\/\/linktr\.ee\/(hkldoctors_starterpack|pusat_sumber_farmasi|medsafehkl)$/.test(h) || h === 'https://sites.google.com/moh.gov.my/mers-bapfkkm/home') return true; /* the hospital's own link pages (starter pack round, 12 Nov 2026) and MOH's error reporting (its current page since 30 Nov 2026: mers.moh.gov.my no longer exists) */
   if (/^https:\/\/sites\.google\.com\/moh\.gov\.my\/nag\/contents\/section-[a-c]-[\w-]+\/[\w-]+$/.test(h)) return true; /* the National Antimicrobial Guideline's topic pages: links only (26 Nov 2026) */
   if (/^https:\/\/www\.moh\.gov\.my\/en\/publications-and-reports\/circulars\/list-of-circulars\/[\w-]+$/.test(h)) return true; /* an MOH circular's own page (the Nipah guideline, 26 Nov 2026) */
   const x = h.slice(1);
