@@ -1037,7 +1037,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await go(p, '#mau-admission', 450);
     ok(await p.evaluate(() => [...document.querySelectorAll('#run [role="tab"], #run .ptab-bar button')].some(x => /2025 criteria/.test(x.textContent)) && /2025 criteria tab/.test(P['mau-admission'].nodes.crit.hint)), 'MAU: the 2025 criteria from General Medicine are a dated tab beside the 2022 checklist');
     ok(await p.evaluate(() => P['gz-rules'].nodes.gzm.opts.length === 13 && P['yellow-zone'].nodes.hd && P['abdominal-pain'].dept.some(d => /Bil\. 9\/2024/.test(d.src) && d.fig === 'memo-kpk-ectopic') && P['infection-alerts'].nodes.nipah.fig === 'memo-2026-nipah'
-      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 30 Nov 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
+      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 1 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
     ok(await p.evaluate(() => Object.entries({'measles':'#infection-alerts', 'campak':'#infection-alerts', 'dispatch book':'#blood-tests', 'winspirin':'#prescribing', 'phq-9':'#referral-rules'}).every(([q, h]) => { const r = findMore(q), a = (r.r || r)[0]; return !!a && a.href.startsWith(h); })), 'search: measles, campak, dispatch book, winspirin and PHQ-9 open their new steps');
     if (guardRe('announcements')) { const re = new RegExp(guardRe('announcements')), art = fs.readFileSync(path.join(__dirname, '..', 'green-zone-pathways.html'), 'utf8'), idx = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
       ok(!re.test(art) && !re.test(idx) && await p.evaluate(r => !new RegExp(r).test(JSON.stringify(P) + JSON.stringify(MEMOS) + document.body.textContent), guardRe('announcements')), 'no patient, password, link or registration number from these documents is anywhere in the guide, page or data'); }
@@ -2562,17 +2562,17 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
         srcs:rows.every((r, i) => { const a = r.querySelector('a.al-src'); return a.getAttribute('href') === ALERTS[i].href && a.target === '_blank' && /noopener/.test(a.rel) && /noreferrer/.test(a.rel); }),
         pills:rows.map(r => r.querySelector('a.al-go').getAttribute('href')).join(), out:[...el.querySelectorAll('a[href^="http"]')].every(a => a.target === '_blank'),
         sb:el.previousElementSibling && el.previousElementSibling.id, wide:document.documentElement.scrollWidth <= innerWidth, stored:Object.keys(localStorage).filter(k => /alert/i.test(k)).length}; });
-    ok(!al.hidden && al.head === 'Current alerts' && /3$/.test(al.n) && al.keys === 'dengue,rabies,flood' && al.texts && al.dates && al.srcs && al.out && al.pills === '#dengue-cpg,#animal-bites,#infection-alerts--lepto' && al.sb === 'pins' && al.wide && al.stored === 0,
-      'current alerts: on 26 Nov 2026 the home card shows its three lines in the guide\'s words, each with its date, its source opening in a new tab and a pill to the guide\'s own page, under the search box, nothing stored and nothing sideways at 390 px' + (al.keys === 'dengue,rabies,flood' && al.wide ? '' : ' ' + JSON.stringify(al)));
+    ok(!al.hidden && al.head === 'Current alerts' && /4$/.test(al.n) && al.keys === 'dengue,rabies,flood,ebola' && al.texts && al.dates && al.srcs && al.out && al.pills === '#dengue-cpg,#animal-bites,#infection-alerts--lepto,#infection-alerts' && al.sb === 'pins' && al.wide && al.stored === 0,
+      'current alerts: on 1 Dec 2026 the home card shows its four lines in the guide\'s words, each with its date, its source opening in a new tab and a pill to the guide\'s own page, under the search box, nothing stored and nothing sideways at 390 px' + (al.keys === 'dengue,rabies,flood' && al.wide ? '' : ' ' + JSON.stringify(al)));
     /* Folded on a phone (Krishna, 26 Nov 2026: "Fold to one line"): the band, the heading and one line naming the alerts, so the Code Blue tile stays on the first screen */
     const fo = await q.evaluate(() => { const el = document.querySelector('#alerts'), sum = el.querySelector('.al-sum'), m = el.querySelector('.al-more'), cs = getComputedStyle(sum);
       const cb = document.querySelector('[data-tm="codeblue"]'), cbt = cb && cb.closest('.tile, a, section'), tab = [...document.querySelectorAll('nav, .tabs, #tabs')].find(n => getComputedStyle(n).position === 'fixed' && n.getBoundingClientRect().top > 600);
       return {folded:!el.classList.contains('open') && getComputedStyle(el.querySelector('.al-l')).display === 'none', sum:[...sum.querySelectorAll('span')].map(x => x.textContent).join('|'), want:ALERTS.map(a => a.s).join('|'),
         fits:sum.scrollWidth <= sum.clientWidth, one:sum.getBoundingClientRect().height <= parseFloat(cs.lineHeight) * 1.5 + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), h:Math.round(el.getBoundingClientRect().height),
-        more:getComputedStyle(m).display !== 'none' && m.getAttribute('aria-expanded') === 'false', inPage:[...el.querySelectorAll('.al-t')].length === 3,
+        more:getComputedStyle(m).display !== 'none' && m.getAttribute('aria-expanded') === 'false', inPage:[...el.querySelectorAll('.al-t')].length === 4,
         cb:cbt ? Math.round(cbt.getBoundingClientRect().bottom) : null, tab:tab ? Math.round(tab.getBoundingClientRect().top) : null}; });
     ok(fo.folded && fo.sum === fo.want && fo.fits && fo.one && fo.h <= 140 && fo.more && fo.inPage && fo.cb !== null && fo.tab !== null && fo.cb <= fo.tab,
-      'current alerts on a phone: folded to the band, the heading and one line naming the three alerts (whole, at 390 px), the full lines still in the page, and the Code Blue tile on the first screen above the tab bar' + (fo.folded && fo.one && fo.cb <= fo.tab ? '' : ' ' + JSON.stringify(fo)));
+      'current alerts on a phone: folded to the band, the heading and one line naming the four alerts (whole, at 390 px), the full lines still in the page, and the Code Blue tile on the first screen above the tab bar' + (fo.folded && fo.one && fo.cb <= fo.tab ? '' : ' ' + JSON.stringify(fo)));
     await q.screenshot({path:out + '/p-home-alerts-folded.png'});
     const cl = await q.evaluate(() => { const el = document.querySelector('#alerts'), m = el.querySelector('.al-more'), r = {};
       el.querySelector('.al-sum').click(); r.bySum = el.classList.contains('open') && m.getAttribute('aria-expanded') === 'true' && m.textContent === 'Less' && getComputedStyle(el.querySelector('.al-sum')).display === 'none';
@@ -2591,6 +2591,27 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await q.evaluate(() => document.documentElement.removeAttribute('data-theme')); await settle(200);
     const lt = await q.evaluate(() => getComputedStyle(document.querySelector('#alerts .al-t')).color);
     ok(dk.ink !== lt && /gradient/.test(dk.bg) && dk.wide, 'current alerts at night: the pearl card takes the night tokens, and nothing scrolls sideways' + (dk.ink !== lt ? '' : ' ' + JSON.stringify([dk, lt])));
+    /* 1 Dec 2026: the figures under the alerts. The dengue trend has a point a week (weeks 36 to 47, each from its own JKN Selangor
+       report) and reads out the week chosen by pointer or arrow key; the rabies map has a marker a state, which reads out its share */
+    const fg = await q.evaluate(() => { const el = document.querySelector('#alerts'); if (!el.classList.contains('open')) el.querySelector('.al-more').click();
+      const tr = el.querySelector('[data-alk="dengue"] .al-trend'), mp = el.querySelector('[data-alk="rabies"] .al-map'), sv = tr && tr.querySelector('svg'), r = {};
+      r.pts = tr ? tr.querySelectorAll('.al-pt').length : 0; r.last = tr && tr.querySelector('.al-read').textContent;
+      if (sv){ sv.focus(); sv.dispatchEvent(new KeyboardEvent('keydown', {key:'Home', bubbles:true})); r.home = tr.querySelector('.al-read').textContent;
+        sv.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowRight', bubbles:true})); r.next = tr.querySelector('.al-read').textContent;
+        const b = sv.getBoundingClientRect(); sv.dispatchEvent(new PointerEvent('pointermove', {bubbles:true, clientX:b.right - 1, clientY:b.top + 10})); r.ptr = tr.querySelector('.al-read').textContent;
+        r.label = /weeks 36 to 47/.test(sv.getAttribute('aria-label')) && sv.tabIndex === 0; }
+      const ALd = ALERTS.find(a => a.k === 'dengue').fig; r.sum = ALd.v.reduce((s, v) => s + v, 0);
+      r.pins = mp ? [...mp.querySelectorAll('.al-pin')].map(g => g.dataset.pin).join() : '';
+      const kd = mp && mp.querySelector('.al-pin[data-pin="kedah"]'); if (kd) kd.dispatchEvent(new MouseEvent('click', {bubbles:true}));
+      r.kedah = mp && mp.querySelector('.al-read').textContent; r.credit = mp && /Natural Earth/.test(mp.textContent);
+      r.ebola = !el.querySelector('[data-alk="ebola"] .al-fig') && /DON630/.test(el.querySelector('[data-alk="ebola"]').textContent);
+      r.second = !!el.querySelector('[data-alk="rabies"] a[href*="2026/09/27"]');
+      r.wide = document.documentElement.scrollWidth <= innerWidth; r.stored = Object.keys(localStorage).filter(k => /alert|al-/i.test(k)).length;
+      return r; });
+    ok(fg.pts === 12 && fg.last === 'Week 47 (22 to 28 Nov): 798 cases' && fg.home === 'Week 36 (6 to 12 Sep): 1,016 cases' && fg.next === 'Week 37 (13 to 19 Sep): 758 cases' && fg.ptr === 'Week 47 (22 to 28 Nov): 798 cases' && fg.label
+      && fg.sum === 36420 - 29132 + 1016 && fg.pins === 'sarawak,kedah' && fg.kedah === 'Kedah: 1 of 7 deaths' && fg.credit && fg.ebola && fg.second && fg.wide && fg.stored === 0,
+      'current alerts: the dengue trend has weeks 36 to 47 (their sum matches the reports\' running totals), reads out a week by arrow key and pointer; the rabies map marks Sarawak and Kedah and reads out Kedah\'s share; the Ebola line cites WHO; nothing stored, nothing sideways' + (fg.pts === 12 && fg.kedah ? '' : ' ' + JSON.stringify(fg)));
+    await q.screenshot({path:out + '/p-home-alert-figs.png'});
     /* A line past its date hides itself (Malaysia time), and the card hides when none is in date */
     const dt = await q.evaluate(() => { const keys = () => [...document.querySelectorAll('#alerts .al-r')].map(r => r.dataset.alk).join(), real = Date.now, r = {};
       Date.now = () => Date.parse('2026-12-13T15:59:00Z'); renderAlerts(); r.last = keys();   /* 13 Dec, 11.59 pm in Malaysia: the dengue line's last minute */
@@ -2599,7 +2620,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
       renderAlerts('2027-03-31'); r.flood = keys();
       renderAlerts('2027-04-01'); r.none = document.querySelector('#alerts').hidden && !document.querySelector('#alerts').innerHTML;
       return r; });
-    ok(dt.last === 'dengue,rabies,flood' && dt.next === 'rabies,flood' && /2$/.test(dt.n) && dt.flood === 'flood' && dt.none, 'current alerts: a line hides itself after its date in Malaysia time (the dengue line goes at midnight on 13 Dec 2026), and the card hides when none is in date' + (dt.next === 'rabies,flood' && dt.none ? '' : ' ' + JSON.stringify(dt)));
+    ok(dt.last === 'dengue,rabies,flood,ebola' && dt.next === 'rabies,flood,ebola' && /3$/.test(dt.n) && dt.flood === 'flood' && dt.none, 'current alerts: a line hides itself after its date in Malaysia time (the dengue line goes at midnight on 13 Dec 2026), and the card hides when none is in date' + (dt.next === 'rabies,flood' && dt.none ? '' : ' ' + JSON.stringify(dt)));
     /* Its pills open the guide's own pages, the second part's dengue CPG too */
     await q.evaluate(() => { renderAlerts('2026-11-26'); if (!document.querySelector('#alerts').classList.contains('open')) document.querySelector('#alerts .al-more').click(); });
     await q.click('#alerts a.al-go[href="#animal-bites"]'); await settle(700);
@@ -2646,7 +2667,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(/Surat Pekeliling Ketua Pengarah Kesihatan Bil\.4\/2024/.test(kb.t) && /19 April 2024/.test(kb.t) && !/prints no issuer/.test(kb.t) && kb.a && kb.c, 'abbreviations: the source line names circular Bil.4/2024 of 19 April 2024 with its link, and Still to confirm keeps only the do-not-use list');
 
     /* What's new: one round naming every entry whose content changed */
-    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 30 Nov 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^Search that knows the words you type/.test(V8[0][0]) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
+    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 1 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^Alerts you can explore/.test(V8[0][0]) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
     await ctx.close();
 
     /* On a wide screen the card shows each source's full name, the pill's full label and every line in full */
@@ -2655,7 +2676,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await w.goto(U + '#home'); await w.waitForTimeout(900); await w.evaluate(() => renderAlerts('2026-11-26'));
     const wd = await w.evaluate(() => ({s:getComputedStyle(document.querySelector('#alerts .al-s')).display, gf:getComputedStyle(document.querySelector('#alerts .al-gf')).display, more:getComputedStyle(document.querySelector('#alerts .al-more')).display, clamp:getComputedStyle(document.querySelector('#alerts .al-t')).webkitLineClamp, cols:new Set([...document.querySelectorAll('#alerts .al-r')].map(r => Math.round(r.getBoundingClientRect().top))).size === 1 ? document.querySelectorAll('#alerts .al-r').length : 0, h:Math.round(document.querySelector('#alerts').getBoundingClientRect().height)}));
     await w.screenshot({path:out + '/d-home-alerts.png'});
-    ok(wd.s !== 'none' && wd.gf !== 'none' && wd.more === 'none' && (wd.clamp === 'none' || wd.clamp === '') && wd.cols === 3 && wd.h < 360, 'current alerts on a wide screen: side by side, with the source\'s full name, the pill\'s full label and each line in full' + (wd.cols === 3 && wd.h < 360 ? '' : ' ' + JSON.stringify(wd)));
+    ok(wd.s !== 'none' && wd.gf !== 'none' && wd.more === 'none' && (wd.clamp === 'none' || wd.clamp === '') && wd.cols === 4 && wd.h < 640, 'current alerts on a wide screen: the four side by side (with their figures since 1 Dec 2026), with the source\'s full name, the pill\'s full label and each line in full' + (wd.cols === 4 && wd.h < 640 ? '' : ' ' + JSON.stringify(wd)));
     await ctxW.close();
   }
   /* ---------- 26 Nov 2026, part 2: header bands on five pearl cards, and the journey's narration in two files ---------- */

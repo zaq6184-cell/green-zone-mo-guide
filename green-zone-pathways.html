@@ -2666,7 +2666,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 }
 /* Wide screens: the alerts side by side, so the card stays about as tall as one tile row */
 @media (min-width:1000px){
-  .al-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 18px}
+  .al-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:0 18px}
   .al-r{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:6px;padding:6px 0 10px 18px;border-top:0;border-left:1px solid var(--line)}
   .al-r:first-child{padding:6px 0 10px;border-left:0}
   .al-t,.al-m{flex:none}
@@ -2721,6 +2721,48 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 /* The procedure scenes' points sit close together, so on a wide screen too a pin shows only its number until it is chosen,
    hovered or focused (the route keeps its names, which have room) */
 @media (min-width:761px){.spin:not([data-spin="route"]) .spin-pin:not(.on):not(:hover):not(:focus-visible) span{display:none}}
+/* ================= The 1 Dec 2026 round: figures under the current alerts (alFig in engine.js) =================
+   A week-by-week trend that draws itself in the first time it is on screen, and a map of Malaysia whose markers pulse; both answer
+   a tap, a pointer or the arrow keys in the readout under them. Drawn in code: no picture to download. */
+.al-fig{flex:1 1 100%;margin:4px 0 2px;min-width:0}
+.al-fig svg{display:block;width:100%;height:auto;max-width:420px;overflow:visible;touch-action:pan-y}
+.al-fig figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:4px}
+.al-read{font:700 var(--fs-cap)/1.3 var(--body);color:var(--ink)}
+.al-read b{font-weight:800}
+.al-what{font:600 var(--fs-label)/1.3 var(--body);color:var(--muted)}
+.al-trend{color:var(--admit)}
+.al-trend svg:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r-sm)}
+.al-line{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.al-pt{fill:var(--surface);stroke:currentColor;stroke-width:1.6;transition:r .2s var(--ease)}
+.al-pt.on{fill:currentColor;stroke:var(--surface);stroke-width:2}
+.al-ax{font:700 9px var(--mono);fill:var(--muted)}
+.al-map svg{max-width:440px;overflow:hidden}
+.al-nb{fill:var(--surface-3)}
+.al-my{fill:var(--accent-soft);stroke:var(--accent);stroke-width:.8;stroke-linejoin:round}
+.al-pin{cursor:pointer;outline:none}
+.al-dot{fill:var(--b-admit);stroke:var(--surface);stroke-width:1.5}
+.al-pulse{fill:var(--b-admit);opacity:0}
+.al-pn{font:800 10px var(--mono);fill:#fff;text-anchor:middle;pointer-events:none}
+.al-pl{font:800 10px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.al-pin.on .al-dot,.al-pin:focus-visible .al-dot{stroke:var(--focus);stroke-width:2.5}
+@media (prefers-reduced-motion:no-preference){
+  .al-trend:not(.drawn) .al-line{stroke-dasharray:1;stroke-dashoffset:1}
+  .al-trend.drawn .al-line{stroke-dasharray:1;animation:alDraw 1.4s var(--ease) both}
+  @keyframes alDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .al-trend:not(.drawn) .al-area,.al-trend:not(.drawn) .al-pt{opacity:0}
+  .al-trend.drawn .al-area{animation:alFade .9s .5s var(--ease) both}
+  .al-trend.drawn .al-pt{animation:alFade .4s var(--ease) both;animation-delay:calc(.2s + var(--d,0) * 1s)}
+  @keyframes alFade{from{opacity:0}}
+  .al-map.drawn .al-pulse{animation:alPulse 2.4s ease-out infinite}
+  .al-map.drawn .al-pulse{animation-delay:calc(.7s + var(--d,0) * 1.2s)}
+  @keyframes alPulse{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+  .al-map:not(.drawn) .al-pin{opacity:0}
+  .al-map.drawn .al-pin{animation:alPop .6s var(--spring) both;animation-delay:calc(var(--d,0) * .25s)}
+  @keyframes alPop{from{opacity:0;transform:scale(.2)}}
+}
+.al-pulse,.al-dot,.al-pin{transform-box:fill-box;transform-origin:center}
+/* With four alerts a row can wrap: on wide screens the columns are set apart by a gap, not a divider that a wrapped row would carry */
+@media (min-width:761px){.al-l{gap:4px 28px}.al-r,.al-r:first-child{padding:6px 0 10px;border-left:0}}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
@@ -8617,8 +8659,9 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 30 Nov 2026';
+const APP_VER = 'Version 8, updated 1 Dec 2026';
 const V8 = [
+  [`Alerts you can explore`, `The dengue alert now draws Selangor's last twelve weeks as a line you can run a finger or the arrow keys along, each week from its own JKN Selangor report. The rabies alert gives this year's national count, seven deaths as of 12 Oct 2026, six in Sarawak and one in Kedah, on a map of Malaysia whose markers you can tap. A new line gives WHO's latest on the Ebola emergency in Africa, still in force on 18 Nov 2026. The ED links page adds AskCPG, MaHTAS's AI assistant for the national CPGs, which MaHTAS's own portal links. The guide has no Ebola protocol: that question is under Still to confirm.`, [['#home', 'Home'], ['#links', 'ED links']]],
   [`Search that knows the words you type`, `Search now finds the ebook's pathways by the words doctors type, not only by their titles: "palpitations", "loin pain", "cough and fever", "weakness on one side", "swollen calf". These are search words only; the pages are unchanged. The outside links and the national CPG shelf stay below the guide's own pages, so "stroke" opens CVA and TIA first, not the stroke registry. A Malay word is no longer "corrected" into a different word ("bengkak kaki" was searched as "bengal kaki"), nor, once smart search has downloaded, a real English word, "and", "dan" and "which" no longer stop a search, and "suturing" finds "suture". On 40 new searches written by someone who had not seen the guide, and not used to choose any of this, a right page comes first for 22 (18 before) and in the top three for 27 (24 before); none got worse. Searches written as a sentence ("thirsty peeing a lot") still often find nothing. The dengue alert now carries Selangor's week 47 figures, and the MOH medication error reporting link on Prescribing at HKL opens its current page.`, [['#home', 'Home'], ['#prescribing', 'Prescribing at HKL']], ['#prescribing']],
   [`Four Green Zone topics from open teaching sites, and 3D you can turn`, `Wounds (assessment, closure, stitches out, the digital block and local anaesthetic toxicity), the red eye and eye injuries, nosebleeds and the ear and nose, and the red flags in dizziness, headache and back pain: built from WikEM, RCEMLearning, LITFL and St Emlyn's, which allow reuse, in the guide's own words, every number read on its page and checked again by a second reader. Malaysian sources lead where they speak: the anaesthesia safety guideline (2024), the glaucoma, nasopharyngeal carcinoma and stroke CPGs, and the NAG by link. Where the sources differ, each step gives both. New calculators: the local anaesthetic maximum dose and tetanus after a wound. New 3D scenes you can turn: a figure for the rule of nines in the burns calculator (tap a part to count it), a finger for the digital block, the eye in section, and the nose and where it bleeds.`, [['#wounds', 'Wounds'], ['#eye-red', 'Red eye'], ['#nosebleed-ent', 'Nosebleed, ear and nose'], ['#red-flags', 'Red flags'], ['#calc-burns', 'Burns: the 3D figure']]],
   [`Current alerts, the asthma CPG's corrected oxygen targets, and national guideline links`, `The home page shows current public health alerts, each dated, with its source and a tap to the guide's own page: dengue rising in Selangor, a rabies death after a dog bite without post-exposure prophylaxis, and the northeast monsoon floods. Each alert hides itself once it is out of date. The asthma CPG entry follows the CPG's corrected web version: oxygen to a target saturation of 94% and above, moderate SpO2 90 to 94%, and SpO2 94% and above under room air for improvement. Cellulitis, pneumonia, animal bites, urosepsis, leptospirosis and the diabetic foot link to the National Antimicrobial Guideline's updated topics (links only: its terms allow no copying). Suspected Nipah adds the national guideline of January 2026, in the guide's own words with its sections and pages, and the abbreviation list names its circular (Bil.4/2024). What differs from the department's documents is under Still to confirm.`, [['#home', 'Home'], ['#asthma-cpg', 'Asthma CPG'], ['#infection-alerts--nipah', 'Suspected Nipah']], ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg']],
@@ -8844,6 +8887,7 @@ const V7 = [
 ];
 const NEW7 = [['#gz-rules--oneway','One-way flow: no repeat tests'],['#gz-rules--down','Down-triage: only the EP can allow it'],['#gz-rules--ivab','IV antibiotics when no bed is free'],['#gz-rules--ep4','When the primary team is delayed'],['#gz-rules--kk','Redirect to a KK or private GP'],['#referral-rules--ortho','Orthopaedic referral: on call or clinic'],['#referral-rules--ipr','Transfer to IPR (respiratory)']];
 const CONFIRM = [
+  'From the alerts of 1 Dec 2026. Still to confirm: the department\'s protocol for a returned traveller with fever from an area with Ebola (Bundibugyo virus: the DR Congo, Kenya, Nigeria; WHO, 20 Nov 2026): where to isolate, whom to call, and which MOH guideline applies. The guide has no Ebola or viral haemorrhagic fever protocol, so its alert gives only WHO\'s figures and opens the infection alerts. MOH\'s statement of May 2026 could not be read here (moh.gov.my refuses scripted requests).',
   'From the open teaching sites round of 26 Nov 2026 (WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm, each where the sources differ or the department\'s own practice is not written down: (1) local anaesthetic: which maximum the department uses for plain lidocaine (5 mg/kg, max 300 mg, WikEM; 3 mg/kg, RCEM wounds; 4.5 mg/kg, RCEM module) and bupivacaine, and whether adrenaline is used in fingers; (2) tetanus: the department\'s wound rule (RCEM\'s UK rule and WikEM\'s US rule differ; no current Malaysian schedule was found), and the Sero-Tet dose for prevention (the department\'s dosing and dilution guide prints 500 units once for tetanus treatment, the educational sources 250 IU), and which LA/RA guide its lignocaine page refers to; (3) nosebleed: the ENT route for a packed nose, who removes a pack and when, antibiotics with a pack, and which of a vasoconstrictor, silver nitrate, tranexamic acid and nasal packs the ED stocks; (4) the eye route for chemical injury, red flags and angle closure, the ED drugs for angle closure, and, against the MOH Standard Practice Guidelines for AMOs in Ophthalmology (2024, which the guide now leads with), the irrigation volume (2 pints, MOH; 1 to 3 litres, the teaching sites) and the pH end-point; (5) wounds: which team takes a hand tendon and a face wound, and antibiotics (the MOH AMO emergency guideline, Appendix 15, lists IV antibiotics to prevent infection; RCEM says routine prophylaxis for simple wounds has no scientific basis); (6) cauda equina: the route to MRI and the spinal team, and whether a bladder scan is used; (7) giant cell arteritis: the referral route and who starts steroids.',
   'From the content round of 26 Nov 2026 (national documents read on 25 Nov 2026). Still to confirm: (1) the national Nipah guideline (January 2026), brought into force by circular KPK Bil. 16/2026 of 6 May 2026, after the UKI memo (3 Mar 2026) and the department memo: its list of hospitals for confirmed cases (Annex 5) names Hospital Sungai Buloh and Hospital Tunku Azizah for Selangor, KL and Putrajaya, not HKL, while the UKI memo admits to SW28; and for screening and history-taking it asks staff for a three-ply surgical mask, gown and gloves (9.1), where the department memo asks for full PPE with N95 or PAPR. Which applies at HKL, which of its phases applies now, and do the memos need updating? (2) The HKL mpox pathway (Sept 2024) predates the national Guidelines of MPOX Management Malaysia, Third Edition (18 Sep 2025), which could not be opened on 25 Nov 2026 (its download fails on mpox.moh.gov.my). The national outpatient flowchart of Sept 2024 also screens an unexplained rash with no contact, and travel to affected countries, and admits for persistent fever beyond day 5, dehydration, and age under 2 or over 60, which the HKL pathway does not list. Has the department checked its pathway against the 3rd edition?',
   'From the Malay versions added on 24 Nov 2026 (approved by the guide owner the same day). Still to confirm: the Asthma Zone advice comes from the asthma memo of Nov 2025, while its patient page names the ebook as its source.',
@@ -10350,16 +10394,102 @@ const ALERTS = [
   {k:'dengue', s:'Dengue, Selangor', at:'#dengue-cpg', atl:'Dengue CPG, 4th edition', ats:'Dengue CPG',
    t:'Dengue in Selangor: 36,420 cases in weeks 1 to 47 of 2026, 71.9% more than the same weeks of 2025, and 35 deaths against 6.',
    d:'Week 47, 22 to 28 Nov 2026', src:'JKN Selangor, situation report ME47/2026', sl:'JKN Selangor',
-   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME47_26.pdf', until:'2026-12-13'},
-  {k:'rabies', s:'Rabies, Kedah', at:'#animal-bites', atl:'Animal bites and rabies', ats:'Animal bites',
-   t:'Rabies: a man in Kedah died in September 2026 after a stray dog bite in August. He had been seen at a health facility and was not given post-exposure prophylaxis.',
-   d:'27 Sep 2026', src:'Kedah State Health Department, as reported by Bernama in The Star', sl:'The Star',
-   href:'https://www.thestar.com.my/news/nation/2026/09/27/man-dies-of-rabies-in-kedah039s-first-human-case-since-1998', until:'2026-12-31'},
+   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME47_26.pdf', until:'2026-12-13',
+   /* 1 Dec 2026: each week's cases as its own JKN Selangor report prints them on page 1 (ME36_26.pdf to ME47_26.pdf, "sebanyak N kes
+      demam denggi telah dilaporkan di Negeri Selangor"); week 36 is 6 to 12 Sep 2026 */
+   fig:{k:'trend', w0:36, d0:'2026-09-06', v:[1016, 758, 677, 611, 604, 547, 557, 622, 638, 674, 802, 798], what:'Selangor, dengue cases a week', src:'JKN Selangor situation reports ME36 to ME47/2026'}},
+  {k:'rabies', s:'Rabies', at:'#animal-bites', atl:'Animal bites and rabies', ats:'Animal bites',
+   t:'Rabies: seven deaths in Malaysia this year as of 12 Oct 2026, six in Sarawak and one in Kedah. The Kedah man, bitten by a stray dog in August, had been seen at a health facility and was not given post-exposure prophylaxis.',
+   d:'12 Oct 2026', src:'Veterinary Services Department (22 Oct) and Kedah State Health Department (27 Sep), as reported by Bernama in The Star', sl:'The Star, 22 Oct',
+   href:'https://www.thestar.com.my/news/nation/2026/10/22/seven-rabies-deaths-recorded-in-malaysia-so-far-this-year-says-dvs-director', until:'2026-12-31',
+   sl2:'The Star, 27 Sep', href2:'https://www.thestar.com.my/news/nation/2026/09/27/man-dies-of-rabies-in-kedah039s-first-human-case-since-1998',
+   /* 1 Dec 2026: the national count, read on its page (the DVS senior director, 22 Oct 2026); the map is Natural Earth's (public domain) */
+   fig:{k:'map', pins:[['sarawak', 'Sarawak', 6], ['kedah', 'Kedah', 1]], what:'Rabies deaths in 2026 by state, as of 12 Oct', src:'Veterinary Services Department, as reported by Bernama'}},
   {k:'flood', s:'Floods', at:'#infection-alerts--lepto', atl:'Fever after a flood: leptospirosis', ats:'Leptospirosis',
    t:'Northeast monsoon, 27 Oct 2026 to March 2027: the Health Ministry names leptospirosis, diarrhoea, food poisoning and respiratory tract infections as flood-related illnesses.',
    d:'9 Nov 2026', src:'Health Ministry statement, as reported by The Star', sl:'The Star',
-   href:'https://www.thestar.com.my/news/nation/2026/11/09/floods-85-emergency-medical-teams-on-standby-says-health-ministry', until:'2027-03-31'}
+   href:'https://www.thestar.com.my/news/nation/2026/11/09/floods-85-emergency-medical-teams-on-standby-says-health-ministry', until:'2027-03-31'},
+  /* 1 Dec 2026: WHO's own Disease Outbreak News 2026-DON630 (20 Nov 2026). The guide has no Ebola or viral haemorrhagic fever protocol,
+     so the line says only what WHO says and its pill opens the infection alerts; the department's protocol is under Still to confirm */
+  {k:'ebola', s:'Ebola, Africa', at:'#infection-alerts', atl:'Infection alerts', ats:'Infection alerts',
+   t:'Ebola (Bundibugyo virus) is still a WHO public health emergency of international concern, confirmed on 18 Nov 2026. The DR Congo had 11,613 confirmed cases and 5,678 deaths as of 17 Nov; cases have also been reported in Kenya and Nigeria, and France and Uganda have been controlled since August.',
+   d:'17 Nov 2026', src:'WHO, Disease Outbreak News 2026-DON630 (20 Nov 2026)', sl:'WHO',
+   href:'https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON630', until:'2026-12-20'}
 ];
+/* The rabies map's outline: Malaysia (filled) and its neighbours (faint), from Natural Earth 1:50,000,000 admin 0 (public domain),
+   simplified; 20 units a degree from 99.4 E, 7.6 N (made on 1 Dec 2026) */
+const AL_MAP = {"w": 404, "h": 142, "my": "M14 23L16 19L17 18L19 21L25 23L27 23L29 27L33 27L34 33L32 37L34 39L37 36L43 34L46 36L48 36L49 35L54 27L57 28L63 35L74 44L80 55L81 59L81 64L79 77L81 82L81 93L83 97L88 100L96 118L98 122L97 124L96 125L94 124L92 120L92 123L86 123L82 125L79 121L67 115L63 111L55 107L48 101L42 98L38 94L39 92L38 87L26 73L28 72L24 65L24 59L19 40L19 32L14 23ZM363 69L354 65L342 65L340 66L337 65L332 66L329 65L326 68L323 73L323 83L321 91L317 91L314 94L314 99L316 102L308 107L307 109L309 112L308 114L306 115L305 120L302 123L300 122L290 123L284 127L282 126L272 123L271 121L262 121L256 123L254 129L250 130L248 132L234 131L222 135L207 122L205 120L205 116L203 115L205 111L206 115L209 117L214 118L219 118L226 121L230 121L234 124L236 124L233 122L233 121L235 117L237 111L236 106L237 103L239 105L241 104L241 99L244 96L267 91L273 88L281 77L290 67L292 60L295 61L298 67L300 67L303 71L305 71L308 69L309 64L307 58L313 54L314 64L318 65L317 57L315 54L319 53L323 50L324 48L321 47L320 44L324 40L324 41L327 41L330 40L333 34L335 29L342 22L348 12L349 13L349 15L348 20L350 19L355 13L357 14L358 18L365 23L366 27L364 28L365 32L362 34L368 33L372 31L374 35L371 36L371 38L377 36L379 36L382 37L384 40L391 43L396 43L397 45L397 48L395 50L385 53L380 52L377 52L376 55L383 62L384 63L383 64L372 67L366 65L363 69ZM96 97L95 97L96 95L96 97ZM18 46L16 46L17 43L19 44L18 46ZM9 23L10 25L7 27L5 24L9 23ZM355 9L354 10L353 7L355 5L357 5L357 8L355 9ZM240 104L238 103L239 97L240 98L240 104ZM370 68L365 69L366 67L370 68Z", "nb": "M14 -20L18 -20L22 -20L20 -20L22 -20L36 -20L38 -20L33 -20L35 -20L31 -20L35 -20L54 -20L65 -20L73 -20L78 -20L91 -20L108 -20L108 -20L125 -20L122 -20L122 -20L113 -20L108 -20L76 -20L63 -20L58 -20L62 -20L67 -20L67 -20L71 -20L64 -20L63 -20L49 -20L30 -20L31 -20L24 -20L12 -20L12 -20L-5 -20L-5 -20L-3 -20L9 -20L12 -20L18 -13L23 7L17 -3L15 0L20 8L32 15L42 15L54 27L49 35L46 36L43 34L34 39L32 37L33 27L17 18L14 23L6 14L4 5L-1 5L-14 -13L-16 -15L-20 -12L-20 -16L-13 -20L4 -20L-6 -20L-5 -20L-20 -20L-20 -20L-17 -20L-16 -20L-10 -20L-15 -20L-19 -20L-20 -20L-20 -20L-20 -20L-20 -20L-20 -20L-20 -20L-10 -20L-7 -20L2 -20L1 -20L10 -20L14 -20ZM178 78L174 78L177 76L172 72L177 68L180 72L178 78ZM-20 47L-20 48L-20 64L-20 70L7 88L22 108L30 113L29 107L33 107L42 118L52 123L60 135L71 139L72 144L63 148L79 142L85 146L88 151L81 156L81 162L86 162L99 162L102 162L109 162L105 162L111 162L120 162L133 162L129 162L130 162L127 162L119 162L114 162L105 162L104 162L89 162L63 162L55 162L44 162L30 162L18 162L5 151L-5 145L-16 115L-20 105L-20 95L-20 80L-20 76L-20 55L-20 46L-20 40L-20 40L-20 46L-20 47ZM424 132L424 143L424 146L424 145L424 142L424 141L416 147L412 156L413 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L417 162L421 162L418 162L421 162L403 162L399 162L404 162L401 162L392 162L389 162L388 162L394 162L398 162L398 162L402 162L406 162L409 162L406 154L417 133L424 135L424 127L424 125L424 131L424 132L424 135L424 133L424 135L424 118L424 122L424 132ZM205 111L203 114L205 120L222 135L234 131L248 132L254 129L256 123L262 121L271 121L272 123L284 127L290 123L302 123L309 112L308 107L316 102L314 94L321 91L326 68L329 65L354 65L363 69L361 70L368 78L353 80L359 83L359 88L364 91L363 93L373 106L368 111L392 132L383 136L370 130L371 134L367 137L362 147L363 162L350 162L347 162L347 162L338 162L340 162L341 162L338 162L343 162L343 162L338 162L339 162L335 162L337 162L331 162L306 162L303 162L299 162L299 162L286 162L284 162L279 162L273 162L271 162L267 162L258 162L249 162L246 162L231 162L230 162L226 162L223 162L217 162L214 162L211 162L212 162L208 162L197 162L199 162L194 160L197 151L191 145L190 134L195 127L192 127L194 122L200 114L205 111ZM46 110L46 116L42 117L40 112L46 110ZM61 132L58 130L57 124L61 127L61 132ZM73 137L62 135L62 130L73 137ZM104 128L104 135L101 131L97 132L104 128ZM108 156L112 158L110 158L101 156L103 152L108 156ZM-19 162L-20 162L-19 157L-20 152L-17 157L-19 162ZM315 54L318 65L314 64L313 60L313 54L315 54ZM313 54L307 58L309 64L305 71L293 60L312 52L313 54Z", "at": {"kedah": [20, 24], "sarawak": [272, 100]}};
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+/* A week of a trend: its number and dates, from its first day */
+function alWeek(f, i){
+  const a = new Date(Date.parse(f.d0 + 'T00:00:00Z') + i * 7 * 864e5), b = new Date(a.getTime() + 6 * 864e5);
+  const same = a.getUTCMonth() === b.getUTCMonth();
+  return {n:f.w0 + i, at:a.getUTCDate() + (same ? '' : ' ' + MON[a.getUTCMonth()]) + ' to ' + b.getUTCDate() + ' ' + MON[b.getUTCMonth()], v:f.v[i]};
+}
+/* The figure under an alert line (1 Dec 2026): a trend that draws itself in, or a map whose markers pulse. Both read out what is
+   chosen; the line's own text above says it all too. Nothing is stored. */
+const AL_TW = 300, AL_TH = 74;
+function alFig(a){
+  const f = a.fig; if (!f) return '';
+  if (f.k === 'trend'){
+    const W = AL_TW, H = AL_TH, n = f.v.length, mx = Math.max(...f.v), mn = Math.min(...f.v), lo = Math.max(0, mn - (mx - mn) * .35);
+    const X = i => 8 + i * (W - 16) / (n - 1), Y = v => 8 + (H - 26) * (1 - (v - lo) / (mx - lo));
+    const pts = f.v.map((v, i) => [X(i), Y(v)]), line = pts.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join('');
+    const last = alWeek(f, n - 1), first = alWeek(f, 0), lbl = f.v.map((v, i) => 'week ' + (f.w0 + i) + ' ' + v.toLocaleString('en-GB')).join(', ');
+    return `<figure class="al-fig al-trend" data-alfig="${a.k}" data-i="${n - 1}">
+      <svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${esc(f.what)}, weeks ${first.n} to ${last.n}: ${esc(lbl)}. Arrow keys move along the weeks.">
+        <defs><linearGradient id="alg-${a.k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+        <path class="al-area" d="${line}L${X(n - 1).toFixed(1)} ${H - 18}L${X(0).toFixed(1)} ${H - 18}Z" fill="url(#alg-${a.k})"/>
+        <path class="al-line" d="${line}" pathLength="1"/>
+        ${pts.map(([x, y], i) => `<circle class="al-pt${i === n - 1 ? ' on' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === n - 1 ? 4 : 2.6}" data-i="${i}" style="--d:${(i / (n - 1)).toFixed(2)}"/>`).join('')}
+        <text x="${X(0)}" y="${H - 4}" class="al-ax">Wk ${first.n}</text><text x="${X(n - 1)}" y="${H - 4}" class="al-ax" text-anchor="end">Wk ${last.n}</text>
+      </svg>
+      <figcaption><span class="al-read" aria-live="polite">Week ${last.n} (${last.at}): <b class="mono">${last.v.toLocaleString('en-GB')}</b> cases</span><span class="al-what">${esc(f.what)} · ${esc(f.src)}</span></figcaption></figure>`;
+  }
+  if (f.k === 'map'){
+    const tot = f.pins.reduce((t, p) => t + p[2], 0);
+    return `<figure class="al-fig al-map" data-alfig="${a.k}">
+      <svg viewBox="0 0 ${AL_MAP.w} ${AL_MAP.h}" role="group" aria-label="${esc(f.what)}">
+        <path class="al-nb" d="${AL_MAP.nb}"/><path class="al-my" d="${AL_MAP.my}"/>
+        ${f.pins.map(([k, name, c], j) => { const [x, y] = AL_MAP.at[k], r = 5 + Math.sqrt(c) * 3.2; return `<g transform="translate(${x} ${y})"><g class="al-pin" data-pin="${k}" tabindex="0" role="button" aria-label="${esc(name)}: ${c} of ${tot}" style="--d:${j}">
+          <circle class="al-pulse" r="${r.toFixed(1)}"/><circle class="al-dot" r="${r.toFixed(1)}"/><text class="al-pn" dy="4">${c}</text><text class="al-pl" x="${(r + 4).toFixed(1)}" dy="4">${esc(name)}</text></g></g>`; }).join('')}
+      </svg>
+      <figcaption><span class="al-read" aria-live="polite">${f.pins.map(([, name, c]) => esc(name) + ' <b class="mono">' + c + '</b>').join(' · ')} of <b class="mono">${tot}</b></span><span class="al-what">${esc(f.what)} · ${esc(f.src)} · Map: Natural Earth</span></figcaption></figure>`;
+  }
+  return '';
+}
+/* The trend draws itself in the first time it is on screen (once; with reduced motion it is simply there) */
+let alIO = null;
+function alWire(){
+  const figs = $$('#alerts .al-fig:not(.drawn)'); if (!figs.length) return;
+  if (!('IntersectionObserver' in window)){ figs.forEach(f => f.classList.add('drawn')); return; }
+  alIO = alIO || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('drawn'); alIO.unobserve(e.target); } }), {threshold:.4});
+  figs.forEach(f => alIO.observe(f));
+}
+function alPick(fig, i){
+  const a = ALERTS.find(x => x.k === fig.dataset.alfig); if (!a || !a.fig || a.fig.k !== 'trend') return;
+  i = Math.max(0, Math.min(a.fig.v.length - 1, i)); fig.dataset.i = i;
+  fig.querySelectorAll('.al-pt').forEach(c => { const on = +c.dataset.i === i; c.classList.toggle('on', on); c.setAttribute('r', on ? 4 : 2.6); });
+  const w = alWeek(a.fig, i); fig.querySelector('.al-read').innerHTML = `Week ${w.n} (${w.at}): <b class="mono">${w.v.toLocaleString('en-GB')}</b> cases`;
+}
+document.addEventListener('pointermove', e => {
+  const svgEl = e.target.closest && e.target.closest('.al-trend svg'); if (!svgEl) return;
+  const fig = svgEl.closest('.al-trend'), r = svgEl.getBoundingClientRect(), a = ALERTS.find(x => x.k === fig.dataset.alfig);
+  const n = a.fig.v.length, x = (e.clientX - r.left) / r.width * AL_TW;
+  alPick(fig, Math.round((x - 8) / ((AL_TW - 16) / (n - 1))));
+});
+document.addEventListener('keydown', e => {
+  const svgEl = e.target.closest && e.target.closest('.al-trend svg'); if (!svgEl || !/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)) return;
+  e.preventDefault(); const fig = svgEl.closest('.al-trend'), i = +fig.dataset.i, n = ALERTS.find(x => x.k === fig.dataset.alfig).fig.v.length;
+  alPick(fig, e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : i + (e.key === 'ArrowLeft' ? -1 : 1));
+});
+function alPin(g){
+  const fig = g.closest('.al-map'), a = ALERTS.find(x => x.k === fig.dataset.alfig), tot = a.fig.pins.reduce((t, p) => t + p[2], 0), p = a.fig.pins.find(x => x[0] === g.dataset.pin);
+  fig.querySelectorAll('.al-pin').forEach(x => x.classList.toggle('on', x === g));
+  fig.querySelector('.al-read').innerHTML = esc(p[1]) + ': <b class="mono">' + p[2] + '</b> of <b class="mono">' + tot + '</b> deaths';
+}
+document.addEventListener('click', e => { const g = e.target.closest && e.target.closest('.al-pin'); if (g) alPin(g); });
+document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.al-pin'); if (g && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); alPin(g); } });
 const myDay = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const alertsIn = day => ALERTS.filter(a => (day || myDay()) <= a.until);
 function renderAlerts(day){
@@ -10375,14 +10505,16 @@ function renderAlerts(day){
   const o = el.classList.contains('open');
   setBanded(el, 'alerts', `<div class="al-h"><h2>Current alerts</h2><span class="tag mono"><span class="vh">In date: </span>${A.length}</span><button type="button" class="al-more" data-almore aria-expanded="${o}" aria-controls="al-l">${o ? 'Less' : 'More'}</button></div>
     <p class="al-sum" data-alsum>${A.map(a => `<span>${esc(a.s)}</span>`).join('')}</p>
-    <ul class="al-l" id="al-l">${A.map(a => `<li class="al-r" data-alk="${a.k}"><p class="al-t">${esc(a.t)}</p>
-      <p class="al-m"><span>${esc(a.d)}</span><span class="al-s"> · Source: ${esc(a.src)}</span><span class="al-lk"> · <a class="al-src" href="${a.href}" target="_blank" rel="noopener noreferrer" title="${esc(a.src)}">${esc(a.sl)}${svg('ext')}</a></span></p>
+    <ul class="al-l" id="al-l">${A.map(a => `<li class="al-r" data-alk="${a.k}"><p class="al-t">${esc(a.t)}</p>${alFig(a)}
+      <p class="al-m"><span>${esc(a.d)}</span><span class="al-s"> · Source: ${esc(a.src)}</span><span class="al-lk"> · <a class="al-src" href="${a.href}" target="_blank" rel="noopener noreferrer" title="${esc(a.src)}">${esc(a.sl)}${svg('ext')}</a></span>${a.href2 ? `<span class="al-lk"> · <a class="al-src" href="${a.href2}" target="_blank" rel="noopener noreferrer">${esc(a.sl2)}${svg('ext')}</a></span>` : ''}</p>
       <a class="pill al-go" href="${a.at}"><span class="al-gs">${esc(a.ats)}</span><span class="al-gf">${esc(a.atl)}</span>${svg('chev')}</a></li>`).join('')}</ul>`);
+  alWire();
 }
 document.addEventListener('click', e => {
   const b = e.target.closest && (e.target.closest('[data-almore]') || (e.target.closest('[data-alsum]') && $('#alerts [data-almore]'))); if (!b) return;
   const o = $('#alerts').classList.toggle('open');
   b.setAttribute('aria-expanded', o); b.textContent = o ? 'Less' : 'More';
+  if (o) alWire();
 });
 
 /* ================= Pinned calculators and steps (17 Nov 2026) =================
@@ -13241,7 +13373,9 @@ const LINKS = [
     {t:'MyCPD', d:'CPD points', u:'https://www.mycpd2.moh.gov.my/', k:'Site'},
     {t:'HRMIS', d:'Staff records', u:'https://hrmis2.eghrmis.gov.my/HRMISNET/Common/Main/Login.aspx', k:'Site'},
     {t:'SIMKA', d:'', u:'https://simka2.moh.gov.my/result/', k:'Site'},
-    {t:'BLESS', d:'', u:'https://www.bless.gov.my/bless/action/login', k:'Site'}]}
+    {t:'BLESS', d:'', u:'https://www.bless.gov.my/bless/action/login', k:'Site'},
+    /* 1 Dec 2026: linked from MaHTAS's own portal (mymahtas.moh.gov.my, Services: AskCPG); built by QMed. Its answers are its own, not the guide's (rule 8) */
+    {t:'AskCPG (MaHTAS)', d:'MaHTAS\'s AI assistant for the national CPGs, built by QMed: its answers are its own, not this guide\'s', u:'https://cpg.qmed.ai/', k:'Site'}]}
 ];
 const LK_IC = {System:'grid', Form:'todo', Site:'home', Slides:'poster', Links:'link', Calendar:'clock', Folder:'path', Sheet:'grid'};
 let lkF = 'all';

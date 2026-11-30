@@ -2666,7 +2666,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 }
 /* Wide screens: the alerts side by side, so the card stays about as tall as one tile row */
 @media (min-width:1000px){
-  .al-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 18px}
+  .al-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:0 18px}
   .al-r{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:6px;padding:6px 0 10px 18px;border-top:0;border-left:1px solid var(--line)}
   .al-r:first-child{padding:6px 0 10px;border-left:0}
   .al-t,.al-m{flex:none}
@@ -2721,6 +2721,48 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 /* The procedure scenes' points sit close together, so on a wide screen too a pin shows only its number until it is chosen,
    hovered or focused (the route keeps its names, which have room) */
 @media (min-width:761px){.spin:not([data-spin="route"]) .spin-pin:not(.on):not(:hover):not(:focus-visible) span{display:none}}
+/* ================= The 1 Dec 2026 round: figures under the current alerts (alFig in engine.js) =================
+   A week-by-week trend that draws itself in the first time it is on screen, and a map of Malaysia whose markers pulse; both answer
+   a tap, a pointer or the arrow keys in the readout under them. Drawn in code: no picture to download. */
+.al-fig{flex:1 1 100%;margin:4px 0 2px;min-width:0}
+.al-fig svg{display:block;width:100%;height:auto;max-width:420px;overflow:visible;touch-action:pan-y}
+.al-fig figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:4px}
+.al-read{font:700 var(--fs-cap)/1.3 var(--body);color:var(--ink)}
+.al-read b{font-weight:800}
+.al-what{font:600 var(--fs-label)/1.3 var(--body);color:var(--muted)}
+.al-trend{color:var(--admit)}
+.al-trend svg:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r-sm)}
+.al-line{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.al-pt{fill:var(--surface);stroke:currentColor;stroke-width:1.6;transition:r .2s var(--ease)}
+.al-pt.on{fill:currentColor;stroke:var(--surface);stroke-width:2}
+.al-ax{font:700 9px var(--mono);fill:var(--muted)}
+.al-map svg{max-width:440px;overflow:hidden}
+.al-nb{fill:var(--surface-3)}
+.al-my{fill:var(--accent-soft);stroke:var(--accent);stroke-width:.8;stroke-linejoin:round}
+.al-pin{cursor:pointer;outline:none}
+.al-dot{fill:var(--b-admit);stroke:var(--surface);stroke-width:1.5}
+.al-pulse{fill:var(--b-admit);opacity:0}
+.al-pn{font:800 10px var(--mono);fill:#fff;text-anchor:middle;pointer-events:none}
+.al-pl{font:800 10px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.al-pin.on .al-dot,.al-pin:focus-visible .al-dot{stroke:var(--focus);stroke-width:2.5}
+@media (prefers-reduced-motion:no-preference){
+  .al-trend:not(.drawn) .al-line{stroke-dasharray:1;stroke-dashoffset:1}
+  .al-trend.drawn .al-line{stroke-dasharray:1;animation:alDraw 1.4s var(--ease) both}
+  @keyframes alDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .al-trend:not(.drawn) .al-area,.al-trend:not(.drawn) .al-pt{opacity:0}
+  .al-trend.drawn .al-area{animation:alFade .9s .5s var(--ease) both}
+  .al-trend.drawn .al-pt{animation:alFade .4s var(--ease) both;animation-delay:calc(.2s + var(--d,0) * 1s)}
+  @keyframes alFade{from{opacity:0}}
+  .al-map.drawn .al-pulse{animation:alPulse 2.4s ease-out infinite}
+  .al-map.drawn .al-pulse{animation-delay:calc(.7s + var(--d,0) * 1.2s)}
+  @keyframes alPulse{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+  .al-map:not(.drawn) .al-pin{opacity:0}
+  .al-map.drawn .al-pin{animation:alPop .6s var(--spring) both;animation-delay:calc(var(--d,0) * .25s)}
+  @keyframes alPop{from{opacity:0;transform:scale(.2)}}
+}
+.al-pulse,.al-dot,.al-pin{transform-box:fill-box;transform-origin:center}
+/* With four alerts a row can wrap: on wide screens the columns are set apart by a gap, not a divider that a wrapped row would carry */
+@media (min-width:761px){.al-l{gap:4px 28px}.al-r,.al-r:first-child{padding:6px 0 10px;border-left:0}}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
