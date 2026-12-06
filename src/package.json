@@ -10,6 +10,7 @@
     "serve": "node serve.js",
     "icons": "node icons.js",
     "webkit": "node webkit.js",
+    "release-check": "node release.js",
     "all": "node check-data.js && node build.js && node test.js"
   },
   "devDependencies": {

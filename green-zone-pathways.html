@@ -8691,8 +8691,9 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 6 Dec 2026';
+const APP_VER = 'Version 8, updated 7 Dec 2026';
 const V8 = [
+  [`Search that reads numbers and Malay phrases`, `Search understands more of what is typed on a shift. A reading with words, such as "sugar 1.8" or "bp 190/110", finds its pages by the words and says so. A tablet count, such as "took 20 panadol", opens paracetamol overdose. Malay words work together ("demam dan batuk" is fever and cough), and more everyday Malay is known: asma, strok, mulut herot, lemah separuh badan. When no page has every word typed, the pages with all but one show. Nothing typed is kept.`, [['#search', 'Search'], ['#new', "What's new"]]],
   [`Three national CPGs, a longer quiz, and a guide that follows the shift`, `Three national guidelines, quoted as printed with their pages: suicide risk, referral and admission from the depression CPG (2019); suspected TB, notification within seven days and reactions to TB drugs from the TB CPG (2021); and the dental (periodontal) abscess CPG (2016), with its antibiotic table. The quick check has 24 questions. The home page has a shift autopilot: it shows the shift, opens the team leader's start-of-shift checks, offers a reminder for the last case to the team leader's room and says when to share out the unseen cases, at the times the department's memos give. An outcome now offers its next steps: its calculators, the bedside reminders of the steps you took, and the advice. Hands-free reads each step aloud and hears the answer's number, "back", "repeat" or "stop". Nothing about a patient is stored, and never say a patient's details aloud.`, [['#home', 'Home'], ['#suicide-risk-cpg', 'Suicide risk'], ['#tb-cpg', 'Tuberculosis'], ['#perio-cpg', 'Dental abscess'], ['#quiz', 'Quick check']], ['#suicide-risk-cpg', '#tb-cpg', '#perio-cpg']],
   [`Alerts you can explore`, `The dengue alert now draws Selangor's last twelve weeks as a line you can run a finger or the arrow keys along, each week from its own JKN Selangor report. The rabies alert gives this year's national count, seven deaths as of 12 Oct 2026, six in Sarawak and one in Kedah, on a map of Malaysia whose markers you can tap. A new line gives WHO's latest on the Ebola emergency in Africa, still in force on 18 Nov 2026. The ED links page adds AskCPG, MaHTAS's AI assistant for the national CPGs, which MaHTAS's own portal links. The guide has no Ebola protocol: that question is under Still to confirm.`, [['#home', 'Home'], ['#links', 'ED links']]],
   [`Search that knows the words you type`, `Search now finds the ebook's pathways by the words doctors type, not only by their titles: "palpitations", "loin pain", "cough and fever", "weakness on one side", "swollen calf". These are search words only; the pages are unchanged. The outside links and the national CPG shelf stay below the guide's own pages, so "stroke" opens CVA and TIA first, not the stroke registry. A Malay word is no longer "corrected" into a different word ("bengkak kaki" was searched as "bengal kaki"), nor, once smart search has downloaded, a real English word, "and", "dan" and "which" no longer stop a search, and "suturing" finds "suture". On 40 new searches written by someone who had not seen the guide, and not used to choose any of this, a right page comes first for 22 (18 before) and in the top three for 27 (24 before); none got worse. Searches written as a sentence ("thirsty peeing a lot") still often find nothing. The dengue alert now carries Selangor's week 47 figures, and the MOH medication error reporting link on Prescribing at HKL opens its current page.`, [['#home', 'Home'], ['#prescribing', 'Prescribing at HKL']], ['#prescribing']],
@@ -9858,7 +9859,9 @@ function pathWords(p){
 /* Words people type for an entry beyond its own text (the 12 Nov 2026 review): a whole-word match on an entry's kw counts like
    its title, so "chest pain" finds the ACS pathway, "asthma" the ebook's asthma pathway, "dengue" the CPG first (it leads the
    topic since 12 Nov 2026), and "MC" the medical certificate lines rather than every "mcg" */
-const KW_MORE = {'red-flags':'headache', acs:'chest pain', asthma:'asthma wheeze', 'missed-fractures':'fracture', 'dengue-cpg':'dengue', emacc:'MC medical certificate sick leave', 'safe-practice':'MC medical certificate sick leave'};
+const KW_MORE = {'red-flags':'headache', acs:'chest pain', asthma:'asthma wheeze', 'missed-fractures':'fracture', 'dengue-cpg':'dengue warning signs',
+  /* 7 Dec 2026, from the searches of 30 Nov 2026 that still missed (SEARCH-WORDS.md) */
+  'vte-cpg':'pulmonary embolism', 'gout-cpg':'big toe swollen toe', 'gz-rules':'triage mts', 'hip-fracture-cpg':'cannot stand cant stand unable to stand old lady elderly', emacc:'MC medical certificate sick leave', 'safe-practice':'MC medical certificate sick leave'};
 /* Search words for the ebook's pathways (30 Nov 2026, at Krishna's "All seven"): the ebook's pages are short and name the
    diagnosis, not the words a doctor types ("palpitations", "loin pain" and "cough" appear in none of them). Each is a search
    word only, never content (rule 8): s, another name for the same thing; p, a presentation that points to the page. The list is
@@ -9866,12 +9869,12 @@ const KW_MORE = {'red-flags':'headache', acs:'chest pain', asthma:'asthma wheeze
 const KW_PATH = {
   'abdominal-pain':{s:'abdo pain tummy pain stomach ache belly pain'},
   gastroenteritis:{s:'gastro stomach flu', p:'diarrhoea vomiting loose stools food poisoning'},
-  biliary:{s:'gallstones gallbladder cholecystitis biliary colic', p:'right upper quadrant ruq'},
-  cellulitis:{s:'skin infection', p:'red swollen leg'},
+  biliary:{s:'gallstones gallbladder cholecystitis biliary colic', p:'right upper quadrant ruq jaundice yellow eyes fatty meal'},
+  cellulitis:{s:'skin infection', p:'red swollen leg abscess'},
   'renal-colic':{s:'kidney stone ureteric colic urolithiasis', p:'loin pain flank pain haematuria blood in urine'},
   'mild-tbi':{s:'head injury concussion head trauma', p:'fall hit head'},
   'behavioural-disturbance':{s:'agitation aggressive violent', p:'agitated'},
-  acs:{s:'heart attack nstemi stemi angina'},
+  acs:{s:'heart attack nstemi stemi angina', p:'chest tightness'},
   anaphylaxis:{s:'allergic reaction allergy', p:'angioedema swollen lips adrenaline'},
   asthma:{s:'wheeze wheezing asthma attack'},
   pneumonia:{s:'chest infection lrti', p:'cough fever'},
@@ -9879,7 +9882,7 @@ const KW_PATH = {
   dvt:{s:'leg clot blood clot', p:'calf swelling swollen calf swollen leg'},
   'heart-failure':{s:'ccf chf fluid overload', p:'swollen ankles orthopnoea breathless'},
   'hypertensive-urgency':{s:'high blood pressure hypertension'},
-  hyperglycaemia:{s:'high sugar high glucose hhs'},
+  hyperglycaemia:{s:'high sugar high glucose hhs ketoacidosis', p:'thirsty thirst peeing polyuria'},
   hypoglycaemia:{s:'hypo low sugar low glucose'},
   pain:{s:'analgesia painkiller'},
   'paracetamol-overdose':{s:'panadol overdose'},
@@ -9932,12 +9935,16 @@ const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const termRe = (w, loose) => new RegExp((loose ? '()' : '(^|[^a-z0-9])') + reEsc(w), 'i');
 /* Small words that only join others are left out while another word remains (30 Nov 2026: "and" matched the start of
    hundreds of words, so "fever and cough" found nothing; "dan" is the Malay "and") */
-const STOPW = new Set('a an and dan the of for with which what very my is'.split(' '));
+const STOPW = new Set(('a an and dan the of for with which what very my is ' +
+  /* 7 Dec 2026: more joining words ("boil on buttock" kept "on" and found the hip fracture CPG) */
+  'on at after when from by his her he she it its was were has had i am are be been this that how lot').split(' '));
 function terms(q){ const t = q.toLowerCase().split(/\s+/).filter(Boolean), k = t.filter(w => !STOPW.has(w)); return k.length ? k : t; }
 function search(q, loose){
   const ts = terms(q);
   if (!ts.length) return [];
   const res = ts.map(w => termRe(w, loose));
+  /* the words as typed, together, in a title or an entry's own search words count for more (7 Dec 2026: "blood in urine") */
+  const ph = q.trim().split(/s+/).length > 1 ? q.toLowerCase().trim().replace(/s+/g, ' ') : null;
   return IDX.map(e => {
     let s = 0;
     for (let i = 0; i < ts.length; i++){
@@ -9951,6 +9958,7 @@ function search(q, loose){
       if (e.kw && new RegExp('(^|[^a-z0-9])' + reEsc(ts[i]) + '($|[^a-z0-9])', 'i').test(e.kw)) s += inT ? 3 : 5; else if (inK) s += 2;
       if (inB) s += 1;
     }
+    if (ph && (wholeIn(ph, e.title) || wholeIn(ph, e.kw))) s += 4;
     if (e.kind === 'Pathway' || e.kind === 'Guideline') s += .5;
     /* An ED pharmacy drug comes after the pathways, rules and guidelines that mention it (the list keeps its own order) */
     if (e.kind === 'Drug' || e.kind === 'Dilution' || e.kind === 'Antimicrobial' || e.kind === 'Antidote') s = Math.min(s, 1);
@@ -9970,6 +9978,8 @@ function find(q){ const r = search(q); return r.length ? {r, loose:false} : {r:s
    - American spellings are tried in the British spelling the guide uses (hypoglycemia, diarrhea, edema, pediatric).
    - Only when nothing at all matches, a misspelt word (4 letters or more, no digits) is corrected to the nearest word in the
      guide, labelled "Nothing for ... Showing results for ...", so a corrected drug name is always visible. */
+/* A number or a reading typed with words ("sugar 1.8", "bp 190/110", "heart rate 180") (7 Dec 2026) */
+const NUM_T = /^\d[\d.,/:-]*$/;
 const ALIASES = [
   /* Malay */
   ['sakit perut', 'abdominal pain'], ['sakit dada', 'chest pain'], ['sesak nafas', 'breathless'], ['semput', 'asthma'], ['lelah', 'asthma'],
@@ -9996,8 +10006,14 @@ const ALIASES = [
   ['pink form', 'em watch form'], ['borang pink', 'em watch form'], ['google meet', 'em watch'],
   /* abbreviations */
   ['sob', 'breathless'], ['pcm', 'paracetamol'], ['htn', 'hypertensive'], ['loc', 'loss of consciousness'], ['dm', 'diabetes'],
-  ['fb', 'foreign body'], ['hpt', 'hypertensive'], ['ugib', 'bleeding'], ['age', 'gastroenteritis', 1], ['pe', 'pulmonary embolism', 1], ['od', 'overdose', 1], ['mi', 'myocardial infarction', 1]
+  ['fb', 'foreign body'], ['hpt', 'hypertensive'], ['ugib', 'bleeding'], ['age', 'gastroenteritis', 1], ['pe', 'pulmonary embolism', 1], ['od', 'overdose', 1], ['mi', 'myocardial infarction', 1],
+  /* 7 Dec 2026, from the searches of 30 Nov 2026 that still missed: each points at the guide's own words (SEARCH-WORDS.md) */
+  ['asma', 'asthma'], ['serangan asma', 'asthma'], ['mulut herot', 'stroke'], ['muka herot', 'stroke'], ['separuh badan', 'stroke'], ['lemah separuh', 'stroke'],
+  ['gatal seluruh badan', 'anaphylaxis'], ['tangan', 'hand'], ['bp', 'blood pressure'], ['boil', 'skin abscess'], ['bisul', 'skin abscess'],
+  ['sugar very low', 'hypoglycaemia'], ['sugar low', 'hypoglycaemia'], ['sugar very high', 'hyperglycaemia'], ['sugar high', 'hyperglycaemia']
 ].map(([a, to, caps]) => ({a, to, caps:!!caps, re:new RegExp('(^|\\s)' + reEsc(caps ? a.toUpperCase() : a) + '(?=\\s|$)', caps ? '' : 'i')}));
+/* A count of tablets is an overdose ("took 20 panadol", "makan 30 biji ubat") (7 Dec 2026) */
+ALIASES.push({a:'took 20', to:'overdose', caps:false, re:/(^|\s)(?:(?:took|taken|ate|swallowed|makan|telan|ambil)\s+\d+(?:\s*(?:tablets?|tabs?|pills?|biji))?|\d+\s*(?:tablets?|tabs?|pills?|biji))(?=\s|$)/i});
 const US_UK = [[/([^a])emi(a|c)/, '$1aemi$2'], [/^hem(a|o)/, 'haem$1'], [/^edema/, 'oedema'], [/^esophag/, 'oesophag'], [/^diarrhea/, 'diarrhoea'], [/^pediat/, 'paediat'],
   [/^orthoped/, 'orthopaed'], [/^gynec/, 'gynaec'], [/^anesth/, 'anaesth'], [/^tumor/, 'tumour'], [/^labor$/, 'labour'], [/^fetal/, 'foetal'], [/^cesarean/, 'caesarean']];
 const ukOf = w => { for (const [re, to] of US_UK) if (re.test(w)) return w.replace(re, to); return w; };
@@ -10009,6 +10025,8 @@ function aliasesOf(q){
     const src = x.caps ? t : t.toLowerCase();
     if (x.re.test(src) && !hit.some(h => h.to === x.to)) hit.push({a:x.a, to:x.to, q:src.replace(x.re, '$1' + x.to).trim()});
   }
+  /* every alias in place at once, first, when there are several ("demam dan batuk" is "fever cough") (7 Dec 2026) */
+  if (hit.length > 1){ let c = t; for (const x of ALIASES) if (hit.some(h => h.a === x.a)) c = c.replace(x.re, '$1' + x.to); hit.unshift({a:hit.map(h => h.a).join(' + '), to:hit.map(h => h.to).join(' '), q:c.toLowerCase().trim(), all:true}); }
   return hit;
 }
 let VOCAB = null;
@@ -10049,8 +10067,9 @@ function findMore(q){
   if (al.length){
     const seen = new Set(), r = [];
     /* the alias in place of its words; if that finds nothing, the guide's own words alone ("alahan teruk" is anaphylaxis) */
-    for (const a of al){ const f0 = find(a.q), fr = f0.loose ? [] : f0.r; for (const e of (fr.length ? fr : find(a.to).r)) if (!seen.has(e.href)){ seen.add(e.href); r.push(e); } }
-    if (r.some(e => !base.r.includes(e))){ out.r = [...r, ...base.r.filter(e => !seen.has(e.href))].slice(0, 14); out.also = al.map(a => a.to); out.loose = false; out.al = seen; }
+    for (const a of al){ const f0 = find(a.q), fr = f0.loose ? [] : f0.r; for (const e of (fr.length ? fr : a.all ? [] : find(a.to).r)) if (!seen.has(e.href)){ seen.add(e.href); r.push(e); } }
+    /* applied when it adds a page, or puts another first (7 Dec 2026: "strok" found the same pages as "stroke", Numbers first) */
+    if (r.length && (r.some(e => !base.r.includes(e)) || r[0] !== base.r[0])){ out.r = [...r, ...base.r.filter(e => !seen.has(e.href))].slice(0, 14); out.also = al.filter(a => !a.all).map(a => a.to); out.loose = false; out.al = seen; }
   }
   if (out.r.length) return out;
   /* American spellings, then misspellings: only when nothing matched */
@@ -10061,11 +10080,25 @@ function findMore(q){
      list once it has downloaded, is left out instead of corrected, and the other words are searched */
   const real = w => MS_WORDS.has(w) || !!(AI.words && AI.words.has(w));
   /* not a real word: its ending first ("suturing" is the guide's "suture"), then the nearest spelling */
-  const stemOf = w => { const st = w.length > 5 && w.replace(/(ings?|ed)$/, ''); return st && st !== w && st.length >= 4 && known(st) ? st : null; };
-  const fx = uk.map(w => w.length >= 4 && /^[a-z]+$/.test(w) && !known(w) ? (real(w) ? w : stemOf(w) || nearest(w) || w) : w);
-  if (fx.some((w, i) => w !== uk[i])){ const r = find(fx.join(' ')); if (r.r.length) return {...out, r:r.r, loose:r.loose, fixed:fx.join(' ')}; }
+  /* a whole word first ("suturing" is "suture", not the start of "sutures" of the skull) (7 Dec 2026) */
+  const whole = w => vocab().some(([v]) => v === w);
+  const stemOf = w => { if (w.length <= 5 || !/(ings?|ed|es|s)$/.test(w)) return null; const b = w.replace(/(ings?|ed|es|s)$/, ''), c = [b + 'e', b, b.replace(/(.)\1$/, '$1'), b + 'y'].filter(x => x.length >= 4 && x !== w); return c.find(whole) || c.find(known) || null; };
+  let stem = false;
+  const fx = uk.map(w => { if (!(w.length >= 4 && /^[a-z]+$/.test(w) && !known(w))) return w; if (real(w)) return w; const s = stemOf(w); if (s){ stem = true; return s; } return nearest(w) || w; });
+  /* an ending taken off is as sure as the word itself; a spelling guessed is weighed against meaning (smartFind) */
+  if (fx.some((w, i) => w !== uk[i])){ const r = find(fx.join(' ')); if (r.r.length) return {...out, r:r.r, loose:r.loose, fixed:fx.join(' '), stem}; }
   const kept = fx.filter(w => !(/^[a-z]+$/.test(w) && !known(w) && real(w)));
   if (kept.length && kept.length < fx.length){ const r = find(kept.join(' ')); if (r.r.length && !r.loose) return {...out, r:r.r, loose:false, fixed:kept.join(' ')}; }
+  /* A number with words, and nothing found with it: the words alone ("sugar 1.8" is sugar), said in the note (7 Dec 2026) */
+  const qw = q.trim().split(/\s+/).filter(w => !NUM_T.test(w));
+  if (qw.length && qw.length < q.trim().split(/\s+/).length){ const r = findMore(qw.join(' ')); if (r.r.length) return {...r, fixed:r.fixed || qw.join(' ')}; }
+  /* No page has every word: the pages that have all but one, said in the note (7 Dec 2026: "which tube for crp") */
+  const tk = terms(fx.join(' '));
+  if (tk.length >= 2 && tk.length <= 6){
+    const lists = tk.map((_, i) => { const r = find(tk.filter((w, k) => k !== i).join(' ')); return r.loose ? [] : r.r; }), seen = new Set(), r = [];
+    for (let k = 0; k < 14; k++) for (const l of lists) if (l[k] && !seen.has(l[k].href)){ seen.add(l[k].href); r.push(l[k]); }
+    if (r.length) return {...out, r:r.slice(0, 14), loose:false, part:true};
+  }
   return out;
 }
 /* ================= Smart search (13 Nov 2026) =================
@@ -10267,6 +10300,9 @@ function aiScores(M, q){
    of the next three has every word among its own search words too (then meaning decides between them, as before) */
 const wholeIn = (w, t) => !!t && new RegExp('(^|[^a-z0-9])' + reEsc(w) + '($|[^a-z0-9])', 'i').test(t);
 function smartFind(q, kw){
+  /* a number or a reading is left out of the meaning (7 Dec 2026: "took 20 panadol" turned smart search off); a search that is only
+     numbers (an extension), or a score's name with its number (NEWS2, CURB-65), stays with words */
+  const q0 = q; q = q.split(/\s+/).filter(w => !NUM_T.test(w)).join(' ');
   if (prefs.ai === 'off' || /\d/.test(q) || q.replace(/[^a-z]/gi, '').length < 3) return null;
   /* a Malay search goes to the Malay model once it is ready; until then, and for everything else, the English one */
   const M = msQuery(q) && AIMS.state === 'ready' ? AIMS : AI, MIN = M === AIMS ? AIMS_MIN : AI_MIN, WEAK = M === AIMS ? AIMS_WEAK : AI_WEAK;
@@ -10279,18 +10315,18 @@ function smartFind(q, kw){
   let A = pick(q), fixUsed = false;
   if (kw.fixed){ const B = pick(kw.fixed); if (B && (!A || B.m > A.m + .02)){ A = B; fixUsed = true; } }
   if (!A) return null;
-  const {best, at} = A.sc, ts = terms(fixUsed ? kw.fixed : q), pos = new Map(IDX.map((e, i) => [e, i]));
+  const {best, at} = A.sc, ts = terms(fixUsed || kw.stem ? kw.fixed : q0).filter(w => !NUM_T.test(w)), pos = new Map(IDX.map((e, i) => [e, i]));
   const near = [...best.keys()].filter(i => best[i] >= MIN).sort((a, b) => (best[b] - (side(b) ? .3 : 0)) - (best[a] - (side(a) ? .3 : 0))).slice(0, 14);
   const own = near.filter(i => !side(i)), closest = own.length ? best[own[0]] : 0;
   /* Words that are sure keep their order (every typed word in the top result's title, or a Malay or everyday word the
      guide knows); meaning then only adds what they missed, after them */
-  const sure = kw.r.length && (!kw.fixed || fixUsed) && ((kw.al && kw.al.has(kw.r[0].href)) || (!kw.loose && (ts.every(w => termRe(w).test(kw.r[0].title)) || (ts.every(w => wholeIn(w, kw.r[0].kw)) && !kw.r.slice(1, 4).some(e => ts.every(w => wholeIn(w, e.kw)))))));
+  const sure = kw.r.length && (!kw.fixed || fixUsed || kw.stem) && ((kw.al && kw.al.has(kw.r[0].href)) || (!kw.loose && (ts.every(w => termRe(w).test(kw.r[0].title)) || (ts.every(w => wholeIn(w, kw.r[0].kw)) && !kw.r.slice(1, 4).some(e => ts.every(w => wholeIn(w, e.kw)))))));
   let order;
   if (sure) order = [...kw.r.map(e => pos.get(e)).filter(i => i !== undefined), ...near.filter(i => !kw.r.includes(IDX[i]))].slice(0, 14);
   else {
     const pts = new Map();
     /* a word found in a title counts for more than one found only in the text ("fainted" is in Code Blue's text; Syncope is what is meant) */
-    kw.r.forEach((e, k) => { const i = pos.get(e); if (i !== undefined) pts.set(i, Math.max(0, best[i]) + (kw.fixed && !fixUsed ? .06 : ts.some(w => termRe(w).test(e.title) || wholeIn(w, e.kw)) ? .18 : .06) / (1 + k * .5)); });
+    kw.r.forEach((e, k) => { const i = pos.get(e); if (i !== undefined) pts.set(i, Math.max(0, best[i]) + (kw.fixed && !fixUsed && !kw.stem ? .06 : ts.some(w => termRe(w).test(e.title) || wholeIn(w, e.kw)) ? .18 : .06) / (1 + k * .5)); });
     near.forEach(i => { if (!pts.has(i)) pts.set(i, best[i]); });
     /* the guide's own pages first, then the drug lists, shelf and links, each by score */
     order = [...pts.entries()].sort((a, b) => (side(a[0]) - side(b[0])) || (b[1] - a[1])).slice(0, 14).map(([i]) => i);
@@ -10451,7 +10487,7 @@ const ALERTS = [
   {k:'dengue', s:'Dengue, Selangor', at:'#dengue-cpg', atl:'Dengue CPG, 4th edition', ats:'Dengue CPG',
    t:'Dengue in Selangor: 36,420 cases in weeks 1 to 47 of 2026, 71.9% more than the same weeks of 2025, and 35 deaths against 6.',
    d:'Week 47, 22 to 28 Nov 2026', src:'JKN Selangor, situation report ME47/2026', sl:'JKN Selangor',
-   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME47_26.pdf', until:'2026-12-13',
+   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME47_2026.pdf', until:'2026-12-13', /* JKN renamed ME47_26.pdf by 6 Dec 2026; the same report, read again on 7 Dec */
    /* 1 Dec 2026: each week's cases as its own JKN Selangor report prints them on page 1 (ME36_26.pdf to ME47_26.pdf, "sebanyak N kes
       demam denggi telah dilaporkan di Negeri Selangor"); week 36 is 6 to 12 Sep 2026 */
    fig:{k:'trend', w0:36, d0:'2026-09-06', v:[1016, 758, 677, 611, 604, 547, 557, 622, 638, 674, 802, 798], what:'Selangor, dengue cases a week', src:'JKN Selangor situation reports ME36 to ME47/2026'}},
@@ -10783,6 +10819,7 @@ function renderPal(){
     const ts = terms(fixed || q).concat(also.flatMap(terms));
     const note = sm && sm.weak ? `<div class="pal-fix pal-weak" id="gfix">These are the nearest by meaning. If none fits, the guide may not cover “${esc(q)}”: see the <a href="#guidelines">national CPGs</a>.</div>`
       : fixed ? `<div class="pal-fix" id="gfix">Nothing for “${esc(q)}”. Showing results for <b>${esc(fixed)}</b>.</div>`
+      : kw.part ? `<div class="pal-fix" id="gfix">No page has every word of “${esc(q)}”. Showing the pages that have all but one.</div>`
       : also.length ? `<div class="pal-fix" id="gfix">Including results for <b>${also.map(esc).join('</b>, <b>')}</b>.</div>` : '';
     const ai = AIMS.state === 'loading' && msQuery(q) ? `<div class="pal-ai" id="gai">${svg('spark')}<span>Getting Malay smart search ready: about 8 MB, once. Searching meanwhile.</span></div>`
       : AI.state === 'loading' ? `<div class="pal-ai" id="gai">${svg('spark')}<span>Getting smart search ready: about 8 MB, once. Searching by words meanwhile.</span></div>`

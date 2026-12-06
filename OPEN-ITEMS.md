@@ -4,11 +4,13 @@ Moved from `CLAUDE.md` on 10 Nov 2026. The questions still to confirm with the d
 
 Still to confirm with the department (the app lists them under Still to confirm on its What's new page, from `CONFIRM` in `engine.js`):
 
+**Search words of 7 Dec 2026** (SEARCH-WORDS.md, not in the app's list): whether "gatal seluruh badan" (itch all over) should open anaphylaxis first, and whether the other new Malay words read right.
+
 **The three CPGs added on 6 Dec 2026 (`data36.js`)** (also in the app):
 - Suicide risk: the department's route for a patient after a suicide attempt or with active suicidal ideas. The MDD CPG (2019) says referral "may be done through the emergency and trauma department" and prints no safety plan, discharge criteria or Mental Health Act procedure.
 - TB: who notifies from the emergency department, and who takes a patient with a severe reaction to TB drugs.
 - Periodontal abscess: the dental and oral surgery route for systemic spread, and how the ED books the dental review within 24 to 48 hours; the CPG's Appendix 2 prints metronidazole 200 mg in its amoxycillin and metronidazole row against 400 mg elsewhere, and names NAG 2015: which the department follows.
-- The dengue alert's source, JKN Selangor's ME47_26.pdf, returned 404 on 6 Dec 2026 (ME46 still served).
+- The dengue alert's source, JKN Selangor's ME47_26.pdf, returned 404 on 6 Dec 2026: closed on 7 Dec 2026, JKN had renamed it ME47_2026.pdf (the same report), and the alert links that.
 
 **The alerts of 1 Dec 2026 (`ALERTS` in `engine.js`)** (also in the app):
 - Ebola (Bundibugyo virus): WHO confirmed on 18 Nov 2026 that the emergency of international concern continues (Disease Outbreak News 2026-DON630, 20 Nov 2026; the DR Congo, Kenya and Nigeria with cases, France and Uganda controlled since August). The department's protocol for a returned traveller with fever from those countries: where to isolate, whom to call, which MOH guideline applies. The guide has no Ebola or viral haemorrhagic fever protocol. MOH's statement of May 2026 could not be read here (moh.gov.my refuses scripted requests).

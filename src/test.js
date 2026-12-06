@@ -1037,7 +1037,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await go(p, '#mau-admission', 450);
     ok(await p.evaluate(() => [...document.querySelectorAll('#run [role="tab"], #run .ptab-bar button')].some(x => /2025 criteria/.test(x.textContent)) && /2025 criteria tab/.test(P['mau-admission'].nodes.crit.hint)), 'MAU: the 2025 criteria from General Medicine are a dated tab beside the 2022 checklist');
     ok(await p.evaluate(() => P['gz-rules'].nodes.gzm.opts.length === 13 && P['yellow-zone'].nodes.hd && P['abdominal-pain'].dept.some(d => /Bil\. 9\/2024/.test(d.src) && d.fig === 'memo-kpk-ectopic') && P['infection-alerts'].nodes.nipah.fig === 'memo-2026-nipah'
-      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 6 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
+      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 7 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
     ok(await p.evaluate(() => Object.entries({'measles':'#infection-alerts', 'campak':'#infection-alerts', 'dispatch book':'#blood-tests', 'winspirin':'#prescribing', 'phq-9':'#referral-rules'}).every(([q, h]) => { const r = findMore(q), a = (r.r || r)[0]; return !!a && a.href.startsWith(h); })), 'search: measles, campak, dispatch book, winspirin and PHQ-9 open their new steps');
     if (guardRe('announcements')) { const re = new RegExp(guardRe('announcements')), art = fs.readFileSync(path.join(__dirname, '..', 'green-zone-pathways.html'), 'utf8'), idx = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
       ok(!re.test(art) && !re.test(idx) && await p.evaluate(r => !new RegExp(r).test(JSON.stringify(P) + JSON.stringify(MEMOS) + document.body.textContent), guardRe('announcements')), 'no patient, password, link or registration number from these documents is anywhere in the guide, page or data'); }
@@ -1633,14 +1633,25 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
           const i = r.findIndex(h => ok.some(o => h === '#' + o || h.startsWith('#' + o + '--')));
           return i < 0 ? 99 : i + 1;
         };
-        return {own:sets.own.map(x => [x[0], one(x)]), heldout:sets.heldout.map(x => [x[0], one(x)]), fresh:sets.fresh.map(x => [x[0], one(x)])};
-      }, {own:SS.own, heldout:SS.heldout, fresh:SS.fresh});
-      for (const k of ['own', 'heldout', 'fresh']){
+        return {own:sets.own.map(x => [x[0], one(x)]), heldout:sets.heldout.map(x => [x[0], one(x)]), fresh:sets.fresh.map(x => [x[0], one(x)]), dec7:sets.dec7.map(x => [x[0], one(x)])};
+      }, {own:SS.own, heldout:SS.heldout, fresh:SS.fresh, dec7:SS.dec7});
+      for (const k of ['own', 'heldout', 'fresh', 'dec7']){
         const r1 = rank[k].filter(x => x[1] === 1).length, r3 = rank[k].filter(x => x[1] <= 3).length;
         ok(r1 >= SS.floor[k][0] && r3 >= SS.floor[k][1], `search review (${k}, ${rank[k].length} searches): ${r1} right first and ${r3} in the top three, at least ${SS.floor[k][0]} and ${SS.floor[k][1]}`);
       }
-      const all = new Map([...rank.own, ...rank.heldout, ...rank.fresh]), lost = SS.first.filter(q => all.get(q) !== 1);
-      ok(lost.length === 0, 'search review: every search right first on 30 Nov 2026 still is' + (lost.length ? ': ' + lost.map(q => q + ' (' + all.get(q) + ')').join(', ') : ''));
+      const all = new Map([...rank.own, ...rank.heldout, ...rank.fresh, ...rank.dec7]), lost = SS.first.filter(q => all.get(q) !== 1);
+      ok(lost.length === 0, 'search review: every search right first on 30 Nov or 7 Dec 2026 still is' + (lost.length ? ': ' + lost.map(q => q + ' (' + all.get(q) + ')').join(', ') : ''));
+    }
+    {
+      const m7 = await aq.evaluate(() => { const h = q => { const kw = findMore(q), sm = smartFind(q, kw); return {kw, sm, top:((sm ? sm.r : kw.r)[0] || {}).href}; };
+        const od = h('took 20 panadol'), su = h('sugar 1.8'), ff = h('demam dan batuk'), st = h('strok'), bo = h('boil on buttock'), sut = findMore('suturing'), ext = findMore('6705');
+        return {od:od.top === '#paracetamol-overdose' && od.kw.also.includes('overdose') && !!od.sm, su:su.kw.fixed === 'sugar' && /glycaemia|t2dm/.test(su.top), ff:ff.top === '#pneumonia' && ff.kw.also.join() === 'cough,fever',
+          st:st.top === '#stroke-tia', bo:bo.top === '#cellulitis' && !terms('boil on buttock').includes('on'), sut:sut.fixed === 'suture' && sut.stem === true && sut.r[0].href === '#wounds',
+          ext:ext.r.length > 0 && !ext.fixed && smartFind('6705', ext) === null, news:smartFind('news2', findMore('news2')) === null, part:(() => { const r = findMore('wound zzqx glue'); return r.part === true && r.r.length > 0; })()};
+      });
+      ok(Object.values(m7).every(Boolean), 'search, 7 Dec 2026: a tablet count is an overdose and smart search still runs; a reading is searched by its words (and says so); Malay aliases apply together; "strok" opens CVA and TIA; joining words are left out; an ending is taken off as sure; an extension and NEWS2 stay with words; pages with all but one word when none has every word' + (Object.values(m7).every(Boolean) ? '' : ' ' + JSON.stringify(m7)));
+      await aq.evaluate(() => { openPal(); const g = $('#gq'); g.value = 'sugar 1.8'; renderPal(); }); await aq.waitForTimeout(150);
+      ok(/Nothing for “sugar 1.8”. Showing results for sugar./.test(await aq.evaluate(() => ($('#gfix') || {}).textContent || '')), 'search, 7 Dec 2026: the note says a reading was searched by its words');
     }
     await aq.evaluate(() => { closePal(false); openSettings(); }); await aq.waitForTimeout(150);
     ok(/Ready on this device/.test(await aq.textContent('#st-aistate')), 'smart search: Settings says it is ready on this device');
@@ -2701,7 +2712,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(/Surat Pekeliling Ketua Pengarah Kesihatan Bil\.4\/2024/.test(kb.t) && /19 April 2024/.test(kb.t) && !/prints no issuer/.test(kb.t) && kb.a && kb.c, 'abbreviations: the source line names circular Bil.4/2024 of 19 April 2024 with its link, and Still to confirm keeps only the do-not-use list');
 
     /* What's new: one round naming every entry whose content changed */
-    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 6 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^Three national CPGs, a longer quiz/.test(V8[0][0]) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
+    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 7 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^Search that reads numbers/.test(V8[0][0]) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
     await ctx.close();
 
     /* On a wide screen the card shows each source's full name, the pill's full label and every line in full */

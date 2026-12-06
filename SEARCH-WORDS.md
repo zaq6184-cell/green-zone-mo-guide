@@ -60,3 +60,55 @@ tube colour" (second to third). Still finding nothing useful, mostly searches wr
 "chest tightness when walking", "yellow eyes pain after fatty meal", "boil on buttock", "old lady fell cant stand", "child fever
 3 days rash", "mulut herot", "lemah separuh badan", "gatal seluruh badan lepas makan", "asma attack", "ketoacidosus",
 "took 20 panadol" (the drug card shows paracetamol) and "which tube for crp".
+
+## Added on 7 Dec 2026 (the search round), for Krishna's eye
+
+Search words only, as above (rule 8). Each came from a search of 30 Nov 2026 that still missed.
+
+**Malay and everyday words** (`ALIASES` in `engine.js`: typing the word searches the guide's own word):
+
+| Typed | Searches for | Check |
+|---|---|---|
+| asma, serangan asma | asthma | |
+| mulut herot, muka herot | stroke | facial droop |
+| separuh badan, lemah separuh | stroke | weakness of half the body |
+| gatal seluruh badan | anaphylaxis | itch all over: is anaphylaxis the page to open first? |
+| tangan | hand | so "patah tangan" opens the hand films |
+| boil, bisul | skin abscess | the cellulitis page mentions abscess; no page is about abscess itself |
+| bp | blood pressure | |
+| sugar low, sugar very low / sugar high, sugar very high | hypoglycaemia / hyperglycaemia | |
+| a tablet count: "took 20", "makan 30 biji", "20 tablets" | overdose | |
+
+**Search words on pages** (`KW_MORE` and `KW_PATH`):
+
+| Page | Added | Kind |
+|---|---|---|
+| Venous thromboembolism CPG | pulmonary embolism | same thing |
+| Gout CPG | big toe, swollen toe | points to |
+| Green Zone rules | triage, MTS | same thing |
+| Geriatric hip fracture CPG | cannot stand, cant stand, unable to stand, old lady, elderly | points to |
+| Dengue CPG | warning signs | points to (so it leads the Green Zone dengue rule, as "Follow dengue cpg" asks) |
+| Acute coronary syndrome | chest tightness | points to |
+| Biliary disease | jaundice, yellow eyes, fatty meal | points to |
+| Hyperglycaemia | ketoacidosis; thirsty, thirst, peeing, polyuria | same thing; points to |
+| Acute cellulitis | abscess | points to |
+
+**How search works now** (no words needed, so nothing to check): a number or reading typed with words ("sugar 1.8", "bp
+190/110") is searched by its words when nothing has the number, and the note says so; several Malay words are applied together
+("demam dan batuk" is fever and cough); more small joining words are left out ("on", "after", "when"); a word ending is taken
+off to the guide's whole word ("suturing" is suture); the words typed together in a title or a page's search words count for
+more; and when no page has every word, the pages with all but one show, said in the note.
+
+Measured on 7 Dec 2026, a right page first and in the top three:
+
+| | Before | After |
+|---|---|---|
+| Review set (186) | 160 and 177 | 166 and 181 |
+| First separate reader's set (42, tuned) | 34 and 40 | 38 and 42 |
+| Second separate reader's set (40; its misses were looked at this time, so it is tuned now) | 22 and 27 | 32 and 38 |
+| This round's own set (44, written before any change by the session that made them, so not independent; scored once before and once after) | 21 and 26 | 24 and 30 |
+
+Every search right first before is still right first. On this round's set one search moved down ("fever 5 days body ache",
+second to fourth), and these still find nothing useful: "wants to kill himself", "bengkak bibir", "dada sakit macam ditekan",
+"breathless lying flat", "hit by motorbike walk in", "kena sengat lebah", "seizure" and "very drowsy elderly" (the guide has no
+page on seizures).
