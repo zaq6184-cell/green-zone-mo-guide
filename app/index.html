@@ -2762,6 +2762,35 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
   @keyframes alPop{from{opacity:0;transform:scale(.2)}}
 }
 .al-pulse,.al-dot,.al-pin{transform-box:fill-box;transform-origin:center}
+/* ================= The 6 Dec 2026 round: automation (renderAutop, nextSteps, hands-free in engine.js) ================= */
+.autop{display:grid;gap:10px}
+@media (min-width:761px){#autop{order:2}}
+.ap-h{display:grid;gap:8px}
+.ap-k{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.ap-k svg{width:18px;height:18px;color:var(--accent)}
+.ap-k b{font:800 var(--fs-sec)/1.2 var(--display)}
+.ap-k small{font:700 var(--fs-meta)/1.2 var(--mono);color:var(--muted)}
+.ap-bar{display:block;height:5px;border-radius:3px;background:var(--surface-3);overflow:hidden}
+.ap-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--emerald-1),var(--mint))}
+@media (prefers-reduced-motion:no-preference){.ap-bar i{transition:width .8s var(--ease)}}
+.ap-m{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-md);background:var(--key);box-shadow:var(--rim);color:var(--ink);text-decoration:none}
+.ap-m:hover{box-shadow:var(--rim),inset 0 0 0 1.5px var(--accent)}
+.ap-m > span:nth-child(2){display:grid;gap:2px;flex:1;min-width:0}
+.ap-m b{font:800 var(--fs-sm)/1.3 var(--body)}
+.ap-m small{font:600 var(--fs-meta)/1.4 var(--body);color:var(--muted)}
+.ap-m > svg{width:16px;height:16px;color:var(--muted);flex:none}
+.ap-m .ic{width:36px;height:36px}
+.ap-start .ic,.ap-last .ic{background:var(--observe-soft);color:var(--observe)}
+.ap-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ap-f small{flex:1 1 100%;font:600 var(--fs-label)/1.4 var(--body);color:var(--faint)}
+.shift-on #tl-now{order:0}
+.res-nx{display:grid;gap:8px;padding:12px 18px 4px}
+.res-nx > b{display:flex;align-items:center;gap:6px;font:800 var(--fs-label)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.res-nx > b svg{width:14px;height:14px}
+.res-nx .links button.sm{min-height:36px;text-align:left}
+.hfb.on{background:var(--accent-soft);color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.hfb.on svg{animation:hfPulse 1.4s ease-in-out infinite}@keyframes hfPulse{50%{opacity:.35}}}
+
 /* With four alerts a row can wrap: on wide screens the columns are set apart by a gap, not a divider that a wrapped row would carry */
 @media (min-width:761px){.al-l{gap:4px 28px}.al-r,.al-r:first-child{padding:6px 0 10px;border-left:0}}
 </style>
@@ -2833,6 +2862,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
           <div class="tile t-garnet nt" id="kn-a"></div>
           <div class="tile t-obsidian nt" id="kn-b"></div>
           <section class="tile t-pearl wide nowt banded" id="tl-now" aria-labelledby="h-now"></section>
+          <section class="tile t-pearl wide autop" id="autop" aria-label="Shift autopilot" aria-live="polite" hidden></section>
           <section class="tile t-pearl wide" id="tl-quick" aria-labelledby="h-quick"><div class="tile-h"><h2 id="h-quick">Quick routes</h2><span class="tag">How each can end</span></div><div class="qr" id="quick"></div></section>
           <section class="tile t-pearl wide" id="tl-mine" aria-labelledby="h-mine"><div class="tile-h"><h2 id="h-mine">Saved and recent</h2><a class="tl" href="#pathways">All pathways</a></div><div id="mine"></div></section>
           <section class="tile t-sapphire st" id="t-paths" aria-label="Pathways by body system"></section>
@@ -3137,6 +3167,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
     <div class="set"><div><b>Smart search</b><small>Finds the guide's pages by meaning, not only by your words, on this phone: nothing is sent. <span id="st-aistate">It downloads (about 8 MB, once) the first time you search.</span></small></div><div class="seg" id="st-ai" role="group" aria-label="Smart search"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set" id="st-asrrow"><div><b>Voice on this phone</b><small>English voice search runs on this phone, so the sound never leaves it. It downloads about 35 MB the first time you use it. Malay (BM) still uses the browser's speech service.</small></div><div class="seg" id="st-asr" role="group" aria-label="Voice on this phone"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set" id="st-buzzrow"><div><b>Vibration</b><small>A short buzz when you copy, answer, reach an outcome or tick a stop sign, and a long one when the 20WBCT timer runs out. Android phones.</small></div><div class="seg" id="st-buzz" role="group" aria-label="Vibration"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
+    <div class="set" id="st-autorow"><div><b>Shift autopilot</b><small>The home page follows the shift: the team leader's start-of-shift checks, the last case to the team leader's room, and handover, at the times the department's memos give. Keeps only this setting.</small></div><div class="seg" id="st-auto" role="group" aria-label="Shift autopilot"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set" id="st-tabcrow"><div><b>Compact tab bar while scrolling</b><small>On a phone, the tab bar folds to its icons while you scroll down and opens again when you scroll up. Off by default; never with reduced motion.</small></div><div class="seg" id="st-tabc" role="group" aria-label="Compact tab bar while scrolling"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set"><div><b>Saved, recent and quiz score</b><small id="st-count">Kept in this browser only.</small></div><button type="button" id="st-clear" class="sm">Clear</button></div>
     <p class="dlg-f">Settings are kept in this browser only. <span data-ver>Version 8</span>.</p>
@@ -3152,7 +3183,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 <div class="vh" id="rmdlive" role="status" aria-live="assertive"></div>
 
 <script>
-const MORE_IDS = new Set(["dengue-cpg","asthma-cpg","gout-cpg","head-injury-cpg","acs-cpg","diabetic-foot-cpg","fb-children-cpg","avulsed-tooth-cpg","hip-fracture-cpg","sinusitis-cpg","sore-throat-cpg","copd-cpg","t2dm-cpg","cancer-pain-cpg","vte-cpg","ckd-cpg","snakebite-moh","xray-guide","abdo-handbook","ed-scores","nosebleed-ent","wounds","red-flags","eye-red"]), P_ORDER = ["abdominal-pain","gastroenteritis","biliary","cellulitis","renal-colic","mild-tbi","behavioural-disturbance","acs","anaphylaxis","asthma","pneumonia","stroke-tia","dengue","dvt","heart-failure","hypertensive-urgency","hyperglycaemia","hypoglycaemia","pain","paracetamol-overdose","svt","syncope","scrotal-pain","gz-rules","asthma-zone","emacc","referral-rules","em-watch","mau-admission","outpatient-referral","yellow-zone","oscc","blood-tests","animal-bites","infection-alerts","trauma-walkins","children","safe-practice","dengue-cpg","asthma-cpg","gout-cpg","head-injury-cpg","acs-cpg","diabetic-foot-cpg","fb-children-cpg","avulsed-tooth-cpg","hip-fracture-cpg","sinusitis-cpg","sore-throat-cpg","copd-cpg","t2dm-cpg","cancer-pain-cpg","vte-cpg","ckd-cpg","code-blue","interpreter","snakebite-moh","communication","handover","missed-fractures","cbd-2","xray-guide","abdo-handbook","new-hkl","prescribing","ed-scores","ct-brain","nosebleed-ent","wounds","red-flags","eye-red"];
+const MORE_IDS = new Set(["dengue-cpg","asthma-cpg","gout-cpg","head-injury-cpg","acs-cpg","diabetic-foot-cpg","fb-children-cpg","avulsed-tooth-cpg","hip-fracture-cpg","sinusitis-cpg","sore-throat-cpg","copd-cpg","t2dm-cpg","cancer-pain-cpg","vte-cpg","ckd-cpg","snakebite-moh","xray-guide","abdo-handbook","ed-scores","nosebleed-ent","wounds","red-flags","eye-red","suicide-risk-cpg","tb-cpg","perio-cpg"]), P_ORDER = ["abdominal-pain","gastroenteritis","biliary","cellulitis","renal-colic","mild-tbi","behavioural-disturbance","acs","anaphylaxis","asthma","pneumonia","stroke-tia","dengue","dvt","heart-failure","hypertensive-urgency","hyperglycaemia","hypoglycaemia","pain","paracetamol-overdose","svt","syncope","scrotal-pain","gz-rules","asthma-zone","emacc","referral-rules","em-watch","mau-admission","outpatient-referral","yellow-zone","oscc","blood-tests","animal-bites","infection-alerts","trauma-walkins","children","safe-practice","dengue-cpg","asthma-cpg","gout-cpg","head-injury-cpg","acs-cpg","diabetic-foot-cpg","fb-children-cpg","avulsed-tooth-cpg","hip-fracture-cpg","sinusitis-cpg","sore-throat-cpg","copd-cpg","t2dm-cpg","cancer-pain-cpg","vte-cpg","ckd-cpg","code-blue","interpreter","snakebite-moh","communication","handover","missed-fractures","cbd-2","xray-guide","abdo-handbook","new-hkl","prescribing","ed-scores","ct-brain","nosebleed-ent","wounds","red-flags","eye-red","suicide-risk-cpg","tb-cpg","perio-cpg"];
 const P = {};
 
 /* ---------- Abdominal pain (p10–11) ---------- */
@@ -8583,6 +8614,7 @@ const READ_MS = {
 
 
 
+
 /* ================= The page in two parts (23 Nov 2026) =================
    Krishna: "Build 1 to 5" (1: open faster on a weak signal). Measured on 23 Nov 2026 (a phone at CPU slowed 4 times, slowed 4G):
    the home screen painted at about 0.7 s, but the guide answered taps only at about 5 s, when the whole page had arrived. The
@@ -8660,8 +8692,9 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 1 Dec 2026';
+const APP_VER = 'Version 8, updated 6 Dec 2026';
 const V8 = [
+  [`Three national CPGs, a longer quiz, and a guide that follows the shift`, `Three national guidelines, quoted as printed with their pages: suicide risk, referral and admission from the depression CPG (2019); suspected TB, notification within seven days and reactions to TB drugs from the TB CPG (2021); and the dental (periodontal) abscess CPG (2016), with its antibiotic table. The quick check has 24 questions. The home page has a shift autopilot: it shows the shift, opens the team leader's start-of-shift checks, offers a reminder for the last case to the team leader's room and says when to share out the unseen cases, at the times the department's memos give. An outcome now offers its next steps: its calculators, the bedside reminders of the steps you took, and the advice. Hands-free reads each step aloud and hears the answer's number, "back", "repeat" or "stop". Nothing about a patient is stored, and never say a patient's details aloud.`, [['#home', 'Home'], ['#suicide-risk-cpg', 'Suicide risk'], ['#tb-cpg', 'Tuberculosis'], ['#perio-cpg', 'Dental abscess'], ['#quiz', 'Quick check']], ['#suicide-risk-cpg', '#tb-cpg', '#perio-cpg']],
   [`Alerts you can explore`, `The dengue alert now draws Selangor's last twelve weeks as a line you can run a finger or the arrow keys along, each week from its own JKN Selangor report. The rabies alert gives this year's national count, seven deaths as of 12 Oct 2026, six in Sarawak and one in Kedah, on a map of Malaysia whose markers you can tap. A new line gives WHO's latest on the Ebola emergency in Africa, still in force on 18 Nov 2026. The ED links page adds AskCPG, MaHTAS's AI assistant for the national CPGs, which MaHTAS's own portal links. The guide has no Ebola protocol: that question is under Still to confirm.`, [['#home', 'Home'], ['#links', 'ED links']]],
   [`Search that knows the words you type`, `Search now finds the ebook's pathways by the words doctors type, not only by their titles: "palpitations", "loin pain", "cough and fever", "weakness on one side", "swollen calf". These are search words only; the pages are unchanged. The outside links and the national CPG shelf stay below the guide's own pages, so "stroke" opens CVA and TIA first, not the stroke registry. A Malay word is no longer "corrected" into a different word ("bengkak kaki" was searched as "bengal kaki"), nor, once smart search has downloaded, a real English word, "and", "dan" and "which" no longer stop a search, and "suturing" finds "suture". On 40 new searches written by someone who had not seen the guide, and not used to choose any of this, a right page comes first for 22 (18 before) and in the top three for 27 (24 before); none got worse. Searches written as a sentence ("thirsty peeing a lot") still often find nothing. The dengue alert now carries Selangor's week 47 figures, and the MOH medication error reporting link on Prescribing at HKL opens its current page.`, [['#home', 'Home'], ['#prescribing', 'Prescribing at HKL']], ['#prescribing']],
   [`Four Green Zone topics from open teaching sites, and 3D you can turn`, `Wounds (assessment, closure, stitches out, the digital block and local anaesthetic toxicity), the red eye and eye injuries, nosebleeds and the ear and nose, and the red flags in dizziness, headache and back pain: built from WikEM, RCEMLearning, LITFL and St Emlyn's, which allow reuse, in the guide's own words, every number read on its page and checked again by a second reader. Malaysian sources lead where they speak: the anaesthesia safety guideline (2024), the glaucoma, nasopharyngeal carcinoma and stroke CPGs, and the NAG by link. Where the sources differ, each step gives both. New calculators: the local anaesthetic maximum dose and tetanus after a wound. New 3D scenes you can turn: a figure for the rule of nines in the burns calculator (tap a part to count it), a finger for the digital block, the eye in section, and the nose and where it bleeds.`, [['#wounds', 'Wounds'], ['#eye-red', 'Red eye'], ['#nosebleed-ent', 'Nosebleed, ear and nose'], ['#red-flags', 'Red flags'], ['#calc-burns', 'Burns: the 3D figure']]],
@@ -8840,7 +8873,30 @@ const QUIZ = [
   {q:'A Green Zone patient needs IV antibiotics and no bed is free in Yellow Obs, ISO or YZ Ext. Which antibiotic may be given on a CCA chair?', o:['Ceftriaxone','Meropenem','Vancomycin','Piperacillin-tazobactam'], a:0,
    why:'Only four are allowed on a CCA chair: Augmentin, cefuroxime, ceftriaxone or Unasyn. Send the prescription, a wristband and complete records, hand over to the HO in the CCA, and move the patient to a bed when one frees up (memo, 30 Jun 2026).', href:'#gz-rules--ivab'},
   {q:'You see a shoulder dislocation in the Green Zone. Who do you refer to?', o:['The ortho MO on call 1 or 2, before or after reduction','The orthopaedic clinic at Wisma Kayu, with a letter','No one, as long as it reduces','The orthopaedic team, as an opinion only'], a:0,
-   why:'Refer every joint dislocation, including the shoulder, to the ortho MO on call 1 or 2, before or after reduction, not to the clinic. Make a formal referral: opinion-only referrals are not accepted.', href:'#referral-rules--ortho'}
+   why:'Refer every joint dislocation, including the shoulder, to the ortho MO on call 1 or 2, before or after reduction, not to the clinic. Make a formal referral: opinion-only referrals are not accepted.', href:'#referral-rules--ortho'},
+  /* 6 Dec 2026: eleven more, each answered in the guide's own words with its step (the three CPGs of that round, the shift, EMACC, EM Watch and the Animal Bite Clinic) */
+  {q:'A patient is diagnosed with TB in the Green Zone. By when must it be notified to the District Health Office?', o:['Within seven days of diagnosis','Within 24 hours','Within one month','Only once the sputum culture is positive'], a:0,
+   why:'TB CPG (2021), p2: "TB notification is mandatory within seven days of diagnosis and failure to notify is compoundable." It covers clinically diagnosed or bacteriologically confirmed TB (Act 342).', href:'#tb-cpg--notify'},
+  {q:'A patient on TB treatment complains of blurred vision. Which drug does the TB CPG link to visual impairment?', o:['Ethambutol','Rifampicin','Isoniazid','Pyrazinamide'], a:0,
+   why:'TB CPG, Appendix 6 (p83 to 84): ethambutol, "Visual impairment". Rifampicin turns urine orange/red; isoniazid can cause burning, numbness or tingling in the hands or feet.', href:'#tb-cpg--adr'},
+  {q:'A patient on TB drugs has symptomatic hepatitis. By the American Thoracic Society criteria in the TB CPG, which ALT suggests drug-induced liver injury?', o:['ALT 3 times the upper limit of normal or more','ALT 2 times the upper limit of normal','ALT 10 times the upper limit of normal','Any raised ALT'], a:0,
+   why:'TB CPG, p60 to 61: "in patients with symptomatic hepatitis, an ALT ≥3 times the upper limit of normal (ULN)"; without symptoms, 5 times or more. Treatment containing RIF, INH or PZA "must be stopped immediately when DILI is suspected."', href:'#tb-cpg--adr'},
+  {q:'What does the depression CPG (2019) say about suicide risk scales?', o:['They should not be used alone to decide treatment or predict risk','A high score means admission','They can replace the clinical assessment','A named scale must be completed before discharge'], a:0,
+   why:'MDD CPG, 2.4 (p6): scales "should not be used alone to determine treatment options or predict future risk of further self-harm or suicide", and "should only be used to complement a detailed clinical assessment".', href:'#suicide-risk-cpg'},
+  {q:'Which of these does the depression CPG list as an indication for referral to psychiatric services, which may be made through the emergency department?', o:['Attempted suicide','A first mild episode','Any patient taking an antidepressant','Poor sleep on its own'], a:0,
+   why:'MDD CPG, 2.5.1 (p7): its ten referral indications include "attempted suicide" and "active suicidal ideas"; referral "may be done through the emergency and trauma department or directly to the psychiatric clinic".', href:'#suicide-risk-cpg--refq'},
+  {q:'A periodontal abscess with systemic spread that is life threatening, or not responding to oral antibiotics. What does the CPG say?', o:['Refer to hospital immediately','Oral antibiotics and a dental review in a week','Drain it in the Green Zone','Antibiotics alone, with no review'], a:0,
+   why:'Periodontal abscess CPG, Recommendation 3 (p17, Grade C): it "should be referred to hospital immediately."', href:'#perio-cpg--hosp'},
+  {q:'A localised periodontal abscess with no systemic involvement. What does the CPG say is usually effective?', o:['Drainage and debridement through the pocket by the dentist, without antibiotics','A 14-day course of an antibiotic','Intravenous antibiotics','Steroids'], a:0,
+   why:'Periodontal abscess CPG, Key Message 3 (p16): "Mechanical debridement and drainage through the periodontal pocket without antibiotics is usually effective." The dentist reviews after 24 to 48 hours.', href:'#perio-cpg--local'},
+  {q:'On the morning shift, when does the last case go to the team leader\'s room?', o:['2.00 pm','12 noon','3.00 pm','1.00 pm'], a:0,
+   why:'Team leader memo (2023-01): the last case goes to the team leader\'s room at 2.00 pm (morning), 9.00 pm (afternoon) and 7.00 am (night). Then the unseen cases are shared out, so the whole Green Zone gives each a plan.', href:'#gz-rules--tlrun'},
+  {q:'An EMACC follow-up is booked. Where does the patient take the slip hijau for the EMACC card and the appointment date?', o:['Counter 10, the ED Registration Counter','The Green Zone nurses\' station','The Yellow Zone','The Klinik Kesihatan'], a:0,
+   why:'EMACC memo (01)24: write the TCA date on the slip hijau, and send the patient with it to Counter 10, the ED Registration Counter, for the EMACC card and the appointment date.', href:'#emacc--bku'},
+  {q:'By the pink EM Watch form\'s slip, when does the EM Watch virtual clinic run?', o:['Monday to Saturday, 8 am to 2 pm','Every day, around the clock','Monday to Friday, 8 am to 5 pm','Weekends only'], a:0,
+   why:'The pink form\'s slip: Monday to Saturday, 8 am to 2 pm, closed on Sunday.', href:'#em-watch--form'},
+  {q:'When is the Animal Bite Clinic open on a Friday?', o:['3 pm to 4.30 pm','8 am to 12 noon','2 pm to 4 pm','It is closed on Fridays'], a:0,
+   why:'Monday to Thursday 2 pm to 4 pm, Friday 3 pm to 4.30 pm; closed on weekends and public holidays.', href:'#animal-bites--abc'}
 ];
 
 /* What the MO Drive run-through (3. Clinical, 7 Nov 2026) added, and what it did not */
@@ -8888,6 +8944,7 @@ const V7 = [
 ];
 const NEW7 = [['#gz-rules--oneway','One-way flow: no repeat tests'],['#gz-rules--down','Down-triage: only the EP can allow it'],['#gz-rules--ivab','IV antibiotics when no bed is free'],['#gz-rules--ep4','When the primary team is delayed'],['#gz-rules--kk','Redirect to a KK or private GP'],['#referral-rules--ortho','Orthopaedic referral: on call or clinic'],['#referral-rules--ipr','Transfer to IPR (respiratory)']];
 const CONFIRM = [
+  'From the three CPGs added on 6 Dec 2026 (depression 2019, tuberculosis 2021, periodontal abscess 2016; quoted as printed). Still to confirm: (1) the department\'s route for a patient after a suicide attempt or with active suicidal ideas (the CPG says referral "may be done through the emergency and trauma department", and prints no safety plan, discharge criteria or Mental Health Act procedure); (2) who notifies TB from the emergency department, and who takes a patient with a severe reaction to TB drugs; (3) the dental and oral surgery route for a periodontal abscess with systemic spread, and for a dental review within 24 to 48 hours; (4) the periodontal abscess CPG prints metronidazole 200 mg in its amoxycillin and metronidazole row against 400 mg elsewhere in the same table, and names NAG 2015: which the department follows.',
   'From the alerts of 1 Dec 2026. Still to confirm: the department\'s protocol for a returned traveller with fever from an area with Ebola (Bundibugyo virus: the DR Congo, Kenya, Nigeria; WHO, 20 Nov 2026): where to isolate, whom to call, and which MOH guideline applies. The guide has no Ebola or viral haemorrhagic fever protocol, so its alert gives only WHO\'s figures and opens the infection alerts. MOH\'s statement of May 2026 could not be read here (moh.gov.my refuses scripted requests).',
   'From the open teaching sites round of 26 Nov 2026 (WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm, each where the sources differ or the department\'s own practice is not written down: (1) local anaesthetic: which maximum the department uses for plain lidocaine (5 mg/kg, max 300 mg, WikEM; 3 mg/kg, RCEM wounds; 4.5 mg/kg, RCEM module) and bupivacaine, and whether adrenaline is used in fingers; (2) tetanus: the department\'s wound rule (RCEM\'s UK rule and WikEM\'s US rule differ; no current Malaysian schedule was found), and the Sero-Tet dose for prevention (the department\'s dosing and dilution guide prints 500 units once for tetanus treatment, the educational sources 250 IU), and which LA/RA guide its lignocaine page refers to; (3) nosebleed: the ENT route for a packed nose, who removes a pack and when, antibiotics with a pack, and which of a vasoconstrictor, silver nitrate, tranexamic acid and nasal packs the ED stocks; (4) the eye route for chemical injury, red flags and angle closure, the ED drugs for angle closure, and, against the MOH Standard Practice Guidelines for AMOs in Ophthalmology (2024, which the guide now leads with), the irrigation volume (2 pints, MOH; 1 to 3 litres, the teaching sites) and the pH end-point; (5) wounds: which team takes a hand tendon and a face wound, and antibiotics (the MOH AMO emergency guideline, Appendix 15, lists IV antibiotics to prevent infection; RCEM says routine prophylaxis for simple wounds has no scientific basis); (6) cauda equina: the route to MRI and the spinal team, and whether a bladder scan is used; (7) giant cell arteritis: the referral route and who starts steroids.',
   'From the content round of 26 Nov 2026 (national documents read on 25 Nov 2026). Still to confirm: (1) the national Nipah guideline (January 2026), brought into force by circular KPK Bil. 16/2026 of 6 May 2026, after the UKI memo (3 Mar 2026) and the department memo: its list of hospitals for confirmed cases (Annex 5) names Hospital Sungai Buloh and Hospital Tunku Azizah for Selangor, KL and Putrajaya, not HKL, while the UKI memo admits to SW28; and for screening and history-taking it asks staff for a three-ply surgical mask, gown and gloves (9.1), where the department memo asks for full PPE with N95 or PAPR. Which applies at HKL, which of its phases applies now, and do the memos need updating? (2) The HKL mpox pathway (Sept 2024) predates the national Guidelines of MPOX Management Malaysia, Third Edition (18 Sep 2025), which could not be opened on 25 Nov 2026 (its download fails on mpox.moh.gov.my). The national outpatient flowchart of Sept 2024 also screens an unexplained rash with no contact, and travel to affected countries, and admits for persistent fever beyond day 5, dehydration, and age under 2 or over 60, which the HKL pathway does not list. Has the department checked its pathway against the 3rd edition?',
@@ -9173,7 +9230,7 @@ function remWire(){ const el = document.getElementById('rmd'); if (el) el.addEve
   const t = e.target;
   if (t.closest('#rmdp')){ remOpen = !remOpen; remDraw(); const p = $('#rmdp'); if (p) p.focus(); return; }
   const a = t.closest('[data-ragain]'), d = t.closest('[data-rdone]');
-  if (a){ const r = rems.find(x => x.n === +a.dataset.ragain); if (r) remStart(r.addr, r.i); return; }
+  if (a){ const r = rems.find(x => x.n === +a.dataset.ragain); if (r){ if (r.auto) autoRemind(r.auto); else remStart(r.addr, r.i); } return; }
   if (d){ rems = rems.filter(x => x.n !== +d.dataset.rdone); remDraw(); const p = $('#rmdp'); if (p) p.focus(); return; }
   if (t.closest('[data-ropen]')){ remOpen = false; setTimeout(remDraw, 0); }
 }); }
@@ -9757,11 +9814,11 @@ const PROT_IDS = Object.keys(P).filter(id => P[id].sub === 'protocol');
 const CATS = [
   {k:'heart', t:'Heart and vessels', s:'Heart', ic:'heart', c:'c-heart', j:'t-garnet', ids:['acs','acs-cpg','heart-failure','hypertensive-urgency','svt','syncope','dvt','vte-cpg']},
   {k:'breath', t:'Breathing and allergy', s:'Breathing', ic:'lungs', c:'c-breath', j:'t-sapphire', ids:['asthma','asthma-cpg','copd-cpg','pneumonia','sinusitis-cpg','anaphylaxis']},
-  {k:'brain', t:'Brain and behaviour', s:'Brain', ic:'brain', c:'c-brain', j:'t-plum', ids:['stroke-tia','mild-tbi','head-injury-cpg','red-flags','behavioural-disturbance']},
+  {k:'brain', t:'Brain and behaviour', s:'Brain', ic:'brain', c:'c-brain', j:'t-plum', ids:['stroke-tia','mild-tbi','head-injury-cpg','red-flags','suicide-risk-cpg','behavioural-disturbance']},
   {k:'abdo', t:'Abdomen, kidney and scrotum', s:'Abdomen', ic:'abdomen', c:'c-abdo', j:'t-teal', ids:['abdominal-pain','abdo-handbook','gastroenteritis','biliary','renal-colic','ckd-cpg','scrotal-pain','fb-children-cpg']},
-  {k:'infect', t:'Infection and skin', s:'Infection', ic:'virus', c:'c-infect', j:'t-bronze', ids:['dengue','dengue-cpg','cellulitis','sore-throat-cpg']},
+  {k:'infect', t:'Infection and skin', s:'Infection', ic:'virus', c:'c-infect', j:'t-bronze', ids:['dengue','dengue-cpg','cellulitis','tb-cpg','sore-throat-cpg']},
   {k:'meta', t:'Sugar, poisoning and pain', s:'Sugar and pain', ic:'droplet', c:'c-meta', j:'t-indigo', ids:['hyperglycaemia','hypoglycaemia','t2dm-cpg','diabetic-foot-cpg','gout-cpg','paracetamol-overdose','snakebite-moh','pain','cancer-pain-cpg']},
-  {k:'injury', t:'Injuries and teeth', s:'Injuries', ic:'bone', c:'c-injury', j:'t-slate', ids:['wounds','xray-guide','hip-fracture-cpg','avulsed-tooth-cpg']},
+  {k:'injury', t:'Injuries and teeth', s:'Injuries', ic:'bone', c:'c-injury', j:'t-slate', ids:['wounds','xray-guide','hip-fracture-cpg','avulsed-tooth-cpg','perio-cpg']},
   {k:'eent', t:'Eye, ear and nose', s:'Eye and ENT', ic:'eye', c:'c-breath', j:'t-teal', ids:['eye-red','nosebleed-ent']},
   {k:'scores', t:'Scores and rules', s:'Scores', ic:'scale', c:'c-flow', j:'t-sapphire', ids:['ed-scores']},
   {k:'flow', t:'Green Zone flow and referrals', s:'Flow and referrals', ic:'route', c:'c-flow', j:'t-emerald', ids:FLOW_IDS},
@@ -9918,7 +9975,7 @@ const ALIASES = [
   /* Malay */
   ['sakit perut', 'abdominal pain'], ['sakit dada', 'chest pain'], ['sesak nafas', 'breathless'], ['semput', 'asthma'], ['lelah', 'asthma'],
   ['demam denggi', 'dengue'], ['denggi', 'dengue'], ['cirit birit', 'diarrhoea'], ['muntah', 'vomiting'], ['kencing batu', 'renal colic'], ['batu karang', 'renal colic'],
-  ['gigitan anjing', 'dog bite'], ['gigitan kucing', 'cat bite'], ['gigitan ular', 'snake bite'], ['digigit anjing', 'dog bite'], ['digigit kucing', 'cat bite'], ['digigit ular', 'snake bite'], ['patukan ular', 'snake bite'], ['patah', 'fracture'],
+  ['gigitan anjing', 'dog bite'], ['gigitan kucing', 'cat bite'], ['gigitan ular', 'snake bite'], ['digigit anjing', 'dog bite'], ['digigit kucing', 'cat bite'], ['digigit ular', 'snake bite'], ['gigit kucing', 'cat bite'], ['gigit anjing', 'dog bite'], ['gigit ular', 'snake bite'], ['kena gigit', 'bite'], ['patukan ular', 'snake bite'], ['patah', 'fracture'],
   ['kepala terhantuk', 'head injury'], ['kecederaan kepala', 'head injury'], ['pengsan', 'syncope'], ['gula rendah', 'hypoglycaemia'], ['kencing manis', 'diabetes'],
   ['darah tinggi', 'hypertensive'], ['sakit tekak', 'sore throat'], ['resdung', 'rhinosinusitis'], ['gigi tercabut', 'avulsed tooth'], ['tertelan', 'ingestion'],
   ['alahan', 'anaphylaxis'], ['buah zakar', 'scrotal'], ['angin ahmar', 'stroke'], ['strok', 'stroke'], ['serangan jantung', 'acute coronary syndrome'], ['sakit sendi', 'gout'],
@@ -10970,8 +11027,8 @@ micShow();
 if (window.claude && typeof window.claude.use === 'function') window.claude.use('dictation').then(d => {
   if (!d) return;
   micDict = d;
-  d.onPartial(({text}) => micType(text));
-  d.onFinal(({text}) => { micBase = (micBase + ' ' + text).trim(); micType(''); });
+  d.onPartial(({text}) => { if (!hfOn) micType(text); });
+  d.onFinal(({text}) => { if (hfOn){ micOn = false; hfHeard([text]); return; } micBase = (micBase + ' ' + text).trim(); micType(''); });
   d.onState(({state, reason}) => { if (state === 'idle'){ micUI(false); if (reason === 'not_granted' || reason === 'unavailable'){ micDead = true; micShow(); } } });
   micShow();
 }).catch(() => {});
@@ -10993,7 +11050,7 @@ function revealList(el){
   window.scrollTo({top:Math.max(0, window.scrollY + y - under - 12), behavior:REDUCED ? 'auto' : 'smooth'});
 }
 function showView(name, sub){
-  if (name === 'home'){ renderResume(); renderAlerts(); }
+  if (name === 'home'){ renderResume(); renderAlerts(); renderAutop(); }
   ensureView(name);
   const from = curView, changed = name !== from;
   if (from && from !== 'run') SCROLL[from] = window.scrollY;
@@ -11368,7 +11425,7 @@ function draw(focus){
           <button type="button" data-link aria-label="Copy a link to this step">${svg('link')}<span>Link</span></button>
           <button type="button" data-restart aria-label="Start again"${steps ? '' : ' disabled'}>${svg('restart')}<span>Again</span></button>
         </div>
-        <div class="flagrow">${sayBtn('cur', 'Read aloud')}<button type="button" class="flagb" data-flag>${svg('flag')}<span>Something wrong on this step?</span></button></div>
+        <div class="flagrow">${sayBtn('cur', 'Read aloud')}${hfBtn()}<button type="button" class="flagb" data-flag>${svg('flag')}<span>Something wrong on this step?</span></button></div>
         ${n.check && !n.end ? '<button type="button" class="ansbar" id="ansbar" hidden></button>' : ''}
         ${about ? `<details class="about about-m"><summary>About this pathway</summary><div>${about}</div></details>` : ''}
       </div>
@@ -11385,6 +11442,7 @@ function draw(focus){
     if (r.top < topClear || r.top > innerHeight * .6) target.scrollIntoView({block:'start', behavior: REDUCED ? 'auto' : 'smooth'});
   }
   if (!$('#pmap').hidden) renderMap();
+  if (typeof hfAfterDraw === 'function') hfAfterDraw();
 }
 
 function card(n, p){
@@ -11399,6 +11457,7 @@ function card(n, p){
       ${(n.items && n.items.length) || n.links || n.gap ? `<div class="res-b">${n.figOnly ? '' : tickList(n.items)}
         ${n.fig ? figHTML(n.fig) : ''}${n.links ? `<div class="links">${n.links.map(([href, t]) => /^https:/.test(href) ? `<a class="pill ext" href="${href}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>` : `<a class="pill" href="${href}">${esc(t)}${svg('chev')}</a>`).join('')}</div>` : ''}
         ${n.gap ? `<div class="gap">${svg('info')}<span>${esc(n.gap)}</span></div>` : ''}</div>` : ''}
+      ${nextSteps(state.id, n)}
       <div class="res-f">${state.trail.some(t => !t.auto) ? `<button type="button" data-copyroute>${svg('route')}<span class="bl">Copy route</span></button>` : ''}<button type="button" data-copyout>${svg('copy')}<span class="bl">Copy outcome</span></button>${adv ? ptqBtn(state.id, '') : ''}<button type="button" class="res-again" data-restart>${svg('restart')}Start again</button>${adv ? `<button type="button" class="primary" data-showadvice>${p.leaflet ? 'Home care advice' : 'Discharge advice'}</button>` : ''}</div></article>`;
   }
   if (n.step){
@@ -11515,7 +11574,7 @@ function tabsOf(p){
   if (epg.length) T.push({k:'pages', l:'Printed pages', html:`<p class="hint">The ebook's own ${epg.length === 1 ? 'page' : 'pages'} for this pathway, as printed. A page loads when you tap it; tap the page to zoom.</p><div class="epg">${epg.map(n => `<button type="button" class="pill" data-epage="${n}">${svg('poster')}Page ${n}</button>`).join('')}<a class="pill" href="${EBOOK_PDF}" target="_blank" rel="noopener">Full ebook (PDF)${svg('ext')}</a></div>`});
   /* A national CPG on the shelf opens its full PDF from its References tab */
   const pdf = p.grp === 'cpg' && CPG_SHELF.find(c => c.id && P[c.id] === p);
-  if (p.refs) T.push({k:'refs', l:'References', html:(p.docs ? `<div class="cx-links cpg-pdf">${p.docs.map(([h, t]) => `<a class="pill ext" href="${h}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>`).join('')}</div>` : '') + (p.doc ? `<div class="cx-links cpg-pdf"><a class="pill ext" href="${p.doc.href}" target="_blank" rel="noopener noreferrer">${esc(p.doc.t)}${svg('ext')}</a></div>` : '') + (pdf ? `<div class="cx-links cpg-pdf">${pdf.drive ? `<a class="pill ext" href="${GDRIVE + pdf.drive}/view" target="_blank" rel="noopener noreferrer">The full CPG, PDF in Google Drive${svg('ext')}</a>` : ''}<a class="pill ext" href="${ACAD + pdf.cpg}" target="_blank" rel="noopener noreferrer">Academy of Medicine${svg('ext')}</a>${pdf.qr ? `<a class="pill ext" href="${pdf.qrd ? GDRIVE + pdf.qrd + '/view' : ACAD + pdf.qr}" target="_blank" rel="noopener noreferrer">Quick reference${svg('ext')}</a>` : ''}</div>` : '') + `<ol class="refs">${p.refs.map(li).join('')}</ol>`});
+  if (p.refs) T.push({k:'refs', l:'References', html:(p.docs ? `<div class="cx-links cpg-pdf">${p.docs.map(([h, t]) => `<a class="pill ext" href="${h}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>`).join('')}</div>` : '') + (p.doc ? `<div class="cx-links cpg-pdf"><a class="pill ext" href="${p.doc.href}" target="_blank" rel="noopener noreferrer">${esc(p.doc.t)}${svg('ext')}</a></div>` : '') + (pdf ? `<div class="cx-links cpg-pdf">${pdf.drive ? `<a class="pill ext" href="${GDRIVE + pdf.drive}/view" target="_blank" rel="noopener noreferrer">The full CPG, PDF in Google Drive${svg('ext')}</a>` : ''}<a class="pill ext" href="${ACAD + pdf.cpg}" target="_blank" rel="noopener noreferrer">Academy of Medicine${svg('ext')}</a>${pdf.qr ? `<a class="pill ext" href="${pdf.qrd ? GDRIVE + pdf.qrd + '/view' : ACAD + pdf.qr}" target="_blank" rel="noopener noreferrer">Quick reference${svg('ext')}</a>` : ''}${(pdf.pil || []).map(([pp, l, dd]) => `<a class="pill ext" href="${dd ? GDRIVE + dd + '/view' : ACAD + pp}" target="_blank" rel="noopener noreferrer">Patient leaflet, ${esc(l)}${svg('ext')}</a>`).join('')}</div>` : '') + `<ol class="refs">${p.refs.map(li).join('')}</ol>`});
   return T;
 }
 function refTabs(p){
@@ -11852,7 +11911,7 @@ const CPG_SHELF = [
   {t:'Prevention, Diagnosis and Management of Infective Endocarditis', y:'2017', s:'Cardiovascular', tier:'C', cpg:'850', drive:'1fAoIHqsQNsfrYjmvtyWapBwlXVgvUCKK', kw:'fever murmur'},
   {t:'Heart Disease in Pregnancy, 2nd edition', y:'2016', s:'Cardiovascular', tier:'C', cpg:'798', drive:'', kw:'pregnant'},
   {t:'Management of Mandibular Condyle Fractures', y:'2019', s:'Dental and oral health', tier:'C', cpg:'965', drive:'17zgBeoMbAiyRuPTSnnBhgDAoQ_wi6iRE', kw:'jaw fracture'},
-  {t:'Management of Periodontal Abscess, 2nd edition', y:'2017', s:'Dental and oral health', tier:'C', cpg:'857', drive:'1tDwBS8D9Djf0nE4JgZIolVBTR1rSb5Pv', kw:'dental abscess tooth'},
+  {t:'Management of Periodontal Abscess, 2nd edition', y:'2017', s:'Dental and oral health', tier:'C', cpg:'857', drive:'1tDwBS8D9Djf0nE4JgZIolVBTR1rSb5Pv', id:'perio-cpg', kw:'dental abscess tooth'},
   {t:'Management of Acute Orofacial Infection of Odontogenic Origin in Children, 1st edition', y:'2016', s:'Dental and oral health', tier:'C', cpg:'851', drive:'1kurQTenV8kdVId8Wv0BnWK_y4UKc-Bzg', kw:'facial swelling dental child'},
   {t:'Management of Thyroid Disorders', y:'2019', s:'Endocrine', tier:'C', cpg:'967', drive:'1xtAgksnyFhRSVlCmHZLeOuGpDPIrWpFO', qr:'968', qrd:'1kxOzcusAAi1xK4rDI-VEsjoIcMJFKXbz', kw:'thyrotoxicosis hyperthyroid'},
   {t:'Management of Type 1 Diabetes Mellitus in Children and Adolescents', y:'2016', s:'Endocrine', tier:'C', cpg:'803', drive:'1XoFrbeqPmc6NCDhCNWE3boR4DqUruSxJ', qr:'804', qrd:'1Ue-J4t5Iquqz9oOsRh4Mf_meAvJ2sfLe', kw:'dka child diabetes'},
@@ -11862,9 +11921,9 @@ const CPG_SHELF = [
   {t:'Management of Bipolar Disorder, 2nd edition', y:'2024', s:'Mental health', tier:'C', cpg:'676', drive:'1fCmMFZSeUzqMCjtnoPgMQszzRtcAZDAK', qr:'677', qrd:'19AzjFEoHdh32PCqJ4TD6YZ3dB0KJ2NYi', kw:'mania agitation'},
   {t:'Management of Schizophrenia, 2nd edition', y:'2021', s:'Mental health', tier:'C', cpg:'290', drive:'1gCEz-7T-Bx-ibo3JEIOZwS7zkhGbhCc5', qr:'1052', qrd:'10C0iIZvt0TcyzE7a1lwslApv8jyAwO6X', kw:'psychosis agitation'},
   {t:'Management of Dementia, 3rd edition', y:'2021', s:'Mental health', tier:'C', cpg:'1021', drive:'1B0dLPvqNqOMclAN4iaFzc-paC9Bk0GGe', qr:'1022', qrd:'1K8eDSktZPdlzSJoZkuGLAx1dLYlsvfi9', pil:[['427','2nd edition','1LK-lDMHUvQgNFkzY7P76TJgFPurzBBDY']], kw:'confusion elderly'},
-  {t:'Management of Major Depressive Disorder, 2nd edition', y:'2019', s:'Mental health', tier:'C', cpg:'250', drive:'1NDfFHN51KLD0ySFown7okb1qZThliytC', qr:'313', qrd:'1vpAmtc1gvAyXo0kJquaM4jgx7WeyDNT1', pil:[['327','2007 edition','1kkRohTyAs8kMp30P5KEN8ZOmZxwoxQ0x']], kw:'depression suicide self-harm'},
+  {t:'Management of Major Depressive Disorder, 2nd edition', y:'2019', s:'Mental health', tier:'C', cpg:'250', drive:'1NDfFHN51KLD0ySFown7okb1qZThliytC', qr:'313', qrd:'1vpAmtc1gvAyXo0kJquaM4jgx7WeyDNT1', pil:[['327','2007 edition','1kkRohTyAs8kMp30P5KEN8ZOmZxwoxQ0x']], id:'suicide-risk-cpg', kw:'depression suicide self-harm'},
   {t:'Management of Glaucoma, 2nd edition', y:'2017', s:'Eye', tier:'C', cpg:'878', drive:'1VhY1AHyRITLHZf51X7QFTtrzF9AWAaA9', qr:'879', qrd:'1ikHARjR_yVzzCz0swLeMhsE_qUIoHSnd', kw:'red eye eye pain'},
-  {t:'Management of Tuberculosis, 4th edition', y:'2021', s:'Respiratory', tier:'C', cpg:'567', drive:'1_Yylc0k5I8YQUQ_885JRPWdbpgmEazxi', qr:'568', qrd:'1tmki5ro1_SCGbBozft8CAZxo4qkSrJXw', kw:'tb cough isolation'},
+  {t:'Management of Tuberculosis, 4th edition', y:'2021', s:'Respiratory', tier:'C', cpg:'567', drive:'1_Yylc0k5I8YQUQ_885JRPWdbpgmEazxi', qr:'568', qrd:'1tmki5ro1_SCGbBozft8CAZxo4qkSrJXw', id:'tb-cpg', kw:'tb cough isolation'},
   {t:'Management of E-cigarette or Vaping Product Use-Associated Lung Injury (EVALI)', y:'2021', s:'Respiratory', tier:'C', cpg:'1012', drive:'1AcbMBiM0XjvCa-7LWgQjxwGWo1C1NyTQ', qr:'1013', qrd:'1u18KVpwOV2qpce5Tb0lzQDkYcid5WGct', kw:'vape vaping e-cigarette'},
   {t:'Management of Atopic Eczema', y:'2017', s:'Skin', tier:'C', cpg:'883', drive:'1IiXHxz7huUnVYY4jV0JWPbrrJ3QmqtXN', qr:'884', qrd:'1zDPwCb-GvLmIXdza6bxLDpZQwUP_0kkk', kw:'eczema rash itch'},
   {t:'Management of Colorectal Carcinoma', y:'2017', s:'Cancer', tier:'C', cpg:'900', drive:'1Yi8aOp__YWgYRYviEt0vrSQZgG4g6xa5', qr:'901', qrd:'1BEb98K39atpAyHzM5d7_IQDjwDUlQYUU', kw:'bowel cancer rectal bleeding'},
@@ -13920,7 +13979,9 @@ const prefs = {
   /* Voice search on this phone (English, web app): off until switched on, since it downloads about 35 MB */
   asr: store.get('gz-asr', 'off'),
   /* The tab bar shrinks to its icons while scrolling down on a phone (25 Nov 2026): off until Krishna has tried it */
-  tabc: store.get('gz-tabc', 'off')
+  tabc: store.get('gz-tabc', 'off'),
+  /* The shift autopilot on the home page (6 Dec 2026): on unless switched off; it keeps only this setting */
+  auto: store.get('gz-auto', 'on')
 };
 let setFrom = null;
 function applyPrefs(){
@@ -13934,7 +13995,7 @@ function syncSettings(){
   $('#st-buzzrow').hidden = !CAN_BUZZ;
   $('#st-asrrow').hidden = !ASR_OK;
   aiNote();
-  [['#st-theme', prefs.theme], ['#st-size', prefs.size], ['#st-clips', prefs.clips], ['#st-tiles', prefs.tiles], ['#st-buzz', prefs.buzz], ['#st-ai', prefs.ai], ['#st-asr', prefs.asr], ['#st-tabc', prefs.tabc]].forEach(([sel, v]) => $$(sel + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.val === v)));
+  [['#st-theme', prefs.theme], ['#st-size', prefs.size], ['#st-clips', prefs.clips], ['#st-tiles', prefs.tiles], ['#st-buzz', prefs.buzz], ['#st-ai', prefs.ai], ['#st-asr', prefs.asr], ['#st-tabc', prefs.tabc], ['#st-auto', prefs.auto]].forEach(([sel, v]) => $$(sel + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.val === v)));
   const s = savedIds().length, r = recentIds().length, best = store.get(QKEY, null);
   $('#st-count').textContent = s || r || best !== null ? `${s} saved, ${r} recent${best !== null ? ', quiz best ' + best + ' of ' + QUIZ.length : ''}. Kept in this browser only.` : 'Nothing kept yet. Saved and recent pathways stay in this browser only.';
 }
@@ -15002,10 +15063,11 @@ $('#settings').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const grp = b.closest('.seg');
   if (grp && b.dataset.val){
-    const key = {'st-theme':'theme', 'st-size':'size', 'st-clips':'clips', 'st-tiles':'tiles', 'st-buzz':'buzz', 'st-ai':'ai', 'st-asr':'asr', 'st-tabc':'tabc'}[grp.id];
+    const key = {'st-theme':'theme', 'st-size':'size', 'st-clips':'clips', 'st-tiles':'tiles', 'st-buzz':'buzz', 'st-ai':'ai', 'st-asr':'asr', 'st-tabc':'tabc', 'st-auto':'auto'}[grp.id];
     prefs[key] = b.dataset.val; store.set('gz-' + key, b.dataset.val); applyPrefs(); syncSettings();
     if (key === 'buzz') buzz('ok');
     if (key === 'asr') micShow();
+    if (key === 'auto') renderAutop();
     if (key === 'clips') setJourneyClip(prefs.clips === 'on');
     if (key === 'tiles') tileClips();
     if (key === 'tabc') tabcSet(false);
@@ -15090,6 +15152,156 @@ document.addEventListener('pointerdown', e => {
   const a = e.target.closest && e.target.closest('a[href^="#"]');
   if (a && !e.button && a.closest('.tile, .pc, .rsm, .pinc, #quick, .lrow, #gres')) warmFor(a.getAttribute('href'));
 }, {passive:true});
+/* ================= Automation (6 Dec 2026) =================
+   Krishna: "can also add automation capabilities in the app", and he chose all four kinds: the shift autopilot, next steps on
+   an outcome, hands-free voice, and self-updating content (the last runs on his PC: src/watch.js and a scheduled task, never
+   in the page). Rule 4 holds throughout: nothing about a patient is stored. The autopilot keeps only its on/off setting
+   (gz-auto); a reminder it sets lives in memory, like the bedside reminders; hands-free hears an answer's number or words and
+   keeps nothing. Rule 8 holds: every time the autopilot uses is printed in a source the guide already carries (the shifts in
+   the critical result memo, gz-rules--cv; the team leader's times in memo 2023-01, gz-rules--tl and --tlrun). */
+
+/* ---------- 1. Shift autopilot: the home card follows the clock ---------- */
+const AUTO_SHIFT = () => (HOURS.find(h => h.k === 'shift') || {}).shifts || [];
+/* The team leader memo (2023-01, gz-rules--tlrun): "The last case goes to your room at 2.00 pm (morning), 9.00 pm (afternoon) and 7.00 am (night)" */
+const AUTO_LAST = {AM:840, PM:1260, ON:420};
+const AUTO_NAME = {AM:'Morning shift', PM:'Afternoon shift', ON:'Night shift'};
+const hhmm = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60, h12 = h % 12 || 12; return h12 + '.' + String(mm).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+const minsTo = (from, to) => ((to - from) % 1440 + 1440) % 1440;
+function autoNow(){
+  const {min} = myNow(), sh = AUTO_SHIFT().find(([, a, b]) => a < b ? min >= a && min < b : min >= a || min < b);
+  if (!sh) return null;
+  const [k, a, b] = sh, into = minsTo(a, min), left = minsTo(min, b), last = AUTO_LAST[k], toLast = minsTo(min, last), lastPassed = minsTo(a, last) <= into;
+  /* the moment that matters now, in the shift's own order: its start, its work, the last case, its end */
+  let m;
+  if (into < 60) m = {k:'start', t:'Start of the shift: the team leader\'s checks', s:'Roll call, pending cases from the last shift, and the CME/GWR room (memo 2023-01).', href:'#gz-rules--tl', ic:'todo'};
+  else if (lastPassed && left > 0) m = {k:'last', t:'Last case to the team leader\'s room has gone', s:'Share out the unseen cases, so the whole Green Zone gives each a plan (memo 2023-01). Hand over at ' + hhmm(b) + '.', href:'#gz-rules--tlrun', ic:'route'};
+  else m = {k:'run', t:'Next: the last case to the team leader\'s room at ' + hhmm(last), s:'In ' + autoLeft(toLast) + '. Then the unseen cases are shared out (memo 2023-01).', href:'#gz-rules--tlrun', ic:'clock', at:last};
+  return {k, name:AUTO_NAME[k], from:hhmm(a), to:hhmm(b), left, into, m, end:b};
+}
+const autoLeft = n => n >= 60 ? Math.floor(n / 60) + ' h' + (n % 60 ? ' ' + (n % 60) + ' min' : '') : n + ' min';
+function renderAutop(){
+  const el = $('#autop'); if (!el) return;
+  const on = prefs.auto !== 'off', s = on && autoNow();
+  document.documentElement.classList.toggle('shift-on', !!s && s.k === 'ON');
+  if (!s){ el.hidden = true; el.innerHTML = ''; return; }
+  const pct = Math.max(0, Math.min(100, Math.round(100 * s.into / (s.into + s.left))));
+  const remind = s.m.k === 'run' ? `<button type="button" class="soft sm" data-autorem="${s.m.at}">${svg('clock')}<span>Remind me at ${hhmm(s.m.at)}</span></button>` : '';
+  el.hidden = false;
+  el.innerHTML = `<div class="ap-h"><span class="ap-k">${svg('clock')}<b>${esc(s.name)}</b><small>${s.from} to ${s.to} · ${autoLeft(s.left)} left</small></span><span class="ap-bar" aria-hidden="true"><i style="width:${pct}%"></i></span></div>
+    <a class="ap-m ap-${s.m.k}" href="${s.m.href}"><span class="ic">${svg(s.m.ic)}</span><span><b>${esc(s.m.t)}</b><small>${esc(s.m.s)}</small></span>${svg('chev')}</a>
+    <div class="ap-f">${remind}<a class="pill" href="#handover">${svg('route')}<span>Handing over</span></a>${s.k === 'ON' ? `<a class="pill" href="#numbers">${svg('phone')}<span>Numbers</span></a>` : ''}<small>Shift autopilot: times from the department's memos. Settings can switch it off.</small></div>`;
+}
+/* A reminder at the last-case time, in the same tray as the bedside reminders: memory only */
+function autoRemind(at){
+  const {min} = myNow(), m = minsTo(min, +at) || 1440, old = rems.find(r => r.auto === +at);
+  if (old){ old.end = Date.now() + m * 60000; old.due = old.late = false; }
+  else rems.push({n:++remSeq, addr:'gz-rules--tlrun', i:-1, auto:+at, m, ph:'Last case to the team leader\'s room: share out the unseen cases', t:'Shift autopilot', end:Date.now() + m * 60000, due:false, late:false});
+  buzz('ok'); toast('Reminder set for ' + hhmm(+at)); remDraw(); if (!remT) remT = setInterval(remTick, 1000);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-autorem]'); if (b) autoRemind(b.dataset.autorem); });
+let autoT = null;
+function autoTick(){ if (curView === 'home' && document.visibilityState === 'visible') renderAutop(); }
+autoT = setInterval(autoTick, 30000);
+document.addEventListener('visibilitychange', autoTick);
+
+/* ---------- 2. Next steps on an outcome: what usually follows, one tap each ---------- */
+function nextSteps(id, n){
+  const p = P[id], out = [];
+  /* calculators the entry links to (CALC_SEE), not those the outcome already links */
+  const have = new Set((n.links || []).map(l => l[0]));
+  (CALC_SEE[id] || []).filter(([h]) => !have.has(h) && CALCS[h.replace('#calc-', '')]).slice(0, 3).forEach(([h, t]) => out.push(`<a class="pill" href="${h}">${svg('calc')}<span>${esc(t)}</span></a>`));
+  /* bedside reminders from the steps on this visit's route: each step's own interval and phrase (REMIND) */
+  const seen = new Set();
+  state.trail.filter(t => !t.auto).forEach(t => { const a = id + '--' + t.node; if (REMIND[a] && !seen.has(a)){ seen.add(a); REMIND[a].forEach(([m, ph], i) => out.push(`<button type="button" class="soft sm" data-remind="${a}" data-ri="${i}">${svg('clock')}<span>Remind me in ${m} min: ${esc(ph)}</span></button>`)); } });
+  /* a discharge outcome with advice: the advice tab, read aloud or as a film, in English or Bahasa Melayu where it exists */
+  if (n.end === 'discharge' && (p.advice || p.leaflet)) out.push(`<button type="button" class="pill" data-nxadv>${svg('volume')}<span>${p.leaflet ? 'Home care advice' : 'Discharge advice'}</span></button>`);
+  if (!out.length) return '';
+  return `<div class="res-nx" role="group" aria-label="Next steps"><b>${svg('spark')}Next steps</b><div class="links">${out.join('')}</div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-nxadv]'); if (!b) return;
+  const t = $('#ptab [data-pt="leaflet"]') || $('#ptab [data-pt="advice"]'); if (t){ t.click(); const r = $('#ptab'); if (r) r.scrollIntoView({block:'start', behavior:REDUCED ? 'auto' : 'smooth'}); }
+});
+
+/* ---------- 3. Hands-free: the step read aloud, the answer heard ---------- */
+/* The question and its answers are read with numbers; the doctor says a number ("two"), an answer's own words, "yes" or "no",
+   "next" on a step, "back", "repeat" or "stop". Recognition is the browser's speech service in the web app (as voice search:
+   it may send the sound off the phone, so the hint says not to speak patient details) and claude.ai's dictation in the
+   artifact. Nothing heard is kept. */
+let hfOn = false, hfRec = null, hfSay = 0;
+const HF_OK = () => !!TTS && (!!micDict || (!!SPEECH && !FRAMED));
+const HF_NUM = {one:1, first:1, satu:1, two:2, second:2, dua:2, three:3, third:3, tiga:3, four:4, fourth:4, empat:4, five:5, fifth:5, lima:5, six:6, sixth:6, enam:6, seven:7, tujuh:7, eight:8, lapan:8};
+function hfBtn(){ return HF_OK() ? `<button type="button" class="flagb hfb" data-hf aria-pressed="${hfOn}">${svg('mic')}<span>${hfOn ? 'Stop hands-free' : 'Hands-free'}</span></button>` : ''; }
+function hfUI(){ $$('[data-hf]').forEach(b => { b.setAttribute('aria-pressed', hfOn); b.classList.toggle('on', hfOn); const s = b.querySelector('span'); if (s) s.textContent = hfOn ? 'Stop hands-free' : 'Hands-free'; }); const h = $('#hfhint'); if (h) h.hidden = !hfOn; }
+function hfStop(quiet){ hfOn = false; hfSay++; if (TTS) TTS.cancel(); if (hfRec){ try { hfRec.abort(); } catch(e){} hfRec = null; } if (micDict && micOn) micDict.stop().catch(() => {}); hfUI(); if (!quiet) toast('Hands-free off'); }
+function hfLines(){
+  const cur = $('#cur'); if (!cur) return [];
+  const n = P[state.id].nodes[state.cur], lines = sayLines(cur).filter(l => !/^Answers: /.test(l));
+  if (n.opts) lines.push('Say the number: ' + n.opts.map(([l], i) => (i + 1) + ', ' + l).join('. '));
+  else if (n.next) lines.push('Say next to go on.');
+  else lines.push('End of the pathway. Hands-free is off.');
+  return lines;
+}
+function hfSpeak(){
+  if (!hfOn || !TTS) return;
+  const my = ++hfSay, parts = sayChunks(hfLines()), n = P[state.id].nodes[state.cur];
+  sayStop(); TTS.cancel();
+  parts.forEach((t, i) => {
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; const v = sayVoice('en'); if (v) u.voice = v; u.rate = .95;
+    if (i === parts.length - 1) u.onend = () => { if (my !== hfSay || !hfOn) return; if (n.end){ hfStop(true); return; } hfListen(); };
+    TTS.speak(u);
+  });
+}
+function hfListen(){
+  if (!hfOn) return;
+  if (micDict){ micOn = true; micDict.start({language:'en'}).catch(() => hfStop()); return; }
+  try {
+    const r = hfRec = new SPEECH(); r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 3; r.continuous = false;
+    r.onresult = e => { const alts = [...e.results[0]].map(a => a.transcript); hfHeard(alts); };
+    r.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)){ hfStop(); toast('The microphone is not available here'); } };
+    r.onend = () => { if (hfRec === r) hfRec = null; };
+    r.start();
+  } catch(e){ hfStop(); }
+}
+/* What was heard, matched to an answer: a number first, then yes or no, then the answer whose words it shares most */
+function hfPick(said, n){
+  const s = said.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); if (!s) return null;
+  if (/\b(stop|cancel|berhenti)\b/.test(s)) return {cmd:'stop'};
+  if (/\b(repeat|again|ulang)\b/.test(s)) return {cmd:'repeat'};
+  if (/\b(back|undo|balik)\b/.test(s)) return {cmd:'back'};
+  if (!n.opts){ return /\b(next|continue|go on|okay|ok|done|seterusnya)\b/.test(s) ? {cmd:'next'} : null; }
+  const w = s.split(' '), num = w.map(x => /^\d+$/.test(x) ? +x : HF_NUM[x]).find(Boolean);
+  if (num && num <= n.opts.length) return {i:num - 1};
+  const yn = /\b(yes|ya|present|met)\b/.test(s) ? 'y' : /\b(no|tidak|none|not)\b/.test(s) ? 'n' : '';
+  if (yn){ const i = n.opts.findIndex(([l]) => yn === 'y' ? /^(yes|all|any|one or more|present|met)\b/i.test(l) : /^(no|none|not)\b/i.test(l)); if (i >= 0) return {i}; }
+  let best = -1, bs = 0;
+  n.opts.forEach(([l], i) => { const lw = new Set(l.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(x => x.length > 2)); const sc = w.filter(x => lw.has(x)).length; if (sc > bs){ bs = sc; best = i; } });
+  return best >= 0 && bs >= 2 ? {i:best} : null;
+}
+function hfHeard(alts){
+  if (!hfOn) return;
+  const n = P[state.id].nodes[state.cur];
+  const pick = [].concat(alts).map(a => hfPick(a, n)).find(Boolean);
+  if (!pick){ hfSayShort('Sorry, say the number of the answer.', true); return; }
+  if (pick.cmd === 'stop'){ hfStop(); return; }
+  if (pick.cmd === 'repeat'){ hfSpeak(); return; }
+  if (pick.cmd === 'back'){ if (state.trail.length) backTo(state.trail.length - 1); else hfSpeak(); return; }
+  if (pick.cmd === 'next'){ go('Next', n.next); return; }
+  const [label, to] = n.opts[pick.i]; go(label, to);
+}
+function hfSayShort(t, listen){
+  if (!TTS) return; const my = ++hfSay, u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; const v = sayVoice('en'); if (v) u.voice = v;
+  u.onend = () => { if (my === hfSay && listen) hfListen(); }; TTS.speak(u);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-hf]'); if (!b) return;
+  if (hfOn){ hfStop(); return; }
+  hfOn = true; hfUI(); toast('Hands-free on: say the answer\'s number. Never say a patient\'s name or details.'); hfSpeak();
+});
+/* every new step speaks itself while hands-free is on; leaving the pathway turns it off */
+const hfAfterDraw = () => { if (hfOn && curView === 'run') setTimeout(hfSpeak, 120); };
+window.addEventListener('hashchange', () => { if (hfOn && !/^#[a-z0-9-]+(--[a-z0-9-]+)?$/.test(location.hash)) hfStop(true); });
+
 window.addEventListener('hashchange', route);
 route();
 /* The guide is ready: the ready bar goes, and pages are drawn while the phone is idle. Until the rest has arrived (gzMore) the
@@ -21699,6 +21911,186 @@ eduSteps('eye-red');
 /* Each page read for these entries, linked from its Sources tab (the research files in sources/edu/ list them) */
 Object.entries({"nosebleed-ent":[["WikEM, Epistaxis","https://wikem.org/wiki/Epistaxis"],["WikEM, Nasal foreign body","https://wikem.org/wiki/Nasal_foreign_body"],["WikEM, Ear foreign body","https://wikem.org/wiki/Ear_foreign_body"],["WikEM, Otitis externa","https://wikem.org/wiki/Otitis_externa"],["WikEM, Malignant otitis externa","https://wikem.org/wiki/Malignant_otitis_externa"],["WikEM, Acute otitis media","https://wikem.org/wiki/Acute_otitis_media"],["RCEMLearning, Acute Epistaxis","https://www.rcemlearning.co.uk/reference/epistaxis/"],["RCEMLearning, Foreign Bodies in Ears and Noses","https://www.rcemlearning.co.uk/foamed/foreign-bodies-in-ears-and-noses-practical-tips-for-ed-management/"],["RCEMLearning, Ear Disease","https://www.rcemlearning.co.uk/foamed/ear-disease/"],["LITFL, A Case of Epistaxis","https://litfl.com/a-case-of-epistaxis/"],["St Emlyn's, the NoPAC trial","https://www.stemlynsblog.org/jc-the-nopac-trial-txa-does-not-work-for-epistaxis-st-emlyns/"]],"wounds":[["WikEM, Laceration repair","https://wikem.org/wiki/Laceration_repair"],["WikEM, Local anesthetics","https://wikem.org/wiki/Local_anesthetics"],["WikEM, Local anesthetic systemic toxicity","https://wikem.org/wiki/Local_anesthetic_systemic_toxicity"],["WikEM, Nerve block: digital block","https://wikem.org/wiki/Nerve_block:_digital_block"],["WikEM, Soft tissue foreign body","https://wikem.org/wiki/Soft_tissue_foreign_body"],["WikEM, Lip laceration","https://wikem.org/wiki/Lip_laceration"],["WikEM, Tetanus prophylaxis","https://wikem.org/wiki/Tetanus_prophylaxis"],["RCEMLearning, Surgical Management of Acute Wounds in the ED","https://www.rcemlearning.co.uk/reference/surgical-management-of-acute-wounds-in-the-ed/"],["RCEMLearning, Soft Tissue Injuries of the Hand","https://www.rcemlearning.co.uk/reference/soft-tissue-injuries-of-the-hand/"],["RCEMLearning, Local Anaesthetics module","https://www.rcemlearning.co.uk/modules/local-anaesthetics/"],["LITFL, Tetanus Immunoglobulin","https://litfl.com/tetanus-immunoglobulin/"],["LITFL, Local Anaesthetic Toxicity","https://litfl.com/local-anaesthetic-toxicity-ccc/"],["LITFL, Nail bed repair","https://litfl.com/procedure-nail-bed-repair-instructions/"],["The department's dosing and dilution guide: lignocaine, Sero-Tet, ATT","#dilution"]],"eye-red":[["WikEM, Caustic keratoconjunctivitis","https://wikem.org/wiki/Caustic_keratoconjunctivitis"],["WikEM, Corneal abrasion","https://wikem.org/wiki/Corneal_abrasion"],["WikEM, Ocular foreign body","https://wikem.org/wiki/Corneal_foreign_body"],["WikEM, Globe rupture","https://wikem.org/wiki/Globe_rupture"],["WikEM, Traumatic hyphema","https://wikem.org/wiki/Hyphema"],["WikEM, Ultraviolet keratitis","https://wikem.org/wiki/Ultraviolet_keratitis"],["WikEM, Subconjunctival hemorrhage","https://wikem.org/wiki/Subconjunctival_hemorrhage"],["WikEM, Conjunctivitis","https://wikem.org/wiki/Conjunctivitis"],["WikEM, Acute angle-closure glaucoma","https://wikem.org/wiki/Acute_angle-closure_glaucoma"],["WikEM, Eye exam","https://wikem.org/wiki/Eye_exam"],["RCEMLearning, Chemical Eye Injuries in the ED","https://www.rcemlearning.co.uk/foamed/chemical-eye-injuries-in-the-ed/"],["RCEMLearning, Corneal Injuries","https://www.rcemlearning.co.uk/reference/corneal-injuries/"],["RCEMLearning, Ocular Trauma","https://www.rcemlearning.co.uk/reference/ocular-trauma/"],["RCEMLearning, Initial Assessment of the Eye","https://www.rcemlearning.co.uk/reference/eye-initial-assessment/"],["RCEMLearning, 24 Hour Ophthalmic Emergencies, part 1","https://www.rcemlearning.co.uk/foamed/24-hour-ophthalmic-emergencies-part-1-acute-red-eye/"],["RCEMLearning, 24 Hour Ophthalmic Emergencies, part 2","https://www.rcemlearning.co.uk/foamed/24-hour-ophthalmic-emergencies-part-2-swollen-lids-and-ocular-trauma/"],["LITFL, The Eye In Chemical","https://litfl.com/the-eye-in-chemical/"],["LITFL, Blinded By The Light","https://litfl.com/blinded-by-the-light/"],["LITFL, Something in my eye, Doc","https://litfl.com/something-in-my-eye-doc/"],["LITFL, A Gritty Sticky Red Eye","https://litfl.com/a-gritty-sticky-red-eye/"],["LITFL, The Red Eye Challenge","https://litfl.com/the-red-eye-challenge/"],["LITFL, Blind, Aching and Vomiting","https://litfl.com/blind-aching-and-vomiting/"],["LITFL, Half an 8 ball","https://litfl.com/half-an-8-ball/"],["St Emlyn's, The dangers of FOAM","https://www.stemlynsblog.org/the-dangers-of-foam-at-st-emlyns/"]],"red-flags":[["WikEM, Vertigo","https://wikem.org/wiki/Vertigo"],["WikEM, HINTS Exam","https://wikem.org/wiki/EBQ:HINTS_Exam"],["WikEM, BPPV","https://wikem.org/wiki/Benign_paroxysmal_positional_vertigo"],["WikEM, Headache","https://wikem.org/wiki/Headache"],["WikEM, Meningitis","https://wikem.org/wiki/Meningitis"],["WikEM, Giant cell arteritis","https://wikem.org/wiki/Giant_cell_arteritis"],["WikEM, Cerebral venous thrombosis","https://wikem.org/wiki/Cerebral_venous_thrombosis"],["WikEM, Postpartum headache","https://wikem.org/wiki/Postpartum_headache"],["WikEM, Carbon monoxide toxicity","https://wikem.org/wiki/Carbon_monoxide_toxicity"],["WikEM, Lower back pain","https://wikem.org/wiki/Lower_back_pain"],["WikEM, Cauda equina syndrome","https://wikem.org/wiki/Cauda_equina_syndrome"],["WikEM, Spinal epidural abscess","https://wikem.org/wiki/Epidural_abscess_(spinal)"],["RCEMLearning, Vertigo","https://www.rcemlearning.co.uk/reference/vertigo/"],["RCEMLearning, Primary Headache","https://www.rcemlearning.co.uk/reference/primary-headache/"],["RCEMLearning, Lower Back Pain","https://www.rcemlearning.co.uk/reference/lower-back-pain/"],["LITFL, Vertigo: the big 3","https://litfl.com/vertigo/"],["LITFL, Dix-Hallpike manoeuvre","https://litfl.com/dix-hallpike-test/"],["LITFL, Headache red flags","https://litfl.com/headache-red-flags/"],["LITFL, Thunderclap headache","https://litfl.com/thunderclap-headache/"],["St Emlyn's, Can I safely discharge dizzy patients?","https://www.stemlynsblog.org/dizziness/"],["St Emlyn's, Headache in the Emergency Department","https://www.stemlynsblog.org/induction-headache/"],["St Emlyn's, Re-evaluating risk factors for cauda equina","https://www.stemlynsblog.org/risk-factors-for-cauda-equina/"],["St Emlyn's, Back pain lesson plan","https://www.stemlynsblog.org/lesson-plan-back-pain-induction/"]]}).forEach(([id, refs]) => { const t = P[id].notes.find(n => n.l === 'Sources'); t.notes[0].refs = refs; });
 
+/* ================= The 6 Dec 2026 round: three more national CPGs =================
+   Krishna: "review the app and implement further improvemts for this app interms of knowledge and interactiveness". Three CPGs
+   from the Academy list on this PC, each admitted as the Academy CPG round admits a CPG (rule 8, recorded 9 Nov 2026): quoted as
+   printed, with its printed page and its publisher's acknowledgement, because each allows reproduction unchanged with
+   acknowledgement. Read by a reader into sources/cpg-dec/ (mdd.md, tb.md, perio.md; git-ignored), each line with its page, and
+   checked again by a second reader. None replaces the ebook (rule 5): where the ebook's pathway or a department memo covers the
+   same ground, it leads, and the difference is under Still to confirm. */
+
+/* Major depressive disorder, 2nd edition (MaHTAS, 2019): suicide risk, referral and admission (2.4 and 2.5, printed p6 to 7) */
+P['suicide-risk-cpg'] = {
+  title:'Suicide risk, referral and admission: MDD CPG 2019', grp:'cpg', src:'CPG Management of Major Depressive Disorder, 2nd ed. (2019)', isnew:true,
+  lead:'What the national depression guideline (2019) prints on suicide risk: its twelve risk factors, why no scale decides on its own, and its lists for referral to psychiatric services (which may be through the emergency department) and for admission.',
+  kw:'suicide suicidal self harm self-harm depression depressed attempted suicide overdose psychiatry psychiatric referral mental health act bunuh diri cederakan diri murung',
+  start:'assess',
+  nodes:{
+    assess:{step:'Assess suicide risk as part of a detailed clinical assessment', items:[
+      '"Thus, thorough suicide risk assessment should be emphasised in a comprehensive management of MDD." (2.4, p6)',
+      '"A recent multicentre, population-level cohort study on individuals with self-harm episodes, suggested that suicide risk assessment scales should not be used alone to determine treatment options or predict future risk of further self-harm or suicide." (2.4, p6)',
+      '"Therefore, suicide risk assessment instruments should only be used to complement a detailed clinical assessment and a structured follow-up management plan, while building a good therapeutic alliance with the patients." (2.4, p6)',
+      '"Assessment of suicide intent is a vital measurement to evaluate future suicide risk among patients who self-harm. Hence, measurement of this risk should be included during the risk assessment and can be done using specific tools (e.g. Beck Suicide Intent Scale)." (2.4, p6)',
+      'Mental state examination includes "risk of harm to self and others" (2.2, p5).'],
+      next:'rf'},
+    rf:{check:'any', q:'Which of the CPG\'s suicide risk factors are present?', hint:'"The suicide risk factors are:" (2.4, p6). The CPG prints no score, cut-off or risk level for this list: tick what applies, then go on to its admission and referral lists.',
+      items:['loss of relationship','financial or occupational difficulties','poor social support','past suicide attempt','family history of suicide','alcohol abuse/dependence','other medical co-mordibities','suicidal ideations','severity of depression','psychomotor agitation','low self-esteem','hopelessness'],
+      opts:[['One or more present: go on to admission','adm'],['None ticked: go on to admission','adm']]},
+    adm:{check:'any', q:'Any indication for admission?', hint:'"Admission of patients with MDD may be required if outpatient care alone is insufficient." "Indications for admission are as follows:" (2.5.2, p7)',
+      items:['risk of harm to self','psychotic symptoms','inability to care for self','lack of impulse control','danger to others'],
+      opts:[['Yes, one or more','admit'],['None','refq']]},
+    refq:{check:'any', q:'Any indication for referral to psychiatric services?', hint:'"In a local setting, referral to the psychiatric services may be done through the emergency and trauma department or directly to the psychiatric clinic. Indications for referral to psychiatric services include:" (2.5.1, p7)',
+      items:['unsure of diagnosis','attempted suicide','active suicidal ideas','failure of treatment','advice on further treatment','clinical deterioration','recurrent episode within one year','psychotic symptoms','severe agitation','self-neglect'],
+      opts:[['Yes, one or more','refer'],['None','none']]},
+    admit:{end:'admit', title:'Admission indication present (2.5.2)', items:[
+      '"Locally, admission to the psychiatric ward can be voluntary or involuntary according to the Mental Health Act (2001)." (2.5.2, p7)',
+      'Indications printed: risk of harm to self; psychotic symptoms; inability to care for self; lack of impulse control; danger to others (2.5.2, p7).'],
+      links:[['#behavioural-disturbance','Acute behavioural disturbance (ebook)'],['#paracetamol-overdose','Paracetamol overdose (ebook)']],
+      gap:'Source: CPG MDD, 2nd ed. (2019), 2.5.2, p7. Not in the source: how to use the Mental Health Act (2001) in the emergency department, observation while waiting, the medical assessment of an attempt or overdose, and who to call. The department\'s route is under Still to confirm.'},
+    refer:{end:'refer', title:'Refer to psychiatric services (2.5.1)', items:[
+      '"In a local setting, referral to the psychiatric services may be done through the emergency and trauma department or directly to the psychiatric clinic." (2.5.1, p7)',
+      '"Communication between healthcare personnel and patients has to be clear in explaining the needs and benefits of psychiatric interventions." (2.5.1, p7)'],
+      links:[['#referral-rules','Referral rules (department)']],
+      gap:'Source: CPG MDD, 2nd ed. (2019), 2.5.1, p7. The CPG lists "attempted suicide" and "active suicidal ideas" for referral, not as admission criteria on their own. Not in the source: a safety plan, means restriction, safe-discharge criteria and follow-up after an attempt.'},
+    none:{end:'neutral', title:'No indication on the CPG\'s admission or referral lists', items:[
+      'General principles of MDD treatment include "to limit risks of self-harm and fatality" (p8).',
+      'Suicide risk assessment instruments "should only be used to complement a detailed clinical assessment and a structured follow-up management plan" (2.4, p6).'],
+      gap:'Source: CPG MDD, 2nd ed. (2019), p6 to 8. Not in the source: safe-discharge criteria, risk levels, a safety plan or follow-up after self-harm. Nothing here says the patient is safe to go home: that is a clinical decision, and the department\'s route is under Still to confirm.'}
+  },
+  notes:[{l:'What the CPG says', notes:[
+    {h:'Suicide risk assessment (2.4, p6)', src:'CPG Management of Major Depressive Disorder, 2nd ed. (MaHTAS, 2019)', items:[
+      '"A recent systematic review found that the suicide rate in Malaysia is approximately 6 - 8/100,000 population/year with a rising trend in the means of suicide and self-harm. The risk of suicide among hospitalised patients with severe MDD can be as high as 15%."',
+      '"Locally, the Malaysian Guidelines on Suicide Prevention & Management and Guidelines on Suicide Risk Management in Hospitals were developed to assist practitioners in suicide preventive measures."',
+      '"A systematic review of 21 studies evaluating 15 suicide risk assessment instruments on a group of suicide attempters, showed that none fulfilled requirements for diagnostic accuracy and there was insufficient evidence to support its use in predicting suicidal acts."']},
+    {h:'Perinatal women (8.1.4, p42; Appendix 7, p80)', src:'CPG Management of Major Depressive Disorder, 2nd ed. (MaHTAS, 2019)', items:[
+      '"Besides assessing clinical symptoms, psychosocial risks and risk of suicide (refer to Subchapter 2.4), other assessment that should be done in perinatal women are risk of infanticide and mother-infant interaction." (p42)',
+      'Edinburgh Postnatal Depression Scale, question 10: "Please assess suicidal risks if question 10 > 0" (Appendix 7, p80).']},
+    {h:'What the CPG does not cover', src:'Read on 6 Dec 2026', items:[
+      'No suicide risk score or cut-off, no risk levels, no safety plan, no means restriction, no observation level and no safe-discharge criteria.',
+      'Nothing on self-poisoning or overdose management, capacity, sedation, crisis lines, the Mental Health Act procedure, or children and adolescents.',
+      'Its review was due in 2023 ("reviewed in a minimum period of four years (2023)"); no update is printed.']}]}],
+  refs:['Malaysian Health Technology Assessment Section (MaHTAS), Ministry of Health Malaysia. Clinical Practice Guidelines: Management of Major Depressive Disorder (Second Edition). Putrajaya: MaHTAS; 2019. MOH/P/PAK/423.19(GU)-e. Quoted with the copyright acknowledgement to MaHTAS, unchanged.'],
+  see:[['#behavioural-disturbance','Acute behavioural disturbance'],['#paracetamol-overdose','Paracetamol overdose']]
+};
+
+/* Tuberculosis, 4th edition (MaHTAS, 2021): the patient who may have TB, first tests, notification, and drug reactions */
+P['tb-cpg'] = {
+  title:'Tuberculosis: CPG 4th edition (2021)', grp:'cpg', src:'CPG Management of Tuberculosis, 4th ed. (2021)', isnew:true,
+  lead:'The national TB guideline (2021) for the emergency department: who to suspect, the first tests, notification within seven days, reactions to TB drugs that bring patients back, and when to refer. Isolation is the department\'s memo: the CPG does not cover it.',
+  kw:'tb tuberculosis ptb batuk kering cough haemoptysis night sweats sputum afb xpert notification notify anti-tb drug reaction dili hepatitis rash batuk darah',
+  start:'menu',
+  nodes:{
+    menu:{q:'What do you need?', hint:'CPG Management of Tuberculosis, 4th edition (MaHTAS, 2021). Printed page numbers. "TB in healthcare workers" and drug-resistant TB are covered by separate guidelines (p vi).', opts:[
+      ['Could this be TB? (2, p2)','sus'],
+      ['First tests (p2 to 3, p9)','inv'],
+      ['Notify (p2)','notify'],
+      ['Isolation in the department','iso'],
+      ['A patient on TB drugs with a rash, jaundice or other reaction (p58 to 63)','adr'],
+      ['When to refer','ref']]},
+    sus:{step:'Who to suspect', items:[
+      '"Adult patients with active PTB typically present with a history of productive cough, haemoptysis, loss of appetite, unexplained weight loss, fever, night sweats and fatigue. However, typical symptoms may be absent in the immunocompromised or elderly patients." (p2)',
+      '"When reviewing a patient with suspected TB, taking a full history and conducting a complete clinical examination is a must, followed by performing a chest radiograph (CXR) and sputum smear microscopy." (p2)',
+      '"All patients should be routinely screened for HIV and diabetes mellitus." (p2)',
+      '"PTB may show atypical features especially in advanced HIV infection. PLHIV with TB may not have cough, positive sputum smear microscopy or abnormal CXR." (p22)',
+      'Children: "In children <5 years old, additional symptoms include anorexia, failure to thrive, poor feeding & decreased activities or playfulness." (Quick Reference, Key Message 3)'],
+      next:'inv'},
+    inv:{step:'First tests', items:[
+      '"All patients suspected of having PTB should submit at least two sputum specimens for microscopic examination. When possible, at least one early morning specimen should be obtained as sputum collected at this time has the highest yield." (p2)',
+      '"Chest radiography should be used as the primary imaging modality to aid the diagnosis and management of PTB." (p3)',
+      '"Sputum should be sent for Xpert Ultra if smear negative pulmonary tuberculosis is suspected." (Recommendation 6, p9)',
+      '"In patients suspected to have smear negative PTB, referral to a centre with experience in TB management is indicated." (p9)'],
+      next:'notify'},
+    notify:{end:'neutral', title:'Notify within seven days', items:[
+      '"All patients with clinically diagnosed or bacteriologically confirmed tuberculosis must be notified under the Prevention and Control of Infectious Diseases Act, 1988 (Act 342) to the District Health Office. TB notification is mandatory within seven days of diagnosis and failure to notify is compoundable." (p2)'],
+      gap:'Source: CPG Management of Tuberculosis, 4th ed. (2021), p2. Who notifies from the emergency department is the department\'s practice, not in the CPG.'},
+    iso:{end:'neutral', title:'Isolation: the department\'s memo, not the CPG', items:[
+      'The CPG has no section on isolation, airborne precautions or masks for a suspected patient. The department\'s suspected TB steps are on Infection alerts.',
+      'The only related line: "Breastfeeding should be continued in lactating mothers because the amount of anti-TB drug in breastmilk is minimal. However, surgical mask should be used if the mother is infectious." (p20 to 21)'],
+      links:[['#infection-alerts--tb','Suspected TB (department)']],
+      gap:'Not in the source: infection control for a suspected patient. Follow the department\'s memo.'},
+    adr:{step:'Reactions to TB drugs', items:[
+      'Common reactions (Appendix 6, p83 to 84): isoniazid "Skin rash, jaundice, hepatitis, anorexia, nausea, abdominal pain, burning/numbness/tingling sensation in hands or feet"; rifampicin "Skin rash, jaundice, hepatitis, anorexia, nausea, abdominal pain, orange/red urine, flu syndrome (fever, chills, malaise, headache, bone pain)"; ethambutol "Visual impairment"; pyrazinamide "Skin rash, jaundice, hepatitis, anorexia, nausea, abdominal pain, joint pain".',
+      '"In patients with suspected severe ADRs, full blood count, renal and liver function tests should be obtained. The presence of eosinophilia supports the diagnosis of drug hypersensitivity syndrome." (p58)',
+      'Liver: "anti-TB treatment that contains RIF, INH or PZA must be stopped immediately when DILI is suspected." American Thoracic Society criteria: "in patients with symptomatic hepatitis, an ALT ≥3 times the upper limit of normal (ULN)"; "in patients without any symptoms, an ALT ≥5 times the ULN." (p60 to 61)',
+      'Skin: "SCARs are potentially life-threatening and hence patients with suspected SCAR should be referred to dermatologists for co-management." (p60)',
+      '"for mild to moderate ADR, treat the symptom and continue TB treatment." "for severe ADR, withhold or switch the anti-TB regimen." (p63)'],
+      next:'adrout'},
+    adrout:{end:'refer', title:'Severe reaction: stop or switch, and refer', items:[
+      '"Patients with suspected severe ADR, including DILI, should have their TB treatment stopped immediately or switched to an alternative anti-TB regimen. All patients with ADR should be treated compassionately, offered symptomatic treatment & given reassurance of getting good medical care. They should be referred to specialists for drug challenge/dechallenge or drug desensitisation when indicated." (Quick Reference, p7)',
+      '"In anti-TB DILI, liver function should be monitored closely, and anti-TB drugs be reintroduced when the liver function becomes normal. Physicians/paediatricians with experience managing TB should be consulted." (p60 to 61)'],
+      gap:'Source: CPG Management of Tuberculosis, 4th ed. (2021), p58 to 63 and Appendix 6. Not in the source: a drug or dose to treat a reaction, or admission criteria. Who takes the patient at HKL is under Still to confirm.'},
+    ref:{end:'refer', title:'When the CPG says to refer', items:[
+      '"In patients suspected to have smear negative PTB, referral to a centre with experience in TB management is indicated." (p9)',
+      '"Patients who develop complications of PTB (e.g. bronchial stenosis or haemoptysis) need to be referred to respiratory physicians." (p8)',
+      '"The management of TB in patients with chronic liver disease is challenging due to the risk of decompensated liver failure. These patients should be referred for specialist care." (p22)',
+      '"Patients with severe IRIS should be referred to an Infectious Disease Physician for further management." (p26)'],
+      gap:'Source: CPG Management of Tuberculosis, 4th ed. (2021), p8, 9, 22 and 26. The CPG\'s referral lines name specialists, not a route from the emergency department.'}
+  },
+  refs:['Malaysian Health Technology Assessment Section (MaHTAS), Ministry of Health Malaysia. Clinical Practice Guidelines: Management of Tuberculosis (Fourth Edition). Putrajaya: MaHTAS; 2021. e-ISBN 978-967-288-726-3. Quoted with the copyright acknowledgement to MaHTAS, unchanged.'],
+  see:[['#infection-alerts','Infection alerts'],['#pneumonia','Community acquired pneumonia']]
+};
+
+/* Periodontal abscess, 2nd edition (Oral Health Division, MOH, December 2016): recognise it, spot systemic spread, antibiotics when indicated, refer */
+P['perio-cpg'] = {
+  title:'Dental (periodontal) abscess: CPG 2016', grp:'cpg', src:'CPG Management of Periodontal Abscess, 2nd ed. (Dec 2016)', isnew:true,
+  ack:'the Oral Health Division (OHD), Ministry of Health Malaysia',
+  lead:'The national guideline (December 2016) on periodontal abscess, the gum abscess beside a tooth: how it presents, the signs of systemic spread that send it to hospital, pain relief, when antibiotics are indicated and which, and dental review within 24 to 48 hours.',
+  kw:'dental abscess tooth abscess toothache gum swelling gum abscess periodontal gusi bengkak sakit gigi bengkak gigi nanah gigi',
+  start:'rec',
+  nodes:{
+    rec:{step:'Recognise a periodontal abscess', items:[
+      '"Periodontal abscess (PA) is a common emergency in the dental clinic, being the third most prevalent emergency infection, after acute dento-alveolar abscesses and pericoronitis." (p1)',
+      '"Acute periodontal abscess is a lesion that progresses dramatically in a short period to a crisis with severe pain, distress, and often with complaint of tooth elevation as well as tenderness on biting." (p4)',
+      'Acute periodontal abscess, signs and symptoms (Table 2, p4): "Mild to severe discomfort"; "Localized red ovoid swelling"; "Periodontal pocket"; "Mobility"; "Tooth elevation in socket"; "Tenderness on percussion on biting"; "Exudation"; "Elevated temperature"; "Regional lymphadenopathy"; "Tenderness of the gingiva to palpation".',
+      '"Presence of swelling, suppuration, deep periodontal pockets and bleeding on probing are the main clinical features of PA." (Key Message 2, p7)',
+      'Extra-oral features may include "diffuse and tender extra oral swelling", "trismus" and "large fluctuant area, redness and sinus" (3.2, p6).'],
+      next:'sys'},
+    sys:{check:'any', q:'Any systemic involvement?', hint:'"Systemic involvement has been reported in some severe cases of periodontal abscess which include:" (3.1, p6). "A complaint of fever and discomfort due to regional lymphadenopathy indicates systemic spread of infection." (p4)',
+      items:['fever','malaise','regional lymphadenopathy','leucocytosis','features that may indicate on-going systemic diseases, in particular compromised immune system'],
+      opts:[['Systemic spread that is life threatening, or not responding to oral antibiotics','hosp'],['Systemic involvement, not life threatening','abx'],['None: localised','local']]},
+    hosp:{end:'refer', title:'Refer to hospital immediately (Recommendation 3)', items:[
+      '"Periodontal abscess with systemic spread which is life threatening or not responding to oral antibiotics should be referred to hospital immediately." (Recommendation 3, p17, Grade C)'],
+      gap:'Source: CPG Management of Periodontal Abscess, 2nd ed. (2016), p17. The CPG is written for oral healthcare providers. Not in the source: airway, deep neck space infection, sepsis, intravenous antibiotics or admission. Which team takes the patient at HKL is under Still to confirm.'},
+    abx:{step:'Systemic antibiotics, with drainage by the dentist', items:[
+      '"Drainage and debridement with an adjunctive antimicrobial should be considered if there is systemic involvement." (6.1c, p17)',
+      'Indications for systemic antimicrobials: "Patients with deep pockets, progressive or \'active\' disease, or specific microbiological profile. Situations where there is local spread. Systemic involvement is present such as lymphadenopathy, fever or malaise or when the infection is not well localised." (6.1c, p17)',
+      '"The choice of antibiotics should be based on sound pharmacological and microbiological principles (Appendix 2). This antibiotic regime should be followed by debridement within 5 days." (6.1c, p17). The table is in the Antibiotics tab.',
+      '"Analgesics should be prescribed to relieve pain. The selection of analgesic depends on the patient\'s history, allergy profile, and the level of discomfort. Options include a non-steroidal anti-inflammatory drug (NSAID) and/or an opioid analgesic." (6.1b, p17)'],
+      next:'dent'},
+    local:{step:'Localised: drainage by the dentist, and pain relief', items:[
+      '"Mechanical debridement and drainage through the periodontal pocket without antibiotics is usually effective." (Key Message 3, p16)',
+      '"Use of systemic antimicrobials as the sole treatment may ONLY be recommended if: there is a need for premedication. the infection is not well localised. adequate drainage cannot be achieved." (6.1c, p17)',
+      '"Analgesics should be prescribed to alleviate pain." (Recommendation 4, p18, Grade C). Options include "a non-steroidal anti-inflammatory drug (NSAID) and/or an opioid analgesic" (6.1b, p17).'],
+      next:'dent'},
+    dent:{end:'refer', title:'Dental review within 24 to 48 hours', items:[
+      '"Patients shall be reviewed after 24-48 hours to evaluate resolution of abscess. The definitive treatment should be carried out once the acute phase has resolved." (6.1c, p17)',
+      '"For patients treated with antibiotics, drainage and debridement should be carried out within 5 days." (Recommendation 3, p17, Grade C, Development Group\'s consensus)',
+      '"Diabetic patients with acute symptoms should be given prompt treatment." (Recommendation 4, p18, Grade C)'],
+      gap:'Source: CPG Management of Periodontal Abscess, 2nd ed. (2016), p16 to 18. Not in the source: a named analgesic or dose, advice for the patient, or how the emergency department books a dental review. The department\'s dental referral route is under Still to confirm.'}
+  },
+  notes:[{l:'Antibiotics', notes:[
+    {h:'Recommended oral antimicrobials (Appendix 2, p26)', src:'CPG Management of Periodontal Abscess, 2nd ed. (OHD, MOH, December 2016)',
+     table:{head:['Antibiotics','Dose','Duration','Note'], rows:[
+      ['Not allergic to penicillin: Metronidazole','400mg PO q8h','5 or 7 days','1. Contraindicated for pregnant patients 2. Alcohol consumption is prohibited'],
+      ['Amoxycillin','500 mg PO q8h','5 or 7 days',''],
+      ['Amoxycillin and Metronidazole','500 mg PO q8h / 200 mg PO q8h','5 or 7 days','For Aggressive Periodontitis: Amoxycillin 500 mg PO q8h and Metronidazole 400 mg PO q8h, 7 days (NAG 2015)'],
+      ['Amoxycillin/clavulanate (Augmentin)','500/125 mg PO q8h','5 or 7 days','Augmentin is only recommended for spreading infections and infections of fascial spaces (with/without systemic signs) (NAG 2015)'],
+      ['Allergic to penicillin: Erythromycin','250 mg PO q6h','5 or 7 days','May increase levels of anticoagulants, antiepileptics, antipsychotics, anxiolytics/hypnotics, cyclosporine, theophylline'],
+      ['Clindamycin','150/300 mg PO q6h','5 or 7 days',''],
+      ['Doxycycline','100 mg PO q12h','7,10 or 14 days','Caution in pregnant patients, breast-feeding women, and children under 12 years old'],
+      ['Azithromycin','500 mg PO q24h','3 consecutive days','']]},
+     items:['As printed: the amoxycillin and metronidazole row prints metronidazole 200 mg, where the metronidazole row and the aggressive periodontitis note print 400 mg. Which applies is under Still to confirm.',
+       'The table prints its sources as "Herrera D et al 2002, Herrera D et al 2000, Bascones MA et al 2004; PV Patel 2011, NAG 2015". Whether the department follows this table or the current National Antimicrobial Guideline is under Still to confirm.']}]},
+    {l:'How it differs', notes:[
+    {h:'Other dental causes of pain and swelling (Table 3, p9 to 15)', src:'CPG Management of Periodontal Abscess, 2nd ed. (OHD, MOH, December 2016)', items:[
+      'Gingival abscess: "Localized purulent infection involving marginal gingiva"; "History of recent trauma"; "NO periodontal pocketing".',
+      'Periapical abscess: "Located over root apex"; "Non-vital tooth"; "Large caries with pulpal involvement"; "History of sensitivity to hot or cold food"; "NO sign / symptoms of periodontal disease".',
+      'Cracked tooth syndrome: "History of pain on mastication"; "Crack line noted on the crown"; "Vital tooth".',
+      '"Treatment of periodontal abscess does not differ substantially from other odontogenic abscesses." (p16)']}]}],
+  refs:['Oral Health Division, Ministry of Health Malaysia. Management of Periodontal Abscess (Second Edition). Putrajaya: OHD; December 2016. ISBN 978-967-0769-80-6. Quoted with the copyright acknowledgement to OHD, unchanged.'],
+  see:[['#avulsed-tooth-cpg','Knocked-out permanent front tooth'],['#pain','Pain management (ebook)']]
+};
+
 gzMore();
 </script>
 <script>
@@ -21718,7 +22110,7 @@ gzMore();
    - When the connection drops, says whether the saved guide still works.
    - When a newer version of the guide has been saved while an older page is open, offers Reload. */
 (() => {
-  const PAGE = 'd44d60e3b717'; /* this page's id, which build.js also writes into sw.js */
+  const PAGE = '35145bc176ff'; /* this page's id, which build.js also writes into sw.js */
 
   document.documentElement.classList.add('gz-app'); /* the web app's body takes the top bar's ground, which Safari 26 tints its bars from (25 Nov 2026) */
   const tints = [...document.querySelectorAll('meta[name="theme-color"]')];

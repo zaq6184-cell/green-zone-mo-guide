@@ -4,6 +4,12 @@ Moved from `CLAUDE.md` on 10 Nov 2026. The questions still to confirm with the d
 
 Still to confirm with the department (the app lists them under Still to confirm on its What's new page, from `CONFIRM` in `engine.js`):
 
+**The three CPGs added on 6 Dec 2026 (`data36.js`)** (also in the app):
+- Suicide risk: the department's route for a patient after a suicide attempt or with active suicidal ideas. The MDD CPG (2019) says referral "may be done through the emergency and trauma department" and prints no safety plan, discharge criteria or Mental Health Act procedure.
+- TB: who notifies from the emergency department, and who takes a patient with a severe reaction to TB drugs.
+- Periodontal abscess: the dental and oral surgery route for systemic spread, and how the ED books the dental review within 24 to 48 hours; the CPG's Appendix 2 prints metronidazole 200 mg in its amoxycillin and metronidazole row against 400 mg elsewhere, and names NAG 2015: which the department follows.
+- The dengue alert's source, JKN Selangor's ME47_26.pdf, returned 404 on 6 Dec 2026 (ME46 still served).
+
 **The alerts of 1 Dec 2026 (`ALERTS` in `engine.js`)** (also in the app):
 - Ebola (Bundibugyo virus): WHO confirmed on 18 Nov 2026 that the emergency of international concern continues (Disease Outbreak News 2026-DON630, 20 Nov 2026; the DR Congo, Kenya and Nigeria with cases, France and Uganda controlled since August). The department's protocol for a returned traveller with fever from those countries: where to isolate, whom to call, which MOH guideline applies. The guide has no Ebola or viral haemorrhagic fever protocol. MOH's statement of May 2026 could not be read here (moh.gov.my refuses scripted requests).
 - Waiting for the department's documents (Krishna, 1 Dec 2026: "All, docs coming"): the Malaysian Triage Scale (MTS 2022, five levels, rolled out from July 2026) and MOH's patient flow guideline effective June 2026 (Green Zone diversion to KK and private care; emergency physicians admit within four hours when the primary team is delayed). Both known so far only from news reports (Malay Mail, NST, 3 Jul 2026).
