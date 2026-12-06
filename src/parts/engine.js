@@ -77,6 +77,7 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 /* The version line in the footer and Settings: change it with each round */
 const APP_VER = 'Version 8, updated 7 Dec 2026';
 const V8 = [
+  [`A drug list you can open`, `The ED pharmacy list keeps its find box and letters in reach under the top bar as you scroll, and marks the letter you are on. Each drug is one tap: it opens in place to say who may start it (from the MOH formulary category), its look-alike pair where the Emergency Pharmacy lists one, a link to its formulary entry, and where the guide names it. Enter in the find box opens the first drug, Escape clears it, and a drug that is not on the list offers a search of the whole guide. On a phone the look-alike mark is a short label; the pair shows when the row opens.`, [['#pharmacy', 'ED pharmacy list']]],
   [`Search that reads numbers and Malay phrases`, `Search understands more of what is typed on a shift. A reading with words, such as "sugar 1.8" or "bp 190/110", finds its pages by the words and says so. A tablet count, such as "took 20 panadol", opens paracetamol overdose. Malay words work together ("demam dan batuk" is fever and cough), and more everyday Malay is known: asma, strok, mulut herot, lemah separuh badan. When no page has every word typed, the pages with all but one show. Nothing typed is kept.`, [['#search', 'Search'], ['#new', "What's new"]]],
   [`Three national CPGs, a longer quiz, and a guide that follows the shift`, `Three national guidelines, quoted as printed with their pages: suicide risk, referral and admission from the depression CPG (2019); suspected TB, notification within seven days and reactions to TB drugs from the TB CPG (2021); and the dental (periodontal) abscess CPG (2016), with its antibiotic table. The quick check has 24 questions. The home page has a shift autopilot: it shows the shift, opens the team leader's start-of-shift checks, offers a reminder for the last case to the team leader's room and says when to share out the unseen cases, at the times the department's memos give. An outcome now offers its next steps: its calculators, the bedside reminders of the steps you took, and the advice. Hands-free reads each step aloud and hears the answer's number, "back", "repeat" or "stop". Nothing about a patient is stored, and never say a patient's details aloud.`, [['#home', 'Home'], ['#suicide-risk-cpg', 'Suicide risk'], ['#tb-cpg', 'Tuberculosis'], ['#perio-cpg', 'Dental abscess'], ['#quiz', 'Quick check']], ['#suicide-risk-cpg', '#tb-cpg', '#perio-cpg']],
   [`Alerts you can explore`, `The dengue alert now draws Selangor's last twelve weeks as a line you can run a finger or the arrow keys along, each week from its own JKN Selangor report. The rabies alert gives this year's national count, seven deaths as of 12 Oct 2026, six in Sarawak and one in Kedah, on a map of Malaysia whose markers you can tap. A new line gives WHO's latest on the Ebola emergency in Africa, still in force on 18 Nov 2026. The ED links page adds AskCPG, MaHTAS's AI assistant for the national CPGs, which MaHTAS's own portal links. The guide has no Ebola protocol: that question is under Still to confirm.`, [['#home', 'Home'], ['#links', 'ED links']]],
@@ -2938,7 +2939,7 @@ function edgeFade(el){
   el.classList.toggle('ef-l', max > 4 && el.scrollLeft > 4);
   el.classList.toggle('ef-r', max > 4 && el.scrollLeft < max - 4);
 }
-const FADE_ROWS = '.trailx, #libf, #rxf, #lkf, #dgf, #abf, #extf, .pins-x';
+const FADE_ROWS = '.trailx, #libf, #rxf, #rxaz, #lkf, #dgf, #abf, #extf, .pins-x';
 const fadeRows = () => $$(FADE_ROWS).forEach(el => { if (el.offsetParent !== null) edgeFade(el); });
 document.addEventListener('scroll', e => { const t = e.target; if (t && t.matches && t.matches(FADE_ROWS)) edgeFade(t); }, {capture:true, passive:true});
 addEventListener('resize', () => requestAnimationFrame(fadeRows));
@@ -4889,8 +4890,46 @@ function renderRx(){
   const re = q ? new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig') : null;
   const hl = s => re ? s.split(re).map((x, k) => k % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join('') : esc(s);
   const tip = c => !c ? 'Not found in the formulary\'s public list at this strength or form' : `MOH formulary category ${c}${RX_DEF[c] ? ': ' + RX_DEF[c] : ', by indication'}`;
-  $('#rxl').innerHTML = hits.length ? letters.map(L => `<section class="phx-g" id="rx-${L}"><h2>${L}</h2><ul class="phx-l">${hits.filter(i => L0(i) === L).map(([n, t, c, u, note]) => `<li class="phx" data-rxn="${n}"><span class="phx-t"><b>${hl(t)}</b>${note ? `<small>${esc(note)}</small>` : ''}${typeof EDRX_LASA !== 'undefined' && EDRX_LASA[n] ? `<small class="phx-lasa">${svg('flag')}Look-alike sound-alike with ${esc(all.find(i => i[0] === EDRX_LASA[n])[1])} (the Emergency Pharmacy's top 10, 20 Aug 2026)</small>` : ''}</span><span class="phx-b ${RX_TIER(c)}" title="${esc(tip(c))}"><span class="vh">${esc(tip(c))}. </span><span aria-hidden="true">${c ? esc(c) : '·'}</span></span>${u ? `<a class="phx-go" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t)} in the MOH formulary">${svg('ext')}</a>` : '<span aria-hidden="true"></span>'}</li>`).join('')}</ul></section>`).join('')
-    : '<p class="empty">No drug on the ED pharmacy\'s list of 14 Apr 2025 matches. Ask the pharmacy, or check the MOH formulary.</p>';
+  /* 7 Dec 2026: the generic name stands out from its strength and form (the text stays exactly as printed), and a tap on a row
+     opens it: who may start it, the look-alike pair with its source, the formulary entry, and where the guide names the drug */
+  const name = t => { const g = rxGeneric(t), k = g && t.startsWith(g) ? g.length : 0; return k && k < t.length ? `<span class="phx-gn">${hl(t.slice(0, k))}</span>${hl(t.slice(k))}` : `<span class="phx-gn">${hl(t)}</span>`; };
+  const lasa = n => typeof EDRX_LASA !== 'undefined' && EDRX_LASA[n] ? all.find(i => i[0] === EDRX_LASA[n]) : null;
+  $('#rxl').innerHTML = hits.length ? letters.map(L => `<section class="phx-g" id="rx-${L}" data-rxl="${L}"><h2>${L}</h2><ul class="phx-l">${hits.filter(i => L0(i) === L).map(([n, t, c, u, note]) => { const o = rxOpen.has(n), pair = lasa(n);
+      return `<li class="phx rx${o ? ' open' : ''}" data-rxn="${n}"><button type="button" class="phx-o" aria-expanded="${o}" aria-controls="rxd-${n}"><span class="phx-t"><b>${name(t)}</b>${note ? `<small>${esc(note)}</small>` : ''}${pair ? `<small class="phx-lasa">${svg('flag')}<span>Look-alike<span class="phx-lx"> sound-alike with ${esc(pair[1])}</span></span></small>` : ''}</span><span class="phx-b ${RX_TIER(c)}"><span class="vh">${esc(tip(c))}. </span><span aria-hidden="true">${c ? esc(c) : '·'}</span></span><span class="phx-chev" aria-hidden="true">${svg('chev')}</span></button>${u ? `<a class="phx-go" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t)} in the MOH formulary">${svg('ext')}</a>` : '<span class="phx-go none" aria-hidden="true"></span>'}<div class="phx-d" id="rxd-${n}" role="region" aria-label="${esc(t)}"${o ? '' : ' hidden'}>${o ? rxDetail(n) : ''}</div></li>`; }).join('')}</ul></section>`).join('')
+    : `<div class="empty phx-none"><p>No drug on the ED pharmacy's list of 14 Apr 2025 matches${q ? ` “${esc(q)}”` : ''}. Ask the pharmacy, or check the MOH formulary.</p>${q ? `<button type="button" class="sm" data-rxall>${svg('search')}Search the whole guide for “${esc(q)}”</button>` : ''}</div>`;
+  rxSpy();
+}
+/* The rows opened on this visit (memory only, nothing stored), and what an open row shows */
+const rxOpen = new Set();
+function rxDetail(n){
+  const i = EDRX.items.find(x => x[0] === n); if (!i) return '';
+  const [, t, c, u] = i, pair = typeof EDRX_LASA !== 'undefined' && EDRX_LASA[n] ? EDRX.items.find(x => x[0] === EDRX_LASA[n]) : null;
+  const who = c ? `<p class="phx-who"><span class="phx-b ${RX_TIER(c)}" aria-hidden="true">${esc(c)}</span><span><b>Who may start it</b>${RX_DEF[c] ? esc(RX_DEF[c].charAt(0).toUpperCase() + RX_DEF[c].slice(1)) : 'By indication'}, as the MOH formulary's category ${esc(c)} says.</span></p>`
+    : `<p class="phx-who"><span class="phx-b no" aria-hidden="true">·</span><span><b>Not found in the formulary</b>Not in the MOH formulary's public list at the strength or form printed here. Ask the pharmacy.</span></p>`;
+  const la = pair ? `<p class="phx-pair">${svg('flag')}<span><b>Look-alike sound-alike pair</b>${esc(t)} and ${esc(pair[1])}, on the Emergency Pharmacy's top 10 (20 Aug 2026). Check the name and strength before you write it.</span></p>` : '';
+  const go = u ? `<a class="phx-fm" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${svg('ext')}<span>Open its MOH formulary entry<small>The formulary is the authority: indications and doses are there, not here.</small></span></a>` : '';
+  const g = drugName(rxGeneric(t)).toLowerCase(), d = drugIndex().find(x => x.k === g);
+  return who + la + go + (d ? drugCard(d) : '');
+}
+function rxToggle(li, on){
+  const n = +li.dataset.rxn, b = li.querySelector('.phx-o'), d = li.querySelector('.phx-d'); if (!b || !d) return;
+  on = on === undefined ? b.getAttribute('aria-expanded') !== 'true' : on;
+  if (on){ rxOpen.add(n); d.innerHTML = rxDetail(n); d.hidden = false; } else { rxOpen.delete(n); d.hidden = true; }
+  b.setAttribute('aria-expanded', String(on)); li.classList.toggle('open', on);
+}
+/* The letter strip follows the list: the letter of the drugs at the top of the screen is marked as you scroll */
+/* the letter of the drugs just under the find bar is marked as the list scrolls (read on scroll, one frame at a time) */
+function rxSpy(){
+  rxSpyRun(); setTimeout(rxSpyRun, 60);
+  if (rxSpy.on) return; rxSpy.on = 1;
+  addEventListener('scroll', () => { if (rxSpy.f) return; rxSpy.f = requestAnimationFrame(() => { rxSpy.f = 0; rxSpyRun(); }); }, {passive:true});
+}
+function rxSpyRun(){
+  const v = $('#v-pharmacy'), az = $('#rxaz'), bar = $('#rxbar'); if (!v || v.hidden || !az || !bar) return;
+  const line = bar.getBoundingClientRect().bottom + 12, gs = $$('#rxl .phx-g'); let L = gs.length ? gs[0].dataset.rxl : null;
+  for (const g of gs){ if (g.getBoundingClientRect().top <= line) L = g.dataset.rxl; else break; }
+  az.querySelectorAll('[data-rl]').forEach(b => { const on = b.dataset.rl === L; if (on === (b.getAttribute('aria-current') === 'true')) return;
+    if (on){ b.setAttribute('aria-current', 'true'); if (az.scrollWidth > az.clientWidth) az.scrollLeft = b.offsetLeft - az.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); });
 }
 function renderRxStatic(){
   if (typeof EDRX === 'undefined') return;
@@ -6377,7 +6416,20 @@ const dgFrom = a => { if (a && a.dataset.dg){ ensureView('dilution'); dgF = 'all
 $('#palbody').addEventListener('click', e => dgFrom(e.target.closest('a[data-dg]')), true);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) dgFrom(palLinks()[palSel]); }, true);
 $('#rxf').addEventListener('click', e => { const b = e.target.closest('[data-rf]'); if (b){ rxF = b.dataset.rf; renderRx(); const nb = $(`#rxf [data-rf="${rxF}"]`); if (nb) nb.focus(); } });
-$('#rxaz').addEventListener('click', e => { const b = e.target.closest('[data-rl]'); if (b){ const s = document.getElementById('rx-' + b.dataset.rl); if (s) s.scrollIntoView({block:'start'}); } });
+$('#rxaz').addEventListener('click', e => { const b = e.target.closest('[data-rl]'); if (b){ const s = document.getElementById('rx-' + b.dataset.rl); if (s){ s.scrollIntoView({block:'start'}); const f = s.querySelector('.phx-o'); if (f) f.focus({preventScroll:true}); } } });
+/* 7 Dec 2026: a row opens and closes; a link inside an open row to another drug list fills that list's find box, as from search */
+$('#rxl').addEventListener('click', e => {
+  const o = e.target.closest('.phx-o'); if (o){ rxToggle(o.closest('.phx')); return; }
+  if (e.target.closest('[data-rxall]')){ openPal($('#rxq').value.trim()); return; }
+  const a = e.target.closest('a[data-rx], a[data-dg], a[data-ab], a[data-ax]'); if (!a) return;
+  if (a.dataset.rx){ e.preventDefault(); $('#rxq').value = a.dataset.rx; rxF = 'all'; renderRx(); $('#rxbar').scrollIntoView({block:'start'}); }
+  else (a.dataset.dg ? dgFrom : a.dataset.ab ? abFrom : axFrom)(a);
+});
+/* Enter in the find box opens the first drug; Escape clears it */
+$('#rxq').addEventListener('keydown', e => {
+  if (e.key === 'Enter'){ const li = $('#rxl .phx'); if (li){ e.preventDefault(); rxToggle(li, true); li.querySelector('.phx-o').focus(); } }
+  else if (e.key === 'Escape' && $('#rxq').value){ e.preventDefault(); e.stopPropagation(); $('#rxq').value = ''; renderRx(); }
+});
 /* ================= The ED extension directory (12 Nov 2026, data22.js) =================
    The department's extensions, by room: find a room or a number as you type (digits find the room an extension belongs to),
    filter by area, and tap an extension to copy it. A department note, as printed, with its source; nothing is stored. */

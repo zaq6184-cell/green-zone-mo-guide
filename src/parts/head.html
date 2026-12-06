@@ -2792,6 +2792,60 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 
 /* With four alerts a row can wrap: on wide screens the columns are set apart by a gap, not a divider that a wrapped row would carry */
 @media (min-width:761px){.al-l{gap:4px 28px}.al-r,.al-r:first-child{padding:6px 0 10px;border-left:0}}
+/* ===== The 7 Dec 2026 round: the ED pharmacy drug list =====
+   The find box and the letters stay in reach under the top bar while the list scrolls (a glass bar, as the top bar is); the
+   letter of the drugs on screen is marked; each row is one button that opens the drug: who may start it, its look-alike pair,
+   its formulary entry, and where the guide names it. The generic name is bold, its strength and form as printed beside it. */
+.phx-f{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;margin:0 0 10px}
+.phx-f::-webkit-scrollbar{display:none}
+.phx-f button{flex:none}
+.phx-bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:20;display:grid;gap:8px;margin:0 0 10px;padding:8px;border-radius:var(--r-lg);
+  background:var(--amb-3);background:color-mix(in srgb,var(--amb-3) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:var(--rim),var(--sh-1)}
+.phx-bar .find{max-width:none}
+.phx-bar .find input{height:48px}
+.phx-bar .phx-az{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;padding:1px;scroll-behavior:auto}
+.phx-bar .phx-az::-webkit-scrollbar{display:none}
+.phx-bar .phx-az button{flex:none;min-width:38px;height:38px}
+#rxaz button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+.phx-az button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+@media (min-width:1100px){.phx-bar{top:12px}}
+#v-pharmacy .phx-g{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 190px)}
+@media (min-width:1100px){#v-pharmacy .phx-g{scroll-margin-top:136px}}
+.phx.rx{grid-template-columns:minmax(0,1fr) auto;gap:0;padding:0;align-items:center;transition:box-shadow .18s ease,background-color .18s ease}
+.phx-o{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;width:100%;min-height:52px;margin:0;padding:10px 4px 10px 12px;border:0;border-radius:var(--r-ic);background:none;box-shadow:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.phx-o:hover .phx-gn{color:var(--accent)}
+.phx-o:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.phx-t b{font-weight:600;font-variant-numeric:tabular-nums}
+.phx-gn{font-weight:800}
+.phx-chev{display:grid;place-items:center;width:22px;height:22px;color:var(--muted)}
+.phx-chev svg{width:14px;height:14px;transform:rotate(90deg);transition:transform .2s ease}
+.phx.rx.open .phx-chev svg{transform:rotate(-90deg)}
+.phx.rx .phx-go{margin:0 8px 0 2px}
+.phx.rx .phx-go.none{width:0;margin:0}
+.phx.rx.open{background:var(--pearl);box-shadow:var(--rim),var(--sh-1),inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 40%,transparent)}
+.phx-lasa > span{min-width:0}
+/* on a phone the row keeps a short Look-alike mark (the pair is read out, and shown when the row opens) */
+@media (max-width:760px){.phx.rx .phx-lx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.phx.rx .phx-lasa{display:inline-flex;width:max-content;padding:2px 8px 2px 6px;border-radius:999px;background:var(--observe-soft);font-size:var(--fs-meta)}}
+.phx-d{grid-column:1/-1;display:grid;gap:8px;padding:2px 12px 12px;transition:opacity .2s ease,translate .2s ease}
+@starting-style{.phx-d{opacity:0;translate:0 -6px}}
+.phx-who,.phx-pair{display:flex;align-items:flex-start;gap:10px;margin:0;padding:10px 12px;border-radius:var(--r-ic);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);font-size:var(--fs-sm);line-height:1.4;color:var(--ink-2)}
+.phx-who b,.phx-pair b{display:block;margin-bottom:1px;font:800 var(--fs-cap)/1.3 var(--body);color:var(--ink)}
+.phx-who .phx-b{flex:none;margin-top:1px}
+.phx-pair{background:var(--observe-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--observe) 30%,transparent)}
+.phx-pair .i{flex:none;width:16px;height:16px;margin-top:2px;color:var(--observe)}
+.phx-fm{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:var(--r-btn);background:var(--key);box-shadow:var(--rim);color:var(--ink);text-decoration:none;font:800 var(--fs-sm)/1.3 var(--body)}
+.phx-fm .i{flex:none;width:18px;height:18px;color:var(--accent)}
+.phx-fm small{display:block;margin-top:2px;font:500 var(--fs-meta)/1.35 var(--body);color:var(--muted)}
+.phx-fm:hover{box-shadow:var(--rim),inset 0 0 0 1.5px var(--accent)}
+.phx-fm:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.phx-d .drugc{margin:0}
+.phx-d:has(.phx-pair) .dc-lasa{display:none} /* the open row already shows its pair */
+.phx-none{display:grid;gap:10px;justify-items:start}
+.phx-none p{margin:0}
+.phx-none button{display:inline-flex;align-items:center;gap:8px}
+.phx-none button .i{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.phx-d,.phx-chev svg,.phx.rx{transition:none}}
+@media (max-width:480px){.phx-o{gap:6px;padding-left:10px}.phx-bar{padding:6px}.phx-bar .find input{height:46px}}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
@@ -3007,9 +3061,9 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
         <header class="vhead"><div><h1 id="h-pharmacy">ED pharmacy drug list</h1>
           <p><span class="vkey">Find a drug before you write it on a discharge prescription.</span> <span class="vmore">What the Emergency Pharmacy supplies, as its own list prints it, with each drug's prescriber category in the MOH Medicines Formulary. Nothing here is stored.</span> <button type="button" class="vmore-b" data-vmore aria-expanded="false">More</button></p></div></header>
         <div class="tile t-emerald phx-hero" id="rxhero"></div>
-        <div class="lk-top"><label class="find"><span data-icon="search"></span><span class="vh">Find a drug</span><input id="rxq" type="search" placeholder="Drug name" autocomplete="off" spellcheck="false"></label>
-          <div class="seg" id="rxf" role="group" aria-label="Show by prescriber category"></div></div>
-        <nav class="phx-az" id="rxaz" aria-label="Jump to a letter"></nav>
+                <div class="seg phx-f" id="rxf" role="group" aria-label="Show by prescriber category"></div>
+        <div class="phx-bar" id="rxbar"><label class="find"><span data-icon="search"></span><span class="vh">Find a drug on the ED pharmacy list</span><input id="rxq" type="search" placeholder="Drug name, e.g. amox" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="rxn"></label>
+          <nav class="phx-az" id="rxaz" aria-label="Jump to a letter"></nav></div>
         <p class="phx-count" id="rxn" aria-live="polite"></p>
         <div id="rxl"></div>
         <h2 class="phx-kh">What the categories mean</h2>

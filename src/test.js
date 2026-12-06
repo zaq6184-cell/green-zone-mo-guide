@@ -178,6 +178,16 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await q.locator('#rxf [data-rf="all"]').click(); await q.waitForTimeout(150);
     await q.locator('#rxaz [data-rl="T"]').click(); await q.waitForTimeout(600);
     ok(await q.evaluate(() => { const s = document.getElementById('rx-T').getBoundingClientRect(); return s.top < innerHeight / 2 && s.top > -10; }), 'the letter T jumps to the drugs starting with T');
+    /* 7 Dec 2026: the find box and letters stay in reach, the letter on screen is marked, and a row opens in place */
+    ok(await q.evaluate(() => { const b = document.querySelector('#rxbar').getBoundingClientRect(), c = document.querySelector('#rxaz [aria-current="true"]'); return getComputedStyle(document.querySelector('#rxbar')).position === 'sticky' && b.top >= 0 && b.top < 140 && !!c && c.dataset.rl === 'T'; }), 'the find box and letters stay on screen as the list scrolls, with T marked');
+    await q.locator('#rxq').fill('amox'); await q.waitForTimeout(150); await q.locator('#rxq').press('Enter'); await q.waitForTimeout(300);
+    ok(await q.evaluate(() => { const li = document.querySelector('#rxl .phx'), o = li.querySelector('.phx-o'), d = li.querySelector('.phx-d'); return o.getAttribute('aria-expanded') === 'true' && !d.hidden && o.getAttribute('aria-controls') === d.id && document.activeElement === o && /Who may start it/.test(d.textContent) && !!d.querySelector('a.phx-fm[target="_blank"]') && !!d.querySelector('.drugc'); }), 'Enter in the find box opens the first drug in place: who may start it, its formulary entry and where the guide names it');
+    await q.locator('#rxl .phx-o').first().click(); await q.waitForTimeout(200);
+    ok(await q.evaluate(() => { const li = document.querySelector('#rxl .phx'); return li.querySelector('.phx-o').getAttribute('aria-expanded') === 'false' && li.querySelector('.phx-d').hidden; }), 'a second tap closes it');
+    await q.locator('#rxq').fill('zzqq'); await q.waitForTimeout(150);
+    ok(await q.evaluate(() => !!document.querySelector('#rxl .phx-none [data-rxall]')), 'a drug not on the list offers a search of the whole guide');
+    await q.locator('#rxq').press('Escape'); await q.waitForTimeout(150);
+    ok(await q.evaluate(() => document.querySelector('#rxq').value === '' && document.querySelectorAll('#rxl .phx').length === 155), 'Escape clears the find box');
     ok(await q.evaluate(() => /14 Apr 2025/.test(document.querySelector('#rxsrc').textContent) && document.querySelectorAll('#rxcats .phx-c').length === 3), 'the source line gives the list\'s date, and the three categories are explained');
     ok(await hscroll(q) <= 0, 'the pharmacy page has no sideways scroll');
     await q.goto(base + '#tools'); await q.waitForTimeout(600);
@@ -2712,7 +2722,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(/Surat Pekeliling Ketua Pengarah Kesihatan Bil\.4\/2024/.test(kb.t) && /19 April 2024/.test(kb.t) && !/prints no issuer/.test(kb.t) && kb.a && kb.c, 'abbreviations: the source line names circular Bil.4/2024 of 19 April 2024 with its link, and Still to confirm keeps only the do-not-use list');
 
     /* What's new: one round naming every entry whose content changed */
-    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 7 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^Search that reads numbers/.test(V8[0][0]) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
+    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 7 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^A drug list you can open/.test(V8[0][0]) && V8[0][2][0][0] === '#pharmacy' && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
     await ctx.close();
 
     /* On a wide screen the card shows each source's full name, the pill's full label and every line in full */
