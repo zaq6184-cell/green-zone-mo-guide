@@ -77,6 +77,7 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 /* The version line in the footer and Settings: change it with each round */
 const APP_VER = 'Version 8, updated 7 Dec 2026';
 const V8 = [
+  [`The dilution guide, one tap away`, `The four drug lists are now one tap from anywhere: a Drug lists tile on the home page, a Drugs group in the menu, a switcher at the top of each list, and on an installed Android phone a long press on the guide's icon offers Dilution. The ED dosing and dilution guide now works like the pharmacy list: its find box and letters stay in reach as you scroll, and the letter you are on is marked. Its pages stay on each row, one tap each, as before. Tap a drug's name to open where the guide names it, its rows on the ED pharmacy list and any look-alike pair. Enter in the find box opens the first drug, Escape clears it. On a phone the high alert line is a short label.`, [['#dilution', 'Dilution guide'], ['#home', 'Home']]],
   [`A drug list you can open`, `The ED pharmacy list keeps its find box and letters in reach under the top bar as you scroll, and marks the letter you are on. Each drug is one tap: it opens in place to say who may start it (from the MOH formulary category), its look-alike pair where the Emergency Pharmacy lists one, a link to its formulary entry, and where the guide names it. Enter in the find box opens the first drug, Escape clears it, and a drug that is not on the list offers a search of the whole guide. On a phone the look-alike mark is a short label; the pair shows when the row opens.`, [['#pharmacy', 'ED pharmacy list']]],
   [`Search that reads numbers and Malay phrases`, `Search understands more of what is typed on a shift. A reading with words, such as "sugar 1.8" or "bp 190/110", finds its pages by the words and says so. A tablet count, such as "took 20 panadol", opens paracetamol overdose. Malay words work together ("demam dan batuk" is fever and cough), and more everyday Malay is known: asma, strok, mulut herot, lemah separuh badan. When no page has every word typed, the pages with all but one show. Nothing typed is kept.`, [['#search', 'Search'], ['#new', "What's new"]]],
   [`Three national CPGs, a longer quiz, and a guide that follows the shift`, `Three national guidelines, quoted as printed with their pages: suicide risk, referral and admission from the depression CPG (2019); suspected TB, notification within seven days and reactions to TB drugs from the TB CPG (2021); and the dental (periodontal) abscess CPG (2016), with its antibiotic table. The quick check has 24 questions. The home page has a shift autopilot: it shows the shift, opens the team leader's start-of-shift checks, offers a reminder for the last case to the team leader's room and says when to share out the unseen cases, at the times the department's memos give. An outcome now offers its next steps: its calculators, the bedside reminders of the steps you took, and the advice. Hands-free reads each step aloud and hears the answer's number, "back", "repeat" or "stop". Nothing about a patient is stored, and never say a patient's details aloud.`, [['#home', 'Home'], ['#suicide-risk-cpg', 'Suicide risk'], ['#tb-cpg', 'Tuberculosis'], ['#perio-cpg', 'Dental abscess'], ['#quiz', 'Quick check']], ['#suicide-risk-cpg', '#tb-cpg', '#perio-cpg']],
@@ -2503,7 +2504,7 @@ function markNav(){
     const on = a.dataset.v === v && (!a.dataset.sub || a.dataset.sub === curSub);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  const tab = curView === 'run' ? 'pathways' : v === 'calc' || v === 'install' || v === 'share' ? 'tools' : v;
+  const tab = curView === 'run' ? 'pathways' : /^(calc|install|share|pharmacy|dilution|antibiotics|antidotes|abbreviations)$/.test(v) ? 'tools' : v;
   $$('#tabbar [data-tab]').forEach(t => { if (t.dataset.tab === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
 }
 function showLearn(sub){
@@ -2939,7 +2940,7 @@ function edgeFade(el){
   el.classList.toggle('ef-l', max > 4 && el.scrollLeft > 4);
   el.classList.toggle('ef-r', max > 4 && el.scrollLeft < max - 4);
 }
-const FADE_ROWS = '.trailx, #libf, #rxf, #rxaz, #lkf, #dgf, #abf, #extf, .pins-x';
+const FADE_ROWS = '.trailx, #libf, #rxf, #rxaz, #lkf, #dgf, #dgaz, #abf, #extf, .pins-x, .dsw';
 const fadeRows = () => $$(FADE_ROWS).forEach(el => { if (el.offsetParent !== null) edgeFade(el); });
 document.addEventListener('scroll', e => { const t = e.target; if (t && t.matches && t.matches(FADE_ROWS)) edgeFade(t); }, {capture:true, passive:true});
 addEventListener('resize', () => requestAnimationFrame(fadeRows));
@@ -4897,7 +4898,7 @@ function renderRx(){
   $('#rxl').innerHTML = hits.length ? letters.map(L => `<section class="phx-g" id="rx-${L}" data-rxl="${L}"><h2>${L}</h2><ul class="phx-l">${hits.filter(i => L0(i) === L).map(([n, t, c, u, note]) => { const o = rxOpen.has(n), pair = lasa(n);
       return `<li class="phx rx${o ? ' open' : ''}" data-rxn="${n}"><button type="button" class="phx-o" aria-expanded="${o}" aria-controls="rxd-${n}"><span class="phx-t"><b>${name(t)}</b>${note ? `<small>${esc(note)}</small>` : ''}${pair ? `<small class="phx-lasa">${svg('flag')}<span>Look-alike<span class="phx-lx"> sound-alike with ${esc(pair[1])}</span></span></small>` : ''}</span><span class="phx-b ${RX_TIER(c)}"><span class="vh">${esc(tip(c))}. </span><span aria-hidden="true">${c ? esc(c) : '·'}</span></span><span class="phx-chev" aria-hidden="true">${svg('chev')}</span></button>${u ? `<a class="phx-go" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t)} in the MOH formulary">${svg('ext')}</a>` : '<span class="phx-go none" aria-hidden="true"></span>'}<div class="phx-d" id="rxd-${n}" role="region" aria-label="${esc(t)}"${o ? '' : ' hidden'}>${o ? rxDetail(n) : ''}</div></li>`; }).join('')}</ul></section>`).join('')
     : `<div class="empty phx-none"><p>No drug on the ED pharmacy's list of 14 Apr 2025 matches${q ? ` “${esc(q)}”` : ''}. Ask the pharmacy, or check the MOH formulary.</p>${q ? `<button type="button" class="sm" data-rxall>${svg('search')}Search the whole guide for “${esc(q)}”</button>` : ''}</div>`;
-  rxSpy();
+  azSpy();
 }
 /* The rows opened on this visit (memory only, nothing stored), and what an open row shows */
 const rxOpen = new Set();
@@ -4918,18 +4919,22 @@ function rxToggle(li, on){
   b.setAttribute('aria-expanded', String(on)); li.classList.toggle('open', on);
 }
 /* The letter strip follows the list: the letter of the drugs at the top of the screen is marked as you scroll */
-/* the letter of the drugs just under the find bar is marked as the list scrolls (read on scroll, one frame at a time) */
-function rxSpy(){
-  rxSpyRun(); setTimeout(rxSpyRun, 60);
-  if (rxSpy.on) return; rxSpy.on = 1;
-  addEventListener('scroll', () => { if (rxSpy.f) return; rxSpy.f = requestAnimationFrame(() => { rxSpy.f = 0; rxSpyRun(); }); }, {passive:true});
+/* the letter of the drugs just under the find bar is marked as the list scrolls (read on scroll, one frame at a time); one
+   listener serves the pharmacy list and the dilution guide */
+const AZ_SPY = [['#v-pharmacy', '#rxaz', '#rxbar', '#rxl'], ['#v-dilution', '#dgaz', '#dgbar', '#dgl']];
+function azSpy(){
+  azSpyRun(); setTimeout(azSpyRun, 60);
+  if (azSpy.on) return; azSpy.on = 1;
+  addEventListener('scroll', () => { if (azSpy.f) return; azSpy.f = requestAnimationFrame(() => { azSpy.f = 0; azSpyRun(); }); }, {passive:true});
 }
-function rxSpyRun(){
-  const v = $('#v-pharmacy'), az = $('#rxaz'), bar = $('#rxbar'); if (!v || v.hidden || !az || !bar) return;
-  const line = bar.getBoundingClientRect().bottom + 12, gs = $$('#rxl .phx-g'); let L = gs.length ? gs[0].dataset.rxl : null;
-  for (const g of gs){ if (g.getBoundingClientRect().top <= line) L = g.dataset.rxl; else break; }
-  az.querySelectorAll('[data-rl]').forEach(b => { const on = b.dataset.rl === L; if (on === (b.getAttribute('aria-current') === 'true')) return;
-    if (on){ b.setAttribute('aria-current', 'true'); if (az.scrollWidth > az.clientWidth) az.scrollLeft = b.offsetLeft - az.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); });
+function azSpyRun(){
+  for (const [vs, as, bs, ls] of AZ_SPY){
+    const v = $(vs), az = $(as), bar = $(bs); if (!v || v.hidden || !az || !bar) continue;
+    const line = bar.getBoundingClientRect().bottom + 12, gs = $$(ls + ' .phx-g'); let L = gs.length ? gs[0].id.slice(3) : null;
+    for (const g of gs){ if (g.getBoundingClientRect().top <= line) L = g.id.slice(3); else break; }
+    az.querySelectorAll('button').forEach(b => { const on = b.textContent.trim() === L; if (on === (b.getAttribute('aria-current') === 'true')) return;
+      if (on){ b.setAttribute('aria-current', 'true'); if (az.scrollWidth > az.clientWidth) az.scrollLeft = b.offsetLeft - az.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); });
+  }
 }
 function renderRxStatic(){
   if (typeof EDRX === 'undefined') return;
@@ -4949,6 +4954,7 @@ function renderToolsRx(){
    An index of the department's guide (3rd ed., Jan 2026): find a drug, open its own pages as printed. The doses are read from
    the pages, never retyped. "High alert" marks a drug on the hospital's 2026 list. */
 let dgF = 'all';
+const dgOpen = new Set();   /* rows opened on this visit; memory only */
 const DG_TILE = () => TILE_KEYS.has('dilute') || STILL_KEYS.has('dilute') ? 'dilute' : TILE_KEYS.has('prescr') ? 'prescr' : 'doses';
 /* The claude.ai artifact holds at most 511 files, so the guide's 227 pages are not among them (Krishna, 12 Nov 2026: "Yes,
    publish", with its pages opening the web app's copies). There each page opens from the web app in a new tab; the artifact
@@ -4967,8 +4973,22 @@ function renderDg(){
   const pills = ([n, t, a, b, pa, pb]) => Array.from({length:b - a + 1}, (_, k) => a + k).map((pg, k) => DG_REMOTE
     ? `<a class="pill" href="${APP_URL}sp/c17-p${pg}.webp" target="_blank" rel="noopener noreferrer" aria-label="${esc(t + ', page ' + (pg - 8) + ', opens from the web app')}">${svg('poster')}p ${pg - 8}${svg('ext')}</a>`
     : `<button type="button" class="pill" data-ppage="sp/c17-p${pg}" data-pname="${esc(t + ' · page ' + (pg - 8))}">${svg('poster')}p ${pg - 8}</button>`).join('');
-  $('#dgl').innerHTML = hits.length ? letters.map(L => `<section class="phx-g" id="dg-${L}"><h2>${L}</h2><ul class="phx-l">${hits.filter(i => L0(i) === L).map(i => `<li class="phx dg" data-dgn="${i[0]}"><span class="phx-t"><b>${hl(i[1])}</b>${i[6] ? `<small class="phx-lasa">${svg('flag')}On the hospital's high alert list (2026)</small>` : ''}${EDDG.notes && EDDG.notes[i[0]] ? `<small class="phx-lasa dg-note">${svg('info')}${esc(EDDG.notes[i[0]])}</small>` : ''}<span class="dg-p">${pills(i)}</span></span></li>`).join('')}</ul></section>`).join('')
-    : '<p class="empty">No drug in the guide matches. Try its generic name.</p>';
+  /* 7 Dec 2026: the name opens the drug in place (where the guide names it, the pharmacy list, look-alikes); its pages stay on the row */
+  $('#dgl').innerHTML = hits.length ? letters.map(L => `<section class="phx-g" id="dg-${L}"><h2>${L}</h2><ul class="phx-l">${hits.filter(i => L0(i) === L).map(i => { const o = dgOpen.has(i[0]);
+      return `<li class="phx dg${o ? ' open' : ''}" data-dgn="${i[0]}"><button type="button" class="phx-o" aria-expanded="${o}" aria-controls="dgd-${i[0]}"><span class="phx-t"><b>${hl(i[1])}</b>${i[6] ? `<small class="phx-lasa phx-hi">${svg('flag')}<span>High alert<span class="phx-lx">: on the hospital's high alert list (2026)</span></span></small>` : ''}</span><span class="phx-chev" aria-hidden="true">${svg('chev')}</span></button>${EDDG.notes && EDDG.notes[i[0]] ? `<small class="phx-lasa dg-note">${svg('info')}${esc(EDDG.notes[i[0]])}</small>` : ''}<span class="dg-p" role="group" aria-label="${esc(i[1])}: its pages">${pills(i)}</span><div class="phx-d" id="dgd-${i[0]}" role="region" aria-label="${esc(i[1])}"${o ? '' : ' hidden'}>${o ? dgDetail(i[0]) : ''}</div></li>`; }).join('')}</ul></section>`).join('')
+    : `<div class="phx-none"><p class="empty">No drug in the guide matches "${esc(q)}". Try its generic name.</p><button type="button" class="sm" data-dgall>${svg('search')}Search the whole guide for "${esc(q)}"</button></div>`;
+  azSpy();
+}
+function dgDetail(n){
+  const i = EDDG.items.find(x => x[0] === n); if (!i) return '';
+  const g = drugName(dgGeneric(i[1])).toLowerCase(), d = drugIndex().find(x => x.k === g);
+  return d ? drugCard(d) : '';
+}
+function dgToggle(li, on){
+  if (!li) return; const n = +li.dataset.dgn, o = li.querySelector('.phx-o'), d = li.querySelector('.phx-d'); if (!o || !d) return;
+  if (on === undefined) on = o.getAttribute('aria-expanded') !== 'true';
+  if (on){ dgOpen.add(n); if (!d.innerHTML) d.innerHTML = dgDetail(n); } else dgOpen.delete(n);
+  o.setAttribute('aria-expanded', on); d.hidden = !on; li.classList.toggle('open', on);
 }
 function renderDgStatic(){
   if (typeof EDDG === 'undefined') return;
@@ -4980,6 +5000,18 @@ function renderDgStatic(){
     <li>It draws on the manufacturers' product information and other references, among them the MOH Dilution Guide for Fluid-Restricted Critically Ill Adults (2024).</li>
     <li>The guide above is the department's own, for the ED. The GICU guide opens only with an MOH sign-in, from the Farmasi HKL page.</li></ul>${memoHTML('c16')}`;
   $('#dgsrc').innerHTML = `Source: ${esc(EDDG.src)}, Pharmacy Department HKL, reviewed by the department's emergency physicians; shared on the Farmasi HKL page. In the guide with the department's authorisation (12 Nov 2026). Its pages are shown as printed, with the names and contact numbers of two pharmacists (pages 69, 123, 211 and 223) and the names on the NAC forms (pages 133 and 134) covered. "High alert" marks a drug on the hospital's List of High Alert Medications (2026); the guide's own red badge on its pages differs in places (it marks dextrose 20%, diazepam and phenobarbital, which the list does not name, and not potassium dihydrogen phosphate or sodium bicarbonate 8.4%, which the list does). The guide's own disclaimer: it is for trained staff of the department; check the dose before you give it.${DG_REMOTE ? ' In this copy each page opens from the web app, in a new tab.' : ''}`;
+}
+/* The four drug lists, one tap away (7 Dec 2026): the home tile #dnav-home and the switcher [data-dsw] on each drug page */
+const DRUG_PAGES = [
+  ['dilution', 'Dosing and dilution', 'syringe', 't-indigo', () => typeof EDDG === 'undefined' ? '' : `${EDDG.items.length} injectables`],
+  ['pharmacy', 'ED pharmacy list', 'pill', 't-emerald', () => typeof EDRX === 'undefined' ? '' : `${EDRX.items.length} drugs`],
+  ['antibiotics', 'Antimicrobials', 'virus', 't-teal', () => 'By kidney function'],
+  ['antidotes', 'Antidotes', 'prot', 't-garnet', () => typeof AXIDX === 'undefined' ? '' : `${AXIDX.length} antidotes`]];
+function renderDrugNav(){
+  const home = $('#dnav-home');
+  if (home) home.innerHTML = DRUG_PAGES.map(([v, t, ic, j, sub]) => `<a href="#${v}"><span class="ic j ${j}" aria-hidden="true">${svg(ic)}</span><span><b>${esc(t)}</b><small>${esc(sub())}</small></span></a>`).join('');
+  $$('[data-dsw]').forEach(n => { const cur = n.closest('.view') && n.closest('.view').dataset.view;
+    n.innerHTML = DRUG_PAGES.map(([v, t, ic]) => `<a href="#${v}"${v === cur ? ' aria-current="page"' : ''}>${svg(ic)}${esc(t)}</a>`).join(''); });
 }
 function renderToolsDg(){
   if (typeof EDDG === 'undefined' || !$('#tdg')) return;
@@ -6272,7 +6304,7 @@ function lazyIdle(){
   const go = () => { ensureView(v); lazyIdle(); };
   if (window.requestIdleCallback) requestIdleCallback(go, {timeout:2000}); else setTimeout(go, 150); /* Safari has no requestIdleCallback */
 }
-renderHome(); renderSideSaved(); renderDcheck(); renderToolsCalc(); renderToolsLinks(); renderToolsRx(); renderToolsDg(); renderToolsAb(); renderToolsAx(); renderToolsKb();
+renderHome(); renderSideSaved(); renderDcheck(); renderToolsCalc(); renderToolsLinks(); renderToolsRx(); renderToolsDg(); renderToolsAb(); renderToolsAx(); renderToolsKb(); renderDrugNav();
 withTiles($('#lkhero'), `${tileMedia('links')}<span class="lbl">The ETD HKL link page</span><h2>Open the original${svg('ext')}</h2><p>Every link on it, the response registers too, with your MOH account.</p>`);
 $('#tl-keyn .tl').textContent = 'All ' + NUMS.length;
 /* the links are found by search, each opening the ED links page */
@@ -6397,7 +6429,19 @@ $('#lkq').addEventListener('input', renderLinks);
 $('#rxq').addEventListener('input', renderRx);
 $('#dgq').addEventListener('input', renderDg);
 $('#dgf').addEventListener('click', e => { const b = e.target.closest('[data-df]'); if (b){ dgF = b.dataset.df; renderDg(); const nb = $(`#dgf [data-df="${dgF}"]`); if (nb) nb.focus(); } });
-$('#dgaz').addEventListener('click', e => { const b = e.target.closest('[data-dl]'); if (b){ const s = document.getElementById('dg-' + b.dataset.dl); if (s) s.scrollIntoView({block:'start'}); } });
+$('#dgaz').addEventListener('click', e => { const b = e.target.closest('[data-dl]'); if (b){ const s = document.getElementById('dg-' + b.dataset.dl); if (s){ s.scrollIntoView({block:'start'}); const f = s.querySelector('.phx-o'); if (f) f.focus({preventScroll:true}); } } });
+/* 7 Dec 2026: the name opens and closes the drug; inside it, another dilution row refilters in place and the other lists take over */
+$('#dgl').addEventListener('click', e => {
+  const o = e.target.closest('.phx-o'); if (o){ dgToggle(o.closest('.phx')); return; }
+  if (e.target.closest('[data-dgall]')){ openPal($('#dgq').value.trim()); return; }
+  const a = e.target.closest('.phx-d a[data-dg], .phx-d a[data-rx], .phx-d a[data-ab], .phx-d a[data-ax]'); if (!a) return;
+  if (a.dataset.dg){ e.preventDefault(); $('#dgq').value = a.dataset.dg; dgF = 'all'; renderDg(); $('#dgbar').scrollIntoView({block:'start'}); }
+  else (a.dataset.rx ? rxFrom : a.dataset.ab ? abFrom : axFrom)(a);
+});
+$('#dgq').addEventListener('keydown', e => {
+  if (e.key === 'Enter'){ const li = $('#dgl .phx'); if (li){ e.preventDefault(); dgToggle(li, true); li.querySelector('.phx-o').focus(); } }
+  else if (e.key === 'Escape' && $('#dgq').value){ e.preventDefault(); e.stopPropagation(); $('#dgq').value = ''; renderDg(); }
+});
 if ($('#abq')){ $('#abq').addEventListener('input', renderAb); $('#abcr').addEventListener('input', renderAb);
   $('#abf').addEventListener('click', e => { const b = e.target.closest('[data-abf]'); if (b){ abF = b.dataset.abf; renderAb(); const nb = $(`#abf [data-abf="${abF}"]`); if (nb) nb.focus(); } }); }
 const abFrom = a => { if (a && a.dataset.ab){ ensureView('antibiotics'); abF = 'all'; $('#abq').value = a.dataset.ab; renderAb(); } };

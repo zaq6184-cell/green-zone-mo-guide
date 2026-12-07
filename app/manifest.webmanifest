@@ -47,6 +47,11 @@
       "url": "./#search"
     },
     {
+      "name": "Dosing and dilution guide",
+      "short_name": "Dilution",
+      "url": "./#dilution"
+    },
+    {
       "name": "Calculators",
       "short_name": "Calculators",
       "url": "./#calc"

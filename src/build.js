@@ -148,6 +148,7 @@ const MANIFEST = {
   /* Long-press shortcuts on the home screen icon (Android), for one tap to an answer */
   shortcuts: [
     {name: 'Search the guide', short_name: 'Search', url: './#search'},
+    {name: 'Dosing and dilution guide', short_name: 'Dilution', url: './#dilution'},
     {name: 'Calculators', short_name: 'Calculators', url: './#calc'},
     {name: 'Numbers to know', short_name: 'Numbers', url: './#numbers'}
   ]

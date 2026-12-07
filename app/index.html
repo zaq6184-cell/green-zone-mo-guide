@@ -2807,16 +2807,17 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 .phx-bar .phx-az{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;padding:1px;scroll-behavior:auto}
 .phx-bar .phx-az::-webkit-scrollbar{display:none}
 .phx-bar .phx-az button{flex:none;min-width:38px;height:38px}
-#rxaz button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+#rxaz button[aria-current="true"],#dgaz button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
 .phx-az button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 @media (min-width:1100px){.phx-bar{top:12px}}
-#v-pharmacy .phx-g{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 190px)}
-@media (min-width:1100px){#v-pharmacy .phx-g{scroll-margin-top:136px}}
+#v-pharmacy .phx-g,#v-dilution .phx-g{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 190px)}
+@media (min-width:1100px){#v-pharmacy .phx-g,#v-dilution .phx-g{scroll-margin-top:136px}}
+.phx-bar .phx-az:empty{display:none}
 .phx.rx{grid-template-columns:minmax(0,1fr) auto;gap:0;padding:0;align-items:center;transition:box-shadow .18s ease,background-color .18s ease}
 .phx-o{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;width:100%;min-height:52px;margin:0;padding:10px 4px 10px 12px;border:0;border-radius:var(--r-ic);background:none;box-shadow:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .phx-o:hover .phx-gn{color:var(--accent)}
 .phx-o:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-.phx-t b{font-weight:600;font-variant-numeric:tabular-nums}
+.phx.rx .phx-t b{font-weight:600;font-variant-numeric:tabular-nums}
 .phx-gn{font-weight:800}
 .phx-chev{display:grid;place-items:center;width:22px;height:22px;color:var(--muted)}
 .phx-chev svg{width:14px;height:14px;transform:rotate(90deg);transition:transform .2s ease}
@@ -2845,8 +2846,39 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 .phx-none p{margin:0}
 .phx-none button{display:inline-flex;align-items:center;gap:8px}
 .phx-none button .i{width:16px;height:16px}
-@media (prefers-reduced-motion:reduce){.phx-d,.phx-chev svg,.phx.rx{transition:none}}
+/* The dosing and dilution guide (7 Dec 2026): the drug's name is the button that opens it; its printed pages stay on the row, one tap
+   each, as before; the midazolam note stays in full. On a phone the high alert line is a short label (read out in full). */
+.phx.dg{grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 10px;transition:box-shadow .18s ease,background-color .18s ease}
+.phx.dg .phx-o{grid-template-columns:minmax(0,1fr) auto;padding-bottom:4px}
+.phx.dg .phx-t b{font-weight:800}
+.phx.dg > .dg-note{margin:0 12px 2px}
+.phx.dg > .dg-p{margin:2px 12px 0}
+.phx.dg .phx-d{padding-top:10px}
+.phx.dg .phx-d .dc-r[data-dg]{display:none} /* the open row is that dilution entry; its pages are just above */
+.phx.dg.open,.phx.rx.open{background:var(--pearl);box-shadow:var(--rim),var(--sh-1),inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 40%,transparent)}
+.phx.dg.open .phx-chev svg{transform:rotate(-90deg)}
+@media (max-width:760px){.phx.dg .phx-hi .phx-lx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.phx.dg .phx-hi{display:inline-flex;width:max-content;padding:2px 8px 2px 6px;border-radius:999px;background:var(--observe-soft);font-size:var(--fs-meta)}}
+@media (prefers-reduced-motion:reduce){.phx-d,.phx-chev svg,.phx.rx,.phx.dg{transition:none}}
 @media (max-width:480px){.phx-o{gap:6px;padding-left:10px}.phx-bar{padding:6px}.phx-bar .find input{height:46px}}
+/* ===== The 7 Dec 2026 round: the drug lists one tap away =====
+   The four drug lists (dosing and dilution, the ED pharmacy list, antimicrobials, antidotes) from the menu, a home tile, a
+   switcher at the top of each, and the web app's home-screen shortcut. Keys, as the other controls you press. */
+.dnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:761px){.dnav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dnav a{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;min-height:60px;padding:10px 12px;border-radius:var(--r-btn);background:var(--key);box-shadow:var(--rim);color:var(--ink);text-decoration:none}
+.dnav a .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:#fff}
+.dnav a .ic svg{width:18px;height:18px}
+.dnav a b{display:block;font:800 var(--fs-sm)/1.25 var(--body)}
+.dnav a small{display:block;margin-top:2px;font:600 var(--fs-meta)/1.3 var(--body);color:var(--muted)}
+@media (max-width:760px){.dnav a{grid-template-columns:minmax(0,1fr);row-gap:8px;align-content:start;padding:12px}}
+.dnav a:hover{box-shadow:var(--rim),inset 0 0 0 1.5px var(--accent)}
+.dnav a:focus-visible,.dsw a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.dsw{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%;margin:0 0 12px;padding:2px}
+.dsw::-webkit-scrollbar{display:none}
+.dsw a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2);text-decoration:none;font:700 var(--fs-cap)/1 var(--body)}
+.dsw a svg{width:15px;height:15px}
+.dsw a:hover{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.dsw a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
@@ -2869,6 +2901,11 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
       <a href="#calc" data-v="calc"><span data-icon="calc"></span>Calculators<span class="cnt" id="cnt-calc"></span></a>
       <a href="#numbers" data-v="numbers"><span data-icon="phone"></span>Numbers</a>
       <a href="#links" data-v="links"><span data-icon="link"></span>ED links</a>
+      <div class="sgrp">Drugs</div>
+      <a href="#dilution" data-v="dilution"><span data-icon="syringe"></span>Dosing and dilution</a>
+      <a href="#pharmacy" data-v="pharmacy"><span data-icon="pill"></span>ED pharmacy list</a>
+      <a href="#antibiotics" data-v="antibiotics"><span data-icon="virus"></span>Antimicrobials</a>
+      <a href="#antidotes" data-v="antidotes"><span data-icon="prot"></span>Antidotes</a>
       <div class="sgrp">Learn</div>
       <a href="#intro" data-v="intro"><span data-icon="flag"></span>First-shift intro</a>
       <a href="#journey" data-v="learn" data-sub="journey"><span data-icon="route"></span>Patient journey</a>
@@ -2917,6 +2954,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
           <div class="tile t-obsidian nt" id="kn-b"></div>
           <section class="tile t-pearl wide nowt banded" id="tl-now" aria-labelledby="h-now"></section>
           <section class="tile t-pearl wide autop" id="autop" aria-label="Shift autopilot" aria-live="polite" hidden></section>
+          <section class="tile t-pearl wide drugt" id="tl-drugs" aria-labelledby="h-drugs"><div class="tile-h"><h2 id="h-drugs">Drug lists</h2><span class="tag">One tap</span></div><nav class="dnav" id="dnav-home" aria-labelledby="h-drugs"></nav></section>
           <section class="tile t-pearl wide" id="tl-quick" aria-labelledby="h-quick"><div class="tile-h"><h2 id="h-quick">Quick routes</h2><span class="tag">How each can end</span></div><div class="qr" id="quick"></div></section>
           <section class="tile t-pearl wide" id="tl-mine" aria-labelledby="h-mine"><div class="tile-h"><h2 id="h-mine">Saved and recent</h2><a class="tl" href="#pathways">All pathways</a></div><div id="mine"></div></section>
           <section class="tile t-sapphire st" id="t-paths" aria-label="Pathways by body system"></section>
@@ -3011,10 +3049,11 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
       <section class="view" data-view="dilution" id="v-dilution" hidden aria-labelledby="h-dilution"><div class="vw">
         <header class="vhead"><div><h1 id="h-dilution">ED dosing and dilution guide</h1>
           <p><span class="vkey">Find a drug, then open its pages as printed.</span> <span class="vmore">The department's own guide to the injectable drugs used in the ED, with the dose, dilution, rate and nursing notes. Nothing here is stored.</span> <button type="button" class="vmore-b" data-vmore aria-expanded="false">More</button></p></div></header>
+        <nav class="dsw" data-dsw aria-label="Drug lists"></nav>
         <div class="tile t-indigo phx-hero" id="dghero"></div>
-        <div class="lk-top"><label class="find"><span data-icon="search"></span><span class="vh">Find a drug</span><input id="dgq" type="search" placeholder="Drug name" autocomplete="off" spellcheck="false"></label>
-          <div class="seg" id="dgf" role="group" aria-label="Show"></div></div>
-        <nav class="phx-az" id="dgaz" aria-label="Jump to a letter"></nav>
+        <div class="seg phx-f" id="dgf" role="group" aria-label="Show all drugs or the high alert ones"></div>
+        <div class="phx-bar" id="dgbar"><label class="find"><span data-icon="search"></span><span class="vh">Find a drug in the dosing and dilution guide</span><input id="dgq" type="search" placeholder="Drug name, e.g. noradr" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="dgn"></label>
+          <nav class="phx-az" id="dgaz" aria-label="Jump to a letter"></nav></div>
         <p class="phx-count" id="dgn" aria-live="polite"></p>
         <div id="dgl"></div>
         <section class="dg-icu" id="dgicu" aria-labelledby="h-dgicu"></section>
@@ -3025,6 +3064,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
       <section class="view" data-view="antibiotics" id="v-antibiotics" hidden aria-labelledby="h-antibiotics"><div class="vw">
         <header class="vhead"><div><h1 id="h-antibiotics">ED antimicrobial guides</h1>
           <p><span class="vkey">The adult dose for each band of kidney function, and how to give each injectable, as printed.</span> <span class="vmore">From the department's two quick guides: how to reconstitute, dilute and give each injectable antimicrobial. Nothing you type is stored.</span> <button type="button" class="vmore-b" data-vmore aria-expanded="false">More</button></p></div></header>
+        <nav class="dsw" data-dsw aria-label="Drug lists"></nav>
         <div class="tile t-plum phx-hero" id="abhero"></div>
         <div class="lk-top"><label class="find"><span data-icon="search"></span><span class="vh">Find an antimicrobial</span><input id="abq" type="search" placeholder="Antimicrobial" autocomplete="off" spellcheck="false"></label>
           <label class="ab-cr"><span>CrCl</span><input id="abcr" type="number" inputmode="decimal" min="0" max="400" step="1" placeholder="e.g. 45" aria-label="Creatinine clearance in ml/min"><small>ml/min</small></label>
@@ -3039,6 +3079,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
       <section class="view" data-view="antidotes" id="v-antidotes" hidden aria-labelledby="h-antidotes"><div class="vw">
         <header class="vhead"><div><h1 id="h-antidotes">Antidotes</h1>
           <p><span class="vkey">Each antidote's preparation, dose and storage, as printed.</span> <span class="vmore">From the Ministry of Health's Antidotes Quick Guide (Adult Dose), First Edition, January 2022. Nothing you type is stored.</span> <button type="button" class="vmore-b" data-vmore aria-expanded="false">More</button></p></div></header>
+        <nav class="dsw" data-dsw aria-label="Drug lists"></nav>
         <div class="tile t-teal phx-hero" id="axhero"></div>
         <div class="lk-top"><label class="find"><span data-icon="search"></span><span class="vh">Find an antidote or a poison</span><input id="axq" type="search" placeholder="Antidote or poison" autocomplete="off" spellcheck="false"></label></div>
         <p class="phx-count" id="axn" aria-live="polite"></p>
@@ -3061,6 +3102,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
       <section class="view" data-view="pharmacy" id="v-pharmacy" hidden aria-labelledby="h-pharmacy"><div class="vw">
         <header class="vhead"><div><h1 id="h-pharmacy">ED pharmacy drug list</h1>
           <p><span class="vkey">Find a drug before you write it on a discharge prescription.</span> <span class="vmore">What the Emergency Pharmacy supplies, as its own list prints it, with each drug's prescriber category in the MOH Medicines Formulary. Nothing here is stored.</span> <button type="button" class="vmore-b" data-vmore aria-expanded="false">More</button></p></div></header>
+        <nav class="dsw" data-dsw aria-label="Drug lists"></nav>
         <div class="tile t-emerald phx-hero" id="rxhero"></div>
                 <div class="seg phx-f" id="rxf" role="group" aria-label="Show by prescriber category"></div>
         <div class="phx-bar" id="rxbar"><label class="find"><span data-icon="search"></span><span class="vh">Find a drug on the ED pharmacy list</span><input id="rxq" type="search" placeholder="Drug name, e.g. amox" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="rxn"></label>
@@ -8748,6 +8790,7 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 /* The version line in the footer and Settings: change it with each round */
 const APP_VER = 'Version 8, updated 7 Dec 2026';
 const V8 = [
+  [`The dilution guide, one tap away`, `The four drug lists are now one tap from anywhere: a Drug lists tile on the home page, a Drugs group in the menu, a switcher at the top of each list, and on an installed Android phone a long press on the guide's icon offers Dilution. The ED dosing and dilution guide now works like the pharmacy list: its find box and letters stay in reach as you scroll, and the letter you are on is marked. Its pages stay on each row, one tap each, as before. Tap a drug's name to open where the guide names it, its rows on the ED pharmacy list and any look-alike pair. Enter in the find box opens the first drug, Escape clears it. On a phone the high alert line is a short label.`, [['#dilution', 'Dilution guide'], ['#home', 'Home']]],
   [`A drug list you can open`, `The ED pharmacy list keeps its find box and letters in reach under the top bar as you scroll, and marks the letter you are on. Each drug is one tap: it opens in place to say who may start it (from the MOH formulary category), its look-alike pair where the Emergency Pharmacy lists one, a link to its formulary entry, and where the guide names it. Enter in the find box opens the first drug, Escape clears it, and a drug that is not on the list offers a search of the whole guide. On a phone the look-alike mark is a short label; the pair shows when the row opens.`, [['#pharmacy', 'ED pharmacy list']]],
   [`Search that reads numbers and Malay phrases`, `Search understands more of what is typed on a shift. A reading with words, such as "sugar 1.8" or "bp 190/110", finds its pages by the words and says so. A tablet count, such as "took 20 panadol", opens paracetamol overdose. Malay words work together ("demam dan batuk" is fever and cough), and more everyday Malay is known: asma, strok, mulut herot, lemah separuh badan. When no page has every word typed, the pages with all but one show. Nothing typed is kept.`, [['#search', 'Search'], ['#new', "What's new"]]],
   [`Three national CPGs, a longer quiz, and a guide that follows the shift`, `Three national guidelines, quoted as printed with their pages: suicide risk, referral and admission from the depression CPG (2019); suspected TB, notification within seven days and reactions to TB drugs from the TB CPG (2021); and the dental (periodontal) abscess CPG (2016), with its antibiotic table. The quick check has 24 questions. The home page has a shift autopilot: it shows the shift, opens the team leader's start-of-shift checks, offers a reminder for the last case to the team leader's room and says when to share out the unseen cases, at the times the department's memos give. An outcome now offers its next steps: its calculators, the bedside reminders of the steps you took, and the advice. Hands-free reads each step aloud and hears the answer's number, "back", "repeat" or "stop". Nothing about a patient is stored, and never say a patient's details aloud.`, [['#home', 'Home'], ['#suicide-risk-cpg', 'Suicide risk'], ['#tb-cpg', 'Tuberculosis'], ['#perio-cpg', 'Dental abscess'], ['#quiz', 'Quick check']], ['#suicide-risk-cpg', '#tb-cpg', '#perio-cpg']],
@@ -11174,7 +11217,7 @@ function markNav(){
     const on = a.dataset.v === v && (!a.dataset.sub || a.dataset.sub === curSub);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  const tab = curView === 'run' ? 'pathways' : v === 'calc' || v === 'install' || v === 'share' ? 'tools' : v;
+  const tab = curView === 'run' ? 'pathways' : /^(calc|install|share|pharmacy|dilution|antibiotics|antidotes|abbreviations)$/.test(v) ? 'tools' : v;
   $$('#tabbar [data-tab]').forEach(t => { if (t.dataset.tab === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
 }
 function showLearn(sub){
@@ -11610,7 +11653,7 @@ function edgeFade(el){
   el.classList.toggle('ef-l', max > 4 && el.scrollLeft > 4);
   el.classList.toggle('ef-r', max > 4 && el.scrollLeft < max - 4);
 }
-const FADE_ROWS = '.trailx, #libf, #rxf, #rxaz, #lkf, #dgf, #abf, #extf, .pins-x';
+const FADE_ROWS = '.trailx, #libf, #rxf, #rxaz, #lkf, #dgf, #dgaz, #abf, #extf, .pins-x, .dsw';
 const fadeRows = () => $$(FADE_ROWS).forEach(el => { if (el.offsetParent !== null) edgeFade(el); });
 document.addEventListener('scroll', e => { const t = e.target; if (t && t.matches && t.matches(FADE_ROWS)) edgeFade(t); }, {capture:true, passive:true});
 addEventListener('resize', () => requestAnimationFrame(fadeRows));
@@ -13568,7 +13611,7 @@ function renderRx(){
   $('#rxl').innerHTML = hits.length ? letters.map(L => `<section class="phx-g" id="rx-${L}" data-rxl="${L}"><h2>${L}</h2><ul class="phx-l">${hits.filter(i => L0(i) === L).map(([n, t, c, u, note]) => { const o = rxOpen.has(n), pair = lasa(n);
       return `<li class="phx rx${o ? ' open' : ''}" data-rxn="${n}"><button type="button" class="phx-o" aria-expanded="${o}" aria-controls="rxd-${n}"><span class="phx-t"><b>${name(t)}</b>${note ? `<small>${esc(note)}</small>` : ''}${pair ? `<small class="phx-lasa">${svg('flag')}<span>Look-alike<span class="phx-lx"> sound-alike with ${esc(pair[1])}</span></span></small>` : ''}</span><span class="phx-b ${RX_TIER(c)}"><span class="vh">${esc(tip(c))}. </span><span aria-hidden="true">${c ? esc(c) : '·'}</span></span><span class="phx-chev" aria-hidden="true">${svg('chev')}</span></button>${u ? `<a class="phx-go" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t)} in the MOH formulary">${svg('ext')}</a>` : '<span class="phx-go none" aria-hidden="true"></span>'}<div class="phx-d" id="rxd-${n}" role="region" aria-label="${esc(t)}"${o ? '' : ' hidden'}>${o ? rxDetail(n) : ''}</div></li>`; }).join('')}</ul></section>`).join('')
     : `<div class="empty phx-none"><p>No drug on the ED pharmacy's list of 14 Apr 2025 matches${q ? ` “${esc(q)}”` : ''}. Ask the pharmacy, or check the MOH formulary.</p>${q ? `<button type="button" class="sm" data-rxall>${svg('search')}Search the whole guide for “${esc(q)}”</button>` : ''}</div>`;
-  rxSpy();
+  azSpy();
 }
 /* The rows opened on this visit (memory only, nothing stored), and what an open row shows */
 const rxOpen = new Set();
@@ -13589,18 +13632,22 @@ function rxToggle(li, on){
   b.setAttribute('aria-expanded', String(on)); li.classList.toggle('open', on);
 }
 /* The letter strip follows the list: the letter of the drugs at the top of the screen is marked as you scroll */
-/* the letter of the drugs just under the find bar is marked as the list scrolls (read on scroll, one frame at a time) */
-function rxSpy(){
-  rxSpyRun(); setTimeout(rxSpyRun, 60);
-  if (rxSpy.on) return; rxSpy.on = 1;
-  addEventListener('scroll', () => { if (rxSpy.f) return; rxSpy.f = requestAnimationFrame(() => { rxSpy.f = 0; rxSpyRun(); }); }, {passive:true});
+/* the letter of the drugs just under the find bar is marked as the list scrolls (read on scroll, one frame at a time); one
+   listener serves the pharmacy list and the dilution guide */
+const AZ_SPY = [['#v-pharmacy', '#rxaz', '#rxbar', '#rxl'], ['#v-dilution', '#dgaz', '#dgbar', '#dgl']];
+function azSpy(){
+  azSpyRun(); setTimeout(azSpyRun, 60);
+  if (azSpy.on) return; azSpy.on = 1;
+  addEventListener('scroll', () => { if (azSpy.f) return; azSpy.f = requestAnimationFrame(() => { azSpy.f = 0; azSpyRun(); }); }, {passive:true});
 }
-function rxSpyRun(){
-  const v = $('#v-pharmacy'), az = $('#rxaz'), bar = $('#rxbar'); if (!v || v.hidden || !az || !bar) return;
-  const line = bar.getBoundingClientRect().bottom + 12, gs = $$('#rxl .phx-g'); let L = gs.length ? gs[0].dataset.rxl : null;
-  for (const g of gs){ if (g.getBoundingClientRect().top <= line) L = g.dataset.rxl; else break; }
-  az.querySelectorAll('[data-rl]').forEach(b => { const on = b.dataset.rl === L; if (on === (b.getAttribute('aria-current') === 'true')) return;
-    if (on){ b.setAttribute('aria-current', 'true'); if (az.scrollWidth > az.clientWidth) az.scrollLeft = b.offsetLeft - az.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); });
+function azSpyRun(){
+  for (const [vs, as, bs, ls] of AZ_SPY){
+    const v = $(vs), az = $(as), bar = $(bs); if (!v || v.hidden || !az || !bar) continue;
+    const line = bar.getBoundingClientRect().bottom + 12, gs = $$(ls + ' .phx-g'); let L = gs.length ? gs[0].id.slice(3) : null;
+    for (const g of gs){ if (g.getBoundingClientRect().top <= line) L = g.id.slice(3); else break; }
+    az.querySelectorAll('button').forEach(b => { const on = b.textContent.trim() === L; if (on === (b.getAttribute('aria-current') === 'true')) return;
+      if (on){ b.setAttribute('aria-current', 'true'); if (az.scrollWidth > az.clientWidth) az.scrollLeft = b.offsetLeft - az.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); });
+  }
 }
 function renderRxStatic(){
   if (typeof EDRX === 'undefined') return;
@@ -13620,6 +13667,7 @@ function renderToolsRx(){
    An index of the department's guide (3rd ed., Jan 2026): find a drug, open its own pages as printed. The doses are read from
    the pages, never retyped. "High alert" marks a drug on the hospital's 2026 list. */
 let dgF = 'all';
+const dgOpen = new Set();   /* rows opened on this visit; memory only */
 const DG_TILE = () => TILE_KEYS.has('dilute') || STILL_KEYS.has('dilute') ? 'dilute' : TILE_KEYS.has('prescr') ? 'prescr' : 'doses';
 /* The claude.ai artifact holds at most 511 files, so the guide's 227 pages are not among them (Krishna, 12 Nov 2026: "Yes,
    publish", with its pages opening the web app's copies). There each page opens from the web app in a new tab; the artifact
@@ -13638,8 +13686,22 @@ function renderDg(){
   const pills = ([n, t, a, b, pa, pb]) => Array.from({length:b - a + 1}, (_, k) => a + k).map((pg, k) => DG_REMOTE
     ? `<a class="pill" href="${APP_URL}sp/c17-p${pg}.webp" target="_blank" rel="noopener noreferrer" aria-label="${esc(t + ', page ' + (pg - 8) + ', opens from the web app')}">${svg('poster')}p ${pg - 8}${svg('ext')}</a>`
     : `<button type="button" class="pill" data-ppage="sp/c17-p${pg}" data-pname="${esc(t + ' · page ' + (pg - 8))}">${svg('poster')}p ${pg - 8}</button>`).join('');
-  $('#dgl').innerHTML = hits.length ? letters.map(L => `<section class="phx-g" id="dg-${L}"><h2>${L}</h2><ul class="phx-l">${hits.filter(i => L0(i) === L).map(i => `<li class="phx dg" data-dgn="${i[0]}"><span class="phx-t"><b>${hl(i[1])}</b>${i[6] ? `<small class="phx-lasa">${svg('flag')}On the hospital's high alert list (2026)</small>` : ''}${EDDG.notes && EDDG.notes[i[0]] ? `<small class="phx-lasa dg-note">${svg('info')}${esc(EDDG.notes[i[0]])}</small>` : ''}<span class="dg-p">${pills(i)}</span></span></li>`).join('')}</ul></section>`).join('')
-    : '<p class="empty">No drug in the guide matches. Try its generic name.</p>';
+  /* 7 Dec 2026: the name opens the drug in place (where the guide names it, the pharmacy list, look-alikes); its pages stay on the row */
+  $('#dgl').innerHTML = hits.length ? letters.map(L => `<section class="phx-g" id="dg-${L}"><h2>${L}</h2><ul class="phx-l">${hits.filter(i => L0(i) === L).map(i => { const o = dgOpen.has(i[0]);
+      return `<li class="phx dg${o ? ' open' : ''}" data-dgn="${i[0]}"><button type="button" class="phx-o" aria-expanded="${o}" aria-controls="dgd-${i[0]}"><span class="phx-t"><b>${hl(i[1])}</b>${i[6] ? `<small class="phx-lasa phx-hi">${svg('flag')}<span>High alert<span class="phx-lx">: on the hospital's high alert list (2026)</span></span></small>` : ''}</span><span class="phx-chev" aria-hidden="true">${svg('chev')}</span></button>${EDDG.notes && EDDG.notes[i[0]] ? `<small class="phx-lasa dg-note">${svg('info')}${esc(EDDG.notes[i[0]])}</small>` : ''}<span class="dg-p" role="group" aria-label="${esc(i[1])}: its pages">${pills(i)}</span><div class="phx-d" id="dgd-${i[0]}" role="region" aria-label="${esc(i[1])}"${o ? '' : ' hidden'}>${o ? dgDetail(i[0]) : ''}</div></li>`; }).join('')}</ul></section>`).join('')
+    : `<div class="phx-none"><p class="empty">No drug in the guide matches "${esc(q)}". Try its generic name.</p><button type="button" class="sm" data-dgall>${svg('search')}Search the whole guide for "${esc(q)}"</button></div>`;
+  azSpy();
+}
+function dgDetail(n){
+  const i = EDDG.items.find(x => x[0] === n); if (!i) return '';
+  const g = drugName(dgGeneric(i[1])).toLowerCase(), d = drugIndex().find(x => x.k === g);
+  return d ? drugCard(d) : '';
+}
+function dgToggle(li, on){
+  if (!li) return; const n = +li.dataset.dgn, o = li.querySelector('.phx-o'), d = li.querySelector('.phx-d'); if (!o || !d) return;
+  if (on === undefined) on = o.getAttribute('aria-expanded') !== 'true';
+  if (on){ dgOpen.add(n); if (!d.innerHTML) d.innerHTML = dgDetail(n); } else dgOpen.delete(n);
+  o.setAttribute('aria-expanded', on); d.hidden = !on; li.classList.toggle('open', on);
 }
 function renderDgStatic(){
   if (typeof EDDG === 'undefined') return;
@@ -13651,6 +13713,18 @@ function renderDgStatic(){
     <li>It draws on the manufacturers' product information and other references, among them the MOH Dilution Guide for Fluid-Restricted Critically Ill Adults (2024).</li>
     <li>The guide above is the department's own, for the ED. The GICU guide opens only with an MOH sign-in, from the Farmasi HKL page.</li></ul>${memoHTML('c16')}`;
   $('#dgsrc').innerHTML = `Source: ${esc(EDDG.src)}, Pharmacy Department HKL, reviewed by the department's emergency physicians; shared on the Farmasi HKL page. In the guide with the department's authorisation (12 Nov 2026). Its pages are shown as printed, with the names and contact numbers of two pharmacists (pages 69, 123, 211 and 223) and the names on the NAC forms (pages 133 and 134) covered. "High alert" marks a drug on the hospital's List of High Alert Medications (2026); the guide's own red badge on its pages differs in places (it marks dextrose 20%, diazepam and phenobarbital, which the list does not name, and not potassium dihydrogen phosphate or sodium bicarbonate 8.4%, which the list does). The guide's own disclaimer: it is for trained staff of the department; check the dose before you give it.${DG_REMOTE ? ' In this copy each page opens from the web app, in a new tab.' : ''}`;
+}
+/* The four drug lists, one tap away (7 Dec 2026): the home tile #dnav-home and the switcher [data-dsw] on each drug page */
+const DRUG_PAGES = [
+  ['dilution', 'Dosing and dilution', 'syringe', 't-indigo', () => typeof EDDG === 'undefined' ? '' : `${EDDG.items.length} injectables`],
+  ['pharmacy', 'ED pharmacy list', 'pill', 't-emerald', () => typeof EDRX === 'undefined' ? '' : `${EDRX.items.length} drugs`],
+  ['antibiotics', 'Antimicrobials', 'virus', 't-teal', () => 'By kidney function'],
+  ['antidotes', 'Antidotes', 'prot', 't-garnet', () => typeof AXIDX === 'undefined' ? '' : `${AXIDX.length} antidotes`]];
+function renderDrugNav(){
+  const home = $('#dnav-home');
+  if (home) home.innerHTML = DRUG_PAGES.map(([v, t, ic, j, sub]) => `<a href="#${v}"><span class="ic j ${j}" aria-hidden="true">${svg(ic)}</span><span><b>${esc(t)}</b><small>${esc(sub())}</small></span></a>`).join('');
+  $$('[data-dsw]').forEach(n => { const cur = n.closest('.view') && n.closest('.view').dataset.view;
+    n.innerHTML = DRUG_PAGES.map(([v, t, ic]) => `<a href="#${v}"${v === cur ? ' aria-current="page"' : ''}>${svg(ic)}${esc(t)}</a>`).join(''); });
 }
 function renderToolsDg(){
   if (typeof EDDG === 'undefined' || !$('#tdg')) return;
@@ -14943,7 +15017,7 @@ function lazyIdle(){
   const go = () => { ensureView(v); lazyIdle(); };
   if (window.requestIdleCallback) requestIdleCallback(go, {timeout:2000}); else setTimeout(go, 150); /* Safari has no requestIdleCallback */
 }
-renderHome(); renderSideSaved(); renderDcheck(); renderToolsCalc(); renderToolsLinks(); renderToolsRx(); renderToolsDg(); renderToolsAb(); renderToolsAx(); renderToolsKb();
+renderHome(); renderSideSaved(); renderDcheck(); renderToolsCalc(); renderToolsLinks(); renderToolsRx(); renderToolsDg(); renderToolsAb(); renderToolsAx(); renderToolsKb(); renderDrugNav();
 withTiles($('#lkhero'), `${tileMedia('links')}<span class="lbl">The ETD HKL link page</span><h2>Open the original${svg('ext')}</h2><p>Every link on it, the response registers too, with your MOH account.</p>`);
 $('#tl-keyn .tl').textContent = 'All ' + NUMS.length;
 /* the links are found by search, each opening the ED links page */
@@ -15068,7 +15142,19 @@ $('#lkq').addEventListener('input', renderLinks);
 $('#rxq').addEventListener('input', renderRx);
 $('#dgq').addEventListener('input', renderDg);
 $('#dgf').addEventListener('click', e => { const b = e.target.closest('[data-df]'); if (b){ dgF = b.dataset.df; renderDg(); const nb = $(`#dgf [data-df="${dgF}"]`); if (nb) nb.focus(); } });
-$('#dgaz').addEventListener('click', e => { const b = e.target.closest('[data-dl]'); if (b){ const s = document.getElementById('dg-' + b.dataset.dl); if (s) s.scrollIntoView({block:'start'}); } });
+$('#dgaz').addEventListener('click', e => { const b = e.target.closest('[data-dl]'); if (b){ const s = document.getElementById('dg-' + b.dataset.dl); if (s){ s.scrollIntoView({block:'start'}); const f = s.querySelector('.phx-o'); if (f) f.focus({preventScroll:true}); } } });
+/* 7 Dec 2026: the name opens and closes the drug; inside it, another dilution row refilters in place and the other lists take over */
+$('#dgl').addEventListener('click', e => {
+  const o = e.target.closest('.phx-o'); if (o){ dgToggle(o.closest('.phx')); return; }
+  if (e.target.closest('[data-dgall]')){ openPal($('#dgq').value.trim()); return; }
+  const a = e.target.closest('.phx-d a[data-dg], .phx-d a[data-rx], .phx-d a[data-ab], .phx-d a[data-ax]'); if (!a) return;
+  if (a.dataset.dg){ e.preventDefault(); $('#dgq').value = a.dataset.dg; dgF = 'all'; renderDg(); $('#dgbar').scrollIntoView({block:'start'}); }
+  else (a.dataset.rx ? rxFrom : a.dataset.ab ? abFrom : axFrom)(a);
+});
+$('#dgq').addEventListener('keydown', e => {
+  if (e.key === 'Enter'){ const li = $('#dgl .phx'); if (li){ e.preventDefault(); dgToggle(li, true); li.querySelector('.phx-o').focus(); } }
+  else if (e.key === 'Escape' && $('#dgq').value){ e.preventDefault(); e.stopPropagation(); $('#dgq').value = ''; renderDg(); }
+});
 if ($('#abq')){ $('#abq').addEventListener('input', renderAb); $('#abcr').addEventListener('input', renderAb);
   $('#abf').addEventListener('click', e => { const b = e.target.closest('[data-abf]'); if (b){ abF = b.dataset.abf; renderAb(); const nb = $(`#abf [data-abf="${abF}"]`); if (nb) nb.focus(); } }); }
 const abFrom = a => { if (a && a.dataset.ab){ ensureView('antibiotics'); abF = 'all'; $('#abq').value = a.dataset.ab; renderAb(); } };
@@ -22253,7 +22339,7 @@ gzMore();
    - When the connection drops, says whether the saved guide still works.
    - When a newer version of the guide has been saved while an older page is open, offers Reload. */
 (() => {
-  const PAGE = '078b9abc78bb'; /* this page's id, which build.js also writes into sw.js */
+  const PAGE = '550f33587a2e'; /* this page's id, which build.js also writes into sw.js */
 
   document.documentElement.classList.add('gz-app'); /* the web app's body takes the top bar's ground, which Safari 26 tints its bars from (25 Nov 2026) */
   const tints = [...document.querySelectorAll('meta[name="theme-color"]')];

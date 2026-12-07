@@ -32,10 +32,10 @@
               (with their sizes) and fetches each one in full; the fetch passes through this worker, which keeps it as above.
               Nothing is fetched ahead without that tap. */
 'use strict';
-const VERSION = '03e64b1a9477', PAGE = '078b9abc78bb';
+const VERSION = '48135f4fc9e5', PAGE = '550f33587a2e';
 const PRE = {
-  "": "f4cfa0899968a039",
-  "manifest.webmanifest": "3f4620e73fac5885",
+  "": "ad1269d574189bf4",
+  "manifest.webmanifest": "7561e1884134f38c",
   "img/gz-01-hero.webp": "e0db0e365820090d",
   "img/gz-02-triage.webp": "60e7adac5fc1ea89",
   "img/gz-03-consult.webp": "99a51a2b8cb5f5a9",
