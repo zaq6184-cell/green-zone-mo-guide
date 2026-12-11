@@ -1063,7 +1063,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await go(p, '#mau-admission', 450);
     ok(await p.evaluate(() => [...document.querySelectorAll('#run [role="tab"], #run .ptab-bar button')].some(x => /2025 criteria/.test(x.textContent)) && /2025 criteria tab/.test(P['mau-admission'].nodes.crit.hint)), 'MAU: the 2025 criteria from General Medicine are a dated tab beside the 2022 checklist');
     ok(await p.evaluate(() => P['gz-rules'].nodes.gzm.opts.length === 13 && P['yellow-zone'].nodes.hd && P['abdominal-pain'].dept.some(d => /Bil\. 9\/2024/.test(d.src) && d.fig === 'memo-kpk-ectopic') && P['infection-alerts'].nodes.nipah.fig === 'memo-2026-nipah'
-      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 7 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
+      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 11 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
     ok(await p.evaluate(() => Object.entries({'measles':'#infection-alerts', 'campak':'#infection-alerts', 'dispatch book':'#blood-tests', 'winspirin':'#prescribing', 'phq-9':'#referral-rules'}).every(([q, h]) => { const r = findMore(q), a = (r.r || r)[0]; return !!a && a.href.startsWith(h); })), 'search: measles, campak, dispatch book, winspirin and PHQ-9 open their new steps');
     if (guardRe('announcements')) { const re = new RegExp(guardRe('announcements')), art = fs.readFileSync(path.join(__dirname, '..', 'green-zone-pathways.html'), 'utf8'), idx = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
       ok(!re.test(art) && !re.test(idx) && await p.evaluate(r => !new RegExp(r).test(JSON.stringify(P) + JSON.stringify(MEMOS) + document.body.textContent), guardRe('announcements')), 'no patient, password, link or registration number from these documents is anywhere in the guide, page or data'); }
@@ -1822,6 +1822,33 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(await onq.evaluate(() => /Tue 3\.05 pm EMACC: Not in session now; next session tomorrow, 8 am/.test(document.querySelector('.nowc').innerText.replace(/\s+/g, ' '))), 'open now: the chips update as the clock passes 3 pm');
     ok(await onq.evaluate(() => sessionStorage.length === 0 && !Object.keys(localStorage).some(k => /now|hour|open/i.test(k))), 'open now: nothing is stored');
     await onc.close();
+
+    /* Reading comfort (11 Dec 2026): the phone's own text size (a stand-in for the phone's setting), labels that wrap at large text,
+       small print at 13 px or more, and lines of about 75 characters on a wide screen */
+    const tsc = await b.newContext({...phone, reducedMotion:'reduce'}); await tsc.addInitScript(() => { window.GZ_TS = {os:1.3, apply:1.3, src:'ios'}; });
+    const tsq = await tsc.newPage(); tsq.on('pageerror', e => errs.push('text size PAGEERROR: ' + e.message));
+    await tsq.goto(U + '#home', {waitUntil:'load'}); await tsq.waitForTimeout(500);
+    const ts1 = await tsq.evaluate(() => ({fs:getComputedStyle(document.documentElement).fontSize, big:document.documentElement.classList.contains('tx-big'), note:document.querySelector('#st-tsnote').textContent, shown:!document.querySelector('#st-tsnote').hidden, side:document.documentElement.scrollWidth - innerWidth}));
+    ok(ts1.fs === '20.8px' && ts1.big && ts1.shown && /this phone's own text size \(130%\)/.test(ts1.note) && ts1.side <= 0, 'text size: an iPhone set to 130% shows the guide at 130%, says so in Settings, and nothing scrolls sideways ' + JSON.stringify(ts1));
+    await tsq.evaluate(() => { prefs.size = 'large'; applyPrefs(); });
+    ok(await tsq.evaluate(() => Math.abs(parseFloat(getComputedStyle(document.documentElement).fontSize) - 16 * 1.3 * 1.125) < .2), 'text size: Settings, Large adds to the phone\'s own size');
+    await tsq.evaluate(() => { window.GZ_TS = {os:2.5, apply:2.5, src:'ios'}; applyPrefs(); });
+    ok(await tsq.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize) <= 36.1), 'text size: never above 225% of the standard size');
+    await tsq.evaluate(() => { window.GZ_TS = {os:1.5, apply:1, src:'android'}; prefs.size = 'std'; applyPrefs(); });
+    const ts2 = await tsq.evaluate(() => ({fs:getComputedStyle(document.documentElement).fontSize, ts:document.documentElement.style.getPropertyValue('--ts'), big:document.documentElement.classList.contains('tx-big'), note:document.querySelector('#st-tsnote').textContent}));
+    ok(ts2.fs === '16px' && !ts2.ts && ts2.big && /\(150%\)/.test(ts2.note), 'text size: where Chrome already scales the page (the web app\'s text-scale meta), the guide adds nothing and still lets labels wrap ' + JSON.stringify(ts2));
+    await tsq.evaluate(() => { window.GZ_TS = {os:2, apply:2, src:'ios'}; applyPrefs(); location.hash = '#pharmacy'; }); await tsq.waitForTimeout(900);
+    ok(await tsq.evaluate(() => document.documentElement.scrollWidth <= innerWidth && getComputedStyle(document.querySelector('.searchbox span')).whiteSpace !== 'nowrap'), 'text size: at 200% the drug list does not scroll sideways and the search box label wraps');
+    ok(await tsq.evaluate(() => [...document.querySelectorAll('#tabbar a, #tabbar .fab b')].every(e => e.scrollWidth <= e.clientWidth + 1 && parseFloat(getComputedStyle(e).fontSize) <= 14)), 'text size: at 200% the five tab bar labels still fit');
+    await tsq.evaluate(() => { window.GZ_TS = {os:1, apply:1, src:''}; applyPrefs(); });
+    ok(await tsq.evaluate(() => document.querySelector('#st-tsnote').hidden && !document.documentElement.classList.contains('tx-big') && !document.documentElement.style.getPropertyValue('--ts')), 'text size: at the phone\'s standard size nothing changes');
+    ok(await tsq.evaluate(() => { const e = [...document.querySelectorAll('#rxl .phx-t small:not(.phx-lasa), #rxcats .phx-c')].slice(0, 8); return e.length > 2 && e.every(x => parseFloat(getComputedStyle(x).fontSize) >= 13); }), 'reading: the drug list\'s notes and category key are 13 px or more');
+    await tsc.close();
+    ok(fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8').includes('<meta name="text-scale" content="scale">') && !fs.readFileSync(path.join(__dirname, '..', 'green-zone-pathways.html'), 'utf8').includes('<meta name="text-scale"'), 'text size: the web app asks Chrome to follow the phone\'s text size; the artifact page carries no head of its own');
+    const lwc = await b.newContext({viewport:{width:1920, height:1000}, reducedMotion:'reduce'}), lwq = await lwc.newPage();
+    await lwq.goto(U + '#gz-rules--ivab', {waitUntil:'load'}); await lwq.waitForTimeout(800);
+    ok(await lwq.evaluate(() => { const li = [...document.querySelectorAll('.qc li, .res-b li, .res-b p')].filter(e => e.offsetWidth); return li.length > 0 && li.every(e => e.getBoundingClientRect().width <= 33 * parseFloat(getComputedStyle(e).fontSize) + 1); }), 'reading: on a 1920 px screen a step\'s lines stop at 33em, about 75 characters');
+    await lwc.close();
 
     /* Changed since you last looked (18 Nov 2026): a count of rounds seen, and marks for what changed after it */
     const ec = await b.newContext({...phone, reducedMotion:'reduce'}), eq = await ec.newPage(); eq.on('pageerror', e => errs.push('changed PAGEERROR: ' + e.message));
@@ -2738,7 +2765,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(/Surat Pekeliling Ketua Pengarah Kesihatan Bil\.4\/2024/.test(kb.t) && /19 April 2024/.test(kb.t) && !/prints no issuer/.test(kb.t) && kb.a && kb.c, 'abbreviations: the source line names circular Bil.4/2024 of 19 April 2024 with its link, and Still to confirm keeps only the do-not-use list');
 
     /* What's new: one round naming every entry whose content changed */
-    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 7 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^The dilution guide, one tap away/.test(V8[0][0]) && V8[0][2][0][0] === '#dilution' && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
+    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 11 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^Easier to read/.test(V8[0][0]) && V8[0][2][0][0] === '#pharmacy' && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
     await ctx.close();
 
     /* On a wide screen the card shows each source's full name, the pill's full label and every line in full */

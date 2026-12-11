@@ -85,7 +85,9 @@
   --mark:#5d4b0c; --scrim:rgba(0,0,0,.68); --edge:rgba(255,255,255,.1);
   --amb-1:rgba(34,170,110,.17); --amb-2:rgba(52,92,170,.13); --amb-3:#0a120e; --pearl-1:#18241d; --pearl-2:#111a15; --key-2:#131d18; --rim-hi:rgba(255,255,255,.08); --rim-lo:rgba(0,0,0,.35); --press:rgba(0,0,0,.6);
   --sh-1:0 0 0 1px rgba(255,255,255,.02); --sh-2:0 1px 1px rgba(0,0,0,.5),0 18px 36px -18px rgba(0,0,0,.8); --sh-3:0 30px 64px -22px rgba(0,0,0,.9); --dept:#dcaee6; --dept-soft:#2b1730; --focus:var(--mint); --pic-dim:.78; --shade-k:100%; --b-admit:#9c392e; --b-observe:#b88c3b; --b-discharge:#2f6e48; --b-refer:#4d4397; --b-neutral:#3a4741; color-scheme:dark}
-:root[data-size="large"]{font-size:112.5%}
+:root{font-size:calc(100% * var(--ts, 1))}
+/* Settings, Large on top of the phone's own text size (11 Dec 2026): --ts is set by applyPrefs from textScale() */
+:root[data-size="large"]{font-size:calc(112.5% * var(--ts, 1))}
 
 /* ---------- Base and browser surfaces ---------- */
 *{box-sizing:border-box}
@@ -2878,6 +2880,27 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 .dsw a svg{width:15px;height:15px}
 .dsw a:hover{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .dsw a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+/* ===== The 11 Dec 2026 round: reading comfort =====
+   At Krishna's "Build A to D". (A) The phone's own text size: --ts on :root (engine.js applyPrefs, textScale), and
+   html.tx-big when the guide shows at 125% or more, which lets one-line labels wrap instead of cutting them off.
+   (B) Text you read is at least 13 px (--fs-sm), labels and chips stay as they were. (C) On wide screens reading
+   text stops at 33em, about 75 characters a line (it ran to 97 at 1366 px and 118 at 1920 px). */
+.phx-t small,.phx-c,.ext-t small,.nowl small,.ap-m small,.ab-note,.ab-tdm{font-size:var(--fs-sm)}
+.ab-b dt{font-size:var(--fs-sm);letter-spacing:.01em}
+@media (min-width:761px){.phx-t small.phx-lasa{font-size:var(--fs-sm)}}
+.ap-f small{font-size:var(--fs-cap)}
+.phx-c b{flex-wrap:wrap}
+html.tx-big .searchbox span,html.tx-big .al-sum,html.tx-big .rows .rt b,html.tx-big .gl span{white-space:normal;overflow-wrap:anywhere}
+html.tx-big .alerts:not(.open) .al-sum{display:block}
+/* the five tab bar labels share a phone's width: they stop growing at 14 px */
+html.tx-big .tabbar a,html.tx-big .tabbar > button,html.tx-big .tabbar .fab b{font-size:min(var(--fs-meta),14px)}
+html.tx-big .phx-c{grid-template-columns:minmax(0,1fr)}
+html.tx-big .phx-c b{grid-row:auto}
+html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-big #t-rules .gl span{-webkit-line-clamp:6}
+@media (min-width:761px){
+  :is(.qc,.res-b,.ptab-p,.tool-b,.confirm,.ax-b,.ab-r,.ab-cgb,.drows) :is(p,li,.gap){max-width:33em}
+  .lk-note,.prose,.vhead > div,.run-h .lead,.ax-h small{max-width:33em}
+}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
@@ -3256,7 +3279,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
   <div class="dlg-box">
     <div class="dlg-h"><h2 id="h-set">Settings</h2><button type="button" class="ib ghost" id="setclose" aria-label="Close settings" data-icon="x"></button></div>
     <div class="set"><div><b>Theme</b><small>Auto follows your device. Dark is easier on the eyes on a night shift.</small></div><div class="seg" id="st-theme" role="group" aria-label="Theme"><button type="button" data-val="auto">Auto</button><button type="button" data-val="light">Light</button><button type="button" data-val="dark">Dark</button></div></div>
-    <div class="set"><div><b>Text size</b><small>Larger text for reading at arm's length.</small></div><div class="seg" id="st-size" role="group" aria-label="Text size"><button type="button" data-val="std">Standard</button><button type="button" data-val="large">Large</button></div></div>
+    <div class="set"><div><b>Text size</b><small>Larger text for reading at arm's length. <span id="st-tsnote" hidden></span></small></div><div class="seg" id="st-size" role="group" aria-label="Text size"><button type="button" data-val="std">Standard</button><button type="button" data-val="large">Large</button></div></div>
     <div class="set"><div><b>Moving tiles</b><small>The tiles, section bars and tool headers move silently. Off keeps still pictures and saves mobile data.</small></div><div class="seg" id="st-tiles" role="group" aria-label="Moving tiles"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set"><div><b>Moving clips</b><small>The patient journey clips loop silently. Off saves mobile data.</small></div><div class="seg" id="st-clips" role="group" aria-label="Moving clips"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set"><div><b>Smart search</b><small>Finds the guide's pages by meaning, not only by your words, on this phone: nothing is sent. <span id="st-aistate">It downloads (about 8 MB, once) the first time you search.</span></small></div><div class="seg" id="st-ai" role="group" aria-label="Smart search"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
@@ -8787,8 +8810,9 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 7 Dec 2026';
+const APP_VER = 'Version 8, updated 11 Dec 2026';
 const V8 = [
+  [`Easier to read`, `The guide now follows your phone's own text size: on Android in the installed web app, and on an iPhone, so larger text set for the phone shows here too, and Settings, Large still adds to it. At large sizes, labels that were cut off now wrap. The small print you read (the drug list's notes, Open now, the shift autopilot, the extension notes and the antimicrobial bands) is now at least 13 px, and on a wide screen reading text stops at about 75 characters a line.`, [['#pharmacy', 'ED pharmacy list'], ['#home', 'Home']]],
   [`The dilution guide, one tap away`, `The four drug lists are now one tap from anywhere: a Drug lists tile on the home page, a Drugs group in the menu, a switcher at the top of each list, and on an installed Android phone a long press on the guide's icon offers Dilution. The ED dosing and dilution guide now works like the pharmacy list: its find box and letters stay in reach as you scroll, and the letter you are on is marked. Its pages stay on each row, one tap each, as before. Tap a drug's name to open where the guide names it, its rows on the ED pharmacy list and any look-alike pair. Enter in the find box opens the first drug, Escape clears it. On a phone the high alert line is a short label.`, [['#dilution', 'Dilution guide'], ['#home', 'Home']]],
   [`A drug list you can open`, `The ED pharmacy list keeps its find box and letters in reach under the top bar as you scroll, and marks the letter you are on. Each drug is one tap: it opens in place to say who may start it (from the MOH formulary category), its look-alike pair where the Emergency Pharmacy lists one, a link to its formulary entry, and where the guide names it. Enter in the find box opens the first drug, Escape clears it, and a drug that is not on the list offers a search of the whole guide. On a phone the look-alike mark is a short label; the pair shows when the row opens.`, [['#pharmacy', 'ED pharmacy list']]],
   [`Search that reads numbers and Malay phrases`, `Search understands more of what is typed on a shift. A reading with words, such as "sugar 1.8" or "bp 190/110", finds its pages by the words and says so. A tablet count, such as "took 20 panadol", opens paracetamol overdose. Malay words work together ("demam dan batuk" is fever and cough), and more everyday Malay is known: asma, strok, mulut herot, lemah separuh badan. When no page has every word typed, the pages with all but one show. Nothing typed is kept.`, [['#search', 'Search'], ['#new', "What's new"]]],
@@ -10572,7 +10596,7 @@ function nowTick(){
   $$('.nowc').forEach(el => { el.innerHTML = nowChipsIn(HOURS.filter(h => el.dataset.nowc.split(' ').includes(h.k)), now); });
 }
 setInterval(nowTick, 30000);
-document.addEventListener('visibilitychange', () => nowTick());
+document.addEventListener('visibilitychange', () => { nowTick(); if (!document.hidden){ const t = textScale(); if (t.os !== TS.os) applyPrefs(); } });
 
 /* ================= Current alerts (26 Nov 2026) =================
    The content round approved by the guide owner on 25 Nov 2026 (CONTENT-DRAFT-2026-11.md, item 1): dated public health alerts on
@@ -14187,11 +14211,44 @@ const prefs = {
   auto: store.get('gz-auto', 'on')
 };
 let setFrom = null;
+/* The phone's own text size (11 Dec 2026, at Krishna's "Build A to D"). Android: the web app's page asks Chrome to
+   follow it (a text-scale meta tag set to scale, written by build.js), so 100% is already scaled and nothing
+   more is applied; elsewhere (the claude.ai frame) Chrome's env(preferred-text-scale) gives the factor. iPhone: Safari
+   follows nothing by itself, so Apple's body text style (font: -apple-system-body, 17 px at the standard size) is read
+   on a touch screen. Read again when the guide comes back on screen, as the phone's setting may have changed. */
+const TS_META = !!document.querySelector('meta[name="text-scale"][content="scale"]');
+let TS = {os: 1, apply: 1, src: ''};
+function textScale(){
+  if (typeof window.GZ_TS === 'object' && window.GZ_TS) return window.GZ_TS;   /* the test's stand-in */
+  let env = 1, ios = 1;
+  try {
+    const d = document.createElement('div');
+    d.style.cssText = 'position:absolute;visibility:hidden;height:0;width:calc(100px * env(preferred-text-scale, 1))';
+    document.body.appendChild(d); env = d.getBoundingClientRect().width / 100 || 1; d.remove();
+  } catch (e) {}
+  try {
+    if (matchMedia('(hover: none) and (pointer: coarse)').matches && CSS.supports('font', '-apple-system-body')){
+      const d = document.createElement('div');
+      d.style.cssText = 'position:absolute;visibility:hidden;font:-apple-system-body';
+      document.body.appendChild(d); ios = parseFloat(getComputedStyle(d).fontSize) / 17 || 1; d.remove();
+    }
+  } catch (e) {}
+  if (Math.abs(ios - 1) > .02) return {os: ios, apply: ios, src: 'ios'};
+  if (Math.abs(env - 1) > .02) return {os: env, apply: TS_META ? 1 : env, src: 'android'};
+  return {os: 1, apply: 1, src: ''};
+}
 function applyPrefs(){
   const r = document.documentElement;
   if (prefs.theme === 'auto'){ if (HOST_THEME) r.setAttribute('data-theme', HOST_THEME); else r.removeAttribute('data-theme'); }
   else r.setAttribute('data-theme', prefs.theme);
   if (prefs.size === 'large') r.setAttribute('data-size', 'large'); else r.removeAttribute('data-size');
+  TS = textScale();
+  /* never below 85% or, with Large, above 225% of the guide's standard size */
+  const big = prefs.size === 'large' ? 1.125 : 1, ts = Math.min(Math.max(TS.apply, .85), 2.25 / big / (TS.apply === 1 ? TS.os : 1));
+  if (Math.abs(ts - 1) > .01) r.style.setProperty('--ts', ts.toFixed(3)); else r.style.removeProperty('--ts');
+  r.classList.toggle('tx-big', big * ts * (TS.apply === 1 ? TS.os : 1) >= 1.25);
+  const n = $('#st-tsnote');
+  if (n){ n.hidden = !TS.src; if (TS.src) n.textContent = `It also follows this phone's own text size (${Math.round(TS.os * 100)}%).`; }
   themeChanged();
 }
 function syncSettings(){

@@ -75,8 +75,9 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 7 Dec 2026';
+const APP_VER = 'Version 8, updated 11 Dec 2026';
 const V8 = [
+  [`Easier to read`, `The guide now follows your phone's own text size: on Android in the installed web app, and on an iPhone, so larger text set for the phone shows here too, and Settings, Large still adds to it. At large sizes, labels that were cut off now wrap. The small print you read (the drug list's notes, Open now, the shift autopilot, the extension notes and the antimicrobial bands) is now at least 13 px, and on a wide screen reading text stops at about 75 characters a line.`, [['#pharmacy', 'ED pharmacy list'], ['#home', 'Home']]],
   [`The dilution guide, one tap away`, `The four drug lists are now one tap from anywhere: a Drug lists tile on the home page, a Drugs group in the menu, a switcher at the top of each list, and on an installed Android phone a long press on the guide's icon offers Dilution. The ED dosing and dilution guide now works like the pharmacy list: its find box and letters stay in reach as you scroll, and the letter you are on is marked. Its pages stay on each row, one tap each, as before. Tap a drug's name to open where the guide names it, its rows on the ED pharmacy list and any look-alike pair. Enter in the find box opens the first drug, Escape clears it. On a phone the high alert line is a short label.`, [['#dilution', 'Dilution guide'], ['#home', 'Home']]],
   [`A drug list you can open`, `The ED pharmacy list keeps its find box and letters in reach under the top bar as you scroll, and marks the letter you are on. Each drug is one tap: it opens in place to say who may start it (from the MOH formulary category), its look-alike pair where the Emergency Pharmacy lists one, a link to its formulary entry, and where the guide names it. Enter in the find box opens the first drug, Escape clears it, and a drug that is not on the list offers a search of the whole guide. On a phone the look-alike mark is a short label; the pair shows when the row opens.`, [['#pharmacy', 'ED pharmacy list']]],
   [`Search that reads numbers and Malay phrases`, `Search understands more of what is typed on a shift. A reading with words, such as "sugar 1.8" or "bp 190/110", finds its pages by the words and says so. A tablet count, such as "took 20 panadol", opens paracetamol overdose. Malay words work together ("demam dan batuk" is fever and cough), and more everyday Malay is known: asma, strok, mulut herot, lemah separuh badan. When no page has every word typed, the pages with all but one show. Nothing typed is kept.`, [['#search', 'Search'], ['#new', "What's new"]]],
@@ -1860,7 +1861,7 @@ function nowTick(){
   $$('.nowc').forEach(el => { el.innerHTML = nowChipsIn(HOURS.filter(h => el.dataset.nowc.split(' ').includes(h.k)), now); });
 }
 setInterval(nowTick, 30000);
-document.addEventListener('visibilitychange', () => nowTick());
+document.addEventListener('visibilitychange', () => { nowTick(); if (!document.hidden){ const t = textScale(); if (t.os !== TS.os) applyPrefs(); } });
 
 /* ================= Current alerts (26 Nov 2026) =================
    The content round approved by the guide owner on 25 Nov 2026 (CONTENT-DRAFT-2026-11.md, item 1): dated public health alerts on
@@ -5475,11 +5476,44 @@ const prefs = {
   auto: store.get('gz-auto', 'on')
 };
 let setFrom = null;
+/* The phone's own text size (11 Dec 2026, at Krishna's "Build A to D"). Android: the web app's page asks Chrome to
+   follow it (a text-scale meta tag set to scale, written by build.js), so 100% is already scaled and nothing
+   more is applied; elsewhere (the claude.ai frame) Chrome's env(preferred-text-scale) gives the factor. iPhone: Safari
+   follows nothing by itself, so Apple's body text style (font: -apple-system-body, 17 px at the standard size) is read
+   on a touch screen. Read again when the guide comes back on screen, as the phone's setting may have changed. */
+const TS_META = !!document.querySelector('meta[name="text-scale"][content="scale"]');
+let TS = {os: 1, apply: 1, src: ''};
+function textScale(){
+  if (typeof window.GZ_TS === 'object' && window.GZ_TS) return window.GZ_TS;   /* the test's stand-in */
+  let env = 1, ios = 1;
+  try {
+    const d = document.createElement('div');
+    d.style.cssText = 'position:absolute;visibility:hidden;height:0;width:calc(100px * env(preferred-text-scale, 1))';
+    document.body.appendChild(d); env = d.getBoundingClientRect().width / 100 || 1; d.remove();
+  } catch (e) {}
+  try {
+    if (matchMedia('(hover: none) and (pointer: coarse)').matches && CSS.supports('font', '-apple-system-body')){
+      const d = document.createElement('div');
+      d.style.cssText = 'position:absolute;visibility:hidden;font:-apple-system-body';
+      document.body.appendChild(d); ios = parseFloat(getComputedStyle(d).fontSize) / 17 || 1; d.remove();
+    }
+  } catch (e) {}
+  if (Math.abs(ios - 1) > .02) return {os: ios, apply: ios, src: 'ios'};
+  if (Math.abs(env - 1) > .02) return {os: env, apply: TS_META ? 1 : env, src: 'android'};
+  return {os: 1, apply: 1, src: ''};
+}
 function applyPrefs(){
   const r = document.documentElement;
   if (prefs.theme === 'auto'){ if (HOST_THEME) r.setAttribute('data-theme', HOST_THEME); else r.removeAttribute('data-theme'); }
   else r.setAttribute('data-theme', prefs.theme);
   if (prefs.size === 'large') r.setAttribute('data-size', 'large'); else r.removeAttribute('data-size');
+  TS = textScale();
+  /* never below 85% or, with Large, above 225% of the guide's standard size */
+  const big = prefs.size === 'large' ? 1.125 : 1, ts = Math.min(Math.max(TS.apply, .85), 2.25 / big / (TS.apply === 1 ? TS.os : 1));
+  if (Math.abs(ts - 1) > .01) r.style.setProperty('--ts', ts.toFixed(3)); else r.style.removeProperty('--ts');
+  r.classList.toggle('tx-big', big * ts * (TS.apply === 1 ? TS.os : 1) >= 1.25);
+  const n = $('#st-tsnote');
+  if (n){ n.hidden = !TS.src; if (TS.src) n.textContent = `It also follows this phone's own text size (${Math.round(TS.os * 100)}%).`; }
   themeChanged();
 }
 function syncSettings(){

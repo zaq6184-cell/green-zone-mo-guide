@@ -85,7 +85,9 @@
   --mark:#5d4b0c; --scrim:rgba(0,0,0,.68); --edge:rgba(255,255,255,.1);
   --amb-1:rgba(34,170,110,.17); --amb-2:rgba(52,92,170,.13); --amb-3:#0a120e; --pearl-1:#18241d; --pearl-2:#111a15; --key-2:#131d18; --rim-hi:rgba(255,255,255,.08); --rim-lo:rgba(0,0,0,.35); --press:rgba(0,0,0,.6);
   --sh-1:0 0 0 1px rgba(255,255,255,.02); --sh-2:0 1px 1px rgba(0,0,0,.5),0 18px 36px -18px rgba(0,0,0,.8); --sh-3:0 30px 64px -22px rgba(0,0,0,.9); --dept:#dcaee6; --dept-soft:#2b1730; --focus:var(--mint); --pic-dim:.78; --shade-k:100%; --b-admit:#9c392e; --b-observe:#b88c3b; --b-discharge:#2f6e48; --b-refer:#4d4397; --b-neutral:#3a4741; color-scheme:dark}
-:root[data-size="large"]{font-size:112.5%}
+:root{font-size:calc(100% * var(--ts, 1))}
+/* Settings, Large on top of the phone's own text size (11 Dec 2026): --ts is set by applyPrefs from textScale() */
+:root[data-size="large"]{font-size:calc(112.5% * var(--ts, 1))}
 
 /* ---------- Base and browser surfaces ---------- */
 *{box-sizing:border-box}
@@ -2878,6 +2880,27 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 .dsw a svg{width:15px;height:15px}
 .dsw a:hover{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .dsw a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+/* ===== The 11 Dec 2026 round: reading comfort =====
+   At Krishna's "Build A to D". (A) The phone's own text size: --ts on :root (engine.js applyPrefs, textScale), and
+   html.tx-big when the guide shows at 125% or more, which lets one-line labels wrap instead of cutting them off.
+   (B) Text you read is at least 13 px (--fs-sm), labels and chips stay as they were. (C) On wide screens reading
+   text stops at 33em, about 75 characters a line (it ran to 97 at 1366 px and 118 at 1920 px). */
+.phx-t small,.phx-c,.ext-t small,.nowl small,.ap-m small,.ab-note,.ab-tdm{font-size:var(--fs-sm)}
+.ab-b dt{font-size:var(--fs-sm);letter-spacing:.01em}
+@media (min-width:761px){.phx-t small.phx-lasa{font-size:var(--fs-sm)}}
+.ap-f small{font-size:var(--fs-cap)}
+.phx-c b{flex-wrap:wrap}
+html.tx-big .searchbox span,html.tx-big .al-sum,html.tx-big .rows .rt b,html.tx-big .gl span{white-space:normal;overflow-wrap:anywhere}
+html.tx-big .alerts:not(.open) .al-sum{display:block}
+/* the five tab bar labels share a phone's width: they stop growing at 14 px */
+html.tx-big .tabbar a,html.tx-big .tabbar > button,html.tx-big .tabbar .fab b{font-size:min(var(--fs-meta),14px)}
+html.tx-big .phx-c{grid-template-columns:minmax(0,1fr)}
+html.tx-big .phx-c b{grid-row:auto}
+html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-big #t-rules .gl span{-webkit-line-clamp:6}
+@media (min-width:761px){
+  :is(.qc,.res-b,.ptab-p,.tool-b,.confirm,.ax-b,.ab-r,.ab-cgb,.drows) :is(p,li,.gap){max-width:33em}
+  .lk-note,.prose,.vhead > div,.run-h .lead,.ax-h small{max-width:33em}
+}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
@@ -3256,7 +3279,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
   <div class="dlg-box">
     <div class="dlg-h"><h2 id="h-set">Settings</h2><button type="button" class="ib ghost" id="setclose" aria-label="Close settings" data-icon="x"></button></div>
     <div class="set"><div><b>Theme</b><small>Auto follows your device. Dark is easier on the eyes on a night shift.</small></div><div class="seg" id="st-theme" role="group" aria-label="Theme"><button type="button" data-val="auto">Auto</button><button type="button" data-val="light">Light</button><button type="button" data-val="dark">Dark</button></div></div>
-    <div class="set"><div><b>Text size</b><small>Larger text for reading at arm's length.</small></div><div class="seg" id="st-size" role="group" aria-label="Text size"><button type="button" data-val="std">Standard</button><button type="button" data-val="large">Large</button></div></div>
+    <div class="set"><div><b>Text size</b><small>Larger text for reading at arm's length. <span id="st-tsnote" hidden></span></small></div><div class="seg" id="st-size" role="group" aria-label="Text size"><button type="button" data-val="std">Standard</button><button type="button" data-val="large">Large</button></div></div>
     <div class="set"><div><b>Moving tiles</b><small>The tiles, section bars and tool headers move silently. Off keeps still pictures and saves mobile data.</small></div><div class="seg" id="st-tiles" role="group" aria-label="Moving tiles"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set"><div><b>Moving clips</b><small>The patient journey clips loop silently. Off saves mobile data.</small></div><div class="seg" id="st-clips" role="group" aria-label="Moving clips"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set"><div><b>Smart search</b><small>Finds the guide's pages by meaning, not only by your words, on this phone: nothing is sent. <span id="st-aistate">It downloads (about 8 MB, once) the first time you search.</span></small></div><div class="seg" id="st-ai" role="group" aria-label="Smart search"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>

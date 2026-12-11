@@ -118,6 +118,8 @@ const OG = '<title>Green Zone MO Guide</title>' +
 const SHELL = '<!doctype html><html lang="en-GB"><head><meta charset="utf-8">' + OG +
   '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,' + encodeURIComponent(ICON) + '">' +
   '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
+  /* Chrome on Android sizes the page from the phone's own text size (11 Dec 2026; engine.js textScale) */
+  '<meta name="text-scale" content="scale">' +
   '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">' +
   '<meta name="apple-mobile-web-app-title" content="Green Zone">' +
   `<meta name="theme-color" content="${BG}" media="(prefers-color-scheme: light)"><meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">` +
