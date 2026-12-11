@@ -2901,6 +2901,17 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
   :is(.qc,.res-b,.ptab-p,.tool-b,.confirm,.ax-b,.ab-r,.ab-cgb,.drows) :is(p,li,.gap){max-width:33em}
   .lk-note,.prose,.vhead > div,.run-h .lead,.ax-h small{max-width:33em}
 }
+/* ===== The 12 Dec 2026 round: rows that glide open =====
+   At Krishna's "build E and F too". A drug or dilution row, and a library group opened on a phone, grow to their height
+   instead of appearing at once (interpolate-size, Chrome; elsewhere they open at once and fade in as before). Closing
+   stays at once, so a closed row never holds the list. None with reduced motion. (F, text-box trim, was measured and
+   not built: text already sits within about 1 px of the middle of the guide's chips and buttons, and trim moved nothing.) */
+@media (prefers-reduced-motion:no-preference){
+  .phx-d{interpolate-size:allow-keywords;overflow:clip;transition:opacity .2s ease,translate .2s ease,height .26s var(--ease),padding-block .26s var(--ease)}
+  @starting-style{.phx-d{height:0;padding-block:0}}
+  .libsec .grid.glide{interpolate-size:allow-keywords;overflow:clip;transition:height .3s var(--ease),opacity .22s ease}
+  @starting-style{.libsec .grid.glide{height:0;opacity:0}}
+}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
@@ -8810,9 +8821,9 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 11 Dec 2026';
+const APP_VER = 'Version 8, updated 12 Dec 2026';
 const V8 = [
-  [`Easier to read`, `The guide now follows your phone's own text size: on Android in the installed web app, and on an iPhone, so larger text set for the phone shows here too, and Settings, Large still adds to it. At large sizes, labels that were cut off now wrap. The small print you read (the drug list's notes, Open now, the shift autopilot, the extension notes and the antimicrobial bands) is now at least 13 px, and on a wide screen reading text stops at about 75 characters a line.`, [['#pharmacy', 'ED pharmacy list'], ['#home', 'Home']]],
+  [`Easier to read`, `The guide now follows your phone's own text size: on Android in the installed web app, and on an iPhone, so larger text set for the phone shows here too, and Settings, Large still adds to it. At large sizes, labels that were cut off now wrap. The small print you read (the drug list's notes, Open now, the shift autopilot, the extension notes and the antimicrobial bands) is now at least 13 px, and on a wide screen reading text stops at about 75 characters a line. A drug or dilution row, and a library group on a phone, now glide open.`, [['#pharmacy', 'ED pharmacy list'], ['#home', 'Home']]],
   [`The dilution guide, one tap away`, `The four drug lists are now one tap from anywhere: a Drug lists tile on the home page, a Drugs group in the menu, a switcher at the top of each list, and on an installed Android phone a long press on the guide's icon offers Dilution. The ED dosing and dilution guide now works like the pharmacy list: its find box and letters stay in reach as you scroll, and the letter you are on is marked. Its pages stay on each row, one tap each, as before. Tap a drug's name to open where the guide names it, its rows on the ED pharmacy list and any look-alike pair. Enter in the find box opens the first drug, Escape clears it. On a phone the high alert line is a short label.`, [['#dilution', 'Dilution guide'], ['#home', 'Home']]],
   [`A drug list you can open`, `The ED pharmacy list keeps its find box and letters in reach under the top bar as you scroll, and marks the letter you are on. Each drug is one tap: it opens in place to say who may start it (from the MOH formulary category), its look-alike pair where the Emergency Pharmacy lists one, a link to its formulary entry, and where the guide names it. Enter in the find box opens the first drug, Escape clears it, and a drug that is not on the list offers a search of the whole guide. On a phone the look-alike mark is a short label; the pair shows when the row opens.`, [['#pharmacy', 'ED pharmacy list']]],
   [`Search that reads numbers and Malay phrases`, `Search understands more of what is typed on a shift. A reading with words, such as "sugar 1.8" or "bp 190/110", finds its pages by the words and says so. A tablet count, such as "took 20 panadol", opens paracetamol overdose. Malay words work together ("demam dan batuk" is fever and cough), and more everyday Malay is known: asma, strok, mulut herot, lemah separuh badan. When no page has every word typed, the pages with all but one show. Nothing typed is kept.`, [['#search', 'Search'], ['#new', "What's new"]]],
@@ -11416,7 +11427,7 @@ function renderHome(){
 let libF = 'all', libCat = 'all';
 function libCounts(){ const all = Object.keys(P); return {all:all.length, ebook:all.filter(id => !P[id].grp).length, cpg:all.filter(id => P[id].grp === 'cpg').length, rules:all.filter(id => P[id].grp === 'rules').length, saved:savedIds().length}; }
 /* On a phone the whole library folds by group (17 Nov 2026): a tap on a group opens it; a search, a filter or a topic shows everything */
-let libOpen = new Set();
+let libOpen = new Set(), libJust = null;
 const FOLD_MQ = matchMedia('(max-width:760px)');
 function renderLibf(){
   const n = libCounts();
@@ -11447,7 +11458,7 @@ function renderLib(){
   const fold = FOLD_MQ.matches && libF === 'all' && libCat === 'all' && !q && shown.length > 1;
   if (shown.length) h = (fold ? `<div class="lib-fold"><span>${ids.length} pathways in ${shown.length} groups. Tap a group to open it.</span><button type="button" class="sm" data-lsec="*">${shown.every(([c]) => libOpen.has(c.k)) ? 'Close all' : 'Open all'}</button></div>` : '')
     + shown.map(([c, l]) => { const open = !fold || libOpen.has(c.k);
-      return `<section class="libsec ${c.j}${fold ? ' fold' : ''}" aria-label="${esc(c.t)}"><h2 class="lh">${tileMedia(c.k)}${fold ? `<button type="button" class="lh-b" data-lsec="${c.k}" aria-expanded="${open}">` : ''}${svg(c.ic)}<span>${esc(c.t)}</span><small>${l.length}</small>${fold ? svg('chev', 'lh-c') + '</button>' : ''}</h2>${open ? `<div class="grid">${l.map(pcard).join('')}</div>` : ''}</section>`; }).join('');
+      return `<section class="libsec ${c.j}${fold ? ' fold' : ''}" aria-label="${esc(c.t)}"><h2 class="lh">${tileMedia(c.k)}${fold ? `<button type="button" class="lh-b" data-lsec="${c.k}" aria-expanded="${open}">` : ''}${svg(c.ic)}<span>${esc(c.t)}</span><small>${l.length}</small>${fold ? svg('chev', 'lh-c') + '</button>' : ''}</h2>${open ? `<div class="grid${fold && (libJust === '*' || libJust === c.k) ? ' glide' : ''}">${l.map(pcard).join('')}</div>` : ''}</section>`; }).join('');
   else if (shelf.length) h = '';
   else if (libF === 'saved' && !s.length) h = '<div class="empty">Nothing saved yet. Tap the star on any pathway to keep it here, on the home page and in the menu.</div>';
   else h = `<div class="empty">No pathway matches “${esc(q)}”. The search also covers rules, numbers, doses and the tour. <button type="button" class="sm" data-find>Search everything</button></div>`;
@@ -15144,7 +15155,8 @@ $('#libgrid').addEventListener('click', e => {
   const k = b.dataset.lsec;
   if (k === '*'){ const ks = CATS.map(c => c.k), all = ks.every(x => libOpen.has(x)); libOpen = all ? new Set() : new Set(ks); }
   else if (libOpen.has(k)) libOpen.delete(k); else libOpen.add(k);
-  renderLib(); const nb = $(`#libgrid [data-lsec="${k}"]`); if (nb) nb.focus();
+  /* the group just opened grows to its height (12 Dec 2026; .grid.glide in head.html) */
+  libJust = k; renderLib(); libJust = null; const nb = $(`#libgrid [data-lsec="${k}"]`); if (nb) nb.focus();
 });
 FOLD_MQ.addEventListener('change', () => renderLib());
 /* Pins (17 Nov 2026): the pin on a step, in the thumb bar or on a calculator */

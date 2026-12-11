@@ -2901,6 +2901,17 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
   :is(.qc,.res-b,.ptab-p,.tool-b,.confirm,.ax-b,.ab-r,.ab-cgb,.drows) :is(p,li,.gap){max-width:33em}
   .lk-note,.prose,.vhead > div,.run-h .lead,.ax-h small{max-width:33em}
 }
+/* ===== The 12 Dec 2026 round: rows that glide open =====
+   At Krishna's "build E and F too". A drug or dilution row, and a library group opened on a phone, grow to their height
+   instead of appearing at once (interpolate-size, Chrome; elsewhere they open at once and fade in as before). Closing
+   stays at once, so a closed row never holds the list. None with reduced motion. (F, text-box trim, was measured and
+   not built: text already sits within about 1 px of the middle of the guide's chips and buttons, and trim moved nothing.) */
+@media (prefers-reduced-motion:no-preference){
+  .phx-d{interpolate-size:allow-keywords;overflow:clip;transition:opacity .2s ease,translate .2s ease,height .26s var(--ease),padding-block .26s var(--ease)}
+  @starting-style{.phx-d{height:0;padding-block:0}}
+  .libsec .grid.glide{interpolate-size:allow-keywords;overflow:clip;transition:height .3s var(--ease),opacity .22s ease}
+  @starting-style{.libsec .grid.glide{height:0;opacity:0}}
+}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
