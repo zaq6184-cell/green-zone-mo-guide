@@ -58,7 +58,7 @@ P['asthma-zone'] = {
 
 /* ---------- EM Watch ---------- */
 P['em-watch'] = {
-  title:'EM Watch telemedicine follow-up', src:'EM Watch, Aug 2023', grp:'rules', sub:'flow', isnew:true,
+  title:'EM Watch telemedicine follow-up', src:'EM Watch, Aug 2023', grp:'rules', sub:'flow', 
   lead:'EM Watch is the department\'s "virtual observation ward": after discharge, EM practitioners follow the patient up by teleconsultation, with guided self-monitoring at home.',
   start:'elig',
   nodes:{
@@ -72,7 +72,7 @@ P['em-watch'] = {
 
 /* ---------- Admission to MAU ---------- */
 P['mau-admission'] = {
-  title:'Admission to MAU', src:'MAU criteria, Oct 2022', grp:'rules', sub:'flow', isnew:true,
+  title:'Admission to MAU', src:'MAU criteria, Oct 2022', grp:'rules', sub:'flow', 
   lead:'MAU is the medical short-stay ward for stable patients expected to stay under 72 hours. Green Zone medical admissions go to MAU when the patient meets the criteria.',
   start:'excl',
   nodes:{
@@ -96,7 +96,7 @@ P['mau-admission'] = {
 
 /* ---------- Clinic referrals from the ED (MAU FAST, Physician's Clinic): draft criteria ---------- */
 P['outpatient-referral'] = {
-  title:'Clinic referrals from the ED', src:'FAST clinic criteria (draft)', grp:'rules', sub:'flow', isnew:true,
+  title:'Clinic referrals from the ED', src:'FAST clinic criteria (draft)', grp:'rules', sub:'flow', 
   lead:'Where to send a patient who is safe to go home but needs a clinic: MAU FAST clinic, the Physician\'s Clinic, a specialty clinic or the KK. These criteria are a draft and a guide only; the treating doctor decides.',
   start:'safe',
   nodes:{
@@ -129,7 +129,7 @@ P['outpatient-referral'] = {
 
 /* ---------- Yellow Zone flow ---------- */
 P['yellow-zone'] = {
-  title:'Yellow Zone patient flow', src:'Yellow Zone flow, Jul 2026', grp:'rules', sub:'flow', isnew:true,
+  title:'Yellow Zone patient flow', src:'Yellow Zone flow, Jul 2026', grp:'rules', sub:'flow', 
   lead:'What happens when you uptriage a patient to the Yellow Zone, and where patients go when it is full.',
   start:'flow',
   nodes:{
@@ -148,7 +148,7 @@ P['yellow-zone'] = {
 
 /* ---------- OSCC: abuse and assault ---------- */
 P['oscc'] = {
-  title:'OSCC: abuse, assault and domestic violence', src:'OSCC policy 2015', grp:'rules', sub:'protocol', isnew:true,
+  title:'OSCC: abuse, assault and domestic violence', src:'OSCC policy 2015', grp:'rules', sub:'protocol', 
   lead:'One Stop Crisis Centre cases. Treat injuries and life threats first; then the right team, the right forms and safe evidence.',
   start:'menu',
   nodes:{
@@ -197,7 +197,7 @@ P['oscc'] = {
 
 /* ---------- Blood gases, blood requests and toxicology samples ---------- */
 P['blood-tests'] = {
-  title:'Blood gases, GXM and drug levels', src:'MO Drive, Jun 2026', grp:'rules', sub:'protocol', isnew:true,
+  title:'Blood gases, GXM and drug levels', src:'MO Drive, Jun 2026', grp:'rules', sub:'protocol', 
   lead:'When to run a blood gas, how to take a GXM sample that the blood bank accepts, and which tubes to use for drug levels.',
   start:'menu',
   nodes:{
@@ -334,7 +334,7 @@ P['animal-bites'] = {
 
 /* ---------- Infection alerts ---------- */
 P['infection-alerts'] = {
-  title:'Infection alerts: TB, Mpox, Nipah, MERS', src:'MO Drive, 2023–2026', grp:'rules', sub:'protocol', isnew:true,
+  title:'Infection alerts: TB, Mpox, Nipah, MERS', src:'MO Drive, 2023–2026', grp:'rules', sub:'protocol', 
   lead:'Patients who need a mask, the Decon Room or a notification form, and where they go next.',
   start:'menu',
   nodes:{
@@ -380,7 +380,7 @@ P['infection-alerts'] = {
 
 /* ---------- Trauma walk-ins ---------- */
 P['trauma-walkins'] = {
-  title:'Trauma walk-ins: T-RACS and HIT CT', src:'T-RACS policy, May 2025', grp:'rules', sub:'protocol', isnew:true,
+  title:'Trauma walk-ins: T-RACS and HIT CT', src:'T-RACS policy, May 2025', grp:'rules', sub:'protocol', 
   lead:'A walk-in trauma patient can be sicker than they look. Check the T-RACS criteria first, then the high-impact trauma CT criteria.',
   start:'tracs',
   nodes:{
@@ -395,7 +395,7 @@ P['trauma-walkins'] = {
 
 /* ---------- Children ---------- */
 P['children'] = {
-  title:'Children in the ED', src:'Paeds folder, MO Drive', grp:'rules', sub:'protocol', isnew:true,
+  title:'Children in the ED', src:'Paeds folder, MO Drive', grp:'rules', sub:'protocol', 
   lead:'Where to triage a child, and the department\'s quick doses for asthma, croup, dehydration and swallowed objects.',
   start:'menu',
   nodes:{
@@ -427,7 +427,7 @@ P['children'] = {
 
 /* ---------- Safe practice ---------- */
 P['safe-practice'] = {
-  title:'Safe practice: Million Ringgit Habits', src:'ETD HKL, Jan 2026', grp:'rules', sub:'protocol', isnew:true,
+  title:'Safe practice: Million Ringgit Habits', src:'ETD HKL, Jan 2026', grp:'rules', sub:'protocol', 
   lead:'Habits drawn from court cases with million-ringgit awards, plus the department\'s medicolegal tips. Use them before every discharge.',
   start:'menu',
   nodes:{

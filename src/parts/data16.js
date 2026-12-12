@@ -92,7 +92,7 @@ const HB_LOC = 'Location is a clue. Organs and pain can overlap. Referred pain: 
 const hbl = (k, t) => ['#abdo-handbook--' + k, t];
 
 P['abdo-handbook'] = {
-  title:'Abdominal pain in the ED: the visual handbook', grp:'cpg', kind:'Handbook', isnew:true, hero:'abdohb',
+  title:'Abdominal pain in the ED: the visual handbook', grp:'cpg', kind:'Handbook', hero:'abdohb',
   src:HB_SRC,
   lead:'Stabilise. Find the threat. Reassess. Treat the patient while you work out the diagnosis: a teaching handbook for junior MOs on adult acute non-traumatic abdominal pain, in a Malaysian context, with its quick reference.',
   kw:'abdominal pain handbook visual handbook quick reference acute abdomen surgical abdomen severity red flags appendicitis diverticulitis biliary colic cholecystitis cholangitis pancreatitis Atlanta lipase bowel obstruction perforation strangulated hernia irreducible hernia mesenteric ischaemia AAA aortic aneurysm GI bleed ectopic pregnancy pregnancy of unknown location PUL adnexal torsion ovarian torsion testicular torsion PID renal colic stone infected obstruction anuria SBP spontaneous bacterial peritonitis ascites POCUS ultrasound CTA CT imaging lactate morphine fentanyl paracetamol NSAID antibiotics NAG sepsis leptospirosis dengue CCTVR mimic DKA euglycaemic SGLT2 ACS adrenal crisis zoster nonspecific abdominal pain NSAP ISBAR handover sakit perut skrip discaj',

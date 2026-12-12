@@ -21,7 +21,7 @@
    - the own:true footer and KIND_G say "the CPG": this is an MOH guideline (GU), not a CPG;
    - CONFIRM in engine.js, item 6 ("A readable copy of the Malaysian snakebite guideline"): answered by Krishna's copy. */
 P['snakebite-moh'] = {
-  title:'Snakebite: MOH guideline 2017', grp:'cpg', own:true, isnew:true, hero:'snakecpg',
+  title:'Snakebite: MOH guideline 2017', grp:'cpg', own:true, hero:'snakecpg',
   src:'MOH Guideline: Management of Snakebite (2017), summarised',
   lead:'The Ministry of Health guideline on snakebite: where the patient goes, who to observe and for how long, the 20-minute whole blood clotting test, when antivenom is indicated, which product and how many vials by snake, reactions, venom in the eye, and follow-up. It triages possible envenoming to the Red Zone and asymptomatic patients to the Yellow Zone (p53): no snakebite stays in the Green Zone. No year or review date is printed (the PDF dates from August 2017). Summarised in the guide\'s own words, with page numbers: it gives no permission to reproduce it.',
   kw:'snake snakebite snake bite bitten ular gigitan ular dipatuk ular venom venomous envenoming envenomation antivenom antivenin anti venom AVS pit viper ular kapak cobra ular senduk spitting cobra king cobra ular tedung krait ular katam ular katang coral snake ular pantai sea snake ular laut keelback python ular sawa Malayan pit viper green pit viper Wagler venom ophthalmia eye 20WBCT WBCT whole blood clotting test clotting RPP ptosis paralysis neostigmine NPAV HPAV QSMI CSL RECS serum sickness compartment',

@@ -2290,7 +2290,7 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 /* ================= The 18 Nov 2026 round, part 2: open now, changed since you last looked, the reference beside the step ================= */
 /* Open now: a pearl tile on the home page, and live chips on the steps. Information only: a filled dot means the hours hold now */
 .nowt .tile-h{gap:8px}
-@media (min-width:761px){#tl-now{order:2}} /* on wider screens it sits with Quick routes, after the Pathways and Rules tiles */
+@media (min-width:761px){#tl-now{grid-row:span 2}} /* on wider screens it stands beside the Drug lists and the shift tiles, two rows tall (13 Dec 2026) */
 .nowt .tag.mono{font-family:var(--mono);letter-spacing:.02em;text-transform:none}
 .nowt .nowsh{text-decoration:none;background:var(--surface-3);color:var(--ink-2)}
 .nowl{list-style:none;margin:0;padding:0;display:grid;gap:1px}
@@ -2865,7 +2865,6 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
    The four drug lists (dosing and dilution, the ED pharmacy list, antimicrobials, antidotes) from the menu, a home tile, a
    switcher at the top of each, and the web app's home-screen shortcut. Keys, as the other controls you press. */
 .dnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (min-width:761px){.dnav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .dnav a{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;min-height:60px;padding:10px 12px;border-radius:var(--r-btn);background:var(--key);box-shadow:var(--rim);color:var(--ink);text-decoration:none}
 .dnav a .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:#fff}
 .dnav a .ic svg{width:18px;height:18px}
@@ -2912,6 +2911,128 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
   .libsec .grid.glide{interpolate-size:allow-keywords;overflow:clip;transition:height .3s var(--ease),opacity .22s ease}
   @starting-style{.libsec .grid.glide{height:0;opacity:0}}
 }
+/* ===== The 13 Dec 2026 round: Where next at HKL =====
+   Five lines out of the Green Zone, each in its own jewel (--wl). The colour
+   names a kind of destination, never an outcome: the words carry the meaning. The light on a line, the ring on an open stop and
+   the glide are decoration and stop with reduced motion or Moving tiles off. */
+.wl-up{--wl:var(--garnet-1)}.wl-ward{--wl:var(--bronze-1)}.wl-call{--wl:var(--sapphire-1)}.wl-clinic{--wl:var(--plum-1)}.wl-home{--wl:var(--emerald-1)}
+.wf-i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:13px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--wl) 82%,#fff),var(--wl));box-shadow:var(--jewel-rim)}
+.wf-i svg{width:19px;height:19px}
+/* the home tile */
+.tile.hwt{display:grid;gap:14px;align-content:space-between;min-height:212px}
+.hwt .tm{left:30%;bottom:84px;background:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(0deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(0deg,transparent,#000 22%);mask-composite:intersect}
+.hw-t{display:block;color:#fff;text-decoration:none}
+.hw-t .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hw-t .row .i{width:20px;height:20px;transition:translate .2s ease}
+.hw-t:hover .row .i{translate:3px 0}
+.hw-t .row h2{margin:0}
+.hw-t .row{min-height:0}
+.hw-p{display:block;max-width:min(58%,24em);margin-top:6px;font:600 var(--fs-sm)/1.4 var(--body);color:rgba(255,255,255,.86)}
+.hw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.hw a{display:grid;justify-items:center;align-content:start;gap:6px;min-height:72px;padding:9px 2px 8px;border-radius:var(--r-ic);background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;text-decoration:none;text-align:center}
+.hw a b{font:700 var(--fs-meta)/1.15 var(--body)}
+.hw a:hover{background:rgba(255,255,255,.18)}
+.hw a:focus-visible,.hw-t:focus-visible{outline:2px solid var(--mint,#9ff0cb);outline-offset:2px;border-radius:var(--r-ic)}
+/* the fan */
+.wf{margin:14px 0 12px;padding:14px 10px 10px;border-radius:var(--r-lg);background:var(--pearl);box-shadow:var(--pearl-sh)}
+.wf-hub{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font:600 var(--fs-cap)/1 var(--body);color:var(--muted)}
+.wf-t{text-align:right;padding-right:4px;white-space:nowrap;font-size:var(--fs-meta)}
+.wf-z{grid-column:2;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 15px 0 11px;border-radius:999px;background:linear-gradient(150deg,var(--emerald-1),var(--emerald-2));box-shadow:var(--jewel-rim);color:#fff;font:800 var(--fs-sm)/1 var(--body)}
+.wf-z .i{width:16px;height:16px}
+.wf-s{display:block;width:100%;height:58px;overflow:visible}
+.wf-l,.wf-g{fill:none;stroke:var(--wl);stroke-width:2.5;stroke-linecap:round}
+.wf-l{opacity:.7;transition:opacity .25s ease,stroke-width .25s ease}
+.wf-g{opacity:0;stroke-width:5}
+.wf.one .wf-l{opacity:.16}.wf.one .sel .wf-l{opacity:1;stroke-width:4}
+.wf-b{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.wf-b button{display:grid;justify-items:center;align-content:start;gap:6px;min-height:78px;margin:0;padding:8px 2px;border:0;border-radius:var(--r-ic);background:none;box-shadow:none;color:var(--ink);cursor:pointer}
+.wf-b button b{font:700 var(--fs-meta)/1.15 var(--body)}
+.wf-b .wf-i{transition:scale .22s cubic-bezier(.2,.9,.3,1.3)}
+.wf-b button:hover .wf-i{scale:1.06}
+.wf-b button[aria-pressed="true"]{background:var(--key);box-shadow:var(--rim),inset 0 0 0 2px var(--wl)}
+.wf-b button[aria-pressed="true"] .wf-i{scale:1.1}
+.wf-b button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.wh-bar{grid-template-columns:minmax(0,1fr)}
+/* the lines and their stops */
+#whl{display:grid;gap:14px;align-items:start}
+@media (min-width:900px){#whl{grid-template-columns:repeat(2,minmax(0,1fr))}#whl > :only-child{grid-column:1/-1}.wl.wl-call{grid-column:1/-1}.wl.wl-call .wsts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}}
+@media (max-width:899px){.wst + .wst::before{top:-26px}}
+.ws-p{z-index:1}
+.ws-d li b{font-weight:800}
+.wl{padding:14px 12px 10px;border-radius:var(--r-lg);background:var(--pearl);box-shadow:var(--pearl-sh)}
+.wl > header{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.wl > header h2{margin:0;font:800 var(--fs-title)/1.2 var(--display)}
+.wl > header p{margin:2px 0 0;font:600 var(--fs-cap)/1.4 var(--body);color:var(--muted)}
+.wl > header p a{display:inline-block;padding:3px 0;color:var(--accent)}
+.wst{position:relative}
+.wst ol{list-style:none;margin:0;padding:0}
+.wst::before{content:"";position:absolute;left:17px;top:0;bottom:26px;width:4px;border-radius:4px;background:color-mix(in srgb,var(--wl) 62%,transparent)}
+.ws{position:relative;padding-left:40px}
+.ws-p{position:absolute;left:11px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 4px var(--wl);transition:box-shadow .2s ease,background-color .2s ease}
+.ws.open .ws-p{background:var(--wl);box-shadow:0 0 0 4px color-mix(in srgb,var(--wl) 24%,transparent)}
+.ws-o{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;width:100%;min-height:52px;margin:0;padding:8px 4px 8px 8px;border:0;border-radius:var(--r-ic);background:none;box-shadow:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.ws-o b{display:block;font:800 var(--fs-sec)/1.3 var(--body)}
+.ws-o small{display:block;margin-top:1px;font:600 var(--fs-cap)/1.35 var(--body);color:var(--muted)}
+.ws-o:hover{background:var(--surface-2)}
+.ws-o:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.ws.open .phx-chev svg{transform:rotate(-90deg)}
+.ws-e{flex:none;padding:4px 9px;border-radius:999px;font:700 var(--fs-meta)/1.1 var(--body);font-style:normal;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.ws.on .ws-e{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.ws-d{display:grid;gap:10px;margin:0 0 12px;padding:2px 4px 4px 8px}
+.ws-d[hidden]{display:none}
+.ws-h{display:flex;gap:10px;margin:0;padding:10px 12px;border-radius:var(--r-ic);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.ws-h .nd{flex:none;width:11px;height:11px;margin-top:4px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--faint)}
+.ws-h.on .nd{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.ws-h b{display:block;font:700 var(--fs-sm)/1.4 var(--body)}
+.ws-h small{display:block;font:600 var(--fs-cap)/1.4 var(--body);color:var(--muted)}
+.ws-2{display:grid;gap:10px}
+.ws-d h4{margin:0 0 4px;font:800 var(--fs-cap)/1.3 var(--body);color:var(--ink-2)}
+.ws-d ul{margin:0;padding-left:18px;max-width:33em;font:500 var(--fs-sec)/1.5 var(--body)}
+.ws-d li + li{margin-top:3px}
+.ws-c{margin:0;font:600 var(--fs-cap)/1.4 var(--body);color:var(--muted)}
+.ws-a{display:flex;flex-wrap:wrap;gap:8px}
+.ws-a .btn{min-height:46px}
+.ws-n{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px 9px 12px;border-radius:var(--r-ic);background:var(--key);box-shadow:var(--rim)}
+.ws-n > span{display:flex;align-items:center;gap:10px;min-width:0}
+.ws-n .i{flex:none;width:18px;height:18px;color:var(--accent)}
+.ws-n small{display:block;font:600 var(--fs-cap)/1.3 var(--body);color:var(--muted)}
+.ws-n b{display:block;font-size:var(--fs-sec);overflow-wrap:anywhere}
+.ws-r{position:absolute;left:14px;top:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--wl),0 0 14px 4px var(--wl);opacity:0;pointer-events:none;z-index:2}
+/* the follow-up date's days */
+.cal{flex:1 0 100%;width:100%;grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin-top:10px}
+.cal span{display:grid;justify-items:center;gap:2px;padding:7px 0 6px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}
+.cal small,.cal em{font:600 var(--fs-label)/1.1 var(--body);font-style:normal;color:var(--muted)}
+.cal b{font:800 var(--fs-title)/1.1 var(--mono)}
+.out .cal span:not(.pick) b{color:var(--ink)}
+.out .cal .shut b{color:var(--muted)}
+.cal .go{background:var(--surface-2)}
+.cal .shut{background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--ink) 9%,transparent) 5px 7px)}
+.cal .pick{background:linear-gradient(150deg,var(--emerald-1),var(--emerald-2));box-shadow:var(--jewel-rim),0 8px 18px -10px var(--emerald-3);color:#fff}
+.cal .pick small,.cal .pick em,.cal .pick b{color:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .wf-l{stroke-dasharray:1;animation:wfDraw .7s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+  html:not(.tiles-off) .wf-g{stroke-dasharray:.1 1.2;animation:wfRun 5s linear infinite;animation-delay:calc(.8s + var(--i)*1s)}
+  .wf.one .wf-g{animation:none!important}.wf.one .sel .wf-g{animation:wfRun1 .8s cubic-bezier(.4,0,.2,1) both!important;stroke-dasharray:.14 1.2}
+  html:not(.tiles-off) .ws.on .ws-p::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--wl);animation:wsPing 2.6s ease-out infinite}
+  .ws-r.run{animation:wsRun .55s cubic-bezier(.45,0,.2,1) both}
+  .ws-d.glide{interpolate-size:allow-keywords;overflow:clip;overflow-clip-margin:6px;height:auto;transition:height .28s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
+  @starting-style{.ws-d.glide{height:0;opacity:0}}
+  .cal span{animation:calIn .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+  .cal .pick{animation-name:calPick;animation-duration:.5s}
+}
+@keyframes wfDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wfRun{0%{stroke-dashoffset:.1;opacity:0}3%{opacity:.95}20%{opacity:.95}24%,100%{stroke-dashoffset:-1;opacity:0}}
+@keyframes wfRun1{0%{stroke-dashoffset:.14;opacity:1}85%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+@keyframes wsPing{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(2.1);opacity:0}}
+@keyframes wsRun{0%{translate:0 0;opacity:1}80%{opacity:1}100%{translate:0 calc(var(--to) - 8px);opacity:0}}
+@keyframes calIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes calPick{0%{opacity:0;transform:scale(.7)}70%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:none}}
+@media (max-width:760px){html.rmd-on .toast:not(.upd){bottom:calc(172px + env(safe-area-inset-bottom,0px))}} /* clear of the reminder tray */
+/* A phone on its side (13 Dec 2026): the headers take the phone's height, so the first question or box is on screen */
+@media (min-width:761px) and (max-height:500px){
+  .run-hero{min-height:0;gap:6px;padding:10px 16px 11px}.run-hero h1{max-width:none;font-size:1.5rem}#v-run .vw{padding-top:10px}
+  .vhead{padding-block:0;margin-bottom:8px}.vhead h1{font-size:1.6rem}.phx-hero{display:none}
+}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
@@ -2932,6 +3053,7 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
       <a href="#rules" data-v="rules"><span data-icon="rule"></span>Rules and protocols<span class="cnt" id="cnt-rule"></span></a>
       <a href="#tools" data-v="tools"><span data-icon="check"></span>Shift tools</a>
       <a href="#calc" data-v="calc"><span data-icon="calc"></span>Calculators<span class="cnt" id="cnt-calc"></span></a>
+      <a href="#where" data-v="where"><span data-icon="route"></span>Where next at HKL</a>
       <a href="#numbers" data-v="numbers"><span data-icon="phone"></span>Numbers</a>
       <a href="#links" data-v="links"><span data-icon="link"></span>ED links</a>
       <div class="sgrp">Drugs</div>
@@ -2985,6 +3107,7 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
           </section>
           <div class="tile t-garnet nt" id="kn-a"></div>
           <div class="tile t-obsidian nt" id="kn-b"></div>
+          <section class="tile t-obsidian wide hwt" id="tl-where" aria-labelledby="h-where"></section>
           <section class="tile t-pearl wide nowt banded" id="tl-now" aria-labelledby="h-now"></section>
           <section class="tile t-pearl wide autop" id="autop" aria-label="Shift autopilot" aria-live="polite" hidden></section>
           <section class="tile t-pearl wide drugt" id="tl-drugs" aria-labelledby="h-drugs"><div class="tile-h"><h2 id="h-drugs">Drug lists</h2><span class="tag">One tap</span></div><nav class="dnav" id="dnav-home" aria-labelledby="h-drugs"></nav></section>
@@ -3031,7 +3154,7 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
       <section class="view" data-view="tools" id="v-tools" hidden aria-labelledby="h-tools"><div class="vw">
         <header class="vhead"><div><h1 id="h-tools">Shift tools</h1>
           <p><span class="vkey">Nothing you tick or type is saved.</span> <span class="vmore">A discharge safety check built from the department's rules and Million Ringgit Habits, and the calculators, built from the ebook, the department's notes and the national CPGs.</span> <button type="button" class="vmore-b" data-vmore aria-expanded="false">More</button></p></div></header>
-        <div class="tools"><div class="tool" id="dcheck"></div><div class="tools-r"><a class="tile t-bronze tool-go" id="tcx" href="#calc"></a><a class="tile t-slate tool-go" id="txr" href="#xray-guide" hidden></a><a class="tile t-teal tool-go" id="tlk" href="#links"></a><a class="tile t-emerald tool-go" id="trx" href="#pharmacy"></a><a class="tile t-indigo tool-go" id="tdg" href="#dilution"></a><a class="tile t-plum tool-go" id="tabx" href="#antibiotics"></a><a class="tile t-teal tool-go" id="tax" href="#antidotes"></a><a class="tile t-slate tool-go" id="tkb" href="#abbreviations"></a><a class="tile t-teal tool-go in-tool" id="tin" href="#install"></a></div></div>
+        <div class="tools"><div class="tool" id="dcheck"></div><div class="tools-r"><a class="tile t-bronze tool-go" id="tcx" href="#calc"></a><a class="tile t-obsidian tool-go" id="twh" href="#where"></a><a class="tile t-slate tool-go" id="txr" href="#xray-guide" hidden></a><a class="tile t-teal tool-go" id="tlk" href="#links"></a><a class="tile t-emerald tool-go" id="trx" href="#pharmacy"></a><a class="tile t-indigo tool-go" id="tdg" href="#dilution"></a><a class="tile t-plum tool-go" id="tabx" href="#antibiotics"></a><a class="tile t-teal tool-go" id="tax" href="#antidotes"></a><a class="tile t-slate tool-go" id="tkb" href="#abbreviations"></a><a class="tile t-teal tool-go in-tool" id="tin" href="#install"></a></div></div>
       </div></section>
 
       <!-- Calculators -->
@@ -3094,6 +3217,18 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
       </div></section>
 
       <!-- ED antimicrobial guides (21 Nov 2026): data27.js, built by src/abx.js -->
+      <!-- Where next at HKL (13 Dec 2026) -->
+      <section class="view" data-view="where" id="v-where" hidden aria-labelledby="h-vwhere"><div class="vw">
+        <header class="vhead"><div><h1 id="h-vwhere">Where next at HKL</h1>
+          <p><span class="vkey">Find who takes this patient, then open the step for the full criteria.</span> <span class="vmore">Every route here is cut from the guide's own referral rules, follow-up clinics and department memos, and opens the step it came from. The hours are read against Malaysia time. It is a list of routes, not a floor plan, and nothing you type is stored.</span> <button type="button" class="vmore-b" data-vmore aria-expanded="false">More</button></p></div></header>
+        <div class="tile t-obsidian phx-hero" id="whhero"></div>
+        <div id="whfan"></div>
+        <div class="phx-bar wh-bar"><label class="find"><span data-icon="search"></span><span class="vh">Find a destination by problem, team or clinic</span><input id="whq" type="search" placeholder="Problem or team, e.g. fracture" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="whn"></label></div>
+        <p class="phx-count" id="whn" aria-live="polite"></p>
+        <div id="whl"></div>
+        <p class="lk-note">Each line of a card is cut from the step named on it, and that step carries its own source and date. Where a source prints hours but no days, the card says so. It holds the routes the guide has a source for, not every department in HKL. Where the department has not confirmed a route, it is left out and listed under Still to confirm.</p>
+      </div></section>
+
       <section class="view" data-view="antibiotics" id="v-antibiotics" hidden aria-labelledby="h-antibiotics"><div class="vw">
         <header class="vhead"><div><h1 id="h-antibiotics">ED antimicrobial guides</h1>
           <p><span class="vkey">The adult dose for each band of kidney function, and how to give each injectable, as printed.</span> <span class="vmore">From the department's two quick guides: how to reconstitute, dilute and give each injectable antimicrobial. Nothing you type is stored.</span> <button type="button" class="vmore-b" data-vmore aria-expanded="false">More</button></p></div></header>

@@ -12,7 +12,7 @@
    Quoted as printed; apostrophes are plain; no identity fields from the forms (rule 4). The ebook's mild TBI pathway stays
    the department's (rule 5): where they differ is an open item. */
 P['head-injury-cpg'] = {
-  title:'Head injury in adults: CPG 2015', grp:'cpg', src:'CPG Early Management of Head Injury in Adults (2015)', isnew:true, hero:'headcpg',
+  title:'Head injury in adults: CPG 2015', grp:'cpg', src:'CPG Early Management of Head Injury in Adults (2015)', hero:'headcpg',
   lead:'The national guideline (2015): decide on a head CT and how soon, observe in the ED or admit, and send home with verbal and written advice. Triage, severity, the observation schedules and the advice card are in the steps and tabs below.',
   start:'menu',
   nodes:{
@@ -286,7 +286,7 @@ P['mild-tbi'].see = [...(P['mild-tbi'].see || []), ['#head-injury-cpg', 'Head in
    dropped. It does not replace the ebook (rule 5); the differences are in acs-review.md. The DG's message (p2) is cited
    as a source only (rule 3). */
 P['acs-cpg'] = {
-  title:'ACS: CPG 1st edition', grp:'cpg', src:'CPG Management of ACS, 1st ed. (2026)', isnew:true, hero:'acscpg',
+  title:'ACS: CPG 1st edition', grp:'cpg', src:'CPG Management of ACS, 1st ed. (2026)', hero:'acscpg',
   lead:'The national guideline (2026), joining the STEMI and NSTE-ACS guidelines: ECG within 10 minutes, the zone, the troponin rule-out, risk and first drugs. ECG, troponin, scores and fibrinolysis are in the tabs below.',
   start:'menu',
   nodes:{
@@ -587,7 +587,7 @@ P['acs'].see = [...(P['acs'].see || []), ['#acs-cpg', 'ACS CPG, 1st edition (202
    as "4.5 mg" in its moderate row: quoted as printed and flagged. Appendix 6 (patient education) is printed in English only, so it is
    the Discharge advice list, not a leaflet. The ebook has no diabetic foot pathway; its cellulitis pathway (p30) stays as written. */
 P['diabetic-foot-cpg'] = {
-  title:'Diabetic foot: CPG 2nd edition', grp:'cpg', src:'CPG Diabetic Foot, 2nd ed. (2018)', isnew:true, hero:'footcpg',
+  title:'Diabetic foot: CPG 2nd edition', grp:'cpg', src:'CPG Diabetic Foot, 2nd ed. (2018)', hero:'footcpg',
   lead:'The national guideline (2018): check for general illness and a limb-threatening problem, grade the ulcer by the University of Texas classification, then treat or refer by Algorithm B. Antibiotics, wound care and foot care are in the tabs below.',
   start:'menu',
   nodes:{
@@ -894,7 +894,7 @@ P['cellulitis'].see = [...(P['cellulitis'].see || []), ['#diabetic-foot-cpg', 'D
    outside the CPG (p iii). Advice is printed in English only: no leaflet. Quoted as printed; apostrophes are plain. The
    department's step (P['children'], node fb) stays as written: the differences are in CPG-REVIEW-FB-CHILDREN.md. */
 P['fb-children-cpg'] = {
-  title:'Swallowed foreign body in children: CPG 2025', grp:'cpg', src:'CPG Foreign Body Ingestion in Children (2025)', isnew:true, hero:'fbcpg',
+  title:'Swallowed foreign body in children: CPG 2025', grp:'cpg', src:'CPG Foreign Body Ingestion in Children (2025)', hero:'fbcpg',
   lead:'The national guideline (2025) for children up to 18: red flags first, then the first X-ray, then what to do for each kind of object and where it lies, with the times for endoscopy. Admission, discharge, follow-up and imaging are in the steps and tabs below.',
   start:'menu',
   nodes:{

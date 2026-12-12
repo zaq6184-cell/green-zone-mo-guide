@@ -405,7 +405,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   // Tools
   await go(p, '#tools');
   ok(await p.evaluate(() => !!document.querySelector('#dcheck .tool-h .tm img') && !!document.querySelector('#tcx .tm img')), 'the discharge check header and the calculators card have their pictures');
-  ok(await p.evaluate(() => document.querySelector('#tcx').getAttribute('href') === '#calc' && document.querySelectorAll('#tcx .gl li').length === 8), 'Shift tools leads to the calculators, with their eight groups');
+  ok(await p.evaluate(() => document.querySelector('#tcx').getAttribute('href') === '#calc' && document.querySelectorAll('#tcx .gl li').length === 9 && document.querySelector('#twh').getAttribute('href') === '#where' && document.querySelectorAll('#twh .gl li').length === 5), 'Shift tools leads to the calculators, with their nine groups, and to Where next at HKL');
   for (let i = 0; i < 6; i++) await p.check(`[data-dc="a${i}"]`);
   ok(await p.evaluate(() => document.querySelector('#verdict').className) === 'verdict ok', 'all checks give ready to discharge');
   ok(await p.evaluate(() => document.querySelectorAll('#dcr i.on').length) === 6, 'the route meter lights all six stations');
@@ -431,9 +431,9 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   }
   await go(p, '#calc', 500);
   ok(await p.evaluate(() => document.querySelector('#calcbox').hidden), 'the calculators hub opens with no calculator open');
-  ok(await p.evaluate(() => document.querySelectorAll('#cxlist .cxc').length === 58 && document.querySelectorAll('#cxlist .cxl').length === 6), 'the hub lists 58 calculators and 6 outside links (5 PEMCalc, 1 MDCalc: the QTc)');
+  ok(await p.evaluate(() => document.querySelectorAll('#cxlist .cxc').length === 59 && document.querySelectorAll('#cxlist .cxl').length === 6), 'the hub lists 59 calculators and 6 outside links (5 PEMCalc, 1 MDCalc: the QTc)');
   ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxl a')].every(a => a.target === '_blank' && /noopener/.test(a.rel) && (a.href.startsWith('https://pemcalc.com/') || a.href.startsWith('https://www.mdcalc.com/calc/')) && /(PEMCalc|MDCalc), outside site/.test(a.closest('.pc').textContent))), 'the PEMCalc and MDCalc links open in a new tab and say they are an outside site');
-  ok(await p.evaluate(() => document.querySelectorAll('#cxcats button').length === 9 && document.querySelectorAll('#cxcats .tm img').length === 9), 'the nine group tiles have their pictures');
+  ok(await p.evaluate(() => document.querySelectorAll('#cxcats button').length === 10 && document.querySelectorAll('#cxcats .tm img').length === 10), 'the ten group tiles have their pictures');
   ok(await p.evaluate(() => document.querySelectorAll('#cxcats .tm video').length > 0), 'the calculator group tiles start their loops');
   await p.screenshot({path:out + '/d-calc-hub.png', fullPage:true});
   await p.click('#cxcats [data-cg="scores"]'); await p.waitForTimeout(150);
@@ -1063,7 +1063,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await go(p, '#mau-admission', 450);
     ok(await p.evaluate(() => [...document.querySelectorAll('#run [role="tab"], #run .ptab-bar button')].some(x => /2025 criteria/.test(x.textContent)) && /2025 criteria tab/.test(P['mau-admission'].nodes.crit.hint)), 'MAU: the 2025 criteria from General Medicine are a dated tab beside the 2022 checklist');
     ok(await p.evaluate(() => P['gz-rules'].nodes.gzm.opts.length === 13 && P['yellow-zone'].nodes.hd && P['abdominal-pain'].dept.some(d => /Bil\. 9\/2024/.test(d.src) && d.fig === 'memo-kpk-ectopic') && P['infection-alerts'].nodes.nipah.fig === 'memo-2026-nipah'
-      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 12 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
+      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 13 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
     ok(await p.evaluate(() => Object.entries({'measles':'#infection-alerts', 'campak':'#infection-alerts', 'dispatch book':'#blood-tests', 'winspirin':'#prescribing', 'phq-9':'#referral-rules'}).every(([q, h]) => { const r = findMore(q), a = (r.r || r)[0]; return !!a && a.href.startsWith(h); })), 'search: measles, campak, dispatch book, winspirin and PHQ-9 open their new steps');
     if (guardRe('announcements')) { const re = new RegExp(guardRe('announcements')), art = fs.readFileSync(path.join(__dirname, '..', 'green-zone-pathways.html'), 'utf8'), idx = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
       ok(!re.test(art) && !re.test(idx) && await p.evaluate(r => !new RegExp(r).test(JSON.stringify(P) + JSON.stringify(MEMOS) + document.body.textContent), guardRe('announcements')), 'no patient, password, link or registration number from these documents is anywhere in the guide, page or data'); }
@@ -1289,7 +1289,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   await p.tap('#pmclose'); await p.waitForTimeout(250);
   /* 17 Nov 2026: the thumb bar, bedside reminders, pins, the drug finder card and the folded library */
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('.thumbbar')).display === 'grid' && getComputedStyle(document.querySelector('.run-acts')).display === 'none' && document.querySelectorAll('.thumbbar button').length === 5 && document.querySelector('.thumbbar').getBoundingClientRect().top > 844 * 0.3), 'phone: Save, Pin, Map, Link and Again sit in the thumb bar under the step, not at the top');
-  ok(await p.evaluate(() => Object.keys(REMIND).length === 13 && Object.entries(REMIND).every(([a, rs]) => { const [id, k] = a.split('--'), n = P[id] && P[id].nodes[k]; return !!n && rs.every(([m, ph]) => m > 0 && m <= 60 && JSON.stringify(n).includes(ph) && new RegExp('\\b' + m + ' minutes').test(ph)); })), 'every reminder is on its own step, its minutes printed in the step\'s own words (13 steps)');
+  ok(await p.evaluate(() => Object.keys(REMIND).length === 18 && Object.entries(REMIND).every(([a, rs]) => { const [id, k] = a.split('--'), n = P[id] && P[id].nodes[k]; return !!n && rs.every(([m, ph, c]) => m > 0 && m <= (c ? 360 : 60) && JSON.stringify(n).includes(ph) && (c && m > 60 ? new RegExp('\\b(' + m / 60 + '|' + (m === 120 ? 'two' : m / 60) + ') hours').test(ph) : new RegExp('\\b' + m + ' minutes').test(ph))); })), 'every reminder and referral clock is on its own step, its time printed in the step\'s own words (18 steps)');
   await go(p, '#asthma--m1', 500);
   await p.tap('[data-remind]'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => !document.querySelector('#rmd').hidden && rems.length === 1 && rems[0].m === 10 && /Reassess after 10 minutes/.test(document.querySelector('#rmd').innerText) && /^(10:00|9:5\d)$/.test(document.querySelector('#rmd output').textContent)), 'a reminder starts from the step, for the 10 minutes it prints');
@@ -2676,28 +2676,28 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
       if (sv){ sv.focus(); sv.dispatchEvent(new KeyboardEvent('keydown', {key:'Home', bubbles:true})); r.home = tr.querySelector('.al-read').textContent;
         sv.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowRight', bubbles:true})); r.next = tr.querySelector('.al-read').textContent;
         const b = sv.getBoundingClientRect(); sv.dispatchEvent(new PointerEvent('pointermove', {bubbles:true, clientX:b.right - 1, clientY:b.top + 10})); r.ptr = tr.querySelector('.al-read').textContent;
-        r.label = /weeks 36 to 47/.test(sv.getAttribute('aria-label')) && sv.tabIndex === 0; }
+        r.label = /weeks 36 to 48/.test(sv.getAttribute('aria-label')) && sv.tabIndex === 0; }
       const ALd = ALERTS.find(a => a.k === 'dengue').fig; r.sum = ALd.v.reduce((s, v) => s + v, 0);
       r.pins = mp ? [...mp.querySelectorAll('.al-pin')].map(g => g.dataset.pin).join() : '';
       const kd = mp && mp.querySelector('.al-pin[data-pin="kedah"]'); if (kd) kd.dispatchEvent(new MouseEvent('click', {bubbles:true}));
       r.kedah = mp && mp.querySelector('.al-read').textContent; r.credit = mp && /Natural Earth/.test(mp.textContent);
-      r.ebola = !el.querySelector('[data-alk="ebola"] .al-fig') && /DON630/.test(el.querySelector('[data-alk="ebola"]').textContent);
+      r.ebola = !el.querySelector('[data-alk="ebola"] .al-fig') && /DON632/.test(el.querySelector('[data-alk="ebola"]').textContent);
       r.second = !!el.querySelector('[data-alk="rabies"] a[href*="2026/09/27"]');
       r.wide = document.documentElement.scrollWidth <= innerWidth; r.stored = Object.keys(localStorage).filter(k => /alert|al-/i.test(k)).length;
       return r; });
-    ok(fg.pts === 12 && fg.last === 'Week 47 (22 to 28 Nov): 798 cases' && fg.home === 'Week 36 (6 to 12 Sep): 1,016 cases' && fg.next === 'Week 37 (13 to 19 Sep): 758 cases' && fg.ptr === 'Week 47 (22 to 28 Nov): 798 cases' && fg.label
-      && fg.sum === 36420 - 29132 + 1016 && fg.pins === 'sarawak,kedah' && fg.kedah === 'Kedah: 1 of 7 deaths' && fg.credit && fg.ebola && fg.second && fg.wide && fg.stored === 0,
-      'current alerts: the dengue trend has weeks 36 to 47 (their sum matches the reports\' running totals), reads out a week by arrow key and pointer; the rabies map marks Sarawak and Kedah and reads out Kedah\'s share; the Ebola line cites WHO; nothing stored, nothing sideways' + (fg.pts === 12 && fg.kedah ? '' : ' ' + JSON.stringify(fg)));
+    ok(fg.pts === 13 && fg.last === 'Week 48 (29 Nov to 5 Dec): 994 cases' && fg.home === 'Week 36 (6 to 12 Sep): 1,016 cases' && fg.next === 'Week 37 (13 to 19 Sep): 758 cases' && fg.ptr === 'Week 48 (29 Nov to 5 Dec): 994 cases' && fg.label
+      && fg.sum === 37414 - 29132 + 1016 && fg.pins === 'sarawak,kedah' && fg.kedah === 'Kedah: 1 of 7 deaths' && fg.credit && fg.ebola && fg.second && fg.wide && fg.stored === 0,
+      'current alerts: the dengue trend has weeks 36 to 48 (their sum matches the reports\' running totals), reads out a week by arrow key and pointer; the rabies map marks Sarawak and Kedah and reads out Kedah\'s share; the Ebola line cites WHO; nothing stored, nothing sideways' + (fg.pts === 13 && fg.kedah ? '' : ' ' + JSON.stringify(fg)));
     await q.screenshot({path:out + '/p-home-alert-figs.png'});
     /* A line past its date hides itself (Malaysia time), and the card hides when none is in date */
     const dt = await q.evaluate(() => { const keys = () => [...document.querySelectorAll('#alerts .al-r')].map(r => r.dataset.alk).join(), real = Date.now, r = {};
-      Date.now = () => Date.parse('2026-12-13T15:59:00Z'); renderAlerts(); r.last = keys();   /* 13 Dec, 11.59 pm in Malaysia: the dengue line's last minute */
-      Date.now = () => Date.parse('2026-12-13T16:01:00Z'); renderAlerts(); r.next = keys(); r.n = document.querySelector('#alerts .al-h .tag').textContent; /* 14 Dec, 12.01 am */
+      Date.now = () => Date.parse('2026-12-20T15:59:00Z'); renderAlerts(); r.last = keys();   /* 20 Dec, 11.59 pm in Malaysia: the dengue line's last minute */
+      Date.now = () => Date.parse('2026-12-20T16:01:00Z'); renderAlerts(); r.next = keys(); r.n = document.querySelector('#alerts .al-h .tag').textContent; /* 21 Dec, 12.01 am */
       Date.now = real;
       renderAlerts('2027-03-31'); r.flood = keys();
       renderAlerts('2027-04-01'); r.none = document.querySelector('#alerts').hidden && !document.querySelector('#alerts').innerHTML;
       return r; });
-    ok(dt.last === 'dengue,rabies,flood,ebola' && dt.next === 'rabies,flood,ebola' && /3$/.test(dt.n) && dt.flood === 'flood' && dt.none, 'current alerts: a line hides itself after its date in Malaysia time (the dengue line goes at midnight on 13 Dec 2026), and the card hides when none is in date' + (dt.next === 'rabies,flood' && dt.none ? '' : ' ' + JSON.stringify(dt)));
+    ok(dt.last === 'dengue,rabies,flood,ebola' && dt.next === 'rabies,flood,ebola' && /3$/.test(dt.n) && dt.flood === 'flood' && dt.none, 'current alerts: a line hides itself after its date in Malaysia time (the dengue line goes at midnight on 20 Dec 2026), and the card hides when none is in date' + (dt.next === 'rabies,flood' && dt.none ? '' : ' ' + JSON.stringify(dt)));
     /* Its pills open the guide's own pages, the second part's dengue CPG too */
     await q.evaluate(() => { renderAlerts('2026-11-26'); if (!document.querySelector('#alerts').classList.contains('open')) document.querySelector('#alerts .al-more').click(); });
     await q.click('#alerts a.al-go[href="#animal-bites"]'); await settle(700);
@@ -2778,7 +2778,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(/Surat Pekeliling Ketua Pengarah Kesihatan Bil\.4\/2024/.test(kb.t) && /19 April 2024/.test(kb.t) && !/prints no issuer/.test(kb.t) && kb.a && kb.c, 'abbreviations: the source line names circular Bil.4/2024 of 19 April 2024 with its link, and Still to confirm keeps only the do-not-use list');
 
     /* What's new: one round naming every entry whose content changed */
-    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 12 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^Easier to read/.test(V8[0][0]) && V8[0][2][0][0] === '#pharmacy' && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
+    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 13 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && /^Where next at HKL/.test(V8[0][0]) && V8[0][2][0][0] === '#where' && V8.some(r => /^Easier to read/.test(r[0])) && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
     await ctx.close();
 
     /* On a wide screen the card shows each source's full name, the pill's full label and every line in full */
@@ -2852,6 +2852,73 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(await q.evaluate(() => !voice.paused && /audio\/stops-ms\.mp3$/.test(voice.src) && JDIRECT.ms === true && voice.dataset.i === '2' && voice.dataset.lang === 'ms'), 'journey: when blob: media is refused, the stop plays from the joined file\'s own address');
     await q.evaluate(() => { stopJourney(); jLang = 'en'; });
     await ctx.close();
+    /* Where next at HKL, the follow-up date, the referral clocks and the content check's fixes (13 Dec 2026) */
+    const whc = await b.newContext({...phone, timezoneId:'Europe/London'}), whq = await whc.newPage(); whq.on('pageerror', e => errs.push('where PAGEERROR: ' + e.message));
+    await whq.clock.install({time:new Date('2026-12-15T02:30:00Z')}); /* Tuesday, 10.30 am in Malaysia */
+    await whq.goto(U + '#where', {waitUntil:'load'}); await whq.waitForFunction(() => document.querySelectorAll('#whl .ws').length > 20, null, {timeout:15000}).catch(() => {});
+    const wh1 = await whq.evaluate(() => { const bad = [], at = h => { const [i, k] = h.slice(1).split('--'); return !!P[i] && (!k || !!P[i].nodes[k]); };
+      whAll().forEach(([l, s]) => { const w = l.k + '.' + s.k; if (!s.how && !s.take) bad.push(w + ' empty'); ['take', 'how'].forEach(f => whGrp(s[f]).forEach(g => { const t = whText(g.at); g.ph.forEach(x => { if (!t.includes(x)) bad.push(w + ' ' + f + ': ' + x); }); }));
+        if (!at(s.at)) bad.push(w + ' at'); if (s.clk && !REMIND[s.clk]) bad.push(w + ' clk'); if (s.hrs && !whRow(s)) bad.push(w + ' hrs');
+        (s.also || []).forEach(([h]) => { if (!at(h) && !CALCS[h.replace('#calc-', '')] && !document.querySelector('#v-' + h.slice(1))) bad.push(w + ' also ' + h); });
+        if (s.call && !document.documentElement.innerHTML.includes(s.call[1]) && !JSON.stringify(P).includes(s.call[1].replace(/^ext /, ''))) bad.push(w + ' call'); });
+      return {bad, n:document.querySelectorAll('#whl .ws').length, all:whAll().length, lines:document.querySelectorAll('#whl .wl').length, fan:document.querySelectorAll('#whfan [data-whl]').length, drawn:[...document.querySelectorAll('#wfan .wf-l')].every(x => /^M/.test(x.getAttribute('d'))), tab:!!document.querySelector('.tabs a[aria-current][href="#tools"], .tabbar a[aria-current][href="#tools"], nav a[aria-current="page"][href="#tools"]'), wide:document.documentElement.scrollWidth <= innerWidth}; });
+    ok(!wh1.bad.length && wh1.n === wh1.all && wh1.n === 32 && wh1.lines === 5 && wh1.fan === 5 && wh1.drawn && wh1.wide, 'where next: 32 destinations on five lines, every line of every card still printed in the step it names, every link opens, nothing sideways' + (wh1.bad.length ? ' ' + wh1.bad.join('; ') : wh1.n === 32 ? '' : ' ' + JSON.stringify(wh1)));
+    await whq.fill('#whq', 'jaundice'); await whq.waitForTimeout(150);
+    const wh2 = await whq.evaluate(() => ({t:[...document.querySelectorAll('#whl .ws-o b')].map(b => b.textContent), n:document.querySelector('#whn').textContent}));
+    ok(wh2.t.length > 0 && wh2.t.length < 8 && wh2.t.includes('Gastroenterology') && await whq.evaluate(() => { $('#whq').value = 'dog bite'; renderWhere(); const t = [...document.querySelectorAll('#whl .ws-o b')].map(b => b.textContent); return t.includes('Animal Bite Clinic') && t.length < 6; }), 'where next: a problem finds its team (jaundice: Gastroenterology) ' + (wh2.t.includes('Gastroenterology') ? '' : JSON.stringify(wh2)));
+    await whq.fill('#whq', 'fracture'); await whq.press('#whq', 'Enter'); await whq.waitForTimeout(500);
+    ok(await whq.evaluate(() => { const o = document.querySelector('#whl .ws-o[aria-expanded="true"]'), d = o && document.getElementById(o.getAttribute('aria-controls')); return !!d && !d.hidden && d.getBoundingClientRect().height > 120 && document.querySelectorAll('#whl .ws-o[aria-expanded="true"]').length === 1; }), 'where next: Enter opens the first match, one card at a time');
+    await whq.fill('#whq', 'zzzz'); await whq.waitForTimeout(100);
+    ok(await whq.evaluate(() => !document.querySelector('#whl .ws') && !!document.querySelector('#whl [data-whall]')), 'where next: no match offers a search of the whole guide');
+    await whq.press('#whq', 'Escape'); await whq.waitForTimeout(100);
+    await go(whq, '#where-clinic', 400);
+    const wh3 = await whq.evaluate(() => { const on = k => { const s = whAll().find(([, s]) => s.hrs === k)[1]; return [...document.querySelectorAll('#whl .ws')].find(li => li.querySelector('.ws-o b').textContent === s.t).querySelector('.ws-e'); }; return {lines:document.querySelectorAll('#whl .wl').length, pressed:document.querySelector('#whfan [aria-pressed="true"]').dataset.whl, abc:on('abc').textContent, fast:!!on('fast')}; });
+    ok(wh3.lines === 1 && wh3.pressed === 'clinic' && wh3.abc === 'Not now' && !wh3.fast, 'where next: #where-clinic shows the clinics only, live in Malaysia time (Tuesday 10.30 am: the Animal Bite Clinic not yet), and no badge for MAU FAST, whose source prints no days' + (wh3.lines === 1 && wh3.abc === 'Not now' && !wh3.fast && wh3.pressed === 'clinic' ? '' : ' ' + JSON.stringify(wh3)));
+    ok(await whq.evaluate(() => whAll().every(([l, s]) => !whBadge(s) || l.k === 'clinic' || l.k === 'home')), 'where next: only a clinic carries the session badge, so no on-call team reads as closed');
+    await whq.evaluate(() => { whShow('all'); renderWhere(); whToggle('call.ortho'); }); await whq.waitForTimeout(400);
+    await whq.tap('#whl [data-remind="referral-rules--orthoc"]'); await whq.tap('#whl [data-remind="referral-rules--orthoc"]'); await whq.waitForTimeout(200); await whq.evaluate(() => { remOpen = true; remDraw(); });
+    const ck = await whq.evaluate(() => ({n:rems.length, m:rems.map(r => r.m).join(), out:document.querySelector('#rmd output').textContent, t:document.querySelector('#rmd').innerText, stored:Object.entries({...localStorage, ...sessionStorage}).filter(([k, v]) => /orthoc|rem(s|ind)/i.test(k + v)).length}));
+    ok(ck.n === 2 && ck.m === '120,120' && /^(2:00:00|1:59:\d\d)$/.test(ck.out) && /started 10\.3\d am, due 12\.3\d pm/.test(ck.t) && ck.stored === 0, 'referral clock: the orthopaedic 2 hours, two patients side by side, with when each started and is due, and nothing stored' + (ck.n === 2 ? ' ' + ck.out : ' ' + JSON.stringify(ck)));
+    await whq.screenshot({path:out + '/p-where.png'});
+    await whq.evaluate(() => { rems = []; remDraw(); });
+    const tc = await whq.evaluate(() => { const R = (kind, d0) => { const r = CALCS.tca.run({kind, d0}); return r && r.outs[0][1]; }; return [R('n', '2026-12-14'), R('u', '2026-12-14'), R('n', '2026-12-15'), R('u', '2026-12-16'), R('n', '2026-12-29'), R('w', '2026-12-14'), R('w', '2026-12-18'), R('w', '2026-12-19'), CALCS.tca.run({kind:'n', d0:'2027-01-31'}).outs[1][1], R('n', ''), R('n', '0002-01-01')]; });
+    /* By hand: Mon 14 Dec is day 1, so day 5 is Fri 18 and day 4 Thu 17; from Tue 15, day 5 is Sat 19, so Mon 21; from Wed 16, day 4 is Sat 19, so Mon 21; from Tue 29, day 5 is Sat 2 Jan, so Mon 4 Jan;
+       EM Watch: 48 hours from Mon is Wed; from Fri 18 is Sun 20, closed, so Sat 19; from Sat 19 is Mon 21; one month from 31 Jan is 28 Feb; empty is today, Tue 15 Dec in Malaysia */
+    ok(tc.join('|') === 'Fri 18 Dec|Thu 17 Dec|Mon 21 Dec|Mon 21 Dec|Mon 4 Jan|Wed 16 Dec|Sat 19 Dec|Mon 21 Dec|Sun 28 Feb|Mon 21 Dec|', 'follow-up date: EMACC day 4 and day 5 and the EM Watch 48 hours, worked by hand, across weekends and month ends ' + (tc[0] === 'Fri 18 Dec' ? '' : tc.join('|')));
+    ok(await whq.evaluate(() => { const c = k => whDetail(...whAll().find(([, s]) => s.k === k)); return /Start the 30-minute clock, pain under 6 hours/.test(c('uro')) && /ECG suggestive of ACS or NSTEMI, troponin T elevated:/.test(c('ccu')) && /Obsess protocol, troponin T positive:<\/b> Load with clopidogrel 300 mg and admit medical ward/.test(c('med')) && !/2-hour/.test(c('uro')) && !/clock/.test(c('oscc')) && /6-hour clock, from their examination/.test(c('ortho')) && /Under 18:<\/b> Refer every suspected case/.test(c('oscc')); }), 'where next: an Obsess troponin goes to a medical ward, not the CCU; torsion carries its own 30 minutes, never the 2-hour clock; OSCC carries no clock and sends only a child to Paediatrics');
+    ok(await whq.evaluate(() => { const n = d => CALCS.tca.run({kind:'w', d0:d}).outs[0][3]; return /take the day before$/.test(n('2026-12-14')) && /day before is a Sunday, when EM Watch is closed/.test(n('2026-12-19')) && !/take the day before/.test(n('2026-12-19')) && /That is a Sunday/.test(n('2026-12-18')); }), 'follow-up date: EM Watch never points to a Sunday, when it is closed (discharged on a Monday, a Friday and a Saturday)');
+    await go(whq, '#calc-tca', 500);
+    ok(await whq.evaluate(() => document.querySelectorAll('#calcbox .cal .pick').length === 1 && document.documentElement.scrollWidth <= innerWidth), 'follow-up date: the days are drawn with the date to write lit, nothing sideways');
+    await go(whq, '#perio-cpg--sys', 400); await whq.tap('#cur .checks label'); await whq.waitForTimeout(200);
+    const px = await whq.evaluate(() => ({s:document.querySelectorAll('#cur button.opt.sugg').length, bar:document.querySelector('#ansbar') ? document.querySelector('#ansbar').hidden : true}));
+    ok(px.s === 0 && px.bar, 'a tick on a checklist with three answers points to none of them (fever alone no longer offers "life threatening")');
+    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.values(P).filter(p => p.isnew).length === 7 && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the last two rounds\' entries; the quiz says 18 or over');
+    /* The code check of 13 Dec 2026: hands-free, the dengue verdict, burns, 0 ml, and the typing guards */
+    const hfp = await whq.evaluate(() => { const say = (i, k, t) => { const n = P[i].nodes[k], r = hfPick(t, n); return r ? (r.cmd || n.opts[r.i][0]) : null; };
+      const wrong = [], WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+      let asked = 0, heard = 0;
+      for (const i in P) for (const k in P[i].nodes){ const n = P[i].nodes[k]; if (!n.opts) continue;
+        n.opts.forEach(([l], x) => [l, l.replace(/\b([0-9]|10)\b/g, d => WORDS[+d])].forEach(t => { const r = hfPick(t, n); asked++; if (r && r.i === x) heard++; if (r && r.i != null && r.i !== x && n.opts[r.i][0] !== l) wrong.push(i + '--' + k + ': "' + t + '" -> ' + n.opts[r.i][0]); })); }
+      return {wrong, asked, heard, s:[say('abdominal-pain', 'dc', 'not all met'), say('abdominal-pain', 'dc', 'all met'), say('gastroenteritis', 'dehyd', 'none present'), say('gastroenteritis', 'dehyd', 'not present'), say('sore-throat-cpg', 'ms', 'score less than two'), say('ed-scores', 'news2', 'a three in any single parameter'), say('abdominal-pain', 'dc', 'two of them are met'), say('abdominal-pain', 'dc', 'number two')]}; });
+    ok(!hfp.wrong.length && hfp.s[0] === 'Not all met' && hfp.s[1] === 'All met' && /^No/.test(hfp.s[2]) && hfp.s[2] === hfp.s[3] && hfp.s[4] === null && /3 in any/.test(hfp.s[5] || '3 in any') && hfp.s[6] === null && hfp.s[7] === 'Not all met',
+      `hands-free: every answer of every question, spoken as printed, opens itself or asks again, never another (${hfp.heard} of ${hfp.asked} open at once); a no is never heard as a yes` + (hfp.wrong.length ? ' ' + hfp.wrong.slice(0, 12).join('; ') : ' ' + JSON.stringify(hfp.s)));
+    const hfl = await whq.evaluate(async () => { location.hash = '#renal-colic'; await new Promise(r => setTimeout(r, 200)); hfOn = true; const c = state.cur; hfHeard(['yes', 'no']); const held = state.cur === c; location.hash = '#home'; await new Promise(r => setTimeout(r, 200)); return {held, off:!hfOn}; });
+    ok(hfl.held && hfl.off, 'hands-free: two guesses that disagree ask again, and opening another page turns it off');
+    const cx = await whq.evaluate(() => { const L = {}; const none = {lt:[], ws:[], cm:[], lt_none:true, ws_none:true, cm_none:true}; const bp = {sbp:100, dbp:55, hr:80, rr:16, spo2:98, map:70};
+      const d = CALCS.dassess.run({...none, ...bp}), d2 = CALCS.dassess.run({...none, ...bp, dbp:65});
+      L.low = d.verdict.cls; L.lowp = d.verdict.p; L.ok = d2.verdict.cls;
+      const B = o => CALCS.burns.run({who:'adult', rg:[], rg_sum:27, palms:0, wt:70, given:0, co:'3', ...o}).outs.find(x => x[0] === 'Starting rate');
+      L.b2 = B({hrs:2}); L.b7 = B({hrs:7.5}); L.b8 = B({hrs:8}); L.b30 = B({hrs:30});
+      L.si = CALCS.dengue.run({hr:80, sbp:80, dbp:120})[0][0]; const N = o => CALCS.news2.run({sc:'1', rr:16, sp:98, o2:'Air', sbp:120, pr:80, cn:'Alert', tp:37, ...o}); L.n1 = N({sp:300})[0][0]; L.n2 = N({}).outs[0][1];
+      L.p = [30, 35, 45].map(wt => CALCS.kids.run({wt, age:'o6'})[0][3]); return L; });
+    ok(cx.low === 'next' && /diastolic is under 60/.test(cx.lowp) && cx.ok === 'ok', 'dengue assessment: a diastolic under 60 with a systolic of 90 or more gives no green verdict until the MO has judged it' + (cx.low === 'next' ? '' : ' ' + JSON.stringify(cx)));
+    ok(cx.b2[1] === '473 ml/hr' && /over 6 hours, what is left/.test(cx.b2[3]) && cx.b7[1] === '2835 ml/hr' && /over 1 hour: RCH counts no more than 7/.test(cx.b7[3]) && cx.b8[1] === 'Not worked out' && cx.b30[1] === 'Not worked out' && /burns team/.test(cx.b30[3]), 'burns: 27%, 70 kg, 3 ml: 2835 over 6 hours at 2 hours (473 ml/hr), the 7-hour cap named, and no rate once the first 8 hours have passed ' + (cx.b8[1] === 'Not worked out' ? '' : JSON.stringify([cx.b2, cx.b7, cx.b8])));
+    ok(cx.si === 'Check the numbers' && cx.n1 === 'Check the numbers' && cx.n2 === '0' && /Asthma/.test(cx.p[0]) && /inside that range/.test(cx.p[1]) && /no more than that/.test(cx.p[2]), 'typing guards: a diastolic above the systolic and an SpO2 of 300 are sent back; a child\'s 35 mg of prednisolone is inside the poster\'s 30 to 40 mg');
+    await go(whq, '#calc-duo', 400); await whq.evaluate(() => { const b = [...document.querySelectorAll('#calcbox input')].filter(i => i.type !== 'checkbox'); [['0'], ['7'], ['60']].forEach(([v], i) => { b[i].value = v; b[i].dispatchEvent(new Event('input', {bubbles:true})); }); }); await whq.waitForTimeout(200);
+    ok(await whq.evaluate(() => /0\.00 ml\/kg\/hr/.test(document.querySelector('#couts').textContent) && /Over 6 hours/.test(document.querySelector('#couts').textContent)), 'urine output: 0 ml passed is a reading (0.00 ml/kg/hr, below the minimum), not an empty box');
+    await whq.setViewportSize({width:844, height:390}); await go(whq, '#renal-colic', 700);
+    ok(await whq.evaluate(() => document.querySelector('#cur').getBoundingClientRect().top < 300 && document.documentElement.scrollWidth <= innerWidth), 'a phone on its side: the first question starts on screen ' + await whq.evaluate(() => Math.round(document.querySelector('#cur').getBoundingClientRect().top)));
+    await whc.close();
   }
   console.log('errors:', errs.length ? '\n  ' + errs.join('\n  ') : 'none');
   console.log(fails ? fails + ' FAILED' : 'all checks passed');

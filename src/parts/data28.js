@@ -91,7 +91,7 @@
 
   /* ---------- Reading a CT brain: the department's CME (neuroradiology, 27 Jan 2026), in the guide's own words ---------- */
   const CT = n => `Source: "CT Brain", ED CME by the HKL neuroradiology team, 27 Jan 2026, slide ${n}. A department teaching note (standing rule 6), in the guide's own words: the deck prints no reproduction terms and its pictures come from other sources, so none is copied.`;
-  P['ct-brain'] = {title:'Reading a CT brain: the ED CME (Jan 2026)', grp:'rules', sub:'protocol', isnew:true, hero:'ctbrain',
+  P['ct-brain'] = {title:'Reading a CT brain: the ED CME (Jan 2026)', grp:'rules', sub:'protocol', hero:'ctbrain',
     src:'CT Brain, ED CME, HKL neuroradiology, 27 Jan 2026',
     lead:'What the department\'s CT brain teaching session showed, one topic at a tap: windows, blood, fractures, stroke, swelling and artefacts. A teaching note, not a reporting standard: the radiologist\'s report and the EP\'s review stand.',
     kw:'ct brain ct head computed tomography window edh sdh sah subdural extradural epidural subarachnoid bleed haemorrhage aspects stroke early signs midline shift mass effect skull fracture suture artefact',

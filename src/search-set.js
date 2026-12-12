@@ -191,7 +191,10 @@ own:[
   ["patah tangan",["xray-guide","missed-fractures"]],
   ["kaki bengkak",["dvt","cellulitis"]],
   ["kencing batu",["renal-colic"]],
-  ["pengsan",["syncope"]]
+  ["pengsan",["syncope"]],
+  ["where next",["where"]],
+  ["emacc date",["calc-tca"]],
+  ["follow up date",["calc-tca"]]
 ],
 heldout:[
   ["fever and cough",["pneumonia"]],
@@ -332,5 +335,5 @@ dec7:[
 /* right first, and in the top three, on 30 Nov 2026: own 160 and 177 of 186 (159 before smart search read the search words); heldout 34 and 40 of 42; fresh 22 and 27 of 40 */
 /* on 7 Dec 2026 (the search round: numbers, joined aliases, joining words, endings, the words together): own 166 and 181; heldout 38
    and 42; fresh 32 and 38 (its misses were looked at that day, so it is tuned now); dec7 24 and 30 */
-floor:{own:[166, 181], heldout:[38, 42], fresh:[32, 38], dec7:[24, 30]}
+floor:{own:[169, 184], heldout:[38, 42], fresh:[32, 38], dec7:[24, 30]}
 };

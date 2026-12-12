@@ -142,7 +142,7 @@ P['behavioural-disturbance'] = {
     weapon:{q:'In possession of a weapon?', opts:[['Yes','grey'],['No','ab']]},
     grey:{end:'refer', title:'Call Polis Bantuan for help and activate CODE GREY', items:[]},
     ab:{step:'A and B: alert, assess, stabilise', items:['A: alert the team leader and team','Assess the overall situation and risk (BARS)','B: behavioural stabilisation, breakaway','De-escalation techniques (see the table below)'], next:'bars'},
-    bars:{q:'BARS score?', hint:'See the BARS table below. The ebook prints BARS 1 as "Difficult or unable to response" (p5, p6).', opts:[['1 to 3','org'],['5 to 6','org'],['7','meds']]},
+    bars:{q:'BARS score?', hint:'See the BARS table below. The ebook prints BARS 1 as "Difficult or unable to response" (p5, p6).', pn:'The ebook prints no branch here for BARS 4 (p5): still to confirm.', opts:[['1 to 3','org'],['5 to 6','org'],['7','meds']]},
     meds:{step:'C: choice of medication, control and restraint', items:['See the medication table below','Monitor for restraint risks: suffocation (prone position), aspiration, injury, hyperthermia, lactic acidosis, raised CK, escape','Aspiration: risk of aspiration and subsequent respiratory problems without head elevation','Injury: abrasions, bruises, dislocation, contusion, numbness, tingling, fracture or muscle strain','Hyperthermia, lactic acidosis and elevated creatinine kinase (CK) levels are due to prolonged struggling'], next:'org'},
     org:{check:'any', q:'Evidence of organicity?', items:organic, opts:[['Yes, present','manage'],['None','psy']]},
     psy:{end:'observe', title:'Psychiatry MO review within 45 minutes', items:['D: documentation; monitor as per the observation chart for agitated or aggressive patients','E: event: incident reporting and RCA if required','Then disposition']},
@@ -307,7 +307,7 @@ P['stroke-tia'] = {
   lead:'Stroke symptoms or BEFAST positive: Balance loss, Eyesight changes, Facial drooping, Arm weakness, Speech disturbance, Time.',
   start:'time',
   nodes:{
-    time:{q:'How long have the symptoms lasted?', opts:[['Under 9 hours','asp'],['Over 9 hours','ct'],['Resolved within 24 hours (TIA)','tia']]},
+    time:{q:'How long have the symptoms lasted?', pn:'The ebook prints under 9 and over 9 hours (p28). At exactly 9 hours, the Code Stroke department note says "Onset 9 hours or more: the usual stroke protocol".', opts:[['Under 9 hours','asp'],['Over 9 hours','ct'],['Resolved within 24 hours (TIA)','tia']]},
     asp:{step:'Activate the Acute Stroke Protocol', items:['Send the patient for CT brain (acute stroke protocol)'], next:'lys'},
     lys:{q:'For thrombolysis?', opts:[['Yes','alt'],['No','cva']]},
     alt:{step:'Thrombolysis with IV alteplase', items:[], next:'nmw'},
@@ -315,8 +315,9 @@ P['stroke-tia'] = {
     ct:{q:'CT brain result?', opts:[['No ICB','cva'],['Evidence of ICB','ns']]},
     ns:{end:'refer', title:'Refer neurosurgical', items:[]},
     cva:{end:'admit', title:'CVA: start aspirin and statin, neuromedical review', items:[]},
+    tiahi:{end:'admit', title:'TIA, high score: start aspirin and statin, neuromedical review', items:[]},
     tia:{step:'Transient ischaemic attack: CT brain', items:[], next:'abcd'},
-    abcd:{q:'ABCD2 score?', opts:[['High (over 3)','cva'],['Low (0 to 3)','tiadc']]},
+    abcd:{q:'ABCD2 score?', opts:[['High (over 3)','tiahi'],['Low (0 to 3)','tiadc']]},
     tiadc:{end:'discharge', title:'Allow discharge with early neuromedical review', items:['Department note: post-stroke work-up (echo, Holter) can be arranged through MAU FAST clinic after neuromedical review']}
   },
   advice:['Compliance to antiplatelet (aspirin)','TCA stat to the nearest hospital if symptoms recur','Control of BP and sugar','Stop smoking and alcohol','Exercise and achieve ideal body weight','Avoid illicit drug use','Always be accompanied by a responsible adult for daily activities'],
@@ -434,7 +435,7 @@ P['hyperglycaemia'] = {
     hhs:{end:'admit', title:'HHS', items:['Manage as HHS','Department note: DKA and HHS are exclusions for MAU']},
     dm:{q:'Pre-existing diabetes?', opts:[['Yes','known'],['No','bg']]},
     known:{step:'BG over 10 mmol/L, asymptomatic', items:['Restart old medication if known','If unsure or unknown, start a basal-bolus insulin regimen based on TDD (Table 1.0)','May consider IV fluids only if signs of dehydration are present','Capillary BG hourly','Aim BG 7.8–10 mmol/L'], next:'k4'},
-    k4:{q:'BG after 4 hours?', opts:[['Under 10 mmol/L','khome'],['Over 15 mmol/L','top']]},
+    k4:{q:'BG after 4 hours?', pn:'The ebook prints no branch for 10 to 15 mmol/L at this step (p41): still to confirm.', opts:[['Under 10 mmol/L','khome'],['Over 15 mmol/L','top']]},
     khome:{end:'discharge', title:'Discharge with action plan', items:[]},
     top:{step:'Top up', items:['Consider a top-up dose (call ED pharmacist during office hours) or start IVI insulin','BG hourly'], next:'k8'},
     k8:{q:'BG after another 4 hours?', opts:[['Over 10 mmol/L','kadm'],['10 mmol/L or below','khome2']]},
@@ -602,7 +603,7 @@ P['scrotal-pain'] = {
     dx:{q:'Which diagnosis?', hint:'Diagnosis other than testicular torsion (no operation needed) (p59). Focused history and clinical examination (p60): see the table of risk factors, symptoms and signs below.', opts:[["Fournier's gangrene",'fg'],['Scrotal abscess','abs'],['Acute epididymitis or epididymo-orchitis','epi']]},
     fg:{end:'refer', title:'Semi-urgent referral to urology or paediatric surgery (KIV scrotal ultrasound)', items:['Adult 1st line: IV piperacillin-tazobactam 4.5 g stat and qid, or IV ceftriaxone 2 g stat and OD plus IV metronidazole 500 mg stat and tds; 2nd line: IV Unasyn 3 g stat and qid','Paediatric or adolescent: Group A strep: IV benzylpenicillin 200,000–300,000 units/kg in 4–6 divided doses plus IV clindamycin 20–40 mg/kg/day in 3–4 divided doses; non-streptococcus, Staph. A group: IV cloxacillin 20–40 mg/kg/day in 3–4 divided doses'], gap:'Page 59 prints a non-urgent referral for every diagnosis other than testicular torsion, then discharge with the discharge bundle or ward admission; page 60 prints the semi-urgent referral shown here. Page 60 marks this box "***"; on page 61 "***" is the emergency operation within 1 hour of review, and "****" is the semi-urgent referral, seen within 1–2 hours of referral.'},
     abs:{end:'refer', title:'Semi-urgent referral to urology or paediatric surgery (KIV scrotal ultrasound)', items:['Adult 1st line: IV amoxicillin-clavulanate 1.2 g stat and tds, or IV ampicillin-sulbactam 3 g stat and qid, or IV cefuroxime 750 mg qid; 2nd line: IV ceftriaxone 2 g od','Paediatric or adolescent: the cell is empty in the ebook (p62)'], gap:'Page 59 prints a non-urgent referral for every diagnosis other than testicular torsion, then discharge with the discharge bundle or ward admission; page 60 prints the semi-urgent referral shown here. Page 60 marks this box "***"; on page 61 "***" is the emergency operation within 1 hour of review, and "****" is the semi-urgent referral, seen within 1–2 hours of referral.'},
-    epi:{end:'refer', title:'Non-urgent referral to urology or paediatric surgery', items:['Primary team reviews within 4 hours of referral; no paediatric patient is discharged without primary team review','Adult, non-STD related: PO ciprofloxacin 500 mg BD for 2 weeks','Adult, STD related (gonorrhoea, chlamydia): IM ceftriaxone 500 mg stat plus PO azithromycin 500 mg stat plus PO doxycycline 100 mg bd for 14 days; start if high risk (no rapid kit in ED)','Paediatric or adolescent (only if pyuria or positive culture or underlying GU abnormality): PO cephalexin 25–50 mg tds/qid','If authorised for home: give the discharge bundle','Or ward admission (p59)']}
+    epi:{end:'refer', title:'Non-urgent referral to urology or paediatric surgery', pn:'The cephalexin dose is as the ebook prints it (p62), with no per-kilogram unit: still to confirm.', items:['Primary team reviews within 4 hours of referral; no paediatric patient is discharged without primary team review','Adult, non-STD related: PO ciprofloxacin 500 mg BD for 2 weeks','Adult, STD related (gonorrhoea, chlamydia): IM ceftriaxone 500 mg stat plus PO azithromycin 500 mg stat plus PO doxycycline 100 mg bd for 14 days; start if high risk (no rapid kit in ED)','Paediatric or adolescent (only if pyuria or positive culture or underlying GU abnormality): PO cephalexin 25–50 mg tds/qid','If authorised for home: give the discharge bundle','Or ward admission (p59)']}
   },
   advice:['Take regular pain medications','Limit activity until pain decreases; rest; do not sit for long periods','Use cold packs on the testicles as directed','Tuck a folded towel under the testicles when sitting or lying to ease pain and swelling','Avoid sex until antibiotics are finished or your doctor says it is safe; use condoms','Seek help at the nearest hospital for worsening pain, fever, vomiting or colour change of the testicles','No acute testicular pain should be discharged before being seen by an Emergency Physician, urologist or paediatric surgeon'],
   tables:[{title:'Non-testicular torsion: risk factors, symptoms and signs (p60)', head:['','Fournier\'s gangrene','Scrotal abscess','Acute epididymitis or epididymo-orchitis'], rows:[

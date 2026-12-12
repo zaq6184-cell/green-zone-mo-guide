@@ -130,7 +130,7 @@ const FLEMING_HR = [['Birth', 90, 107, 116, 127, 138, 148, 164],
 const FLEMING_C = ['1st centile', '10th centile', '25th centile', 'median', '75th centile', '90th centile', '99th centile'];
 
 P['ed-scores'] = {
-  title:'Scores and rules from their own sources', grp:'cpg', own:true, isnew:true,
+  title:'Scores and rules from their own sources', grp:'cpg', own:true, 
   src:'Named sources, one on each step',
   lead:'The emergency scores the Green Zone uses that its ebook and department documents do not define, each rebuilt from its own source in the guide\'s own words and credited to its authors: the CPGs that print them (atrial fibrillation 2012, abdominal trauma 2025), or the score\'s own paper or owner. Every number was read on the page named on its step (16 Nov 2026). Each has its calculator.',
   kw:'score scores rule rules calculator mdcalc abcd2 ottawa sah subarachnoid thunderclap perc d-dimer ddimer adjust-pe alvarado mantrels san francisco canadian syncope risk score csrs qsofa news2 mews cha2ds2-vasc chads has-bled hasbled ciwa ciwa-ar rule of nines parkland tbsa apls fleming centiles',

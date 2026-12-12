@@ -11,7 +11,7 @@
    The action plan (Appendix 5) is an English-only template with blanks, so it is a reference tab, not a leaflet. The ebook's
    asthma pathway (citing the 2017 edition) stays as written. Printed page = PDF page minus 19; the algorithms are p xi to xiv. */
 P['asthma-cpg'] = {
-  title:'Asthma in adults: CPG 2nd edition', grp:'cpg', src:'CPG Asthma in Adults, 2nd ed. (2024)', isnew:true, hero:'asthcpg',
+  title:'Asthma in adults: CPG 2nd edition', grp:'cpg', src:'CPG Asthma in Adults, 2nd ed. (2024)', hero:'asthcpg',
   lead:'The national guideline (2024): grade an exacerbation by Table 9, treat it by the emergency department algorithm, then admit, refer or discharge with an action plan. Drugs, the action plan and the treatment steps are in the tabs below.',
   start:'menu',
   nodes:{
@@ -305,7 +305,7 @@ P['asthma-zone'].see = [...(P['asthma-zone'].see || []), ['#asthma-cpg', 'Asthma
    Printed page = PDF page minus 17; the algorithm is p xi. Greek mu is written as the micro sign, apostrophes are plain,
    citation numbers are dropped and table cells are joined with semicolons. */
 P['gout-cpg'] = {
-  title:'Gout: CPG 2nd edition', grp:'cpg', src:'CPG Gout, 2nd ed. (2021)', isnew:true, hero:'goutcpg',
+  title:'Gout: CPG 2nd edition', grp:'cpg', src:'CPG Gout, 2nd ed. (2021)', hero:'goutcpg',
   lead:'The national guideline for adults (2021): is it a gout flare, treat it, keep or start urate-lowering therapy, and send home with the right referral. Doses and tables are in the tabs below.',
   start:'menu',
   nodes:{

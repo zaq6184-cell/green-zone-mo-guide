@@ -234,6 +234,39 @@ def scene_b_aggress():
     ANIM.append(breathe)
     return Vector((-1.05, 0.4, 0.45)), 7.4, 16, 42
 
+def scene_b_where():
+    """13 Dec 2026: the banner of Where next at HKL. A hub and five glass platforms joined by glowing lines, a light running out
+    along each: the five kinds of destination the page lists (WHERE in engine.js). Not a floor plan."""
+    bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, 0)); put(obj_active(), SLATE)
+    COL = [(1.0, 0.07, 0.12), (1.0, 0.4, 0.04), (0.05, 0.32, 1.0), (0.42, 0.14, 1.0), (0.04, 0.8, 0.36)]
+    HUB = Vector((-0.75, -0.35, 0))
+    cyl((HUB.x, HUB.y, 0.13), 0.5, 0.26, GLASS, w=0.08); torus((HUB.x, HUB.y, 0.02), 0.56, 0.022, MINT); cyl((HUB.x, HUB.y, 0.3), 0.2, 0.1, MINT, w=0.04)
+    runs = []
+    for k, (ang, R) in enumerate([(86, 1.75), (58, 2.0), (31, 2.2), (5, 2.2), (-20, 1.9)]):
+        a = math.radians(ang); E = Vector((HUB.x + R * math.cos(a), HUB.y + R * math.sin(a), 0)); c = COL[k]
+        line = mat('line%d' % k, base=c, rough=0.3, emit=c, estr=2.2); plat = mat('plat%d' % k, base=tuple(0.2 + 0.8 * v for v in c), rough=0.2, trans=0.85, emit=c, estr=0.35)
+        # out from the hub, up over a low arc and down to the platform
+        M = (HUB + E) / 2 + Vector((-math.sin(a) * 0.16, math.cos(a) * 0.16, 0.42))
+        pts = [HUB + Vector((math.cos(a) * 0.5, math.sin(a) * 0.5, 0.2)), M, E + Vector((0, 0, 0.34))]
+        cu = bpy.data.curves.new('rail%d' % k, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.02; cu.bevel_resolution = 4
+        sp = cu.splines.new('POLY'); Q = [pts[0].lerp(pts[1], i / 24).lerp(pts[1].lerp(pts[2], i / 24), i / 24) for i in range(25)]
+        sp.points.add(24)
+        for b, q in zip(sp.points, Q): b.co = (*q, 1)
+        o = bpy.data.objects.new('rail%d' % k, cu); sc.collection.objects.link(o); cu.materials.append(line)
+        cyl((E.x, E.y, 0.12), 0.29, 0.24, plat, w=0.07); box((E.x, E.y, 0.4), (0.24, 0.24, 0.3), plat, w=0.06)
+        torus((E.x, E.y, 0.02), 0.33, 0.014, line)
+        dot = sphere(tuple(Q[0]), 0.062, mat('dot%d' % k, base=(1, 1, 1), emit=tuple(0.35 + 0.65 * v for v in c), estr=9.0))
+        runs.append((dot, Q, plat, k / 5))
+    def move(t):
+        for dot, Q, plat, ph in runs:
+            u = (t * 2 + ph) % 1.0                         # two trips a loop, one line after another, so the loop closes
+            g = u * u * (3 - 2 * u); i = min(23, int(g * 24)); f = g * 24 - i
+            dot.location = Q[i].lerp(Q[i + 1], f); sz = min(1.0, u * 8, (1 - u) * 8); dot.scale = (max(0.01, sz),) * 3
+            near = max(0.0, 1 - min(u, abs(u - 1)) * 5)     # the platform lights as its light arrives
+            inp(pb(plat), 'Emission Strength').default_value = 0.3 + 1.6 * near
+    ANIM.append(move); move(0)
+    return Vector((-0.95, 0.3, 0.3)), 8.0, 27, 40
+
 REGIONS = []  # (name, [objects]) for a scene whose parts the page outlines on every view (an ID pass is rendered with each frame)
 
 def scene_burns():
@@ -457,7 +490,7 @@ def scene_nose():
     bg.inputs[0].default_value = (0.006, 0.008, 0.009, 1)
     return Vector((0, -0.7, -0.08)), 1.75, 4, 55
 
-SCENES = {'finger': scene_finger, 'eye': scene_eye, 'nose': scene_nose, 'burns': scene_burns,'route': scene_route,'b-antidote': scene_b_antidote, 'b-abbrev': scene_b_abbrev, 'b-ctbrain': scene_b_ctbrain, 'b-aggress': scene_b_aggress}
+SCENES = {'finger': scene_finger, 'eye': scene_eye, 'nose': scene_nose, 'burns': scene_burns,'route': scene_route,'b-antidote': scene_b_antidote, 'b-abbrev': scene_b_abbrev, 'b-ctbrain': scene_b_ctbrain, 'b-aggress': scene_b_aggress, 'b-where': scene_b_where}
 BANNER = KEY.startswith('b-')
 if BANNER:
     bg.inputs[0].default_value = (0.006, 0.008, 0.009, 1)  # the backdrop meets the slate floor with no horizon line

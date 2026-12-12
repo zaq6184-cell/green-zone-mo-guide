@@ -7,7 +7,7 @@
    The interpreters: the HKL Director's memo HKL/UEML/98/133, 9 July 2026, with its flow chart (Lampiran 1). */
 
 P['code-blue'] = {
-  title:'Code Blue and the emergency codes', src:'Code Blue Manual 2022/2024', grp:'rules', sub:'protocol', isnew:true,
+  title:'Code Blue and the emergency codes', src:'Code Blue Manual 2022/2024', grp:'rules', sub:'protocol', 
   hero:'codeblue', heroj:'t-garnet',
   kw:'cardiac arrest collapse collapsed fainted unconscious unresponsive resuscitation cpr bls acls aed defibrillator crash cart trolley mecc call centre fire bomb cbrne hostage violence suicide self-harm forensic dead body',
   lead:'Someone collapses or is unwell anywhere in the hospital grounds: who to call, who comes and what to do until they arrive. Activate Code Blue on ext 5333 (03-2615 5333); in SCACC, Anaesthesia on ext 1133 / 1134 with 5333. The team arrives within 10 minutes. From the HKL Code Blue Manual 2022/2024 (5th edition, Emergency and Trauma Department), with the hospital\'s other emergency colour codes.',
@@ -208,7 +208,7 @@ P['code-blue'] = {
 
 /* ---------- The medical interpreter service: the HKL Director's memo of 9 July 2026 ---------- */
 P['interpreter'] = {
-  title:'Medical interpreters', src:'HKL memo, 9 Jul 2026', grp:'rules', sub:'protocol', isnew:true,
+  title:'Medical interpreters', src:'HKL memo, 9 Jul 2026', grp:'rules', sub:'protocol', 
   hero:'interp',
   kw:'interpreter translator translation language chinese bengali bangla nepal bangladesh foreigner foreign worker jurubahasa operator switchboard',
   lead:'For a patient or family who does not understand the hospital\'s language: medical interpreters for Mandarin, Tamil, Nepali and Bangladeshi, through the HKL operator on line 0. From the Director\'s memo of 9 July 2026 (the Patient and Family Rights Committee) and its flow chart.',

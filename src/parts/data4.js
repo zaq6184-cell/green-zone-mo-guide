@@ -9,7 +9,7 @@
    as written; the differences are listed in CPG-REVIEW.md and under Still to confirm.
    denguecpg.vercel.app was looked at for features only: nothing from it is copied. */
 P['dengue-cpg'] = {
-  title:'Dengue in adults: CPG 4th edition', grp:'cpg', src:'CPG Dengue in Adults, 4th ed. (2026)', isnew:true, hero:'dcpg',
+  title:'Dengue in adults: CPG 4th edition', grp:'cpg', src:'CPG Dengue in Adults, 4th ed. (2026)', hero:'dcpg',
   lead:'The national guideline (2026): triage a patient to a zone, check the discharge criteria and regular medicines. Fluids, tests and shock are in the tabs below.',
   start:'menu',
   nodes:{

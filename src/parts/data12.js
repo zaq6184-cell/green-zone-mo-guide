@@ -401,7 +401,7 @@
      5. New entry: handing over at the end of the shift (Lecture 4, Handing over Green Zone cases)
      ==================================================================================================== */
   P['handover'] = {
-    title:'Handing over at the end of the shift', src:'TAG Warrior Course, 2026', grp:'rules', sub:'flow', isnew:true,
+    title:'Handing over at the end of the shift', src:'TAG Warrior Course, 2026', grp:'rules', sub:'flow', 
     kw:'handover hand over handing over hand-over handed passover pass over passing over pass-over end of shift shift change overlap cards card registered room settle team leader tl bmu summary nba no bed available handover list passing over form pending serah tugas tukar syif',
     lead:'What to finish before your shift ends, and what to pass over: settle the cards that are done, hand over the rest with a list. From the triage course deck on handing over Green Zone cases.',
     see:[['#communication--hand', 'Hand over in ISBAR'], ['#gz-rules--wait', 'Patients who should not wait outside'], ['#gz-rules--ivab', 'IV antibiotics when no bed is free'], ['#gz-rules--ep4', 'When the primary team is delayed']],
@@ -487,7 +487,7 @@
      6. New entry: commonly missed fractures (Lecture 5). No film is copied; the knee X-ray rule is left out.
      ==================================================================================================== */
   P['missed-fractures'] = {
-    title:'Commonly missed fractures on X-ray', src:'TAG Warrior Course, 2026', grp:'rules', sub:'protocol', isnew:true,
+    title:'Commonly missed fractures on X-ray', src:'TAG Warrior Course, 2026', grp:'rules', sub:'protocol', 
     kw:'missed fracture missed fractures commonly missed injury injuries x-ray xray x ray radiograph film blowout blow-out orbital floor om view occipito-mantel occipitomental tear drop teardrop maxillary sinus fluid level rib ribs pneumothorax oblique hand metacarpal phalanx phalanges carpal punch tibial plateau knee split depression bicondylar lefort le fort scapula elbow supracondylar midfoot metatarsal ankle lumbar spine missed x-ray consultation recall called back call back unit rekod aim small miss small fish birds patah terlepas',
     lead:'The injuries most often missed on X-ray in ED HKL, how to look for four of them, and how the department catches a film that was misread. From the triage course deck, whose aim is: "Reduce errors in x-ray interpretation in the Green Zone". No film is copied.',
     see:[['#referral-rules--orthwp', 'Orthopaedic trauma: the work process'], ['#referral-rules--ortho', 'Orthopaedics: on call or clinic?'], ['#safe-practice--limb', 'Limbs and fractures: before discharge'], ['#trauma-walkins', 'Trauma walk-ins'], ['#emacc', 'EMACC follow-up']],
@@ -620,7 +620,7 @@
      ==================================================================================================== */
   const C4GAP = src(E, 'slides 10 to 12, headed "Scenario 4"') + ' The slide says how often the FBC is repeated in each branch. Those intervals are left out: the ebook\'s dengue pathway gives none, and the point ' + WAIT + '.';
   P['cbd-2'] = {
-    title:'Case discussions: CBD 2', src:'TAG Warrior Course, 2026', grp:'rules', sub:'protocol', isnew:true,
+    title:'Case discussions: CBD 2', src:'TAG Warrior Course, 2026', grp:'rules', sub:'protocol', 
     kw:'cbd cbd2 case based discussion case discussion cases scenario scenarios teaching practice triage course tag warrior uptriage esrf haemodialysis hemodialysis permcath deteriorate dengue wrong triage chemotherapy chemo neutropenic sepsis neutropenia cancer fever undifferentiated fever cat bite dog bite human bite rodent rat bite wound suture cat-scratch diabetic foot ulcer burn scald hot water blister jelonet silver sulphadiazine ssd burnshield headache thunderclap snoop4 red flag ct brain primary headache migraine opioid neuroimaging sakit kepala melecur gigitan',
     kinds:{neutral:'What the slides teach', refer:'Uptriage'},
     lead:'Nine short cases from the triage course to work through: pick a case, answer its questions, and read the teaching points the slides give. Where a slide differs from the ebook or a dated department protocol, that point is left out and the case says so.',

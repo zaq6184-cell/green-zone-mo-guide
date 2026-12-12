@@ -75,8 +75,10 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 12 Dec 2026';
+const APP_VER = 'Version 8, updated 13 Dec 2026';
 const V8 = [
+  [`Where next at HKL`, `One map of the 32 places a Green Zone patient goes next in HKL: up a zone, to a ward, to a team on call, to a clinic, or home with a follow-up. Tap a destination for who goes there, how to send them, its number and, for a clinic, whether it is in session now, then open the step for the full criteria. Type a problem (fracture, jaundice, dog bite) to find its team. With it: a follow-up date calculator that counts EMACC's day 4 and day 5 the way the memo does, and referral clocks for the times the memos set (2 hours for a primary team, 45 minutes for Psychiatry, 6 hours for the LA OT call).`, [['#where', 'Where next at HKL'], ['#calc-tca', 'Follow-up date']]],
+  [`The guide checked again`, `Two fresh readers went through the guide's content and its code, and what they found was checked and put right. Hands-free no longer hears "not all met" as "All met", asks again when it is unsure, and stops when you leave the pathway. The one-screen dengue assessment gives no green answer while a diastolic under 60 is still yours to judge. The burns calculator gives no hourly rate once the first 8 hours have passed. Urine output takes 0 ml. A TIA with a high ABCD2 score now ends on a TIA. The New label is kept for the newest entries, and four places where the ebook prints no answer say so.`, [['#calc-dassess', 'Dengue assessment'], ['#calc-burns', 'Burns'], ['#stroke-tia', 'CVA and TIA']], ['#stroke-tia', '#hyperglycaemia', '#scrotal-pain', '#behavioural-disturbance']],
   [`Easier to read`, `The guide now follows your phone's own text size: on Android in the installed web app, and on an iPhone, so larger text set for the phone shows here too, and Settings, Large still adds to it. At large sizes, labels that were cut off now wrap. The small print you read (the drug list's notes, Open now, the shift autopilot, the extension notes and the antimicrobial bands) is now at least 13 px, and on a wide screen reading text stops at about 75 characters a line. A drug or dilution row, and a library group on a phone, now glide open.`, [['#pharmacy', 'ED pharmacy list'], ['#home', 'Home']]],
   [`The dilution guide, one tap away`, `The four drug lists are now one tap from anywhere: a Drug lists tile on the home page, a Drugs group in the menu, a switcher at the top of each list, and on an installed Android phone a long press on the guide's icon offers Dilution. The ED dosing and dilution guide now works like the pharmacy list: its find box and letters stay in reach as you scroll, and the letter you are on is marked. Its pages stay on each row, one tap each, as before. Tap a drug's name to open where the guide names it, its rows on the ED pharmacy list and any look-alike pair. Enter in the find box opens the first drug, Escape clears it. On a phone the high alert line is a short label.`, [['#dilution', 'Dilution guide'], ['#home', 'Home']]],
   [`A drug list you can open`, `The ED pharmacy list keeps its find box and letters in reach under the top bar as you scroll, and marks the letter you are on. Each drug is one tap: it opens in place to say who may start it (from the MOH formulary category), its look-alike pair where the Emergency Pharmacy lists one, a link to its formulary entry, and where the guide names it. Enter in the find box opens the first drug, Escape clears it, and a drug that is not on the list offers a search of the whole guide. On a phone the look-alike mark is a short label; the pair shows when the row opens.`, [['#pharmacy', 'ED pharmacy list']]],
@@ -200,7 +202,7 @@ const NUMS = [
   {g:'Imaging', lbl:'Radiology on duty (ROTD)', val:'ext 7122', copy:'ext 7122', note:'Radiology MO EDCT: ext 5928. CT main counter: ext 7109. CT console: ext 7124.', href:'#trauma-walkins--ct', link:'HIT whole-body CT', src:'HIT protocol, Dec 2021'},
   {g:'Infection and protection', lbl:'Infection Control Unit (UKI)', val:'ext 6319 / 5621', copy:'ext 6319 / 5621', note:'Questions on Nipah and other infection alerts.', href:'#infection-alerts--nipah', link:'Nipah', src:'UKI memo, 3 Mar 2026'},
   {g:'Infection and protection', lbl:'SCAN team referral', val:'011-6384 8719', copy:'011-6384 8719', note:'Paediatric registrar, for suspected child abuse. New number in June 2026: check it is still current.', href:'#oscc--child', link:'Suspected child abuse', src:'REMINDER for OSCC, 26 Jun 2026'},
-  {g:'Infection and protection', lbl:'Animal Bite Clinic (ABC)', val:'ext 1017 / 1178', copy:'03-2615 5555 ext 1017 / 1178', note:'Physician Clinic, SCACC level 2. Monday to Thursday 2–4 pm, Friday 3–4:30 pm.', href:'#animal-bites', link:'Animal bites', src:'Rabies and ABC protocol, Oct 2022'},
+  {g:'Infection and protection', lbl:'Animal Bite Clinic (ABC)', val:'ext 1017 / 1178', copy:'03-2615 5555 ext 1017 / 1178', note:'Physician Clinic, SCACC second floor. Monday to Thursday 2–4 pm, Friday 3–4:30 pm.', href:'#animal-bites', link:'Animal bites', src:'Rabies and ABC protocol, Oct 2022'},
   {g:'Emergencies', lbl:'Code Black, Silver, Gray or Purple', val:'ext 5441', copy:'ext 5441', note:'Black: a bomb threat or a CBRNE incident. Silver: an armed threat or hostages. Gray: physical violence involving visitors or staff. Purple: attempted suicide or self-harm.', href:'#code-blue--codes', link:'Emergency codes', src:'HKL colour codes card (undated)'},
   {g:'Emergencies', lbl:'Fire or internal incident (Code Orange)', val:'ext 6000', copy:'ext 6000', note:'Line 6000: every internal disaster incident, such as a fire, 24 hours. An external mass casualty incident comes through MECC and the EP on call. The colour codes card calls it Code Orange.', href:'#code-blue--fire', link:'Fire in the department', src:'Pelan Tindakan Bencana HKL 2026, p56'},
   {g:'Emergencies', lbl:'Forensic, death at the scene', val:'ext 6695', copy:'ext 6695', note:'A death at the scene of a Code Blue: the primary team declares it, and the body goes directly to Forensic.', href:'#code-blue--death', link:'Death at the scene', src:'Code Blue Manual 2022/2024'},
@@ -252,7 +254,7 @@ const QUIZ = [
   {q:'You plan to discharge a patient after a CT brain. What must happen first?', o:['The EP reviews, and the patient gets an EM Watch or EMACC appointment','Nothing extra if the CT is normal','Admit for observation','Refer to Neurosurgery'], a:0,
    why:'Reassess before discharge. After a CT brain, ask the EP to review, then give an EM Watch or EMACC appointment.', href:'#gz-rules--reas'},
   {q:'Which patient fits EM Watch, the telemedicine follow-up?', o:['A Malaysian adult with cellulitis, a smartphone and internet, once the EP agrees','A 16-year-old with cellulitis','A visiting tourist with a sprain','An adult with no phone'], a:0,
-   why:'EM Watch needs a Malaysian citizen over 18 who consents and has a smartphone or tablet (not Huawei) with reliable internet. Cellulitis is on its list; discuss with the EP first.', href:'#em-watch'},
+   why:'EM Watch needs a Malaysian citizen aged 18 or over who consents and has a smartphone or tablet (not Huawei) with reliable internet. Cellulitis is on its list; discuss with the EP first.', href:'#em-watch'},
   {q:'A patient with abdominal pain feels better. When can they go home?', o:['When the pain score is 0, with a clear diagnosis and safety-net advice','When the pain score is under 5','Once the bloods are normal, whatever the pain','When the patient asks to go'], a:0,
    why:'A Million Ringgit Habit: discharge abdominal pain only at pain score 0, with a clear diagnosis and documented safety-net advice. Examine all 4 quadrants, and the testes in men.', href:'#safe-practice--abd'},
   {q:'You need to down-triage a Green Zone patient. What must happen?', o:['The EP allows it, and you examine the patient properly first, then document it on the triage form','You down-triage from the triage notes, then tell the EP at the end of the shift','The PPP down-triages in the treatment room after the vital signs','The triage nurse down-triages whenever the Green Zone queue is long'], a:0,
@@ -331,8 +333,10 @@ const V7 = [
 ];
 const NEW7 = [['#gz-rules--oneway','One-way flow: no repeat tests'],['#gz-rules--down','Down-triage: only the EP can allow it'],['#gz-rules--ivab','IV antibiotics when no bed is free'],['#gz-rules--ep4','When the primary team is delayed'],['#gz-rules--kk','Redirect to a KK or private GP'],['#referral-rules--ortho','Orthopaedic referral: on call or clinic'],['#referral-rules--ipr','Transfer to IPR (respiratory)']];
 const CONFIRM = [
+  'From Where next at HKL and the follow-up date calculator (13 Dec 2026). Still to confirm: (1) EMACC: whether day 4 and day 5 (memo HKL/JK/98/188/3(01)24, Lampiran A, 12) count weekends and public holidays: the calculator counts every calendar day, with the day of discharge as day 1 as the memo\'s chart prints it, then moves to the next weekday; (2) the days the MAU FAST clinic runs: the course slide prints 8:00 am to 4:30 pm only; (3) which hour the 48 hours for a neuromedical CT brain review run from, and what "neuromedical" covers (memo 3(21)23).',
+  'From the content check of 13 Dec 2026. Still to confirm: (1) dengue, the men\'s haematocrit: the ebook\'s warning sign is 46% under 60 years and 42% over 60 (p32), where the department\'s discharge bloods (Dengue SOP 2.0, Oct 2023) ask for under 45 (men under 60) and under 40 (men over 60); (2) hyperglycaemia at 4 hours: the ebook prints no branch for 10 to 15 mmol/L (p41); (3) a child\'s epididymitis: cephalexin is printed "25-50mg tds/qid" with no per-kilogram unit (p62); (4) behavioural disturbance: a patient with a history of violence who scores BARS 4 has no branch (p5).',
   'From the three CPGs added on 6 Dec 2026 (depression 2019, tuberculosis 2021, periodontal abscess 2016; quoted as printed). Still to confirm: (1) the department\'s route for a patient after a suicide attempt or with active suicidal ideas (the CPG says referral "may be done through the emergency and trauma department", and prints no safety plan, discharge criteria or Mental Health Act procedure); (2) who notifies TB from the emergency department, and who takes a patient with a severe reaction to TB drugs; (3) the dental and oral surgery route for a periodontal abscess with systemic spread, and for a dental review within 24 to 48 hours; (4) the periodontal abscess CPG prints metronidazole 200 mg in its amoxycillin and metronidazole row against 400 mg elsewhere in the same table, and names NAG 2015: which the department follows.',
-  'From the alerts of 1 Dec 2026. Still to confirm: the department\'s protocol for a returned traveller with fever from an area with Ebola (Bundibugyo virus: the DR Congo, Kenya, Nigeria; WHO, 20 Nov 2026): where to isolate, whom to call, and which MOH guideline applies. The guide has no Ebola or viral haemorrhagic fever protocol, so its alert gives only WHO\'s figures and opens the infection alerts. MOH\'s statement of May 2026 could not be read here (moh.gov.my refuses scripted requests).',
+  'From the alerts of 1 Dec 2026. Still to confirm: the department\'s protocol for a returned traveller with fever from an area with Ebola (Bundibugyo virus: the DR Congo, Kenya, Nigeria; WHO, 4 Dec 2026): where to isolate, whom to call, and which MOH guideline applies. The guide has no Ebola or viral haemorrhagic fever protocol, so its alert gives only WHO\'s figures and opens the infection alerts. MOH\'s statement of May 2026 could not be read here (moh.gov.my refuses scripted requests).',
   'From the open teaching sites round of 26 Nov 2026 (WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm, each where the sources differ or the department\'s own practice is not written down: (1) local anaesthetic: which maximum the department uses for plain lidocaine (5 mg/kg, max 300 mg, WikEM; 3 mg/kg, RCEM wounds; 4.5 mg/kg, RCEM module) and bupivacaine, and whether adrenaline is used in fingers; (2) tetanus: the department\'s wound rule (RCEM\'s UK rule and WikEM\'s US rule differ; no current Malaysian schedule was found), and the Sero-Tet dose for prevention (the department\'s dosing and dilution guide prints 500 units once for tetanus treatment, the educational sources 250 IU), and which LA/RA guide its lignocaine page refers to; (3) nosebleed: the ENT route for a packed nose, who removes a pack and when, antibiotics with a pack, and which of a vasoconstrictor, silver nitrate, tranexamic acid and nasal packs the ED stocks; (4) the eye route for chemical injury, red flags and angle closure, the ED drugs for angle closure, and, against the MOH Standard Practice Guidelines for AMOs in Ophthalmology (2024, which the guide now leads with), the irrigation volume (2 pints, MOH; 1 to 3 litres, the teaching sites) and the pH end-point; (5) wounds: which team takes a hand tendon and a face wound, and antibiotics (the MOH AMO emergency guideline, Appendix 15, lists IV antibiotics to prevent infection; RCEM says routine prophylaxis for simple wounds has no scientific basis); (6) cauda equina: the route to MRI and the spinal team, and whether a bladder scan is used; (7) giant cell arteritis: the referral route and who starts steroids.',
   'From the content round of 26 Nov 2026 (national documents read on 25 Nov 2026). Still to confirm: (1) the national Nipah guideline (January 2026), brought into force by circular KPK Bil. 16/2026 of 6 May 2026, after the UKI memo (3 Mar 2026) and the department memo: its list of hospitals for confirmed cases (Annex 5) names Hospital Sungai Buloh and Hospital Tunku Azizah for Selangor, KL and Putrajaya, not HKL, while the UKI memo admits to SW28; and for screening and history-taking it asks staff for a three-ply surgical mask, gown and gloves (9.1), where the department memo asks for full PPE with N95 or PAPR. Which applies at HKL, which of its phases applies now, and do the memos need updating? (2) The HKL mpox pathway (Sept 2024) predates the national Guidelines of MPOX Management Malaysia, Third Edition (18 Sep 2025), which could not be opened on 25 Nov 2026 (its download fails on mpox.moh.gov.my). The national outpatient flowchart of Sept 2024 also screens an unexplained rash with no contact, and travel to affected countries, and admits for persistent fever beyond day 5, dehydration, and age under 2 or over 60, which the HKL pathway does not list. Has the department checked its pathway against the 3rd edition?',
   'From the Malay versions added on 24 Nov 2026 (approved by the guide owner the same day). Still to confirm: the Asthma Zone advice comes from the asthma memo of Nov 2025, while its patient page names the ebook as its source.',
@@ -360,7 +364,7 @@ const CONFIRM = [
   'Points inside the asthma CPG (2nd edition) itself: Table 9 prints SpO2 <90% and PaO2 <60 mmHg under both severe and life-threatening, and the guide lists them as life-threatening by its note to classify using the most severe parameters; mild SpO2 is ≥95% in Table 9 but ≤95% in Algorithms 3 and 4, and the current quick reference prints ≥95% and accessory muscle use absent; oxygen targets of ≥94% (the algorithms, Recommendation 9 and the improvement footnote) and 94 to 98% in pregnancy; prednisolone by the ideal body weight, with no formula; IV hydrocortisone 100 mg stat or 200 mg a day in divided doses; and follow-up within 1 to 2 weeks or within seven days. The current quick reference differs from the CPG in its emergency department algorithm too: ipratropium bromide 0.5 mg stat in the severe box (the CPG: every 4 - 6 hours), no Consider HFNC, and deescalate where the CPG now says step-down; the guide follows the CPG.',
   'The gout CPG (2nd edition, 2021): the Green Zone gout rule (HKL letter, 29 Nov 2024) words several of Recommendation 12\'s rheumatology referral criteria differently (men under 30, against early onset at age <30 years; at least three months of allopurinol), which may come from the letter itself. The CPG gives no pathway for suspected septic arthritis or joint aspiration, no NSAID course length and no gastroprotection. Inside it: colchicine 1.2 mg then 0.6 mg in the trials (p35) but 1 mg then 0.5 mg in Appendix 5B (p68); no renal row for a CrCl of 90 or more; and NSAIDs in pregnancy restricted to the first and second trimester (Appendix 5C) but avoided from 20 weeks (FDA advice, p40). The full review is in CPG-REVIEW-GOUT.md.',
   'The head injury CPG (2015) against the ebook\'s mild TBI pathway: the CPG admits every patient aged 65 or over or on an anticoagulant or antiplatelet whatever the CT shows (a boxed statement, p19), where the ebook can send them home after a normal CT; it counts vomiting twice or more, the ebook more than twice; its advice card covers 24 hours, the ebook 48; it has six urgent-CT factors the ebook lacks, and no PTA charting. Inside it: three observation schedules, a six-hour observation with no start point, and no list of indications for neuro-trauma referral. The full review is in CPG-REVIEW-HEAD-INJURY.md.',
-  'The ACS CPG (1st edition, 2026) against the ebook\'s chest pain pathway: Key Recommendation 8 says a patient with chest pain suspected of ACS should NOT be triaged to a green or non-critical zone; it scores by HEART or by TIMI (TIMI only with a high-sensitivity troponin), with TIMI 0 or 1 to go home, where the Obsess protocol asks for TIMI under 1, and the department policy (2026, 19.1.2) prints "Skor TIMI ≤ 1"; it calls labelling troponin results positive or negative inappropriate; and low-risk unstable angina may go home. Inside it: Flowchart 6 gives no route for a conventional troponin taken under 6 hours from onset, a single hs-cTn is timed three ways, HEART has no row for exactly 3 risk factors, and the alteplase dose is printed up to 5 mg. Whether HKL\'s troponin is high-sensitivity, and its 99th percentile, are to confirm. The full review is in CPG-REVIEW-ACS.md.',
+  'The ACS CPG (1st edition, 2026) against the ebook\'s chest pain pathway: Key Recommendation 8 says a patient with chest pain suspected of ACS should NOT be triaged to a green or non-critical zone; it scores by HEART or by TIMI (TIMI only with a high-sensitivity troponin), with TIMI 0 or 1 to go home, where the Obsess protocol asks for TIMI under 1, the department\'s Low Risk Chest Pain Protocol manual discharges at "TIMI under 2", and the department policy (2026, 19.1.2) prints "Skor TIMI ≤ 1"; it calls labelling troponin results positive or negative inappropriate; and low-risk unstable angina may go home. Inside it: Flowchart 6 gives no route for a conventional troponin taken under 6 hours from onset, a single hs-cTn is timed three ways, HEART has no row for exactly 3 risk factors, and the alteplase dose is printed up to 5 mg. Whether HKL\'s troponin is high-sensitivity, and its 99th percentile, are to confirm. The full review is in CPG-REVIEW-ACS.md.',
   'The diabetic foot CPG (2nd edition, 2018): which HKL team takes an urgent referral, and the route to Foot Protection Services; Algorithm B sends UT 0, IA and IB to outpatient care while Table 2 asks for every active problem to be seen within 24 hours; it gives no route for UT IIA or IIIA; erythema of exactly 2 cm fits neither infection band and SIRS is not defined; and its antibiotic table prints piperacillin/tazobactam 4.5 mg (moderate) and 4.5 g (severe). The full review is in CPG-REVIEW-DIABETIC-FOOT.md.',
   'The foreign body ingestion CPG (2025) against the department\'s swallowed foreign body step: the department sends every asymptomatic battery past the oesophagus home with stool checks and a Monday clinic, where the CPG removes a gastric button battery within 24 hours if the child is under 5 or the battery is 20 mm or more, and needs no stool checks; the department treats a single magnet as high risk, where the CPG allows discharge; and its width threshold is 2.5 cm against 20 mm. Inside it: five timings for a gastric battery (12, 24 and 48 hours), and no algorithm for a magnet with another metal object. The full review is in CPG-REVIEW-FB-CHILDREN.md.',
   'The national CPGs whose copyright gives no permission to reproduce (34 state no terms; the hypertension 2018 and menopause 2022 CPGs reserve all rights): four are summarised in the guide\'s own words with page numbers (type 2 diabetes, VTE, COPD and sore throat; the guide owner\'s decision of 9 Nov 2026), and the others stay as links to the Academy of Medicine\'s own files. Quoting any of them needs the publisher\'s permission.',
@@ -571,20 +575,30 @@ const REMIND = {
   'asthma-cpg--mmt':[[20, 'repeat every 20 minutes for 1 hour']],
   'asthma-cpg--svt':[[20, 'repeat every 20 minutes for 1 hour']],
   'asthma-cpg--ltx':[[20, 'repeat every 20 minutes for 1 hour']],
-  't2dm-cpg--hchk':[[15, 'Glucose rechecked every 15 minutes']]
+  't2dm-cpg--hchk':[[15, 'Glucose rechecked every 15 minutes']],
+  /* Referral clocks (13 Dec 2026): the times the department's memos set for another team, marked 'c'. They run up to 6 hours, so the
+     tray shows when each is due, and two patients can each have one (a second tap adds a clock, it does not restart the first). */
+  'gz-rules--ptrev':[[120, 'within two hours of your referral', 'c']],
+  'scrotal-pain--urgent':[[30, 'Seen by on-call specialist or MO within 30 minutes of referral', 'c', 'pain under 6 hours']],
+  'referral-rules--orthoc':[[120, 'LA OT, the decision: the orthopaedic MO on call decides the treatment within 2 hours of the referral', 'c'], [360, 'called through the Google Sheet within 6 hours of the orthopaedic MO\'s examination', 'c', 'from their examination']],
+  'referral-rules--psy':[[45, 'should see the patient within 45 minutes', 'c']],
+  'referral-rules--psydc':[[240, 'if the next of kin cannot be reached within 4 hours', 'c']]
 };
+const remDur = m => m >= 60 && m % 60 === 0 && m > 60 ? m / 60 + ' hours' : m + ' min';
+const remAt = t => hm(Math.floor(((t / 60000) + 480) % 1440)); /* Malaysia time */
 let rems = [], remT = null, remSeq = 0, remOpen = false;
-const remFmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const remFmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), p = n => String(n).padStart(2, '0'); return s >= 3600 ? Math.floor(s / 3600) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60) : Math.floor(s / 60) + ':' + p(s % 60); };
+const whCapR = s => s.charAt(0).toUpperCase() + s.slice(1);
 const remHref = addr => { const [id, k] = addr.split('--'); return '#' + (P[id].start === k ? id : addr); };
 function remBtns(id, k){
   const r = REMIND[id + '--' + k]; if (!r) return '';
-  return `<div class="rmd-b">${r.map(([m, ph], i) => `<button type="button" class="soft" data-remind="${id}--${k}" data-ri="${i}">${svg('clock')}<span>Remind me in ${m} min</span></button><small>The step says: “${esc(ph)}”. The reminder holds only this step and the time${CAN_BUZZ && prefs.buzz !== 'off' ? ', and buzzes when it is due' : ': this phone cannot vibrate for it, so watch for it on screen'}.</small>`).join('')}</div>`;
+  return `<div class="rmd-b">${r.map(([m, ph, c, from], i) => c ? `<button type="button" class="soft" data-remind="${id}--${k}" data-ri="${i}">${svg('clock')}<span>Start the ${remDur(m).replace(' hours', '-hour').replace(' min', '-minute')} clock${from ? ', ' + from : ''}</span></button><small>The guide\'s step says: “${esc(ph)}”. It starts when you tap and tells you when it is due. It is kept only while the guide stays open.</small>` : `<button type="button" class="soft" data-remind="${id}--${k}" data-ri="${i}">${svg('clock')}<span>Remind me in ${m} min</span></button><small>The step says: “${esc(ph)}”. The reminder holds only this step and the time${CAN_BUZZ && prefs.buzz !== 'off' ? ', and buzzes when it is due' : ': this phone cannot vibrate for it, so watch for it on screen'}.</small>`).join('')}</div>`;
 }
 function remStart(addr, i){
-  const [m, ph] = REMIND[addr][i], [id] = addr.split('--'), old = rems.find(r => r.addr === addr && r.i === i);
+  const [m, ph, c] = REMIND[addr][i], [id] = addr.split('--'), old = c ? null : rems.find(r => r.addr === addr && r.i === i);
   if (old){ old.end = Date.now() + m * 60000; old.due = old.late = false; }
-  else rems.push({n:++remSeq, addr, i, m, ph, t:P[id].title, end:Date.now() + m * 60000, due:false, late:false});
-  buzz('ok'); toast(old ? `Reminder restarted: ${m} min` : `Reminder set: ${m} min`);
+  else rems.push({n:++remSeq, addr, i, m, ph, t:P[id].title, end:Date.now() + m * 60000, due:false, late:false, at:c ? Date.now() : 0});
+  buzz('ok'); toast(c ? `Clock started: due ${remAt(Date.now() + m * 60000)}` : old ? `Reminder restarted: ${m} min` : `Reminder set: ${m} min`);
   remDraw(); if (!remT) remT = setInterval(remTick, 1000);
 }
 function remTick(){
@@ -606,10 +620,10 @@ function remDraw(){
   if (!rems.length){ el.hidden = true; el.innerHTML = ''; remOpen = false; return; }
   const now = Date.now(), due = rems.filter(r => r.due), run = rems.filter(r => !r.due).sort((a, b) => a.end - b.end), top = due[0] || run[0];
   const left = r => r.due ? 'Due now' : remFmt(r.end - now);
-  const row = r => `<li class="${r.due ? 'due' : ''}"><span class="rmd-t"><b>${esc(r.ph)}</b><small>${esc(r.t)}</small></span><output${r.due ? '' : ` data-rn="${r.n}"`}>${left(r)}</output><span class="rmd-a"><a class="btn sm" href="${remHref(r.addr)}" data-ropen>Open the step</a>${r.due ? `<button type="button" class="sm" data-ragain="${r.n}">Again, ${r.m} min</button>` : ''}<button type="button" class="ib" data-rdone="${r.n}" aria-label="${r.due ? 'Done: clear this reminder' : 'Cancel this reminder'}">${svg('x')}</button></span></li>`;
+  const row = r => `<li class="${r.due ? 'due' : ''}"><span class="rmd-t"><b>${esc(whCapR(r.ph))}</b><small>${esc(r.t)}${r.at ? ` · started ${remAt(r.at)}, due ${remAt(r.end)}` : ''}</small></span><output${r.due ? '' : ` data-rn="${r.n}"`}>${left(r)}</output><span class="rmd-a"><a class="btn sm" href="${remHref(r.addr)}" data-ropen>Open the step</a>${r.due ? `<button type="button" class="sm" data-ragain="${r.n}">Again, ${remDur(r.m)}</button>` : ''}<button type="button" class="ib" data-rdone="${r.n}" aria-label="${r.due ? 'Done: clear this reminder' : 'Cancel this reminder'}">${svg('x')}</button></span></li>`;
   el.hidden = false;
   el.className = 'rmd' + (due.length ? ' is-due' : '') + (remOpen ? ' open' : '');
-  el.innerHTML = `<button type="button" class="rmd-p" id="rmdp" aria-expanded="${remOpen}" aria-label="Reminders: ${rems.length}. ${due.length ? 'Due: ' : 'Next: '}${esc(top.ph)}">${svg('clock')}<span class="rmd-pt"><b>${due.length ? 'Due: ' : ''}${esc(top.ph)}</b><small>${esc(top.t)}</small></span><output${top.due ? '' : ` data-rn="${top.n}"`}>${top.due ? 'Now' : remFmt(top.end - now)}</output>${rems.length > 1 ? `<span class="rmd-n">${rems.length}</span>` : ''}</button>`
+  el.innerHTML = `<button type="button" class="rmd-p" id="rmdp" aria-expanded="${remOpen}" aria-label="Reminders: ${rems.length}. ${due.length ? 'Due: ' : 'Next: '}${esc(top.ph)}">${svg('clock')}<span class="rmd-pt"><b>${due.length ? 'Due: ' : ''}${esc(due.length ? top.ph : whCapR(top.ph))}</b><small>${esc(top.t)}</small></span><output${top.due ? '' : ` data-rn="${top.n}"`}>${top.due ? 'Now' : remFmt(top.end - now)}</output>${rems.length > 1 ? `<span class="rmd-n">${rems.length}</span>` : ''}</button>`
     + (remOpen ? `<div class="rmd-l"><ul>${[...due, ...run].map(row).join('')}</ul><p class="rmd-note">Reminders live on this screen only. They hold the step and the time, nothing about the patient, and a reload clears them.</p></div>` : '');
 }
 /* wired from the start-up line, once the page's helpers exist */
@@ -617,7 +631,7 @@ function remWire(){ const el = document.getElementById('rmd'); if (el) el.addEve
   const t = e.target;
   if (t.closest('#rmdp')){ remOpen = !remOpen; remDraw(); const p = $('#rmdp'); if (p) p.focus(); return; }
   const a = t.closest('[data-ragain]'), d = t.closest('[data-rdone]');
-  if (a){ const r = rems.find(x => x.n === +a.dataset.ragain); if (r){ if (r.auto) autoRemind(r.auto); else remStart(r.addr, r.i); } return; }
+  if (a){ const r = rems.find(x => x.n === +a.dataset.ragain); if (r){ if (r.at) rems = rems.filter(x => x !== r); if (r.auto) autoRemind(r.auto); else remStart(r.addr, r.i); } return; }
   if (d){ rems = rems.filter(x => x.n !== +d.dataset.rdone); remDraw(); const p = $('#rmdp'); if (p) p.focus(); return; }
   if (t.closest('[data-ropen]')){ remOpen = false; setTimeout(remDraw, 0); }
 }); }
@@ -1229,6 +1243,7 @@ const catOf = id => CAT_OF[id];
 /* ================= Search index ================= */
 function nodeText(n){ return n.q || n.step || n.title || ''; }
 function nodeWords(n){
+  /* n.pn, a note on what the print leaves out (13 Dec 2026), is shown but not searched: it says nothing an MO looks for */
   const out = [n.q, n.step, n.title, n.hint, n.gap].filter(Boolean);
   (n.items || []).forEach(i => out.push(Array.isArray(i) ? i[0] : i));
   (n.info || []).forEach(i => out.push(i));
@@ -1811,6 +1826,8 @@ const HOURS = [
    inT:'The emergency OT takes orthopaedic cases now', outT:'No orthopaedic cases in the emergency OT now', hrs:'8 am to 9 pm only; the days are not printed', on:['#referral-rules--orthoc']},
   {k:'cbs', t:'Code Blue at SCACC', kind:'after', at:'#code-blue--z2ah', phrase:'After office hours (after 1700 hr)', from:1020,
    inT:'After 1700 hr: the manual sends a SCACC Code Blue to MECC, 5333', outT:'Before 1700 hr: the manual prints when office hours end, not when they start', hrs:'Office hours end at 1700 hr; the start and the days are not printed', on:['#code-blue--where', '#code-blue--z2', '#code-blue--z2ah']},
+  {k:'fast', t:'MAU FAST clinic', kind:'span', at:'#referral-rules--fast', phrase:'level 2, 8:00 am to 4:30 pm', span:[480, 990],
+   inT:'Within its printed hours now', outT:'Outside its printed hours now', hrs:'8 am to 4.30 pm; the days are not printed', on:['#referral-rules--fast', '#outpatient-referral--where']},
   {k:'shift', t:'Shift', kind:'shift', at:'#gz-rules--cv', phrase:'AM 8.00 am to 3.00 pm; PM 3.00 pm to 10.00 pm; ON 10.00 pm to 8.00 am', shifts:[['AM', 480, 900], ['PM', 900, 1320], ['ON', 1320, 480]],
    hrs:'AM 8 am to 3 pm, PM 3 pm to 10 pm, ON 10 pm to 8 am (the critical result memo)', on:['#gz-rules--cv']}
 ];
@@ -1858,6 +1875,8 @@ function nowTick(){
   if (document.hidden) return;
   const now = myNow();
   if (curView === 'home'){ renderNow(); renderAlerts(); }
+  if (curView === 'where') whTick();
+  if (curView === 'calc' && calcTab === 'paraod' && cGet('paraod', 'at') && $('#couts')) calcOut(); /* the hours since ingestion keep counting while it stays open */
   $$('.nowc').forEach(el => { el.innerHTML = nowChipsIn(HOURS.filter(h => el.dataset.nowc.split(' ').includes(h.k)), now); });
 }
 setInterval(nowTick, 30000);
@@ -1872,12 +1891,12 @@ document.addEventListener('visibilitychange', () => { nowTick(); if (!document.h
    moh.gov.my); the dengue line on JKN Selangor's own report. Drawn from the page's first part; nothing is stored. */
 const ALERTS = [
   {k:'dengue', s:'Dengue, Selangor', at:'#dengue-cpg', atl:'Dengue CPG, 4th edition', ats:'Dengue CPG',
-   t:'Dengue in Selangor: 36,420 cases in weeks 1 to 47 of 2026, 71.9% more than the same weeks of 2025, and 35 deaths against 6.',
-   d:'Week 47, 22 to 28 Nov 2026', src:'JKN Selangor, situation report ME47/2026', sl:'JKN Selangor',
-   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME47_2026.pdf', until:'2026-12-13', /* JKN renamed ME47_26.pdf by 6 Dec 2026; the same report, read again on 7 Dec */
-   /* 1 Dec 2026: each week's cases as its own JKN Selangor report prints them on page 1 (ME36_26.pdf to ME47_26.pdf, "sebanyak N kes
+   t:'Dengue in Selangor: 37,414 cases in weeks 1 to 48 of 2026, 73.6% more than the same weeks of 2025, and 38 deaths against 6. Week 48 had 994, up 24.6% on the week before.',
+   d:'Week 48, 29 Nov to 5 Dec 2026', src:'JKN Selangor, situation report ME48/2026', sl:'JKN Selangor',
+   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME48_26.pdf', until:'2026-12-20', /* read on 13 Dec 2026; JKN renamed ME47_26.pdf to ME47_2026.pdf a week after it came out, so check this address at the next round */
+   /* 1 Dec 2026: each week's cases as its own JKN Selangor report prints them on page 1 (ME36_26.pdf to ME48_26.pdf, "sebanyak N kes
       demam denggi telah dilaporkan di Negeri Selangor"); week 36 is 6 to 12 Sep 2026 */
-   fig:{k:'trend', w0:36, d0:'2026-09-06', v:[1016, 758, 677, 611, 604, 547, 557, 622, 638, 674, 802, 798], what:'Selangor, dengue cases a week', src:'JKN Selangor situation reports ME36 to ME47/2026'}},
+   fig:{k:'trend', w0:36, d0:'2026-09-06', v:[1016, 758, 677, 611, 604, 547, 557, 622, 638, 674, 802, 798, 994], what:'Selangor, dengue cases a week', src:'JKN Selangor situation reports ME36 to ME48/2026'}},
   {k:'rabies', s:'Rabies', at:'#animal-bites', atl:'Animal bites and rabies', ats:'Animal bites',
    t:'Rabies: seven deaths in Malaysia this year as of 12 Oct 2026, six in Sarawak and one in Kedah. The Kedah man, bitten by a stray dog in August, had been seen at a health facility and was not given post-exposure prophylaxis.',
    d:'12 Oct 2026', src:'Veterinary Services Department (22 Oct) and Kedah State Health Department (27 Sep), as reported by Bernama in The Star', sl:'The Star, 22 Oct',
@@ -1889,12 +1908,12 @@ const ALERTS = [
    t:'Northeast monsoon, 27 Oct 2026 to March 2027: the Health Ministry names leptospirosis, diarrhoea, food poisoning and respiratory tract infections as flood-related illnesses.',
    d:'9 Nov 2026', src:'Health Ministry statement, as reported by The Star', sl:'The Star',
    href:'https://www.thestar.com.my/news/nation/2026/11/09/floods-85-emergency-medical-teams-on-standby-says-health-ministry', until:'2027-03-31'},
-  /* 1 Dec 2026: WHO's own Disease Outbreak News 2026-DON630 (20 Nov 2026). The guide has no Ebola or viral haemorrhagic fever protocol,
+  /* 13 Dec 2026: WHO's own Disease Outbreak News 2026-DON632 (4 Dec 2026, data as of 2 Dec), read on its page. The guide has no Ebola or viral haemorrhagic fever protocol,
      so the line says only what WHO says and its pill opens the infection alerts; the department's protocol is under Still to confirm */
   {k:'ebola', s:'Ebola, Africa', at:'#infection-alerts', atl:'Infection alerts', ats:'Infection alerts',
-   t:'Ebola (Bundibugyo virus) is still a WHO public health emergency of international concern, confirmed on 18 Nov 2026. The DR Congo had 11,613 confirmed cases and 5,678 deaths as of 17 Nov; cases have also been reported in Kenya and Nigeria, and France and Uganda have been controlled since August.',
-   d:'17 Nov 2026', src:'WHO, Disease Outbreak News 2026-DON630 (20 Nov 2026)', sl:'WHO',
-   href:'https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON630', until:'2026-12-20'}
+   t:'Ebola (Bundibugyo virus) is still a WHO public health emergency of international concern, confirmed on 18 Nov 2026. The DR Congo had 12,550 confirmed cases and 6,209 confirmed deaths as of 2 Dec; Kenya and Nigeria have confirmed cases without community transmission.',
+   d:'2 Dec 2026', src:'WHO, Disease Outbreak News 2026-DON632 (4 Dec 2026)', sl:'WHO',
+   href:'https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632', until:'2027-01-03'}
 ];
 /* The rabies map's outline: Malaysia (filled) and its neighbours (faint), from Natural Earth 1:50,000,000 admin 0 (public domain),
    simplified; 20 units a degree from 99.4 E, 7.6 N (made on 1 Dec 2026) */
@@ -2457,7 +2476,7 @@ if (window.claude && typeof window.claude.use === 'function') window.claude.use(
 }).catch(() => {});
 
 /* ================= Views ================= */
-const VIEW_TITLE = {home:'', pathways:'Pathways', rules:'Rules and protocols', tools:'Shift tools', calc:'Calculators', numbers:'Numbers', learn:'Learn the Green Zone', new:'What\'s new', poster:'Wall poster', about:'Sources and about', intro:'First-shift intro', install:'Install the guide', pharmacy:'ED pharmacy', dilution:'Dilution guide', share:'Share the guide', links:'ED links', antidotes:'Antidotes', abbreviations:'Abbreviations', antibiotics:'Antimicrobial guides'};
+const VIEW_TITLE = {home:'', pathways:'Pathways', rules:'Rules and protocols', tools:'Shift tools', calc:'Calculators', numbers:'Numbers', learn:'Learn the Green Zone', new:'What\'s new', poster:'Wall poster', about:'Sources and about', intro:'First-shift intro', install:'Install the guide', pharmacy:'ED pharmacy', dilution:'Dilution guide', share:'Share the guide', links:'ED links', where:'Where next', antidotes:'Antidotes', abbreviations:'Abbreviations', antibiotics:'Antimicrobial guides'};
 let curView = null, curSub = null, routed = false;
 const SCROLL = {};
 /* A topic or group tile filters the list under it. On a phone the tiles fill the screen, so the list comes up to meet the
@@ -2505,7 +2524,7 @@ function markNav(){
     const on = a.dataset.v === v && (!a.dataset.sub || a.dataset.sub === curSub);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  const tab = curView === 'run' ? 'pathways' : /^(calc|install|share|pharmacy|dilution|antibiotics|antidotes|abbreviations)$/.test(v) ? 'tools' : v;
+  const tab = curView === 'run' ? 'pathways' : /^(calc|where|install|share|pharmacy|dilution|antibiotics|antidotes|abbreviations)$/.test(v) ? 'tools' : v;
   $$('#tabbar [data-tab]').forEach(t => { if (t.dataset.tab === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
 }
 function showLearn(sub){
@@ -2569,7 +2588,7 @@ function zoneMap(anim){
    for the nine topics, Code Blue and Code Stroke, and the six home tiles (paths, rules, dc, calc, intro, tip). Every key has
    both. A still loads lazily; a loop downloads and plays only while its tile is on screen, Moving tiles is on and motion is
    not reduced, and it pauses offscreen or when the page is hidden. */
-const TILE_KEYS = new Set(['all', 'heart', 'breath', 'brain', 'abdo', 'infect', 'meta', 'flow', 'prot', 'codeblue', 'codestroke', 'paths', 'rules', 'dc', 'calc', 'intro', 'tip', 'kids', 'doses', 'scores', 'calm', 'head', 'dengue', 'cardio', 'tox', 'dcpg', 'asthcpg', 'goutcpg', 'fbcpg', 'footcpg', 'acscpg', 'headcpg', 'ckdcpg', 'sinuscpg', 'toothcpg', 'hipcpg', 'paincpg', 't2dmcpg', 'vtecpg', 'copdcpg', 'throatcpg', 'injury', 'interp', 'snakecpg', 'links', 'comms', 'rabies', 'abdohb', 'pharm', 'newhkl', 'prescr', 'dilute', 'whatsnew', 'sources', 'poster', 'extdir', 'ctbrain', 'antidote', 'abbrev', 'aggress', 'alerts', 'opennow', 'keynums', 'newsband', 'rulesband', 'wounds', 'eent', 'entbleed', 'redflag']);
+const TILE_KEYS = new Set(['all', 'heart', 'breath', 'brain', 'abdo', 'infect', 'meta', 'flow', 'prot', 'codeblue', 'codestroke', 'paths', 'rules', 'dc', 'calc', 'intro', 'tip', 'kids', 'doses', 'scores', 'calm', 'head', 'dengue', 'cardio', 'tox', 'dcpg', 'asthcpg', 'goutcpg', 'fbcpg', 'footcpg', 'acscpg', 'headcpg', 'ckdcpg', 'sinuscpg', 'toothcpg', 'hipcpg', 'paincpg', 't2dmcpg', 'vtecpg', 'copdcpg', 'throatcpg', 'injury', 'interp', 'snakecpg', 'links', 'comms', 'rabies', 'abdohb', 'pharm', 'newhkl', 'prescr', 'dilute', 'whatsnew', 'sources', 'poster', 'extdir', 'where', 'ctbrain', 'antidote', 'abbrev', 'aggress', 'alerts', 'opennow', 'keynums', 'newsband', 'rulesband', 'wounds', 'eent', 'entbleed', 'redflag']);
 /* Stills without a loop yet (the 12 Nov 2026 review: Flow Studio stills for What's new, Sources and about, the wall poster
    and the dilution guide): shown like a tile's still, never asked for a video. Move a key to TILE_KEYS once its loop is in tiles/. */
 const STILL_KEYS = new Set([]); /* empty: the four review banners' loops and the ED extension directory's (extdir) went in on 12 Nov 2026 */
@@ -2877,9 +2896,9 @@ function card(n, p){
   if (n.end){
     const ic = n.end === 'neutral' && p.grp === 'rules' ? 'rule' : OUT_IC[n.end], adv = (p.advice || p.leaflet) && n.end === 'discharge';
     return `<article class="res ${n.end}${land ? ' land' : ''}"><div class="res-h"><span class="ic">${svg(ic)}</span><div><h2 id="${sq}">${esc(n.title)}</h2><div class="res-k">${kindLabel(p, n.end)}</div>${metaOf(p) ? `<div class="res-s">${esc(metaOf(p))}</div>` : ''}</div></div>
-      ${(n.items && n.items.length) || n.links || n.gap ? `<div class="res-b">${n.figOnly ? '' : tickList(n.items)}
+      ${(n.items && n.items.length) || n.links || n.gap || n.pn ? `<div class="res-b">${n.figOnly ? '' : tickList(n.items)}
         ${n.fig ? figHTML(n.fig) : ''}${n.links ? `<div class="links">${n.links.map(([href, t]) => /^https:/.test(href) ? `<a class="pill ext" href="${href}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>` : `<a class="pill" href="${href}">${esc(t)}${svg('chev')}</a>`).join('')}</div>` : ''}
-        ${n.gap ? `<div class="gap">${svg('info')}<span>${esc(n.gap)}</span></div>` : ''}</div>` : ''}
+        ${n.gap || n.pn ? `<div class="gap">${svg('info')}<span>${esc([n.gap, n.pn].filter(Boolean).join(' '))}</span></div>` : ''}</div>` : ''}
       ${nextSteps(state.id, n)}
       <div class="res-f">${state.trail.some(t => !t.auto) ? `<button type="button" data-copyroute>${svg('route')}<span class="bl">Copy route</span></button>` : ''}<button type="button" data-copyout>${svg('copy')}<span class="bl">Copy outcome</span></button>${adv ? ptqBtn(state.id, '') : ''}<button type="button" class="res-again" data-restart>${svg('restart')}Start again</button>${adv ? `<button type="button" class="primary" data-showadvice>${p.leaflet ? 'Home care advice' : 'Discharge advice'}</button>` : ''}</div></article>`;
   }
@@ -2894,7 +2913,7 @@ function card(n, p){
     n.items.map((i, k) => `<li><label><input type="checkbox" id="c${k}"><span>${sc ? esc(i[0]) + ` <b class="pts">(${pts(i[1])})</b>` : esc(i)}</span></label></li>`).join('') + '</ul>' + (sc ? '<p class="score">Score <b id="scv">0</b></p>' : '') : '';
   const info = n.info ? '<ul class="info">' + n.info.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : '';
   return `<div class="stack"><div class="qc"><h2 id="${sq}">${esc(n.q)}</h2>
-    ${n.hint ? `<p class="hint">${esc(n.hint)}</p>` : ''}${n.fig && !memoFig(n) ? figHTML(n.fig) : ''}${info}${checks}
+    ${n.hint ? `<p class="hint">${esc(n.hint)}</p>` : ''}${n.pn ? `<p class="hint">${esc(n.pn)}</p>` : ''}${n.fig && !memoFig(n) ? figHTML(n.fig) : ''}${info}${checks}
     <div class="opts">${n.opts.map(([l], k) => `<button type="button" class="opt" data-go="${k}">${k < 9 ? `<kbd>${k + 1}</kbd>` : ''}<span>${esc(l)}</span>${svg('chev', 'gt')}</button>`).join('')}</div>${memoFig(n) ? figHTML(n.fig) : ''}</div></div>`;
 }
 /* The suggested answer in thumb reach (13 Nov 2026): when the answer keys sit under the tab bar, a bar just above it carries the
@@ -2922,8 +2941,9 @@ function wireChecks(n){
     const c = boxes.filter(b => b.checked).length;
     k = null;
     if (n.check === 'score'){ const sum = boxes.reduce((a, b, i) => a + (b.checked ? n.items[i][1] : 0), 0); $('#scv').textContent = sum; k = n.suggest(sum); }
-    else if (n.check === 'all') k = c === boxes.length ? 0 : (c > 0 ? 1 : null);
-    else k = c > 0 ? 0 : null;
+    /* With more than two answers a tick cannot tell them apart (13 Dec 2026: one tick of fever offered "life threatening"), so only a full 'all' list points */
+    else if (n.check === 'all') k = c === boxes.length ? 0 : (c > 0 && btns.length === 2 ? 1 : null);
+    else k = c > 0 && btns.length === 2 ? 0 : null;
     btns.forEach((b, i) => b.classList.toggle('sugg', i === k));
     showBar();
   };
@@ -3284,7 +3304,8 @@ const CALC_GROUPS = [
   {k:'calm', t:'Pain and calm', j:'t-plum', ic:'feather', d:'Pain scales, BARS and RASS, and the cancer pain rescue dose'},
   {k:'head', t:'Injuries', j:'t-garnet', ic:'brain', d:'Head injury criteria, the GCS and the Canadian CT Head Rule; the neck (Canadian C-spine, NEXUS); the Ottawa ankle, foot and knee rules; burns; tetanus after a wound'},
   {k:'tox', t:'Poisoning and allergy', j:'t-obsidian', ic:'flask', d:'Paracetamol overdose and anaphylaxis'},
-  {k:'kids', t:'Kids', j:'t-champagne', ic:'kid', d:'Child doses, the dehydration check, weight from age, and heart and breathing rates by age'}
+  {k:'kids', t:'Kids', j:'t-champagne', ic:'kid', d:'Child doses, the dehydration check, weight from age, and heart and breathing rates by age'},
+  {k:'where', t:'Follow-up', j:'t-emerald', ic:'clock', d:'The date to write for EMACC, and the last date for an EM Watch CT brain review'}
 ];
 const CALC_G = Object.fromEntries(CALC_GROUPS.map(g => [g.k, g]));
 /* Appendix 3 rows kept in the CKD CPG entry's Doses tab: name, usual dose, the three GFR columns and the note */
@@ -3402,8 +3423,9 @@ const CALCS = {
       const vr = CALCS.dvitals.run(v);
       let vit = '', vitBad = [];
       if (Array.isArray(vr)) out.push(...vr);
-      else if (vr){ vitBad = vr.outs.filter(o => o[2] === 'bad').map(o => o[0]); vit = vitBad.length ? 'yes' : v.sbp && v.dbp && v.hr && v.rr && v.spo2 && v.map ? 'none' : ''; }
-      const steps = [['lt', st('lt'), 'red12', 'the first look and first touch (list 1)'], ['vit', vit, 'red2', 'all seven vital signs (2)'], ['ws', st('ws'), 'yellow', 'the warning signs (list 3)'], ['cm', st('cm'), 'green', 'the co-morbids and social risk (list 4)']];
+      else if (vr){ vitBad = vr.outs.filter(o => o[2] === 'bad').map(o => o[0]); vit = vitBad.length ? 'yes' : vr.verdict.cls === 'ok' ? 'none' : ''; } /* a low diastolic alone is the MO's to judge, so it never counts as stable */
+      const lowDia = v.sbp >= 90 && v.dbp && v.dbp < 60 && !vit;
+      const steps = [['lt', st('lt'), 'red12', 'the first look and first touch (list 1)'], ['vit', vit, 'red2', lowDia ? 'the vital signs (2): the diastolic is under 60, which the CPG leaves to you to judge' : 'all seven vital signs (2)'], ['ws', st('ws'), 'yellow', 'the warning signs (list 3)'], ['cm', st('cm'), 'green', 'the co-morbids and social risk (list 4)']];
       const any = steps.some(x => x[1]) || vr || v.day || v.hct || v.plt;
       if (!any) return null;
       const hit = steps.findIndex(x => x[1] === 'yes'), open = steps.filter(x => !x[1]);
@@ -3444,6 +3466,7 @@ const CALCS = {
     fields:[['hr','Heart rate','/min'],['sbp','Systolic BP','mmHg'],['dbp','Diastolic BP','mmHg']],
     note:'Dengue SOP 2.0 discharge criteria: pulse pressure over 20 and under 50 mmHg, HR under 90 (allow for temperature), shock index under 1. In the ebook pathway a shock index over 1 is a sign of shock.',
     run(v){
+      if (v.sbp && v.dbp && v.dbp >= v.sbp) return [['Check the numbers', 'The diastolic should be below the systolic', 'warn', '']];
       const out = [];
       if (v.hr && v.sbp){ const si = v.hr / v.sbp; out.push(['Shock index (HR ÷ SBP)', si.toFixed(2), si < 1 ? 'good' : si > 1 ? 'bad' : 'warn', si < 1 ? 'Under 1: meets the discharge criterion' : si > 1 ? 'Over 1: a sign of shock in the ebook pathway' : 'Exactly 1: not under 1, so the discharge criterion is not met', {min:0, max:2, v:si, bands:[[0, 1, 'good'], [1, 2, 'bad']]}]); }
       if (v.sbp && v.dbp){ const pp = v.sbp - v.dbp; out.push(['Pulse pressure (SBP − DBP)', pp + ' mmHg', pp > 20 && pp < 50 ? 'good' : 'warn', pp <= 20 ? 'Narrow: 20 mmHg or less' : pp >= 50 ? 'Wide: 50 mmHg or more' : 'Between 20 and 50: meets the criterion', {min:0, max:80, v:pp, bands:[[0, 20, 'warn'], [20, 50, 'good'], [50, 80, 'warn']]}]); }
@@ -3561,7 +3584,7 @@ const CALCS = {
     fields:[['vol','Urine passed','ml'],['hrs','Hours since the last void','h'],['wt','Weight','kg']],
     note:'CPG 4th ed.: calculate urine output in ml/kg/hr at each void; 0.5 - 1 ml/kg/hour is optimal and indicates adequate perfusion (p44). The minimum is 0.5 ml/kg/hour, and a patient should pass urine 4 to 6 times a day, at least once every 6 hours (p31). The discharge criteria ask for 0.5 - 1.5 mL/kg/hr (p84). This uses the weight you enter.',
     run(v){
-      if (!v.vol || !v.hrs || !v.wt) return null;
+      if (!(v.vol || v.vol_in) || !v.hrs || !v.wt) return null; /* 0 ml passed is a reading, not an empty box */
       const bad = badWt(v.wt, 20, 300); if (bad) return bad;
       const u = v.vol / v.wt / v.hrs;
       const out = [['Urine output', u.toFixed(2) + ' ml/kg/hr', u < 0.5 ? 'bad' : u <= 1.5 ? 'good' : 'warn',
@@ -3725,6 +3748,30 @@ const CALCS = {
       return {outs:[['Total daily dose', (b ? `${fx(a * w)}–${fx(b * w)}` : fx(a * w)) + ' units a day', 'good', v.prof + ' unit/kg/day']],
         lists:[{h:'Type 2 diabetes CPG (2020, summarised): what it gives on splitting', rows:P['t2dm-cpg'].nodes.isplit.items.map((x, i) => [String(i + 1), x])}],
         gap:'The ebook says to start a basal-bolus regimen based on the TDD, but does not give the split between basal and bolus doses. The type 2 diabetes CPG gives a split only for the move off an insulin infusion after DKA, and a different starting TDD: which the Green Zone uses is still to confirm.', links:[['#t2dm-cpg--isplit', 'Type 2 diabetes CPG: the split']]};
+    }},
+  /* 13 Dec 2026: the follow-up date to write on the slip hijau. The EMACC memo of 11 Jan 2024 (Lampiran A, 12, and its time chart)
+     counts the day of discharge as day 1, and gives the first visit no earlier than day 4 (urgent) or day 5; the memo of 10 Oct 2023
+     gives a neuromedical CT brain review within 48 hours. The clinic days are HOURS' own. Nothing is stored. */
+  tca:{t:'Follow-up date: EMACC and EM Watch', g:'where', src:'ED memos, Jan 2024 and Oct 2023', path:'#emacc', kw:'emacc tca appointment date klinik ulangan slip hijau follow up day 4 day 5 em watch 48 hours ct brain review temujanji tarikh',
+    sub:'The earliest date for the slip hijau, counted the way the memo counts it.',
+    fields:[{k:'kind', type:'seg', label:'Follow-up', opts:[['n', 'EMACC, not urgent'], ['u', 'EMACC, urgent'], ['w', 'EM Watch, neuromedical CT brain']]}, {k:'d0', type:'date', label:'Discharge day (empty: today)'}],
+    note:'EMACC: the day of discharge is day 1, and the first visit is on day 4 at the earliest for an urgent review and day 5 for the rest, so that the X-ray report is back. EM Watch: a neuromedical case that needs a CT brain review is given an appointment within 48 hours. Counter 10 gives the final EMACC date.',
+    run(v){
+      const now = new Date(Date.now() + 8 * 3600e3), t = v.d0 ? Date.parse(v.d0 + 'T00:00:00Z') : Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+      if (!isFinite(t) || (v.d0 && (+v.d0.slice(0, 4) < 2024 || +v.d0.slice(0, 4) > 2100))) return null;
+      const at = n => new Date(t + n * 864e5), W = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], f = d => `${W[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`;
+      const open = (k, d) => !!HOURS.find(h => h.k === k).week[d.getUTCDay()], em = v.kind !== 'w', key = em ? 'emacc' : 'emwatch';
+      const first = v.kind === 'u' ? 3 : v.kind === 'n' ? 4 : 2; let n = first;
+      if (em) while (!open(key, at(n))) n++; else while (!open(key, at(n))) n--;
+      const moved = n !== first, cells = Array.from({length:Math.max(n, first) + 1}, (_, i) => { const d = at(i); return {w:W[d.getUTCDay()], d:d.getUTCDate(), l:em ? 'Day ' + (i + 1) : i ? i * 24 + ' h' : 'Home', c:i === n ? 'pick' : i === 0 ? 'go' : !open(key, d) ? 'shut' : ''}; });
+      if (!em) return {outs:[['Appointment no later than', f(at(n)), 'good', 'Two days after the discharge day, for an appointment within 48 hours. ' + (moved ? 'That is a Sunday, when EM Watch is closed, so this is the Saturday' : open(key, at(n - 1)) ? 'If the session falls later in the day than the discharge, take the day before' : 'The day before is a Sunday, when EM Watch is closed: a session later in the day than the discharge falls outside the 48 hours'), {cal:cells}]],
+        verdict:{cls:'next', h:'EM Watch by ' + f(at(n)), p:'The EP reviews the CT brain images before the patient goes home to EM Watch. Sessions run Monday to Saturday, 8 am to 2 pm.', href:'#em-watch--book', link:'Refer to EM Watch'},
+        gap:'What counts as “neuromedical”, and which hour of the day the 48 hours run from. Check for a public holiday.'};
+      const e = new Date(t), m2 = new Date(Date.UTC(e.getUTCFullYear(), e.getUTCMonth() + 1, 1)), last = new Date(Date.UTC(m2.getUTCFullYear(), m2.getUTCMonth() + 1, 0)).getUTCDate(); m2.setUTCDate(Math.min(e.getUTCDate(), last));
+      return {outs:[['Earliest EMACC date', f(at(n)), 'good', (v.kind === 'u' ? 'Day 4, 12 pm to 3 pm' : 'Day 5, 8 am to 3 pm') + (moved ? `; day ${first + 1} is a ${at(first).getUTCDay() ? 'Saturday' : 'Sunday'}, so this is the next clinic day` : ''), {cal:cells}],
+          ['Any second visit, by', f(m2), '', 'At most 2 EMACC visits within 1 month of discharge']],
+        verdict:{cls:'next', h:`No earlier than ${f(at(n))}`, p:'Write the TCA date on the slip hijau, then send the patient with the slip to Counter 10 for the EMACC card and the appointment date.', href:v.kind === 'u' ? '#emacc--bku' : '#emacc--bkn', link:'The steps at Counter 10'},
+        gap:'Whether day 4 and day 5 count weekends and public holidays. This counts every calendar day, as the memo\'s chart numbers them, then moves to the next weekday the clinic runs (Monday to Friday is from the guide owner, 12 Nov 2026). Check for a public holiday.'};
     }},
   /* Rabies post-exposure prophylaxis: the prescriptions written the way the protocol's examples write them (Appendices 4 to 6),
      with the dose dates worked out from Day 0, and the schedules from its flow chart (Appendix 2). No name, IC or serial number:
@@ -4101,7 +4148,7 @@ const CALCS = {
       const w = v.wt, u6 = v.age !== 'o6';
       const pred = r1(w);
       return [
-        ['Prednisolone 1 mg/kg/day for 3 days', pred + ' mg', pred > 30 ? 'warn' : 'good', pred > 30 ? 'Over the poster\'s maximum of 30–40 mg a day: give no more than that' : 'Asthma, once daily'],
+        ['Prednisolone 1 mg/kg/day for 3 days', pred + ' mg', pred > 30 ? 'warn' : 'good', pred > 40 ? 'Over the poster\'s maximum of 30–40 mg a day: give no more than that' : pred > 30 ? 'The poster\'s maximum is 30–40 mg a day: this is inside that range' : 'Asthma, once daily'],
         ['Salbutamol MDI with spacer', u6 ? '4–6 puffs' : '8–10 puffs', 'good', 'Mild or moderate asthma. Severe: add ipratropium ' + (u6 ? '4' : '8') + ' puffs, 3 cycles in the first hour'],
         ['Dexamethasone (croup)', r1(0.3 * w) + '–' + r1(0.6 * w) + ' mg', 'good', '0.3–0.6 mg/kg'],
         ['Nebulised adrenaline 1:1000 (croup)', r1(Math.min(0.5 * w, 5)) + ' ml', 'good', '0.5 ml/kg, max 5 ml'],
@@ -4335,6 +4382,8 @@ const CALCS = {
       const need = [['rr', 'respiration rate'], ['sp', 'SpO2'], ['sbp', 'systolic pressure'], ['pr', 'pulse'], ['tp', 'temperature']].filter(([k]) => !v[k]);
       if (need.length === 5) return null;
       if (need.length) return [['Still to enter', need.map(n => n[1]).join(', '), 'warn', 'NEWS2 adds all seven parameters']];
+      const odd = [['rr', 'Respiration rate', 1, 80], ['sp', 'SpO2', 30, 100], ['sbp', 'Systolic pressure', 30, 300], ['pr', 'Pulse', 10, 300], ['tp', 'Temperature', 20, 45]].filter(([k, , a, b]) => v[k] < a || v[k] > b); /* typing slips only, not clinical limits */
+      if (odd.length) return [['Check the numbers', odd.map(o => o[1]).join(', '), 'warn', 'Outside what can be measured: ' + odd.map(o => fx(v[o[0]])).join(', ')]];
       const R = name => NEWS2_ROWS.find(r => r[0].startsWith(name))[1];
       const parts = [['Respiration', bandScore(R('Respiration'), v.rr)], ['SpO2', bandScore(R(v.sc === '2' ? 'SpO2 Scale 2' : 'SpO2 Scale 1'), v.sp, v.o2)], ['Air or oxygen', bandScore(R('Air or oxygen'), v.o2)],
         ['Systolic', bandScore(R('Systolic'), v.sbp)], ['Pulse', bandScore(R('Pulse'), v.pr)], ['Consciousness', bandScore(R('Consciousness'), v.cn)], ['Temperature', bandScore(R('Temperature'), v.tp)]];
@@ -4372,9 +4421,10 @@ const CALCS = {
       if (!over) return {outs:out, verdict:{cls:'next', h:'Below the fluid threshold: check when to call the burns team', href:'#ed-scores--bmin', link:'Open the step'}};
       if (!v.wt) return {outs:out.concat([['Weight', 'Enter the weight', 'warn', 'for the Parkland volume']])};
       const bad = badWt(v.wt, 2, 300); if (bad) return bad;
-      const vol = +v.co * tb * v.wt, half = vol / 2, h = Math.min(v.hrs || 0, 7), first = half - (v.given || 0);
+      const vol = +v.co * tb * v.wt, half = vol / 2, hrs = v.hrs || 0, h = Math.min(hrs, 7), left = 8 - h, first = half - (v.given || 0);
       out.push(['First 24 hours', Math.round(vol) + ' ml', 'bad', v.co + ' \u00d7 ' + fx(tb) + '% \u00d7 ' + fx(v.wt) + ' kg, from the time of the burn']);
-      out.push(['Starting rate', first > 0 ? Math.round(first / (8 - h)) + ' ml/hr' : 'Already given', first > 0 ? 'bad' : 'warn', first > 0 ? `(${Math.round(half)} \u2212 ${Math.round(v.given || 0)} ml) over the ${8 - h} hours left of the first 8` : 'More than the first-8-hour half is in: titrate by urine output']);
+      if (hrs >= 8) out.push(['Starting rate', 'Not worked out', 'warn', `The first 8 hours have passed (${fx(hrs)} hours since the burn), and the steps count no more than 7. ${first > 0 ? Math.round(first) + ' ml of the first half is still owed: set' : 'Set'} the rate with the burns team and titrate by urine output`]);
+      else out.push(['Starting rate', first > 0 ? Math.round(first / left) + ' ml/hr' : 'Already given', first > 0 ? 'bad' : 'warn', first > 0 ? `(${Math.round(half)} \u2212 ${Math.round(v.given || 0)} ml) over ${left === 1 ? '1 hour' : fx(left) + ' hours'}${hrs > 7 ? ': RCH counts no more than 7 hours since the burn' : ', what is left of the first 8'}` : 'More than the first-8-hour half is in: titrate by urine output']);
       out.push(['Next 16 hours', Math.round(half / 16) + ' ml/hr', 'warn', Math.round(half) + ' ml']);
       out.push(['Urine output target', adult ? fx(0.5 * v.wt) + '\u2013' + fx(v.wt) + ' ml/hr' : fx(v.wt) + ' ml/hr', 'good', adult ? '0.5 to 1 ml/kg/hr (or 30 to 50 ml/hr)' : '1 ml/kg/hr']);
       return {outs:out, verdict:{cls:'stop', h:'Above the threshold: IV fluids and the burns team', p:'Hartmann\'s solution; titrate the rate by urine output, by 10 to 20% at a time (RCH).', href:'#ed-scores--bfx', link:'Open the step'}, gap:'The formulas set the starting rate; the urine output and fluid status set the rest (RCH).'};
@@ -4491,6 +4541,7 @@ function bandScore(bands, x, o2){
 }
 /* Every number above must still be in the source text: the test checks each of these phrases against the pathway data */
 const CALC_FACTS = [
+  ['emacc', 'EMACC on day 4 at the earliest, 12 pm to 3 pm'], ['emacc', 'EMACC on day 5 at the earliest, 8 am to 3 pm'], ['emacc', 'at most 2 EMACC visits within 1 month of discharge'], ['em-watch', 'must be given an appointment within 48 hours'],
   ['wounds', 'Lignocaine plain: 5 mg/kg, max 300 mg (WikEM); 3 mg/kg (RCEM wounds page); 4.5 mg/kg (RCEM local anaesthetics module)'], ['wounds', 'Lignocaine with adrenaline: 7 mg/kg (all three); max 500 mg (WikEM)'],
   ['wounds', 'Bupivacaine: 2.5 mg/kg, max 175 mg plain, and 3 mg/kg, max 225 mg with adrenaline (WikEM); 2 mg/kg either way (RCEM module)'], ['wounds', '1% lignocaine (lidocaine) is 10 mg/ml; 2% is 20 mg/ml; 0.5% bupivacaine is 5 mg/ml (WikEM)'], ['wounds', 'IM or infiltrated around the wound, 500 units (2 vials) once'], ['wounds', 'IM 0.5 ml once into the deltoid'],
   ['wounds', '250 IU, or 500 IU if more than 24 hours have passed, with heavy contamination or after burns (LITFL)'], ['wounds', '250 units with fewer than 3 doses or none known (WikEM)'], ['wounds', 'Adequately primed, last dose within 10 years: none needed, for any wound (RCEM)'],
@@ -4596,7 +4647,7 @@ const CALC_FACTS = [
   ['ed-scores', 'weight (kg) = 3 × age + 7']
 ];
 const calcFactsMissing = () => CALC_FACTS.filter(([id, s]) => !JSON.stringify(P[id]).includes(s));
-const CALC_SEE = {'ckd-cpg':[['#calc-crcl', 'Kidney function and drug doses']], 'cancer-pain-cpg':[['#calc-copioid', 'Rescue dose and titration'], ['#calc-pain', 'Pain scales'], ['#calc-analgesia', 'Analgesia by weight']], 'sore-throat-cpg':[['#calc-mcisaac', 'McIsaac score'], ['#calc-kids', 'Child doses'], ['#calc-analgesia', 'Analgesia by weight']],
+const CALC_SEE = {emacc:[['#calc-tca', 'Work out the date']], 'em-watch':[['#calc-tca', 'Work out the date']], 'ckd-cpg':[['#calc-crcl', 'Kidney function and drug doses']], 'cancer-pain-cpg':[['#calc-copioid', 'Rescue dose and titration'], ['#calc-pain', 'Pain scales'], ['#calc-analgesia', 'Analgesia by weight']], 'sore-throat-cpg':[['#calc-mcisaac', 'McIsaac score'], ['#calc-kids', 'Child doses'], ['#calc-analgesia', 'Analgesia by weight']],
   't2dm-cpg':[['#calc-insulin', 'Total daily insulin dose']], 'vte-cpg':[['#calc-anticoag', 'Anticoagulant for a confirmed DVT'], ['#calc-wells', 'Wells score (DVT)'], ['#calc-crcl', 'Kidney function']], 'copd-cpg':[['#calc-curb', 'CURB-65']], 'sinusitis-cpg':[['#calc-analgesia', 'Analgesia by weight']],
   'hip-fracture-cpg':[['#calc-analgesia', 'Analgesia by weight'], ['#calc-pain', 'Pain scales (PAINAD)']], 'avulsed-tooth-cpg':[['#calc-analgesia', 'Analgesia by weight']],
   'asthma-cpg':[['#calc-apred', 'Prednisolone by weight'], ['#calc-apef', 'Action plan PEF zones']], 'head-injury-cpg':[['#calc-gcs', 'Glasgow Coma Scale calculator']], 'acs-cpg':[['#calc-obsess', 'Obsess protocol check']], pneumonia:[['#calc-curb', 'CURB-65 calculator']], dvt:[['#calc-wells', 'Wells score calculator'], ['#calc-anticoag', 'Anticoagulant doses']],
@@ -4633,7 +4684,7 @@ function calcVals(id){
   const c = CALCS[id], v = {};
   const read = list => list.forEach(f => {
     if (f.type === 'h' || f.type === 'fig') return;
-    if (Array.isArray(f)){ const [k, , , ch] = f, x = cGet(id, k); v[k] = ch ? (x || ch[0][0]) : (x === '' || x == null ? 0 : parseFloat(x) || 0); return; }
+    if (Array.isArray(f)){ const [k, , , ch] = f, x = cGet(id, k); v[k] = ch ? (x || ch[0][0]) : (x === '' || x == null ? 0 : parseFloat(x) || 0); v[k + '_in'] = x !== '' && x != null; return; }
     const x = cGet(id, f.k);
     if (f.type === 'check'){ const a = x || [], it = itemsOf(f); v[f.k] = a; v[f.k + '_set'] = !!x; v[f.k + '_n'] = a.filter(Boolean).length; v[f.k + '_sum'] = it.reduce((s, row, i) => s + (a[i] ? (row[1] != null ? row[1] : 1) : 0), 0); if (f.none) v[f.k + '_none'] = !!cGet(id, f.k + '_none') && !v[f.k + '_n']; }
     else if (f.type === 'rate') v[f.k] = x || [];
@@ -4734,6 +4785,8 @@ const gapHTML = g => gapCite(g) ? `<p class="cx-cite"><b>Source:</b> ${esc(g)}</
 /* A scale under a result: the bands are the thresholds already given in the note above */
 const scaleOf = s => {
   if (!s) return '';
+  /* The days from discharge to the date (13 Dec 2026): a closed day is hatched, the date to write is lit */
+  if (s.cal) return `<div class="cal" aria-hidden="true" style="--n:${s.cal.length}">${s.cal.map((c, i) => `<span class="${c.c}" style="--i:${i}"><small>${c.w}</small><b>${c.d}</b><em>${c.l}</em></span>`).join('')}</div>`;
   if (s.rx){ const x = d => (d / 28 * 100).toFixed(2) + '%';
     return `<div class="rxs" aria-hidden="true"><div class="sc-t"><span class="sc-line"></span>${s.rng ? `<s style="--a:${x(s.rng[0])};--b:${x(s.rng[1])}"></s>` : ''}${s.days.map(n => `<i style="--x:${x(n)}">${s.m ? `<small>${s.m}</small>` : ''}</i>`).join('')}</div><div class="sc-t sc-ax">${[...new Set([...s.days, ...(s.rng ? [s.rng[1]] : [])])].map(n => `<em style="--x:${x(n)}">D${n}</em>`).join('')}</div></div>`; }
   if (s.tl){ const x = (Math.max(1, Math.min(10, s.day)) - .5) * 10;
@@ -5087,6 +5140,204 @@ function renderToolsAb(){
   withTiles($('#tabx'), `${tileMedia(AB_TILE())}<div class="row"><span class="ic">${svg('pill')}</span><h2>ED antimicrobial guides</h2><span class="tag">${D.renal.rows.length + D.none.length + 2}</span></div><p>The department's quick guides, February 2024: the dose for each band of kidney function, and how to give each injectable.</p><ul class="gl"><li><span>By kidney function</span><b>${D.renal.rows.length + 2}</b></li><li><span>Injectables</span><b>${ABX.dil.rows.length}</b></li></ul>`);
 }
 
+/* ================= Where next at HKL (13 Dec 2026) =================
+   Krishna: "make it the ultimate green zone app guide for hospital in malaysia", "espacially in hkl". Every place a Green Zone
+   patient goes on to in HKL was already in the guide, spread over the referral rules, the follow-up clinics and the memos. This
+   page puts them on one map: five lines out of the Green Zone, a stop for each destination, what goes there, how to send the
+   patient, its hours live from HOURS, its number, and the step that holds the full criteria.
+   Nothing here is new clinical content (rule 8): `take` (who goes there) and `how` are phrases cut from the guide's own steps,
+   each with the address of the step it comes from, and the test checks every phrase is still in that step. The card always points
+   to the step for the criteria and never decides. Nothing typed or chosen is stored (rule 4). It is a list of routes, not a floor
+   plan: no document the guide holds draws one. */
+const WHERE = [
+  {k:'up', t:'More care now', c:'More care', d:'Too unwell for the Green Zone', ic:'flag', stops:[
+    {k:'zone', t:'Yellow or Red Zone', s:'Uptriage, speaking to its team leader', at:'#gz-rules--uptri', atl:'Uptriage, step by step',
+      take:['gz-rules--sepsis', 'a patient diagnosed with sepsis in the Green Zone is uptriaged to the Yellow Zone or the Red Zone, by the patient\'s condition'],
+      how:['gz-rules--uphow', 'Discuss with the TL of the receiving zone, Red or Yellow', 'Speak in person, and pass the patient over for closer monitoring or further intervention', 'Involve the EP for prompt intervention if needed'], also:[['#asthma-zone', 'Asthma Zone flow']], kw:'uptriage sepsis unwell r1 r2 asthma'},
+    {k:'resus', t:'Resus, for trauma', s:'Any T-RACS Tier 1 criterion', at:'#trauma-walkins', atl:'Check the T-RACS criteria',
+      take:['trauma-walkins--tracs', 'Any T-RACS Tier 1 criterion'],
+      how:['trauma-walkins--act', 'Activate T-RACS Tier 1 and move to Resus now', 'Transfer the patient to ED Resus immediately', 'Tier 1 is the ED team led by the EP, with a radiographer; the EP responds within 5 minutes'], kw:'trauma team red zone accident fall'},
+    {k:'cca', t:'CCA or a monitored space', s:'For a patient who should not wait outside', at:'#gz-rules--wait', atl:'Patients who should not wait outside',
+      take:['gz-rules--wait', 'the elderly, NSTEMI or ACS, and any illness that needs stat medication and monitoring'],
+      how:['gz-rules--wait', 'Send them to the CCA, the rooms in front of R2, the corridor next to R2, or any other zone with space', 'If you cannot find space, speak to the EP in charge', 'the Green Zone MO who sent the patient stays responsible, and the BHT goes with the patient'], kw:'chair centric area monitor observe elderly nstemi'},
+    {k:'ijn', t:'IJN, for STEMI', s:'Consult the EP, then MECC sends the ambulance', at:'#acs', atl:'ACS pathway',
+      take:['acs--ijn', 'Fulfils IJN referral criteria, patient consented, and accepted for transfer'],
+      how:[['acs--stemi', 'Consult EP on the floor'], ['gz-rules--stemi', 'You tell MECC; MECC activates KVAS 10 and tells you whether it is free'], ['gz-rules--ste|KVAS 10 away on another case', 'the escort comes from the zone that asked']], call:['IJN hotline', '03-2617 8996', '03-2617 8996'], also:[['#gz-rules--stemi', 'The ambulance to IJN']], kw:'heart attack chest pain st elevation pci kvas'}]},
+  {k:'ward', t:'Admit to a ward', c:'Ward', d:'Needs a bed', ic:'bed', stops:[
+    {k:'mau', t:'MAU', s:'Medical short stay, under 72 hours', at:'#mau-admission', atl:'Check the MAU criteria', hrs:'mau', call:['MAU, day and after hours', 'ext 6682 / 6684', 'ext 6682 / 6684'],
+      take:['mau-admission', 'stable patients expected to stay under 72 hours'],
+      how:['mau-admission--mau', 'Phone MAU before you register the admission and send the patient', 'In the admission Google Form choose the ward "MAU"'], kw:'medical assessment unit admit cellulitis pneumonia short stay'},
+    {k:'med', t:'General Medicine ward', s:'Refer to the Medical team on call first', at:'#referral-rules--med', atl:'Admission to General Medicine', clk:'gz-rules--ptrev',
+      take:[['mau-admission--notmau', 'Not for MAU: usual medical admission'], ['acs--ua', 'Treat as unstable angina: admit medical ward'], ['acs--pos|Obsess protocol, troponin T positive', 'Load with clopidogrel 300 mg and admit medical ward']],
+      how:['referral-rules--med', 'Do not admit to a General Medicine ward without referring to the Medical specialist or MO on call', 'The department involved calls the Medical on-call specialist or MO to agree the ward'], kw:'medical ward admit physician angina'},
+    {k:'ccu', t:'CCU', s:'NSTEMI, or STEMI after thrombolysis', at:'#acs', atl:'ACS pathway',
+      take:[['acs--nst|ECG suggestive of ACS or NSTEMI, troponin T elevated', 'Treat as NSTEMI: CCU referral'], ['acs--ccu|STEMI not going to IJN, after thrombolysis', 'CCU referral']],
+      how:[['acs--lysis|STEMI, not for transfer to IJN', 'Update EP on the floor and proceed with thrombolysis'], ['gz-rules--wait', 'Do not keep these patients waiting outside: the elderly, NSTEMI or ACS']], kw:'coronary care cardiology troponin chest pain heart attack'},
+    {k:'ow', t:'Observation Ward, dengue', s:'Straight from triage, only if all five criteria are met', at:'#gz-rules--dengue', atl:'Check the five criteria', hrs:'ow',
+      take:['gz-rules--dengue', 'Referred from a Klinik Kesihatan (not a private clinic or hospital)', 'Dengue with warning signs only', 'Normal CCTVR and vital signs', 'Platelet over 50,000', 'Not morbidly obese'],
+      how:[['gz-rules--dengue', 'The triager identifies these patients. All criteria must be met'], ['gz-rules--ow', 'Goes from triage straight to OW without Yellow Zone review']], kw:'denggi yellow obs observation platelet warning signs'},
+    {k:'ipr', t:'IPR, respiratory', s:'Call the IPR specialist on call', at:'#referral-rules--ipr', atl:'Check the IPR criteria', call:['IPR specialist on call', '03-4023 2966', '03-4023 2966'],
+      take:['referral-rules--ipr', 'Haemodynamically stable', 'Not on inotropic support', 'On minimal oxygen support (Venturi mask 40% at most)', 'None of the exclusions: ACS, massive haemoptysis, needs several disciplines, or weight over 120 kg'],
+      how:['referral-rules--iprok', 'Call the IPR specialist on call', 'Follow the ED HKL approach to respiratory cases for IPR referral'], kw:'institut perubatan respiratori lung copd asthma tb pneumonia'},
+    {k:'ivab', t:'IV antibiotics, no ward bed yet', s:'A bedded zone first, then the CCA', at:'#gz-rules--ivab', atl:'The IV antibiotic memo',
+      take:['gz-rules--ivab', 'Every patient on an IV antibiotic plan goes to a bedded zone, first Yellow Observation, the ISO Ward or ISO 3'],
+      how:['gz-rules--ivab', 'Write an in-patient prescription, and make sure the IV antibiotic is one that is allowed and the dose is correct', 'No bed available: the patient goes to the CCA (Chair Centric Area) and is given a chair, and you pass the care plan over to the HO in the CCA', 'Only these may be given in the CCA: IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn'], also:[['#antibiotics', 'Antimicrobial guides']], kw:'nba no bed available iso ward yellow observation chair'},
+    {k:'eot', t:'Waiting for emergency surgery', s:'A named MO, who tells the team and the OT at once', at:'#gz-rules--eot', atl:'The memo, step by step',
+      take:['gz-rules--eot', 'Waiting for emergency surgery'],
+      how:[['gz-rules--eot|Tell the primary team and the OT at once', 'if the patient becomes unstable', 'if anything will stop the patient reaching OT within 30 minutes of the time set'], ['gz-rules--eot', 'The zone\'s Team Leader makes sure each patient has a named MO in charge', 'write that MO\'s name clearly in the clinical notes']], kw:'operation theatre ot surgery waiting'}]},
+  {k:'call', t:'Refer to the team on call', c:'On call', d:'Needs a specialty now', ic:'phone', stops:[
+    {k:'ortho', t:'Orthopaedics', s:'Formal referral only', at:'#referral-rules--ortho', atl:'Check Lampiran 1', hrs:'laot', clk:'referral-rules--orthoc',
+      take:['referral-rules--ortho', 'Open, comminuted, displaced or intra-articular fracture', 'Fracture of the scaphoid, talus, calcaneum, malleolus, cervical spine, pelvis or femur', 'Large haematoma, or a wound over a joint or tendon', 'Dislocation, or an unstable ligament injury', 'Compartment syndrome or crush injury', 'Unable to bear weight, or severe pain despite analgesia'],
+      how:['referral-rules--orthoc', 'Make a formal referral: "opinion only" referrals are not accepted'], kw:'fracture bone broken dislocation shoulder cmr la ot hand'},
+    {k:'surg', t:'General Surgery', s:'Gallbladder, or a bleed with a surgical cause', at:'#referral-rules--gi', atl:'GI bleed, cholecystitis and jaundice', clk:'gz-rules--ptrev',
+      take:['referral-rules--gi', 'GI bleed with a surgical cause (for example cancer or trauma): refer to General Surgery', 'Cholecystitis without jaundice, gallbladder empyema or perforation: refer to and admit under General Surgery'], kw:'gi bleed cholecystitis abdomen'},
+    {k:'gastro', t:'Gastroenterology', s:'Jaundice, or a non-variceal bleed, medical cause', at:'#referral-rules--gi', atl:'GI bleed, cholecystitis and jaundice', clk:'gz-rules--ptrev',
+      take:['referral-rules--gi', 'Non-variceal upper or lower GI bleed with a medical cause: refer to Gastroenterology', 'Painful or painless jaundice: refer to Gastroenterology, admit to a medical ward'], kw:'gi bleed melaena haematemesis jaundice endoscopy scope'},
+    {k:'neuros', t:'Neurosurgery', s:'Mild TBI with an abnormal CT brain, or a stroke over 9 hours with an ICB', at:'#mild-tbi', atl:'Mild TBI pathway',
+      take:[['mild-tbi--neuro|Mild TBI, abnormal CT brain', 'Refer neurosurgical team'], ['stroke-tia--ns|Stroke symptoms over 9 hours, evidence of ICB on the CT brain', 'Refer neurosurgical']], also:[['#stroke-tia', 'CVA and TIA pathway'], ['#ct-brain', 'Reading a CT brain']], kw:'head injury bleed intracranial haemorrhage subdural extradural ct brain'},
+    {k:'neurom', t:'Neuromedical', s:'Stroke or TIA: under 9 hours, the Acute Stroke Protocol', at:'#stroke-tia', atl:'CVA and TIA pathway', call:['Code Stroke, onset under 9 hours', 'ext 5999', 'ext 5999'],
+      take:['stroke-tia', 'Stroke symptoms or BEFAST positive'],
+      how:[['stroke-tia--asp|Under 9 hours', 'Activate the Acute Stroke Protocol'], ['stroke-tia--cva|Not for thrombolysis, or over 9 hours with no ICB', 'CVA: start aspirin and statin, neuromedical review'], ['stroke-tia--tiahi|Resolved within 24 hours (TIA), ABCD2 high (over 3)', 'TIA, high score: start aspirin and statin, neuromedical review']], kw:'stroke tia cva weakness facial droop speech befast neurology'},
+    {k:'psy', t:'Psychiatry', s:'An MO examines the patient first', at:'#referral-rules--psy', atl:'Psychiatry referral', clk:'referral-rules--psy',
+      take:['referral-rules--psy', 'Known psychiatric history with a relapse and no other medical problem: refer directly to the Psychiatry MO on call, without bloods or CT first', 'No psychiatric history but mental symptoms: refer to the on-call MO, who sees the patient without asking for bloods first'],
+      how:['referral-rules--psy', 'Psychiatry asks that an MO, not only an HO, examines the patient before referral', 'CT brain only for: unknown history or no information, new illness at an unusual age, neurological symptoms, or a suspected organic cause (bleed, tumour, infection)'], also:[['#referral-rules--psydc', 'Psychiatry has discharged the patient']], kw:'suicide psychosis depression mental'},
+    {k:'uro', t:'Urology or paediatric surgery, for torsion', s:'The ED MO examines within 30 minutes of arrival', at:'#scrotal-pain', atl:'Acute scrotal pain pathway', clk:'scrotal-pain--urgent',
+      take:['scrotal-pain', 'Patients more than 12 years old are referred to urology; patients under 12 years old are referred to paediatric surgery'],
+      how:[['scrotal-pain--urgent|Torsion, pain under 6 hours', 'Seen by on-call specialist or MO within 30 minutes of referral', 'Emergency operation within 1 hour of review, and ward admission'], ['scrotal-pain--semi|Torsion, pain not under 6 hours', 'Seen by the on-call specialist or MO from urology or paediatric surgery within 1–2 hours of referral']], kw:'testis testicular torsion scrotal scrotum'},
+    {k:'colic', t:'Urology, for renal colic', s:'An urgent indication, hydronephrosis on POCUS, or symptoms not resolved', at:'#renal-colic', atl:'Renal colic pathway', clk:'gz-rules--ptrev',
+      take:[['renal-colic--urgent|Any urgent indication', 'Fever, urosepsis or pyelonephritis', 'Frank haematuria or anuria', 'Pregnant', 'Comorbidities: single kidney, transplanted kidney, autoimmune disease, heart disease, diabetes mellitus'], ['renal-colic--kub|Hydronephrosis on POCUS', 'Urgent KUB ultrasound by the radiology team'], ['renal-colic--uro|No hydronephrosis, symptoms not resolved', 'Refer urology team']],
+      how:['renal-colic--uro', 'Refer urology team'], kw:'kidney stone ureteric loin pain hydronephrosis'},
+    {k:'paeds', t:'Paediatric Surgery, swallowed object', s:'A high-risk object, or one stuck in the oesophagus', at:'#children--fb', atl:'Swallowed foreign body',
+      take:[['children--fb', 'High risk: button battery; long over 6 cm or wide over 2.5 cm; magnet; sharp object; super-absorbent gel ball; or a child with a GI abnormality or previous oesophageal surgery']],
+      how:[['children--fb', 'A button battery needs an X-ray at once'], ['children--bboes', 'A button battery in the oesophagus needs urgent removal'], ['children--fbhi', 'High-risk object: urgent Paediatric Surgery referral'], ['children--fboes', 'An object in the oesophagus needs early removal: refer Paediatric Surgery'], ['children--bbhome|Not an on-call referral: button battery in the stomach or beyond, no symptoms', 'Home with advice, and Paediatric Surgery clinic']], also:[['#children--pat', 'Where to triage a child']], kw:'child coin magnet foreign body ingestion'},
+    {k:'orl', t:'ORL (ENT)', s:'Every foreign body in the throat', at:'#referral-rules--fbt', atl:'Foreign body in the throat', clk:'gz-rules--ptrev',
+      take:['referral-rules--fbt', 'every foreign body in the throat must be referred to the on-call MO of the Otorhinolaryngology (ORL) Department for further examination'], also:[['#nosebleed-ent', 'Nosebleed, ear and nose']], kw:'ent fish bone swallowed throat otorhinolaryngology'},
+    {k:'onco', t:'Oncology', s:'Fever after chemotherapy: never discharge first', at:'#gz-rules--chemo', atl:'Fever after chemotherapy', clk:'gz-rules--ptrev',
+      take:['gz-rules--chemo', 'A patient with fever after chemotherapy belongs to a special population'],
+      how:['gz-rules--chemo', 'Refer to the Oncology Department for further assessment and the decision on disposition', 'do not discharge before a doctor from Oncology has assessed the patient'], kw:'chemo neutropenic fever cancer'},
+    {k:'oscc', t:'OSCC and SCAN', s:'Sexual assault, domestic violence, suspected child abuse', at:'#oscc', atl:'OSCC: pick the case', call:['SCAN team (children)', '011-6384 8719', '011-6384 8719'],
+      take:[['oscc--sa', 'Sexual assault, 18 and over'], ['oscc--dv', 'Domestic violence'], ['oscc--child', 'Suspected child abuse, under 18']],
+      how:[['oscc--sa|Sexual assault, 18 and over', 'Stable survivors go from the triage counter straight to the OSCC room; injuries and life threats come first', 'Refer O&G for alleged rape, and the surgical team for sodomy'], ['oscc--dv|Domestic violence', 'Green Zone survivors not picked up at triage: take them to OSCC straight away'], ['oscc--child|Under 18', 'Refer every suspected case to the Paediatric team on call and inform the specialist on call']], kw:'rape abuse violence child one stop crisis centre'}]},
+  {k:'clinic', t:'A clinic in HKL', c:'Clinic', d:'Stable, can be seen days to weeks later', ic:'stetho', at:['#referral-rules--maphkl', 'Does the patient fit a clinic referral?'], stops:[
+    {k:'fast', t:'MAU FAST clinic', s:'Bangunan MHKL, level 2', at:'#outpatient-referral', atl:'Check the FAST criteria', hrs:'fast',
+      take:[['outpatient-referral', 'Low-risk chest pain that may need EST or Myoview (with or without a suspicious ECG)', 'Palpitations with a normal ECG', 'Suspected heart failure (breathless or leg swelling), stable', 'CAP with CURB-65 of 0–1, stable, eating, independent, with good support'], ['outpatient-referral|CAP', 'consider admission if elderly or comorbidities are uncontrolled'], ['outpatient-referral', 'These criteria are a draft and a guide only; the treating doctor decides']],
+      how:[['referral-rules--fast', 'Give the patient the referral letter to the FAST clinic and a copy of the ECG and CXR', 'the clinic gives an appointment date'], ['outpatient-referral--where', 'Send copies of the ECG, the CXR and the lab results with the patient']], also:[['#referral-rules--fast', 'After you refer']], kw:'low risk chest pain palpitations cap pneumonia anaemia af svt'},
+    {k:'pc', t:'Physician Clinic (PC)', s:'Letter, with the ECG if there is one', at:'#outpatient-referral', atl:'Check the PC criteria',
+      take:['outpatient-referral', 'Probable connective tissue or rheumatological disease', 'Young hypertension or young diabetes (not in crisis)', 'ALT or AST under 200, asymptomatic', 'Suspected lung, mediastinal, blood, GI or HPB cancer, without compromise', 'These criteria are a draft and a guide only; the treating doctor decides'],
+      how:['referral-rules--pc', 'If the patient has an ECG, attach it to the referral letter', 'Document the referral in the BHT'], also:[['#referral-rules--pc', 'Physician Clinic referral']], kw:'medical outpatient physician'},
+    {k:'orthc', t:'Orthopaedic clinic', s:'Wisma Kayu, not SCACC', at:'#referral-rules--orthcl', atl:'Orthopaedic clinic referral',
+      take:['referral-rules--orthcl', 'fractures that do not meet the urgent criteria, stable ligament injuries, and a prolapsed disc (PID) without severe pain'],
+      how:['referral-rules--orthcl', 'ED referrals go to the Orthopaedic clinic at Wisma Kayu, not SCACC'], kw:'fracture sprain ligament back pain pid backslab'},
+    {k:'abc', t:'Animal Bite Clinic', s:'SCACC second floor, after the first dose in the ED', at:'#animal-bites--abc', atl:'The ABC referral', hrs:'abc', call:['Animal Bite Clinic', 'ext 1017 / 1178', '03-2615 5555 ext 1017 / 1178'],
+      take:['animal-bites--wound', 'The ABC takes only animal bites with a rabies risk'],
+      how:['animal-bites--abc', 'Refer to the ABC with a copy of the animal bite notification form', 'First dose at ED/primary care clinics, subsequent doses at ABC'], also:[['#animal-bites', 'Assess the bite'], ['#calc-rabies', 'Write the prescription']], kw:'dog cat monkey bite rabies vaccine anjing kucing gigit'},
+    {k:'upsk', t:'Psychology counselling (UPsK)', s:'PHQ-9 and GAD-7 first, 14 or below', at:'#referral-rules--counsel', atl:'Counselling referral',
+      take:['referral-rules--counsel', 'A score of 14 or below: refer to UPsK on the referral form HKL/UPsK/01, with both scores', 'A score of 15 or above on either test: refer to the Department of Psychiatry and Mental Health instead', 'The patient agrees, and can talk with the counsellor in Bahasa Melayu', 'Not for UPsK: a patient with a psychiatric diagnosis; a child or adolescent with a child psychiatric diagnosis; a referral made to reach a diagnosis; a patient already seeing a (clinical) psychology officer; a foreign national'],
+      how:['referral-rules--counsel', 'Screen first with both PHQ-9 and GAD-7'], kw:'stress anxiety depression burnout grief counsellor'}]},
+  {k:'home', t:'Home, with a follow-up', c:'Home', d:'Going home today', ic:'home', stops:[
+    {k:'emacc', t:'EMACC', s:'A second look in the ED\'s own clinic', at:'#emacc', atl:'Is EMACC the right follow-up?', hrs:'emacc', call:['Counter 10', 'slip hijau with the TCA date', ''], tca:true,
+      take:[['emacc--elig', 'Adult, 18 years or older, being discharged from the ED', 'Cannot get an appointment within 14 days at their primary or specialty clinic, or has no regular clinic', 'A medical or trauma condition that fits EMACC', 'Does not need admission'], ['emacc--bres', 'cases that need a blood result reviewed are referred to EM WATCH']],
+      how:['emacc--bkn', 'Write the TCA date on the slip hijau, and send the patient with it to Counter 10'], kw:'klinik ulangan tca follow up review xray report appointment'},
+    {k:'emw', t:'EM Watch', s:'By video call: blood results, CT brain review', at:'#em-watch', atl:'Can the patient use EM Watch?', hrs:'emwatch', tca:true,
+      take:[['em-watch--elig', 'Malaysian citizen', '18 years old or over', 'Consents to EM Watch', 'Has a smartphone or tablet (not Huawei) with reliable internet'], ['em-watch--cond', 'Low-risk chest pain; stable compensated heart failure; breakthrough seizure', 'Reviewing investigations, for example TFT', 'A CT brain the EP has reviewed, with no urgent admission needed']],
+      how:['em-watch--book', 'Before you recruit: discuss with the EP', 'fill in the Pink Form (Borang Pink, Lampiran 1)'], kw:'telemedicine teleconsultation blood result ct brain review pink form'},
+    {k:'kk', t:'Klinik Kesihatan', s:'Family Medicine, NCD, wound care', at:'#referral-rules--mapkk', atl:'What goes to the KK',
+      take:[['referral-rules--mapkk', 'Optimisation of DM and hypertension', 'Wound inspection and STO', 'Continuation of medication'], ['gz-rules--gout', 'Gout is managed at primary care: refer to the nearest Klinik Kesihatan']],
+      how:['outpatient-referral--where', 'Readjust NCD medication before discharge if needed, then refer back to the treating clinic or KK'], also:[['#gz-rules--kk', 'Redirecting to a KK or GP']], kw:'primary care diabetes hypertension gout dressing sto stitches medication'},
+    {k:'priv', t:'A private centre', s:'An open referral, on a Memo', at:'#referral-rules--mappriv', atl:'The open referral',
+      how:['referral-rules--mappriv', 'An open referral, addressed "TO WHOM IT MAY CONCERN"', 'Include: "Patient keen to seek treatment at your centre"', 'Write it on a Memo, not on HKL letterhead'], kw:'private hospital insurance'}]}
+];
+/* A card's lists: one step's phrases, or several steps', each with its own label where the steps differ ("address|label") */
+const whGrp = a => !a ? [] : (Array.isArray(a[0]) ? a : [a]).map(([ad, ...ph]) => { const [at, lb] = ad.split('|'); return {at, lb, ph}; });
+/* The text of the step an address names: an entry alone means its lead and its tables */
+const whText = a => { const [id, k] = a.split('--'), p = P[id]; if (!p) return ''; if (!k) return [p.lead, ...(p.tables || []).flatMap(x => x.rows.flat())].filter(Boolean).join(' \n '); const n = p.nodes[k]; return n ? [n.q, n.step, n.title, n.hint, ...(n.items || []), ...(n.info || [])].map(x => Array.isArray(x) ? x[0] : x).filter(Boolean).join(' \n ') : ''; };
+const whCap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const whAll = () => WHERE.flatMap(l => l.stops.map(s => [l, s]));
+let whLine = 'all', whOpen = null, whJust = null;
+const whKey = (l, s) => [l.t, l.c, s.t, s.s, s.kw, ...whGrp(s.take).concat(whGrp(s.how)).flatMap(g => [g.lb, ...g.ph])].join(' ').toLowerCase();
+const whRow = s => HOURS.find(h => h.k === s.hrs);
+/* Only a clinic whose source prints its days carries the In session badge (the MAU FAST slide prints hours only): a team on call, MAU and the Observation Ward take patients outside the hours
+   printed for them (the LA OT's theatre hours, MAU's mobile team), so those hours are read out only inside the card */
+const whBadge = s => { const h = whRow(s); return h && h.kind === 'session' ? h : null; };
+const whOn = s => { const h = whBadge(s); return h ? hoursState(h).on : null; };
+const WH_ON = ['In session', 'Not now'];
+/* The fan: the Green Zone at the top, a line down to each of the five buttons. The light that runs along it is a second stroke
+   (pathLength 1), so it stops with Moving tiles off or reduced motion, and the page is the same without it */
+function whFan(){
+  return `<div class="wf" id="wfan"><div class="wf-hub"><span class="wf-z">${svg('pin')}Green Zone</span><span class="wf-t mono" data-wht></span></div>
+    <svg class="wf-s" aria-hidden="true">${WHERE.map((l, i) => `<g class="wl-${l.k}" data-wf="${l.k}" style="--i:${i}"><path class="wf-l" pathLength="1"/><path class="wf-g" pathLength="1"/></g>`).join('')}</svg>
+    <div class="wf-b" role="group" aria-label="Show one kind of destination">${WHERE.map(l => `<button type="button" class="wl-${l.k}" data-whl="${l.k}" aria-pressed="false"><span class="wf-i">${svg(l.ic)}</span><b>${esc(l.c)}</b></button>`).join('')}</div></div>`;
+}
+/* The lines are drawn at the page's own width, so they keep one thickness on every screen */
+function whFanDraw(){
+  const el = $('#wfan .wf-s'), w = el && el.clientWidth; if (!w || +el.dataset.w === w) return;
+  el.dataset.w = w; el.setAttribute('viewBox', `0 0 ${w} 58`);
+  el.querySelectorAll('g').forEach((g, i) => { const x = (w * (i * 2 + 1) / 10).toFixed(1), d = `M${w / 2} 0C${w / 2} 36 ${x} 18 ${x} 56`; g.querySelectorAll('path').forEach(p => p.setAttribute('d', d)); });
+}
+window.addEventListener('resize', () => { if (curView === 'where') whFanDraw(); }, {passive:true});
+function whDetail(l, s){
+  const li = a => whGrp(a).flatMap(g => g.lb ? [`<li><b>${esc(g.lb)}:</b> ${esc(g.ph.join('; '))}</li>`] : g.ph.map(x => `<li>${esc(whCap(x))}</li>`)).join(''), h = whRow(s), st = h && hoursState(h), clk = s.clk;
+  return `${h ? `<p class="ws-h${st.on ? ' on' : ''}" data-whh="${s.hrs}"><i class="nd" aria-hidden="true"></i><span><b>${esc(st.line)}</b><small>${esc(h.hrs)}</small></span></p>` : ''}
+    <div class="ws-2">${s.take ? `<div><h4>Who goes here</h4><ul>${li(s.take)}</ul></div>` : ''}${s.how ? `<div><h4>How to send them</h4><ul>${li(s.how)}</ul></div>` : ''}</div>
+    <p class="ws-c">Cut from the steps it opens. Read the step for the full criteria before you decide.</p>
+    <div class="ws-a"><a class="btn primary" href="${s.at}">${esc(s.atl)}${svg('chev')}</a>${(s.also || []).map(([href, t]) => `<a class="pill" href="${href}">${esc(t)}${svg('chev')}</a>`).join('')}${s.tca ? `<a class="pill" href="#calc-tca">${svg('clock')}Work out the date</a>` : ''}</div>
+    ${s.call ? `<div class="ws-n"><span>${svg(s.call[2] ? 'phone' : 'rule')}<span><small>${esc(s.call[0])}</small><b class="mono">${esc(s.call[1])}</b></span></span>${s.call[2] ? `<button type="button" class="sm" data-whcopy="${esc(s.call[2])}">${svg('copy')}<span class="bl">Copy</span></button>` : ''}</div>` : ''}
+    ${clk ? remBtns(...clk.split('--')) : ''}`;
+}
+function renderWhere(){
+  const box = $('#whl'); if (!box) return;
+  const q = ($('#whq').value || '').trim().toLowerCase(), ws = q.split(/\s+/).filter(Boolean);
+  let n = 0;
+  const secs = WHERE.filter(l => whLine === 'all' || l.k === whLine || q).map(l => {
+    const ss = l.stops.filter(s => !ws.length || ws.every(w => whKey(l, s).includes(w))); if (!ss.length) return '';
+    n += ss.length;
+    return `<section class="wl wl-${l.k}" data-wl="${l.k}" aria-labelledby="wh-${l.k}"><header><span class="wf-i">${svg(l.ic)}</span><div><h2 id="wh-${l.k}">${esc(l.t)}</h2><p>${esc(l.d)}${l.at ? ` · <a href="${l.at[0]}">${esc(l.at[1])}</a>` : ''}</p></div></header>
+      <div class="wsts">${(ss.length > 8 ? [ss.slice(0, Math.ceil(ss.length / 2)), ss.slice(Math.ceil(ss.length / 2))] : [ss]).map(part => `<div class="wst"><span class="ws-r" aria-hidden="true"></span><ol>${part.map((s, i) => { const on = whOn(s), op = whOpen === l.k + '.' + s.k;
+        return `<li class="ws${on === true ? ' on' : on === false ? ' off' : ''}${op ? ' open' : ''}" data-ws="${l.k}.${s.k}" style="--i:${i}"><i class="ws-p" aria-hidden="true"></i><button type="button" class="ws-o" data-who="${l.k}.${s.k}" aria-expanded="${op}" aria-controls="wd-${l.k}-${s.k}"><span><b>${esc(s.t)}</b><small>${esc(s.s)}</small></span>${on === null ? '' : `<em class="ws-e" data-whe="${s.hrs}">${WH_ON[on ? 0 : 1]}</em>`}<span class="phx-chev" aria-hidden="true">${svg('chev')}</span></button><div class="ws-d${whJust === l.k + '.' + s.k ? ' glide' : ''}" id="wd-${l.k}-${s.k}"${op ? '' : ' hidden'}>${op ? whDetail(l, s) : ''}</div></li>`; }).join('')}</ol></div>`).join('')}</div></section>`; }).filter(Boolean);
+  box.innerHTML = secs.join('')
+    || `<div class="phx-none"><p>No destination here matches “${esc(q)}”.</p><button type="button" data-whall>${svg('search')}Search the whole guide</button></div>`;
+  whJust = null;
+  $('#whn').textContent = q ? (n === 1 ? '1 destination' : n + ' destinations') : '';
+  $$('#wfan [data-whl]').forEach(b => b.setAttribute('aria-pressed', !q && whLine === b.dataset.whl));
+  $$('#wfan [data-wf]').forEach(g => g.classList.toggle('sel', !q && whLine === g.dataset.wf));
+  $('#wfan').classList.toggle('one', !q && whLine !== 'all');
+  whTick();
+}
+/* The hours and the clock, kept right while the page is open, without redrawing what is open */
+function whTick(){
+  const now = myNow(), t = $('#wfan [data-wht]'); if (!t) return;
+  whFanDraw();
+  t.textContent = nowLabel(now);
+  $$('#whl [data-whe]').forEach(e => { const on = hoursState(HOURS.find(h => h.k === e.dataset.whe), now).on, li = e.closest('.ws'); e.textContent = WH_ON[on ? 0 : 1]; li.classList.toggle('on', on); li.classList.toggle('off', !on); });
+  $$('#whl [data-whh]').forEach(e => { const st = hoursState(HOURS.find(h => h.k === e.dataset.whh), now); e.classList.toggle('on', st.on); e.querySelector('b').textContent = st.line; });
+}
+/* Open a stop in place; the line's light runs down its rail to it */
+function whToggle(key, opts = {}){
+  const was = whOpen === key, box = $('#whl');
+  const shut = k => { const li = k && box.querySelector(`[data-ws="${k}"]`); if (!li) return; li.classList.remove('open'); li.querySelector('.ws-o').setAttribute('aria-expanded', 'false'); const d = li.querySelector('.ws-d'); d.hidden = true; d.classList.remove('glide'); d.innerHTML = ''; };
+  shut(whOpen); whOpen = null;
+  if (was) return;
+  const [lk, sk] = key.split('.'), l = WHERE.find(x => x.k === lk), s = l && l.stops.find(x => x.k === sk), li = box.querySelector(`[data-ws="${key}"]`); if (!s || !li) return;
+  whOpen = key;
+  const d = li.querySelector('.ws-d'); d.innerHTML = whDetail(l, s); d.classList.add('glide'); d.hidden = false;
+  li.classList.add('open'); li.querySelector('.ws-o').setAttribute('aria-expanded', 'true');
+  const r = li.closest('.wst').querySelector('.ws-r');
+  if (r && !REDUCED){ r.style.setProperty('--to', li.offsetTop + 26 + 'px'); r.classList.remove('run'); void r.offsetWidth; r.classList.add('run'); }
+  if (opts.scroll) li.scrollIntoView({block:'center', behavior:REDUCED ? 'auto' : 'smooth'});
+}
+function whShow(line){ whLine = WHERE.some(l => l.k === line) ? line : 'all'; if (whOpen && whLine !== 'all' && !whOpen.startsWith(whLine + '.')) whOpen = null; }
+function renderWhereStatic(){
+  withTiles($('#whhero'), `${tileMedia('where')}<span class="lbl">Hospital Kuala Lumpur</span><h2>${whAll().length} places a Green Zone patient goes next</h2>`);
+  $('#whfan').innerHTML = whFan();
+}
+function renderToolsWhere(){
+  withTiles($('#twh'), `${tileMedia('where')}<div class="row"><span class="ic">${svg('route')}</span><h2>Where next at HKL</h2><span class="tag">${whAll().length}</span></div><p>Who takes this patient, how to send them, and whether it is open now.</p><ul class="gl">${WHERE.map(l => `<li><span>${esc(l.t)}</span><b>${l.stops.length}</b></li>`).join('')}</ul>`);
+}
+function renderHomeWhere(){
+  const el = $('#tl-where'); if (!el) return;
+  withTiles(el, `${tileMedia('where')}<a class="hw-t" href="#where"><span class="row"><h2 id="h-where">Where next at HKL</h2>${svg('chev')}</span><span class="hw-p">Who takes this patient, how to send them, and whether it is open now.</span></a><nav class="hw" aria-label="Where next at HKL">${WHERE.map(l => `<a class="wl-${l.k}" href="#where-${l.k}"><span class="wf-i">${svg(l.ic)}</span><b>${esc(l.c)}</b></a>`).join('')}</nav>`);
+}
+
 function renderToolsLinks(){
   withTiles($('#tlk'), `${tileMedia('links')}<div class="row"><span class="ic">${svg('link')}</span><h2>ED links</h2><span class="tag">${LINKS.reduce((a, g) => a + g.items.length, 0)}</span></div><p>The department's forms, hospital systems and folders, from the ETD HKL link page.</p><ul class="gl">${LINKS.map(g => `<li><span>${esc(g.h)}</span><b>${g.items.length}</b></li>`).join('')}</ul>`);
   /* Reading X-rays (11 Nov 2026): the tile lists the films from the guide's own start menu, so it never drifts from the entry */
@@ -5356,7 +5607,7 @@ function renderDrive(){
   const count = s => DRIVE.filter(d => d[1] === s).length;
   const newIds = Object.keys(P).filter(id => P[id].isnew).length, upd = Object.keys(P).filter(id => P[id].dept || P[id].upd).length;
   const row = ([f, txt, links]) => `<li><span class="f">${esc(f)}</span><div><p>${esc(txt)}</p>${links.length ? `<div class="links">${links.map(([href, l]) => `<a class="pill" href="${href}">${esc(l)}${svg('chev')}</a>`).join('')}</div>` : ''}</div></li>`;
-  let h = `<div class="stats"><div class="tile t-sapphire"><b>${newIds}</b><span>entries marked New: rules, protocols, guidelines and the starter pack</span></div><div class="tile t-plum"><b>${upd}</b><span>pathways with department notes or updates</span></div><div class="tile t-teal"><b>${V7.length}</b><span>documents added in version 7 from the triage course folder</span></div><div class="tile t-obsidian"><b>31</b><span>MO Drive subfolders read, plus 2 files; ${count('unreadable')} could not be read</span></div></div>`;
+  let h = `<div class="stats"><div class="tile t-sapphire"><b>${newIds}</b><span>entries marked New: the newest topics and guidelines</span></div><div class="tile t-plum"><b>${upd}</b><span>pathways with department notes or updates</span></div><div class="tile t-teal"><b>${V7.length}</b><span>documents added in version 7 from the triage course folder</span></div><div class="tile t-obsidian"><b>31</b><span>MO Drive subfolders read, plus 2 files; ${count('unreadable')} could not be read</span></div></div>`;
   h += `<details class="dgrp" open><summary>Since version 8 (8 Nov 2026), newest first <small>${V8.length}</small></summary><ul class="drows">${V8.map(row).join('')}</ul></details>`;
   h += `<details class="dgrp" open><summary>New in version 7: the triage course folder <small>${V7.length}</small></summary><ul class="drows">${V7.map(row).join('')}</ul></details>`;
   h += DRIVE_GROUPS.map(([k, t, open]) => {
@@ -5507,6 +5758,7 @@ function applyPrefs(){
   if (prefs.theme === 'auto'){ if (HOST_THEME) r.setAttribute('data-theme', HOST_THEME); else r.removeAttribute('data-theme'); }
   else r.setAttribute('data-theme', prefs.theme);
   if (prefs.size === 'large') r.setAttribute('data-size', 'large'); else r.removeAttribute('data-size');
+  r.classList.toggle('tiles-off', prefs.tiles !== 'on' || REDUCED); /* the guide's own loops follow Moving tiles too (13 Dec 2026) */
   TS = textScale();
   /* never below 85% or, with Large, above 225% of the guide's standard size */
   const big = prefs.size === 'large' ? 1.125 : 1, ts = Math.min(Math.max(TS.apply, .85), 2.25 / big / (TS.apply === 1 ? TS.os : 1));
@@ -6084,6 +6336,7 @@ function route(){
   else if ((m = h.match(/^([\w-]+?)--(\w+)$/)) && P[m[1]] && P[m[1]].nodes[m[2]]) showPath(m[1], m[2]);
   else if (h === 'pathways' || h === 'saved' || h === 'guidelines'){ const f = {saved:'saved', guidelines:'cpg'}[h]; if (f && libF !== f){ libF = f; renderLib(); } changed = showView('pathways'); }
   else if (['rules', 'tools', 'numbers', 'links', 'pharmacy', 'dilution', 'antibiotics', 'antidotes', 'abbreviations', 'new', 'poster', 'about', 'install'].includes(h)){ changed = showView(h); if (h === 'antidotes' && AX.state === 'idle') renderAx(); if (h === 'abbreviations' && KB.state === 'idle') renderKb(); }
+  else if ((m = h.match(/^where(?:-(up|ward|call|clinic|home))?$/))){ whShow(m[1] || 'all'); if (lazyDone.has('where')){ if (m[1]) $('#whq').value = ''; renderWhere(); } changed = showView('where'); whFanDraw(); if (changed && m[1]) $('#whfan').scrollIntoView({block:'start'}); }
   else if (h === 'share'){ renderShare(); changed = showView('share'); }
   else if ((m = h.match(/^calc(?:-([a-z0-9]+))?$/))){
     const id = m[1] && CALCS[m[1]] ? m[1] : null;
@@ -6117,7 +6370,7 @@ function route(){
 const NAV_LOAD = Math.random().toString(36).slice(2, 8), NAV_MAX = 30, NAV_LIST = 8;
 let NAV = [], navSeq = 0, navHere = null, navWant = null, navPopSt = null, navPal = null, navFrom = null, navFromAt = 0, navPeekT = 0;
 const NAV_SNAPS = new Map(); /* a tagged history entry's key -> the page as it was left, for the browser's own back and forward */
-const NAV_IC = {home:'home', rules:'rule', tools:'check', calc:'calc', numbers:'phone', links:'link', pharmacy:'pill', dilution:'syringe', antidotes:'prot', abbreviations:'rule', antibiotics:'virus', new:'spark', poster:'poster', about:'info', intro:'spark', install:'install', share:'share', learn:'route', pt:'heart'};
+const NAV_IC = {home:'home', rules:'rule', tools:'check', calc:'calc', numbers:'phone', where:'route', links:'link', pharmacy:'pill', dilution:'syringe', antidotes:'prot', abbreviations:'rule', antibiotics:'virus', new:'spark', poster:'poster', about:'info', intro:'spark', install:'install', share:'share', learn:'route', pt:'heart'};
 addEventListener('popstate', e => { navPopSt = e.state; });
 /* Where a tap came from: a link inside the content or the search opens the arrow to show where it leads; the tab bar and the menu do not */
 document.addEventListener('click', e => {
@@ -6330,7 +6583,7 @@ if (store.get('gz-seen', 0) >= 7){ const d = $('#snav .dotn'); if (d) d.hidden =
    calculators, Install, the library, the extensions, the ED links). Each is now drawn the first time it is shown (showView), the
    first time a search hands over to it, or when the phone is idle after the first screen, one page per idle moment. */
 const LAZY = {pathways:[renderLib], rules:[renderRules], calc:[renderCalcHub, renderCalc], numbers:[renderNums, () => { if (typeof EXTDIR !== 'undefined' && $('#extdir')){ renderExtStatic(); renderExt(); } }],
-  links:[renderLinks], pharmacy:[renderRxStatic, renderRx], dilution:[renderDgStatic, renderDg], antibiotics:[renderAbStatic, renderAb], antidotes:[renderAxStatic, renderAx], abbreviations:[renderKbStatic, renderKb], new:[renderDrive], install:[renderInstall]};
+  links:[renderLinks], where:[renderWhereStatic, renderWhere], pharmacy:[renderRxStatic, renderRx], dilution:[renderDgStatic, renderDg], antibiotics:[renderAbStatic, renderAb], antidotes:[renderAxStatic, renderAx], abbreviations:[renderKbStatic, renderKb], new:[renderDrive], install:[renderInstall]};
 const lazyDone = new Set();
 function ensureView(v){ if (!LAZY[v] || lazyDone.has(v)) return; lazyDone.add(v); LAZY[v].forEach(f => f()); }
 function lazyIdle(){
@@ -6338,9 +6591,10 @@ function lazyIdle(){
   const go = () => { ensureView(v); lazyIdle(); };
   if (window.requestIdleCallback) requestIdleCallback(go, {timeout:2000}); else setTimeout(go, 150); /* Safari has no requestIdleCallback */
 }
-renderHome(); renderSideSaved(); renderDcheck(); renderToolsCalc(); renderToolsLinks(); renderToolsRx(); renderToolsDg(); renderToolsAb(); renderToolsAx(); renderToolsKb(); renderDrugNav();
+renderHome(); renderSideSaved(); renderDcheck(); renderToolsCalc(); renderToolsLinks(); renderToolsRx(); renderToolsDg(); renderToolsAb(); renderToolsAx(); renderToolsKb(); renderDrugNav(); renderHomeWhere(); renderToolsWhere();
 withTiles($('#lkhero'), `${tileMedia('links')}<span class="lbl">The ETD HKL link page</span><h2>Open the original${svg('ext')}</h2><p>Every link on it, the response registers too, with your MOH account.</p>`);
 $('#tl-keyn .tl').textContent = 'All ' + NUMS.length;
+IDX.push({href:'#where', title:'Where next at HKL', kind:'Tool', meta:'Who takes this patient, and how to send them', body:'where next destination disposition route map which team which clinic ' + whAll().map(([, s]) => s.t).join(' · '), ic:'route', c:'c-flow'});
 /* the links are found by search, each opening the ED links page */
 IDX.push({href:'#links', title:'ED links', kind:'Tool', meta:'Forms, hospital systems and folders', body:'linktree ETD HKL link page forms hospital systems intranet folders ' + LINKS.flatMap(g => g.items.map(it => it.t + ' ' + it.d)).join(' · '), ic:'link', c:'c-flow'});
 LINKS.forEach(g => g.items.forEach(it => IDX.push({href:'#links', title:it.t, kind:'Link', meta:'ED links · ' + g.h, body:[it.d, it.k, g.h].join(' · '), ic:'link', c:'c-flow'})));
@@ -6477,6 +6731,14 @@ $('#dgq').addEventListener('keydown', e => {
   if (e.key === 'Enter'){ const li = $('#dgl .phx'); if (li){ e.preventDefault(); dgToggle(li, true); li.querySelector('.phx-o').focus(); } }
   else if (e.key === 'Escape' && $('#dgq').value){ e.preventDefault(); e.stopPropagation(); $('#dgq').value = ''; renderDg(); }
 });
+$('#whfan').addEventListener('click', e => { const b = e.target.closest('[data-whl]'); if (!b) return; $('#whq').value = ''; whShow(whLine === b.dataset.whl ? 'all' : b.dataset.whl); renderWhere(); });
+$('#whq').addEventListener('input', () => { whOpen = null; renderWhere(); });
+$('#whq').addEventListener('keydown', e => { if (e.key === 'Escape' && e.target.value){ e.preventDefault(); e.target.value = ''; renderWhere(); } else if (e.key === 'Enter'){ const b = $('#whl .ws-o'); if (b && e.target.value.trim()){ e.preventDefault(); if (whOpen !== b.dataset.who) whToggle(b.dataset.who, {scroll:true}); b.focus({preventScroll:true}); } } });
+$('#whl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.who) whToggle(b.dataset.who);
+  else if (b.dataset.remind) remStart(b.dataset.remind, +b.dataset.ri);
+  else if (b.dataset.whcopy) copyText(b.dataset.whcopy, {btn:b});
+  else if (b.hasAttribute('data-whall')){ const q = $('#whq').value; openPal(); const i = $('#gq'); if (i){ i.value = q; i.dispatchEvent(new Event('input', {bubbles:true})); } } });
 if ($('#abq')){ $('#abq').addEventListener('input', renderAb); $('#abcr').addEventListener('input', renderAb);
   $('#abf').addEventListener('click', e => { const b = e.target.closest('[data-abf]'); if (b){ abF = b.dataset.abf; renderAb(); const nb = $(`#abf [data-abf="${abF}"]`); if (nb) nb.focus(); } }); }
 const abFrom = a => { if (a && a.dataset.ab){ ensureView('antibiotics'); abF = 'all'; $('#abq').value = a.dataset.ab; renderAb(); } };
@@ -6744,9 +7006,9 @@ function renderAutop(){
 }
 /* A reminder at the last-case time, in the same tray as the bedside reminders: memory only */
 function autoRemind(at){
-  const {min} = myNow(), m = minsTo(min, +at) || 1440, old = rems.find(r => r.auto === +at);
-  if (old){ old.end = Date.now() + m * 60000; old.due = old.late = false; }
-  else rems.push({n:++remSeq, addr:'gz-rules--tlrun', i:-1, auto:+at, m, ph:'Last case to the team leader\'s room: share out the unseen cases', t:'Shift autopilot', end:Date.now() + m * 60000, due:false, late:false});
+  const {min} = myNow(), old = rems.find(r => r.auto === +at), m = minsTo(min, +at) || (old ? 1440 : 0), end = Date.now() + m * 60000 - (m ? Date.now() % 60000 : 0); /* on the minute; tapped in the last-case minute itself, it is due now */
+  if (old){ old.end = end; old.due = old.late = false; }
+  else rems.push({n:++remSeq, addr:'gz-rules--tlrun', i:-1, auto:+at, m, ph:'Last case to the team leader\'s room: share out the unseen cases', t:'Shift autopilot', end, due:false, late:false});
   buzz('ok'); toast('Reminder set for ' + hhmm(+at)); remDraw(); if (!remT) remT = setInterval(remTick, 1000);
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-autorem]'); if (b) autoRemind(b.dataset.autorem); });
@@ -6762,7 +7024,8 @@ function nextSteps(id, n){
   const have = new Set((n.links || []).map(l => l[0]));
   (CALC_SEE[id] || []).filter(([h]) => !have.has(h) && CALCS[h.replace('#calc-', '')]).slice(0, 3).forEach(([h, t]) => out.push(`<a class="pill" href="${h}">${svg('calc')}<span>${esc(t)}</span></a>`));
   /* bedside reminders from the steps on this visit's route: each step's own interval and phrase (REMIND) */
-  const seen = new Set();
+  const seen = new Set(), own = id + '--' + state.cur;
+  seen.add(own); /* its own clock already stands under the step (remBtns) */
   state.trail.filter(t => !t.auto).forEach(t => { const a = id + '--' + t.node; if (REMIND[a] && !seen.has(a)){ seen.add(a); REMIND[a].forEach(([m, ph], i) => out.push(`<button type="button" class="soft sm" data-remind="${a}" data-ri="${i}">${svg('clock')}<span>Remind me in ${m} min: ${esc(ph)}</span></button>`)); } });
   /* a discharge outcome with advice: the advice tab, read aloud or as a film, in English or Bahasa Melayu where it exists */
   if (n.end === 'discharge' && (p.advice || p.leaflet)) out.push(`<button type="button" class="pill" data-nxadv>${svg('volume')}<span>${p.leaflet ? 'Home care advice' : 'Discharge advice'}</span></button>`);
@@ -6821,18 +7084,24 @@ function hfPick(said, n){
   if (/\b(repeat|again|ulang)\b/.test(s)) return {cmd:'repeat'};
   if (/\b(back|undo|balik)\b/.test(s)) return {cmd:'back'};
   if (!n.opts){ return /\b(next|continue|go on|okay|ok|done|seterusnya)\b/.test(s) ? {cmd:'next'} : null; }
-  const w = s.split(' '), num = w.map(x => /^\d+$/.test(x) ? +x : HF_NUM[x]).find(Boolean);
-  if (num && num <= n.opts.length) return {i:num - 1};
-  const yn = /\b(yes|ya|present|met)\b/.test(s) ? 'y' : /\b(no|tidak|none|not)\b/.test(s) ? 'n' : '';
-  if (yn){ const i = n.opts.findIndex(([l]) => yn === 'y' ? /^(yes|all|any|one or more|present|met)\b/i.test(l) : /^(no|none|not)\b/i.test(l)); if (i >= 0) return {i}; }
-  let best = -1, bs = 0;
-  n.opts.forEach(([l], i) => { const lw = new Set(l.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(x => x.length > 2)); const sc = w.filter(x => lw.has(x)).length; if (sc > bs){ bs = sc; best = i; } });
-  return best >= 0 && bs >= 2 ? {i:best} : null;
+  const norm = t => t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(), L = n.opts.map(([l]) => norm(l)), NEG = /\b(no|none|not|never|without|tidak|tiada|bukan)\b/, w = s.split(' ');
+  /* A number only when it is all that was said: "score less than two" is not answer 2 (13 Dec 2026) */
+  const nm = s.match(/^(?:(?:number|option|answer|nombor|jawapan) )?([a-z]+|\d+)(?: please)?$/), num = nm && (/^\d+$/.test(nm[1]) ? +nm[1] : HF_NUM[nm[1]]);
+  if (num) return num <= n.opts.length ? {i:num - 1} : null;
+  const one = f => { const at = L.map((l, i) => f(l) ? i : -1).filter(i => i >= 0); return at.length === 1 ? {i:at[0]} : null; };
+  const same = one(l => l === s); if (same) return same;
+  /* A no is tried before a yes ("not all met" holds "all met"), and only where one answer fits */
+  if (NEG.test(s)){ if (w.length <= 4){ const x = one(l => /^(no|none|not)\b/.test(l)); if (x) return x; } }
+  else if (/^(yes|ya|yeah)\b/.test(s) || /^(all|any|one or more|it is|they are)?( of (them|these))?( are| is)?( all)? ?(met|present)$/.test(s)){ const x = one(l => /^(yes|all|any|one or more|present|met)\b/.test(l)); if (x) return x; }
+  /* Otherwise the answer that shares most words, if it is the only one, and says no where the MO did */
+  const sc = L.map(l => { const lw = new Set(l.split(' ').filter(x => x.length > 2)); return NEG.test(l) === NEG.test(s) ? [...new Set(w)].filter(x => lw.has(x)).length : 0; }), top = Math.max(...sc);
+  return top >= 2 ? one((() => { let k = 0; return () => sc[k++] === top; })()) : null;
 }
 function hfHeard(alts){
   if (!hfOn) return;
   const n = P[state.id].nodes[state.cur];
-  const pick = [].concat(alts).map(a => hfPick(a, n)).find(Boolean);
+  /* Two guesses at what was said that lead to different answers: ask again rather than choose */
+  const got = [].concat(alts).map(a => hfPick(a, n)).filter(Boolean), pick = got.length && got.every(x => x.i === got[0].i && x.cmd === got[0].cmd) ? got[0] : null;
   if (!pick){ hfSayShort('Sorry, say the number of the answer.', true); return; }
   if (pick.cmd === 'stop'){ hfStop(); return; }
   if (pick.cmd === 'repeat'){ hfSpeak(); return; }
@@ -6851,7 +7120,7 @@ document.addEventListener('click', e => {
 });
 /* every new step speaks itself while hands-free is on; leaving the pathway turns it off */
 const hfAfterDraw = () => { if (hfOn && curView === 'run') setTimeout(hfSpeak, 120); };
-window.addEventListener('hashchange', () => { if (hfOn && !/^#[a-z0-9-]+(--[a-z0-9-]+)?$/.test(location.hash)) hfStop(true); });
+window.addEventListener('hashchange', () => { if (hfOn && location.hash.slice(1).split('--')[0] !== state.id) hfStop(true); }); /* heard before route(), so state.id is still the pathway being left */
 
 window.addEventListener('hashchange', route);
 route();

@@ -59,7 +59,7 @@ const SP_PAGE = 'https://linktr.ee/hkldoctors_starterpack', SP_FARM = 'https://l
 
   /* ---------------- New to HKL ---------------- */
   P['new-hkl'] = {
-    title:'New to HKL: the starter pack', src:'HKL doctors starter pack, 2026', grp:'rules', sub:'protocol', isnew:true, hero:'newhkl', heroj:'t-teal',
+    title:'New to HKL: the starter pack', src:'HKL doctors starter pack, 2026', grp:'rules', sub:'protocol', hero:'newhkl', heroj:'t-teal',
     lead:'For a doctor new to the hospital: where things are, reporting for duty, scrubs, incidents, the admission and death forms, sharps, and locum.',
     kw:'starter pack new doctor house officer HO medical officer orientation map site plan peta lapor diri e-kehadiran parking access card pas kerja work pass scrubs skrub incident report IR 2.0 medication error MERS RCA PD301 discharge form borang masuk keluar death certificate borang mati MCCD sharps needlestick code grey aggressive public statement social media locum lokum PhIS',
     start:'menu',
@@ -141,7 +141,7 @@ const SP_PAGE = 'https://linktr.ee/hkldoctors_starterpack', SP_FARM = 'https://l
 
   /* ---------------- Prescribing at HKL ---------------- */
   P['prescribing'] = {
-    title:'Prescribing at HKL', src:'HKL pharmacy and Director\'s memos, 2019 to 2026', grp:'rules', sub:'protocol', isnew:true, hero:'prescr', heroj:'t-bronze',
+    title:'Prescribing at HKL', src:'HKL pharmacy and Director\'s memos, 2019 to 2026', grp:'rules', sub:'protocol', hero:'prescr', heroj:'t-bronze',
     lead:'The hospital\'s rules for every prescription: a check before you sign, allergy status, STAT doses, countersigning, verbal orders, antibiotics, high alert and look-alike medicines, and medicines from an animal source.',
     kw:'prescribing prescription preskripsi slip discharge prescription allergy alahan stat maintenance countersign tandatangan timbal house officer HO verbal order lisan maximum eight lapan medicines self prescribing corridor RN no daftar imprest drug chart antibiotic indication high alert HAM LASA look alike sound alike tall man administration time OD BD TDS QID private pharmacy memo leading zero trailing zero abbreviation PCM generic antimicrobial stewardship AMS antibiotic request form ARF restricted carbapenem meropenem colistin linezolid AWaRe 72 hour review culture OPAT animal source haiwan porcine khinzir bovine lembu halal gelatin religion vegetarian consent darurat',
     start:'menu',

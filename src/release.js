@@ -26,7 +26,7 @@ const fail = (what, more) => { console.log(`\nRelease check stopped: ${what}`); 
 function step(name, file, args, ok, env = {}){
   process.stdout.write(`${name} ... `);
   const r = spawnSync(process.execPath, [path.join(SRC, file), ...args], {cwd:SRC, env:{...process.env, ...env}, encoding:'utf8', maxBuffer:1 << 28});
-  const out = (r.stdout || '') + (r.stderr || ''), tail = out.trim().split('\n').slice(-6).join('\n');
+  const out = (r.stdout || '') + (r.stderr || ''), tail = [...out.split('\n').filter(l => /^FAIL/.test(l)), ...out.trim().split('\n').slice(-6)].join('\n'); /* a failed check is named, wherever it stands in the output */
   if (r.status !== 0 || !ok.test(out)) { console.log('failed'); fail(name, tail); }
   const line = (out.match(ok) || [''])[0]; console.log(line); done.push(`${name} (${line})`);
   return out;

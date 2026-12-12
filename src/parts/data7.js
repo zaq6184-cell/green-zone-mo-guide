@@ -19,7 +19,7 @@
    notes footer needs p.ack (see the report). No identity fields from the Appendix 4 form (rule 4). The app has no dental entry:
    the open items are in avulsed-review.md. */
 P['avulsed-tooth-cpg'] = {
-  title:'Knocked-out permanent front tooth: CPG 2019', grp:'cpg', src:'CPG Avulsed Permanent Anterior Teeth, 3rd ed. (2019)', isnew:true, hero:'toothcpg',
+  title:'Knocked-out permanent front tooth: CPG 2019', grp:'cpg', src:'CPG Avulsed Permanent Anterior Teeth, 3rd ed. (2019)', hero:'toothcpg',
   ack:'the Oral Health Programme (OHP), Ministry of Health Malaysia',
   lead:'The national guideline (2019) for a knocked-out (avulsed) permanent front tooth, in children and adults. Its first rule: replant immediately, preferably within 15 minutes, or keep the tooth in an appropriate storage medium (Recommendation 1). Storage, timing, antibiotics and follow-up are in the steps and tabs below.',
   start:'menu',
@@ -244,7 +244,7 @@ P['children'].see = [...(P['children'].see || []), ['#avulsed-tooth-cpg', 'Knock
    not reproduced. The ebook's pain pathway and the department's referral notes stay as written (rules 5 and 6): where they differ
    is an open item. */
 P['hip-fracture-cpg'] = {
-  title:'Hip fracture in older adults: CPG 2023', grp:'cpg', src:'CPG Geriatric Hip Fracture (2023)', isnew:true, hero:'hipcpg',
+  title:'Hip fracture in older adults: CPG 2023', grp:'cpg', src:'CPG Geriatric Hip Fracture (2023)', hero:'hipcpg',
   lead:'The national guideline (2023) for the older adult with hip pain after a fall: the signs, the X-ray views, CT or MRI when the X-ray is normal but a fracture is still suspected, analgesia from the first encounter and referral to orthopaedics. Doses for the elderly, the work before surgery and falls risk are in the steps and tabs below.',
   start:'menu',
   nodes:{
@@ -465,7 +465,7 @@ P['safe-practice'].nodes.limb.links = [...(P['safe-practice'].nodes.limb.links |
    id:'sinusitis-cpg' to its CPG_SHELF card, 'sinuscpg' to TILE_KEYS, and to CALC_SEE
    'sinusitis-cpg':[['#calc-analgesia', 'Analgesia by weight']] (a #calc-analgesia link in the data would fail okHref). */
 P['sinusitis-cpg'] = {
-  title:'Rhinosinusitis (sinusitis): CPG 2016', grp:'cpg', src:'CPG Rhinosinusitis in Adolescents and Adults (2016)', isnew:true, hero:'sinuscpg',
+  title:'Rhinosinusitis (sinusitis): CPG 2016', grp:'cpg', src:'CPG Rhinosinusitis in Adolescents and Adults (2016)', hero:'sinuscpg',
   lead:'The national guideline (2016) for adolescents and adults (over 12) with a blocked nose and facial pain: urgent signs first, then common cold or acute rhinosinusitis (sinusitis), its severity, the antibiotic decision and doses, and when to refer to ORL. Diagnosis, tests and drug tables are in the tabs below; the nasal spray technique is the discharge advice.',
   start:'menu',
   nodes:{
@@ -677,7 +677,7 @@ P['outpatient-referral'].see = [...(P['outpatient-referral'].see || []), ['#sinu
    The algorithm is on p12. The CPG has no copyright or reuse statement and no review date, so it is summarised in the guide's
    own words with page numbers, not quoted (Krishna's decision, 9 Nov 2026). Doses, thresholds and drug names as printed. */
 P['sore-throat-cpg'] = {
-  title:'Sore throat: CPG 2003', grp:'cpg', src:'CPG Sore Throat (2003), summarised', isnew:true, hero:'throatcpg',
+  title:'Sore throat: CPG 2003', grp:'cpg', src:'CPG Sore Throat (2003), summarised', hero:'throatcpg',
   lead:'The national guideline for children and adults with a sore throat, issued April 2003: viral or streptococcal by the McIsaac score, when to swab or start an antibiotic, which antibiotic and dose, the complications and tonsillectomy referral. It states no review date, and no newer edition is on the Academy list. Summarised in the guide\'s own words, with page numbers: the CPG gives no permission to reproduce it.',
   start:'menu',
   nodes:{
@@ -896,7 +896,7 @@ P['sore-throat-cpg'].own = true;
    written µ throughout (the CPG prints both µ and μ). The ebook has no COPD pathway; the department's Asthma Zone flow takes
    known COPD patients and keeps its own wording (rule 6): the differences are in copd-review.md. */
 P['copd-cpg'] = {
-  title:'COPD: CPG 2009', grp:'cpg', src:'CPG COPD (2009), summarised', isnew:true, hero:'copdcpg',
+  title:'COPD: CPG 2009', grp:'cpg', src:'CPG COPD (2009), summarised', hero:'copdcpg',
   lead:'The national guideline for adults with COPD (2nd edition) on a flare-up: danger signs first, then oxygen, inhalers, prednisolone and antibiotics with the CPG\'s doses, then home or admission. Issued 2009, due for review in 2013; no newer edition is on the Academy list. Summarised in the guide\'s own words, with page numbers: the CPG gives no permission to reproduce it.',
   start:'menu',
   nodes:{
@@ -1069,7 +1069,7 @@ P['copd-cpg'].own = true;
    3-2, 4-1, 4-2 and 4-3, Tables 4-2 to 4-5 and 6-3 and Appendix 7 also against page images (t2dm-review.md). Review was due
    in 2025 (p2). The ebook's hyperglycaemia and hypoglycaemia pathways stay as written (rule 5): the differences are open items. */
 P['t2dm-cpg'] = {
-  title:'Type 2 diabetes: CPG 2020', grp:'cpg', src:'CPG Type 2 Diabetes Mellitus, 6th ed. (2020), summarised', isnew:true, hero:'t2dmcpg',
+  title:'Type 2 diabetes: CPG 2020', grp:'cpg', src:'CPG Type 2 Diabetes Mellitus, 6th ed. (2020), summarised', hero:'t2dmcpg',
   lead:'The national guideline for type 2 diabetes, 6th edition: treat a low sugar, pick out DKA, HHS and euglycaemic ketoacidosis and start treatment before handing over, then decide on tablets and insulin at discharge. Issued December 2020, due for review in 2025 (p2); no newer edition is on the Academy list. Summarised in the guide\'s own words, with page numbers: the CPG gives no permission to reproduce it.',
   start:'menu',
   nodes:{
@@ -1294,7 +1294,7 @@ P['t2dm-cpg'].own = true;
    apostrophes are plain. The two patient information leaflets issued with the CPG (English and Bahasa Melayu) are in `leaflet`,
    word for word. The ebook's pain pathway stays as written (rule 5): the differences are in the review. */
 P['cancer-pain-cpg'] = {
-  title:'Cancer pain: CPG 2nd edition', grp:'cpg', src:'CPG Cancer Pain, 2nd ed. (2023)', isnew:true, hero:'paincpg',
+  title:'Cancer pain: CPG 2nd edition', grp:'cpg', src:'CPG Cancer Pain, 2nd ed. (2023)', hero:'paincpg',
   lead:'The national guideline (2023) for adults and children with cancer pain: assess and score the pain, treat by the WHO ladder, start or titrate oral morphine, prescribe a rescue dose and a laxative, spot toxicity, and refer pain that stays poorly controlled. Doses, conversion and the sedation score are in the tabs below.',
   start:'menu',
   nodes:{
@@ -1543,7 +1543,7 @@ P['pain'].see = [...(P['pain'].see || []), ['#cancer-pain-cpg', 'Cancer pain CPG
    a page image (vte-review.md, section e). Due for review in 2017 (p1); the only VTE CPG on the Academy list. The ebook's DVT
    pathway stays as written (rule 5): the differences, starting with the D-dimer, are open questions in vte-review.md. */
 P['vte-cpg'] = {
-  title:'VTE: CPG 2013', grp:'cpg', src:'CPG VTE (2013), summarised', isnew:true, hero:'vtecpg',
+  title:'VTE: CPG 2013', grp:'cpg', src:'CPG VTE (2013), summarised', hero:'vtecpg',
   lead:'The national guideline on venous thromboembolism: who needs a leg scan, first doses once a DVT is confirmed, and what to do for a high INR or bleeding on an anticoagulant. Issued August 2013, due for review in 2017; no newer edition is on the Academy list. Summarised in the guide\'s own words, with page numbers: the CPG gives no permission to reproduce it.',
   start:'menu',
   nodes:{
@@ -1775,7 +1775,7 @@ P['vte-cpg'].own = true;
    spelling (diclofenac acid, q12H) and both mu characters (μmol/L on p19, µmol/L on p22); apostrophes are plain; superscripts
    are written as ^ in the equation and as ² in units. It does not replace the ebook (rule 5): the differences are open items. */
 P['ckd-cpg'] = {
-  title:'CKD in adults: CPG 2nd edition', grp:'cpg', src:'CPG Chronic Kidney Disease in Adults, 2nd ed. (2018)', isnew:true, hero:'ckdcpg',
+  title:'CKD in adults: CPG 2nd edition', grp:'cpg', src:'CPG Chronic Kidney Disease in Adults, 2nd ed. (2018)', hero:'ckdcpg',
   lead:'The national guideline (2018) for adults at risk of or with CKD, not on dialysis or after a transplant: when a raised creatinine or low eGFR needs a nephrologist now or a referral, how to prescribe at discharge, and what blood or protein on the dipstick means. Stages, tests and doses by kidney function are in the tabs below.',
   start:'menu',
   nodes:{
