@@ -61,6 +61,11 @@ const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
     if (d <= 7) summary.push(`${a.s} alert ${d < 0 ? 'has ended' : 'ends ' + a.until}`);
   }
 
+  /* The public holidays the follow-up date leaves out (HOLS): the next year's list is needed before the last one runs out */
+  const hs = (fs.readFileSync(path.join(__dirname, 'parts', 'engine.js'), 'utf8').match(/const HOL_SPAN = \['[\d-]+', '([\d-]+)'\]/) || [])[1], hd = hs ? days(today, hs) : -1;
+  report.push(`- Public holidays (HOLS, the follow-up date): the list runs to ${hs || 'unknown'}. Official lists: https://www.kabinet.gov.my/hari-kelepasan-am/ (Hari Raya and Deepavali dates can change)`);
+  if (hd <= 60) summary.push(`public holiday list ends ${hs || 'unknown'}: add the next year`);
+
   /* 2. Dengue: the next weeks' JKN Selangor reports */
   report.push('', '## 2. Dengue, Selangor', '');
   const dg = A.find(a => a.k === 'dengue'), m = dg && dg.href.match(/ME(\d+)_(?:20)?(\d\d)\.pdf$/);

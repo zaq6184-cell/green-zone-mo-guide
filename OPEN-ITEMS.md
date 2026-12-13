@@ -5,7 +5,7 @@ Moved from `CLAUDE.md` on 10 Nov 2026. The questions still to confirm with the d
 Still to confirm with the department (the app lists them under Still to confirm on its What's new page, from `CONFIRM` in `engine.js`):
 
 **Where next at HKL and the follow-up date (13 Dec 2026)** (also in the app):
-- EMACC: whether a public holiday counts towards day 4 and day 5 (memo HKL/JK/98/188/3(01)24, Lampiran A, 12). Weekends count (Krishna, 13 Dec 2026: "EMACC's day 4 and day 5 count weekends"), the day of discharge is day 1 (the memo's own chart), and a date on a weekend moves to the next weekday EMACC runs. The calculator counts a public holiday like any other day.
+- EMACC: when the patient is discharged on a public holiday, whether that day is day 1 (as the chart in memo HKL/JK/98/188/3(01)24, Lampiran A, 12, counts the day of discharge) or is not counted. The calculator counts it as day 1. Closed by Krishna on 13 Dec 2026: weekends count ("EMACC's day 4 and day 5 count weekends") and public holidays do not ("No public holiday does not count as a day"); a date on a weekend moves to the next weekday EMACC runs.
 - The days the MAU FAST clinic runs: the course slide prints 8:00 am to 4:30 pm only.
 - EM Watch: which hour the 48 hours for a neuromedical CT brain review run from, and what "neuromedical" covers (memo HKL/JK/98/188/3(21)23).
 
