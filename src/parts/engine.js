@@ -342,7 +342,7 @@ const CONFIRM = [
   'From the Malay versions added on 24 Nov 2026 (approved by the guide owner the same day). Still to confirm: the Asthma Zone advice comes from the asthma memo of Nov 2025, while its patient page names the ebook as its source.',
   `From the documents added on 21 Nov 2026 at the guide owner's "add the documents that was left out". Still to confirm: (1) the MOH procedure for discharge at own risk (KPK circular Bil. 24/2021) is written for ward inpatients and never mentions the emergency department: does the department apply it in the ED, and is its Borang A the AOR form the department policy 2026 (32.3) means; (2) the MOH abbreviation list Bil.1/2024 was issued with circular KPK Bil.4/2024 (19 Apr 2024), which allows only the Ministry's approved abbreviations in medical records, and gives only the meanings it prints (TDS only as "Toilet, Debridement And Suturing", BD only as "Binswanger's Disease"): where its do-not-use list (named in its row 1500, and not attached to the circular) is; (3) the leptospirosis circular Bil. 26/2021 prints the child's amoxicillin as "50 mg/kg dose oral 608 hourly" (in both copies circulated), gives no regimen for children aged 8 and over, and is written for primary care: what the department uses; (4) the smoking products circular Bil. 25/2026 names no route for sending its notification form to the PKD: how the department sends it; (5) the CME deck on the aggressive patient (circulated 13 Oct 2026, undated) has its own dose table (slide 53, haloperidol, olanzapine, risperidone, lorazepam, diazepam and midazolam): how it compares with the ebook's table on the behavioural disturbance pathway, which stays the department's route; (6) the MOH Antidotes Quick Guide (2022) prints lines its reader found doubtful, shown as printed with a Check mark: calcium gluconate's maximum "3000-6000mg/kg/dose" after 60 mg/kg/dose; dantrolene's indication "Malignant hypothermia" and its 70 ml title against 60 ml of water for injection; atropine "0.5 to 2.4 mg/kg/hour"; bromocriptine's two maximums; D-penicillamine's two daily doses; methylene blue's two dose paragraphs; folinic acid's 50 mg/5 ml title against 50 mg/ml; and the storage tables of idarucizumab and the 3-factor PCC, which contradict the text under them; whether a later edition exists; and how its entries compare with the ebook\'s pathways and the hospital\'s regimens (N-acetylcysteine with the paracetamol overdose pathway and the HKL NAC regimen; naloxone and flumazenil), which has not been done; (7) the aggressive patient deck\'s HKL risk-of-violence form prints "> 2" factors for high risk and "≥ 2" for moderate (slide 22); (8) the CT brain CME prints the narrow window as "WW: 8 WL:32" (slide 4), shown as printed.`,
   'From the department memos and letters added on 21 Nov 2026. Still to confirm: (1) the department\'s Nipah memo HKL/JK/98/123/8 prints "28 Januari 2025" but was circulated in January 2026, and the POCT review memo prints "6 Mac 2025" but cites a meeting of 4 Dec 2025: which year is right; (2) whether the memo on a patient treated elsewhere within 24 hours (HKL/JK/98/188/3(5)19, 4 Feb 2019) and the memo on CT or MRI before discharge (HKL/JK/98/188/3(28)22, 14 Dec 2022) are still in force, and how the registration sticker marks a visit within 24 hours; (3) which criteria the review of IV paracetamol and IV albumin used (letter HKL/JK/98/188/1, May 2026); (4) Lampiran A for foreign patients (memo of 6 Jul 2026): its flow chart prints the forms as CIP/JKT-02 and CIP/JK-01 where the memo prints BPK/JKT-02 and CIP/JKT-01, and it does not say what happens when no specialist is present; (5) MAU: the 2022 criteria the entry follows, or the General Medicine letter of 7 Feb 2025 (oxygen up to a Venturi mask at 40%, 100 kg or less, pregnancy excluded); (6) whether the aspirin dispersible brands of the pharmacy letter of 9 Nov 2022 are still the ones supplied; (7) EMACC\'s days: an undated meeting minute circulated on 3 Jan 2025 says EMACC runs Monday to Saturday, Saturday until 1 pm, with at most 10 Monday appointments, where the guide (the guide owner, 12 Nov 2026) says Monday to Friday, 8 am to 3 pm; (8) whether the department\'s two antimicrobial quick guides (dilution, and adult dosing), 2nd edition, February 2024, are still the current editions, and whether they have been checked against the National Antimicrobial Guideline\'s online updates since (vancomycin, Appendix 1, Sep 2024; cellulitis, bite-related infections, UTI and urosepsis, CAP, influenza, infectious diarrhoea and melioidosis, Dec 2025 and Jan 2026).',
-  'Open now (18 Nov 2026) reads the hours the sources print. Four print an hour but not the days: MAU office hours, 8 am to 5 pm (the MAU admission note); the Observation Ward\'s medical officer, 10 am to 10 pm (memo HKL/JK/98/188/3(6)23); LA OT taking orthopaedic cases, 8 am to 9 pm only (department policy 2026, 22.3.3); and office hours at SCACC ending at 1700 hr, with no start (Code Blue Manual, 4.2). Which days does each hold, and when do SCACC office hours start? EMACC follows the guide owner\'s 8 am to 3 pm, Monday to Friday, where the memo of 11 Jan 2024 prints 7.30 am to 3.30 pm. The guide cannot know public holidays.',
+  'Open now (18 Nov 2026) reads the hours the sources print. Four print an hour but not the days: MAU office hours, 8 am to 5 pm (the MAU admission note); the Observation Ward\'s medical officer, 10 am to 10 pm (memo HKL/JK/98/188/3(6)23); LA OT taking orthopaedic cases, 8 am to 9 pm only (department policy 2026, 22.3.3); and office hours at SCACC ending at 1700 hr, with no start (Code Blue Manual, 4.2). Which days does each hold, and when do SCACC office hours start? EMACC follows the guide owner\'s 8 am to 3 pm, Monday to Friday, where the memo of 11 Jan 2024 prints 7.30 am to 3.30 pm. Public holidays (13 Dec 2026): Open now reads Kuala Lumpur\'s list for December 2026 to December 2027, and EMACC and the Animal Bite Clinic close on them; whether EM Watch, MAU, the Observation Ward\'s medical officer, LA OT and the MAU FAST clinic keep their hours on a public holiday is not printed.',
   'From the calculators built into the guide on 16 Nov 2026 (CALC-RESEARCH.md). Still to confirm: (1) which D-dimer assay the HKL laboratory runs: the age-adjusted cut-off (ADJUST-PE) holds only for highly sensitive assays, and the VTE CPG (2013, p46) says the whole blood agglutination D-dimer used in most Malaysian laboratories is not sensitive in ruling out VTE; (2) the AF CPG (2012), Table 14 footnote: a symbol is lost in print before 160 (hypertension), 2 (bilirubin) and 3 (enzymes), and the creatinine threshold is printed \u2265200 mmol/L; (3) the Ottawa SAH rule\'s age: 40 or older (JAMA 2013) or over 40 (CMAJ 2017, Figure 1): the guide uses 40 or older; (4) burns: the department\'s own referral route, its fluid formula (RCH uses 3 ml/kg/%TBSA, VicBurns 3 to 4, its adult poster 4) and the paediatric TBSA chart it uses; (5) alcohol withdrawal: the department\'s regimen for a CIWA-Ar of 10 or more, which the guide\'s sources do not give.',
   'From the children\'s heart and breathing rates added on 16 Nov 2026 (Fleming et al., Lancet 2011, Web Tables 4 and 5): the paper gives centiles of healthy children and does not say which centile makes a rate abnormal. Still to confirm: which ranges or centile the department and its paediatric triage use for a child\'s heart rate and breathing rate, and whether the guide should mark one.',
   'The ED extension directory (Nombor Sambungan Jabatan – ED, added 12 Nov 2026) prints no issuer or date. Still to confirm: (1) three numbers are printed for two rooms each: 6699 for Bilik Porter PPK and Pejabat Rekod Kecemasan, 6590 for the MOIC (Bilik Pegawai Perubatan (YM)) and Bilik PPK (YM), and 5346 for Bilik Ketua Jururawat and Pejabat Pengurusan (Penyelia/Matron): shared lines, or slips? (2) Who keeps the list, and its date.',
@@ -1805,9 +1805,13 @@ function refreshSaved(){
    year, whatever the phone's own time zone), on the home page (#tl-now) and as live chips on the steps that print or use them.
    Each row names the step and the phrase its hours come from, and the test fails if the phrase leaves its step (rule 8).
    Clinic rows are sessions only: they say nothing about booking (EMACC and EM Watch are booked days ahead). Where a source
-   prints an hour but not the days, the row says so and the question is under Still to confirm. Public holidays cannot be known
-   here, so the clinic whose source closes on them says "unless today is a public holiday". Information only: no outcome
-   colours, nothing chosen for you, and nothing stored (rule 4). */
+   prints an hour but not the days, the row says so and the question is under Still to confirm. Public holidays (13 Dec 2026,
+   Krishna: "Yes, do it", to Open now following the holiday list): a session row with `ph` closes on Kuala Lumpur's public
+   holidays (HOLS below): the Animal Bite Clinic because its source says so, EMACC because a public holiday is not one of its
+   days (the guide owner, 13 Dec 2026). Inside HOL_SPAN the row says so on the day and skips holidays when it gives the next
+   session; outside it, or with no date, it says "unless today is a public holiday", as before. A row whose source prints no
+   holiday hours (EM Watch, the spans) keeps its hours and the tile names the holiday. Information only: no outcome colours,
+   nothing chosen for you, and nothing stored (rule 4). */
 /* Public holidays in Kuala Lumpur (W.P.K.LUMPUR ticked), 1 Dec 2026 to 31 Dec 2027, for the follow-up date: "Jadual Hari Kelepasan Am"
    2026 and 2027, Bahagian Kabinet, Perlembagaan dan Perhubungan Antara Kerajaan, Jabatan Perdana Menteri (kabinet.gov.my), read from
    the page images on 13 Dec 2026. * is the list's own "Tertakluk kepada perubahan" (may change). "Replacement" days are not on the list:
@@ -1821,10 +1825,10 @@ const HOLS = {'2026-12-25':'Christmas', '2027-01-01':'New Year', '2027-01-22':'T
 const NOW_D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const nowWeek = (days, spans) => Object.fromEntries(days.map(d => [d, spans]));
 const HOURS = [
-  {k:'emacc', t:'EMACC', kind:'session', at:'#emacc--clinic', phrase:'EMACC runs 8 am to 3 pm, Monday to Friday', week:nowWeek([1, 2, 3, 4, 5], [[480, 900]]),
-   hrs:'Sessions Monday to Friday, 8 am to 3 pm (the guide owner, 12 Nov 2026)', on:['#emacc', '#safe-practice--fuemacc']},
+  {k:'emacc', t:'EMACC', kind:'session', at:'#emacc--clinic', phrase:'EMACC runs 8 am to 3 pm, Monday to Friday', ph:true, week:nowWeek([1, 2, 3, 4, 5], [[480, 900]]),
+   hrs:'Sessions Monday to Friday, 8 am to 3 pm (the guide owner, 12 Nov 2026); not on public holidays (13 Dec 2026)', on:['#emacc', '#safe-practice--fuemacc']},
   {k:'emwatch', t:'EM Watch', kind:'session', at:'#em-watch--form', phrase:'Isnin hingga Sabtu, 8.00 pagi hingga 2.00 petang', week:nowWeek([1, 2, 3, 4, 5, 6], [[480, 840]]),
-   hrs:'Sessions Monday to Saturday, 8 am to 2 pm; closed on Sunday (the pink form\'s slip)', on:['#em-watch', '#safe-practice--fuwatch']},
+   hrs:'Sessions Monday to Saturday, 8 am to 2 pm; closed on Sunday (the pink form\'s slip, which prints nothing on public holidays)', on:['#em-watch', '#safe-practice--fuwatch']},
   {k:'abc', t:'Animal Bite Clinic', kind:'session', at:'#animal-bites--abc', phrase:'Mondays to Thursdays 2.00pm – 4.00pm; Fridays 3.00pm – 4.30pm', ph:true,
    week:Object.assign(nowWeek([1, 2, 3, 4], [[840, 960]]), nowWeek([5], [[900, 990]])),
    hrs:'Sessions Monday to Thursday 2 pm to 4 pm, Friday 3 pm to 4.30 pm; closed on weekends and public holidays', on:['#animal-bites--abc']},
@@ -1841,19 +1845,25 @@ const HOURS = [
   {k:'shift', t:'Shift', kind:'shift', at:'#gz-rules--cv', phrase:'AM 8.00 am to 3.00 pm; PM 3.00 pm to 10.00 pm; ON 10.00 pm to 8.00 am', shifts:[['AM', 480, 900], ['PM', 900, 1320], ['ON', 1320, 480]],
    hrs:'AM 8 am to 3 pm, PM 3 pm to 10 pm, ON 10 pm to 8 am (the critical result memo)', on:['#gz-rules--cv']}
 ];
-const myNow = () => { const d = new Date(Date.now() + 8 * 3600e3); return {dow:d.getUTCDay(), min:d.getUTCHours() * 60 + d.getUTCMinutes()}; };
+const myNow = () => { const d = new Date(Date.now() + 8 * 3600e3); return {dow:d.getUTCDay(), min:d.getUTCHours() * 60 + d.getUTCMinutes(), iso:d.toISOString().slice(0, 10)}; };
+/* The public holiday on the day `i` days after now.iso: its name, '' when none, or null when the list cannot say (no date, or outside HOL_SPAN) */
+const holAt = (now, i) => { if (!now || !now.iso) return null; const iso = new Date(Date.parse(now.iso + 'T00:00:00Z') + i * 864e5).toISOString().slice(0, 10);
+  return iso < HOL_SPAN[0] || iso > HOL_SPAN[1] ? null : (HOLS[iso] || '').replace(/\*$/, ''); };
 const hm = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mi = m % 60; return (h % 12 || 12) + (mi ? '.' + String(mi).padStart(2, '0') : '') + (h < 12 ? ' am' : ' pm'); };
 const nowLabel = now => NOW_D[now.dow].slice(0, 3) + ' ' + hm(now.min);
 function hoursState(h, now){
-  const {dow, min} = now || myNow(), ph = h.ph ? ' (unless today is a public holiday)' : '', phn = h.ph ? ' (unless it is a public holiday)' : '';
+  now = now || myNow(); const {dow, min} = now, hol0 = holAt(now, 0);
   if (h.kind === 'session'){
-    const cur = (h.week[dow] || []).find(([a, b]) => min >= a && min < b);
-    if (cur){ const left = cur[1] - min; return {on:true, line:`In session until ${hm(cur[1])}${left < 60 ? ` (${left} min left)` : ''}${ph}`}; }
-    for (let i = 0; i < 8; i++){
-      const d = (dow + i) % 7, sp = (h.week[d] || []).find(([a]) => i > 0 || a > min);
-      if (sp) return {on:false, line:`Not in session now; next session ${i === 0 ? 'today' : i === 1 ? 'tomorrow' : NOW_D[d]}, ${hm(sp[0])}${phn}`};
+    const ph = h.ph && hol0 === null ? ' (unless today is a public holiday)' : '', shut = h.ph && hol0 ? hol0 : '';
+    const noPh = !h.ph && hol0 ? ` (today is a public holiday, ${hol0}: the source prints no holiday hours)` : '';
+    const cur = !shut && (h.week[dow] || []).find(([a, b]) => min >= a && min < b);
+    if (cur){ const left = cur[1] - min; return {on:true, line:`In session until ${hm(cur[1])}${left < 60 ? ` (${left} min left)` : ''}${ph}${noPh}`}; }
+    for (let i = 0; i < 15; i++){
+      const d = (dow + i) % 7, hi = h.ph ? holAt(now, i) : null, sp = !hi && (h.week[d] || []).find(([a]) => i > 0 || a > min);
+      if (sp){ const when = i === 0 ? 'today' : i === 1 ? 'tomorrow' : i < 7 ? NOW_D[d] : NOW_D[d] + ' ' + new Date(Date.parse(now.iso + 'T00:00:00Z') + i * 864e5).getUTCDate();
+        return {on:false, line:`${shut ? `Closed today, a public holiday (${shut})` : 'Not in session now'}; next session ${when}, ${hm(sp[0])}${h.ph && hi === null ? ' (unless it is a public holiday)' : ''}${noPh}`}; }
     }
-    return {on:false, line:'Not in session now'};
+    return {on:false, line:shut ? `Closed today, a public holiday (${shut})` : 'Not in session now'};
   }
   if (h.kind === 'span'){ const [a, b] = h.span, on = min >= a && min < b; return {on, line:`${on ? h.inT : h.outT}, until ${hm(on ? b : a)}`}; }
   if (h.kind === 'after'){ const on = min >= h.from; return {on, line:on ? h.inT : h.outT}; }
@@ -1866,14 +1876,15 @@ function renderNow(){
   /* Phones (25 Nov 2026): the tile opens on one line, the clinics in session and not, from the same rows; a tap opens today's rows,
      the hours that change a route and the shift. Open or shut, it stays as it was when it redraws every 30 s. */
   const now = myNow(), was = el.querySelector('.nowsum'), open = was ? was.open : innerWidth > 760, more = !!(el.querySelector('.nowmore') || {}).open, sh = hoursState(HOURS.find(h => h.k === 'shift'), now);
-  const ses = HOURS.filter(h => h.kind === 'session').map(h => [h, hoursState(h, now)]), inS = ses.filter(x => x[1].on).map(x => x[0].t + (x[0].ph ? ' (unless today is a public holiday)' : '')), outS = ses.filter(x => !x[1].on).map(x => x[0].t);
+  const ses = HOURS.filter(h => h.kind === 'session').map(h => [h, hoursState(h, now)]), hol0 = holAt(now, 0), inS = ses.filter(x => x[1].on).map(x => x[0].t + (x[0].ph && hol0 === null ? ' (unless today is a public holiday)' : '')), outS = ses.filter(x => !x[1].on).map(x => x[0].t);
   const line = (inS.length ? `<b>In session:</b> ${esc(inS.join(', '))}` : '') + (inS.length && outS.length ? '<i aria-hidden="true"> · </i>' : '') + (outS.length ? `<b>${inS.length ? 'Not in session' : 'No clinic in session now'}:</b> ${esc(outS.join(', '))}` : '');
-  setBanded(el, 'opennow', `<div class="tile-h"><h2 id="h-now">Now</h2><span class="tag mono" data-nowt>${esc(nowLabel(now))}</span></div>
+  setBanded(el, 'opennow', `<div class="tile-h"><h2 id="h-now">Now</h2><span class="tag mono" data-nowt>${esc(nowLabel(now))}</span></div>${hol0 ? `
+    <p class="nowhol" data-nowhol><b>Public holiday today:</b> ${esc(hol0)}, in Kuala Lumpur. EMACC and the Animal Bite Clinic are closed; the other hours below are printed without holiday hours.</p>` : ''}
     <details class="nowsum"${open ? ' open' : ''}><summary><span class="ns-l">${line}</span><span class="ns-c">${svg('chev')}<span class="vh">Today's hours</span></span></summary>
     <ul class="nowl">${ses.map(([h]) => nowRow(h, now)).join('')}</ul>
     <details class="nowmore"${more ? ' open' : ''}><summary>Hours that change a route${svg('chev')}</summary><ul class="nowl">${HOURS.filter(h => h.kind === 'span' || h.kind === 'after').map(h => nowRow(h, now)).join('')}</ul></details>
     <p class="nowshr"><a class="nowsh" href="#gz-rules--cv">${esc(sh.shift)} shift</a><span>${esc(sh.line.replace(/^\w+ shift, /, ''))}, by the critical result memo</span></p>
-    <p class="sub">Malaysia time, from this phone's clock, against the hours the guide's sources print. Sessions only: it says nothing about booking.</p></details>`);
+    <p class="sub">Malaysia time, from this phone's clock, against the hours the guide's sources print. Sessions only: it says nothing about booking.${hol0 ? '' : ' EMACC and the Animal Bite Clinic close on Kuala Lumpur\'s public holidays.'}</p></details>`);
 }
 /* On a step: the hours it prints or uses, live, with the time they were read at */
 const nowChipsIn = (hs, now) => `<span class="nowc-t">${svg('clock')}${esc(nowLabel(now))}</span>` + hs.map(h => { const s = hoursState(h, now); return `<span class="nowc-c${s.on ? ' on' : ''}" data-nowk="${h.k}"><b>${esc(h.t)}:</b> ${esc(s.line)}</span>`; }).join('');
