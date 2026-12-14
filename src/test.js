@@ -544,6 +544,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     eq('csvv', 'Canadian Syncope Risk Score=-3 | 30-day risk=0.4%', '#ed-scores--csvl');
     eq('alvarado', 'Alvarado score=5 of 10', '#ed-scores--alv5');
     eq('twist', 'TWIST score=5 of 7', '#testicular-torsion--tw5'); eq('twist0', 'TWIST score=2 of 7', '#testicular-torsion--tw0'); eq('twist3', 'TWIST score=3 of 7', '#testicular-torsion--tw3');
+    ok(await p.evaluate(() => ['nosebleed-ent', 'wounds', 'red-flags', 'eye-red', 'testicular-torsion'].every(id => P[id].kinds && P[id].kinds.neutral === 'What the sources say')), 'the teaching entries are not CPGs: their outcomes read What the sources say');
     ok(r.twist0.cls !== 'ok' && r.twist3.cls !== 'ok', 'TWIST: no band gives a green verdict (got ' + r.twist0.cls + ', ' + r.twist3.cls + ')');
     eq('qsofa', 'qSOFA=2 of 3', '#ed-scores--qs2');
     eq('news2', 'NEWS2=6 | Parameters that score=5 of 7', '#ed-scores--nw5');
