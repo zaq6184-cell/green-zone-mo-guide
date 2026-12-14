@@ -1,0 +1,153 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,640"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 640
+			},
+			"text": " Selepas"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,640",
+				"to": "00:00:01,070"
+			},
+			"offsets": {
+				"from": 640,
+				"to": 1070
+			},
+			"text": " 30"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,070",
+				"to": "00:00:01,480"
+			},
+			"offsets": {
+				"from": 1070,
+				"to": 1480
+			},
+			"text": " minit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,480",
+				"to": "00:00:01,890"
+			},
+			"offsets": {
+				"from": 1480,
+				"to": 1890
+			},
+			"text": " tanpa"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,890",
+				"to": "00:00:02,410"
+			},
+			"offsets": {
+				"from": 1890,
+				"to": 2410
+			},
+			"text": " reaksi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,410",
+				"to": "00:00:03,100"
+			},
+			"offsets": {
+				"from": 2410,
+				"to": 3100
+			},
+			"text": " alergi,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,100",
+				"to": "00:00:03,520"
+			},
+			"offsets": {
+				"from": 3100,
+				"to": 3520
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,520",
+				"to": "00:00:04,180"
+			},
+			"offsets": {
+				"from": 3520,
+				"to": 4180
+			},
+			"text": " ditempatkan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,180",
+				"to": "00:00:04,310"
+			},
+			"offsets": {
+				"from": 4180,
+				"to": 4310
+			},
+			"text": " di"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,310",
+				"to": "00:00:04,640"
+			},
+			"offsets": {
+				"from": 4310,
+				"to": 4640
+			},
+			"text": " kemah."
+		}
+	]
+}

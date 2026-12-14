@@ -1,0 +1,186 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,560"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 560
+			},
+			"text": " Pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,560",
+				"to": "00:00:00,800"
+			},
+			"offsets": {
+				"from": 560,
+				"to": 800
+			},
+			"text": " zon"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,800",
+				"to": "00:00:01,210"
+			},
+			"offsets": {
+				"from": 800,
+				"to": 1210
+			},
+			"text": " hijau"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,210",
+				"to": "00:00:01,520"
+			},
+			"offsets": {
+				"from": 1210,
+				"to": 1520
+			},
+			"text": " yang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,520",
+				"to": "00:00:02,320"
+			},
+			"offsets": {
+				"from": 1520,
+				"to": 2320
+			},
+			"text": " memerlukan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,320",
+				"to": "00:00:02,560"
+			},
+			"offsets": {
+				"from": 2320,
+				"to": 2560
+			},
+			"text": " AEV"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,560",
+				"to": "00:00:03,410"
+			},
+			"offsets": {
+				"from": 2560,
+				"to": 3410
+			},
+			"text": " antibiotik"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,410",
+				"to": "00:00:03,710"
+			},
+			"offsets": {
+				"from": 3410,
+				"to": 3710
+			},
+			"text": " dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,710",
+				"to": "00:00:04,020"
+			},
+			"offsets": {
+				"from": 3710,
+				"to": 4020
+			},
+			"text": " sedang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,020",
+				"to": "00:00:04,550"
+			},
+			"offsets": {
+				"from": 4020,
+				"to": 4550
+			},
+			"text": " menunggu"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,550",
+				"to": "00:00:04,880"
+			},
+			"offsets": {
+				"from": 4550,
+				"to": 4880
+			},
+			"text": " katil"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,880",
+				"to": "00:00:05,010"
+			},
+			"offsets": {
+				"from": 4880,
+				"to": 5010
+			},
+			"text": " di"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,010",
+				"to": "00:00:05,240"
+			},
+			"offsets": {
+				"from": 5010,
+				"to": 5240
+			},
+			"text": " WAD."
+		}
+	]
+}

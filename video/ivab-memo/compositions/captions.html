@@ -1,0 +1,591 @@
+<template>
+<style>
+@font-face{font-family:'Figtree';src:url('assets/fonts/figtree-700-latin.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Figtree';src:url('assets/fonts/figtree-800-latin.woff2') format('woff2');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'Figtree';src:url('assets/fonts/figtree-900-latin.woff2') format('woff2');font-weight:900;font-style:normal;font-display:block}
+#root, #root *{box-sizing:border-box}
+#root{position:absolute;inset:0;font-family:'Figtree',sans-serif;color:#0f1a15;-webkit-font-smoothing:antialiased}
+#root p,#root h1,#root h2,#root h3{margin:0}
+.src{position:absolute;right:70px;top:46px;font-weight:700;font-size:28px;color:#4f5c56;letter-spacing:.01em}
+.hd{position:absolute;left:110px;top:56px;font-weight:900;font-size:50px;letter-spacing:-.02em;color:#0f1a15}
+.hd em{font-style:normal;color:#0a5a3b}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 9px;border-radius:999px;font-weight:800;font-size:26px;color:#fff;letter-spacing:.02em}
+.j-emerald{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#0d7049,#0a5a3b 55%,#063d28);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #063d28,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-plum{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#6a3473,#4a2150 55%,#2f1334);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #2f1334,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-teal{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#157481,#0f5a64 55%,#093d45);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #093d45,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-indigo{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#3a3f8c,#282c6a 55%,#181b47);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #181b47,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-slate{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#4b5b66,#34424b 55%,#202b32);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #202b32,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-garnet{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#8e2a35,#6d1f28 55%,#47131a);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #47131a,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-bronze{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#8b5c24,#6b4519 55%,#432a0e);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #432a0e,0 14px 26px -18px rgba(15,26,21,.35)}
+
+.cg{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:0 240px 52px}
+.cgp{display:inline-block;max-width:1440px;padding:12px 30px 14px;border-radius:24px;background:rgba(255,255,255,.96);font-weight:700;font-size:44px;line-height:1.2;text-align:center;color:#0f1a15;box-shadow:0 18px 40px -22px rgba(6,24,16,.5),inset 0 0 0 1.5px rgba(15,26,21,.08)}
+</style>
+<div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+<div class="cg clip" id="cg0" data-start="1.5" data-duration="2.91"><div class="cgp" id="cgp0"><span id="cw0_0">Green</span> <span id="cw0_1">Zone</span> <span id="cw0_2">patients</span> <span id="cw0_3">who</span> <span id="cw0_4">need</span> <span id="cw0_5">IV</span> <span id="cw0_6">antibiotics,</span></div></div>
+<div class="cg clip" id="cg1" data-start="4.41" data-duration="2.84"><div class="cgp" id="cgp1"><span id="cw1_0">and</span> <span id="cw1_1">are</span> <span id="cw1_2">waiting</span> <span id="cw1_3">for</span> <span id="cw1_4">a</span> <span id="cw1_5">ward</span> <span id="cw1_6">bed.</span></div></div>
+<div class="cg clip" id="cg2" data-start="7.25" data-duration="1.61"><div class="cgp" id="cgp2"><span id="cw2_0">This</span> <span id="cw2_1">is</span> <span id="cw2_2">the</span> <span id="cw2_3">department's</span> <span id="cw2_4">memo</span></div></div>
+<div class="cg clip" id="cg3" data-start="8.86" data-duration="1.95"><div class="cgp" id="cgp3"><span id="cw3_0">of</span> <span id="cw3_1">the</span> <span id="cw3_2">twenty-seventh</span> <span id="cw3_3">of</span> <span id="cw3_4">August,</span></div></div>
+<div class="cg clip" id="cg4" data-start="10.81" data-duration="1.75"><div class="cgp" id="cgp4"><span id="cw4_0">twenty</span> <span id="cw4_1">twenty-six,</span></div></div>
+<div class="cg clip" id="cg5" data-start="12.56" data-duration="3.28"><div class="cgp" id="cgp5"><span id="cw5_0">in</span> <span id="cw5_1">force</span> <span id="cw5_2">from</span> <span id="cw5_3">the</span> <span id="cw5_4">twenty-fourth.</span></div></div>
+<div class="cg clip" id="cg6" data-start="15.84" data-duration="2.53"><div class="cgp" id="cgp6"><span id="cw6_0">Delays</span> <span id="cw6_1">in</span> <span id="cw6_2">giving</span> <span id="cw6_3">these</span> <span id="cw6_4">patients</span> <span id="cw6_5">their</span> <span id="cw6_6">IV</span></div></div>
+<div class="cg clip" id="cg7" data-start="18.37" data-duration="3.37"><div class="cgp" id="cgp7"><span id="cw7_0">antibiotics</span> <span id="cw7_1">affected</span> <span id="cw7_2">the</span> <span id="cw7_3">quality</span> <span id="cw7_4">of</span> <span id="cw7_5">their</span> <span id="cw7_6">care,</span></div></div>
+<div class="cg clip" id="cg8" data-start="21.74" data-duration="3.89"><div class="cgp" id="cgp8"><span id="cw8_0">so</span> <span id="cw8_1">the</span> <span id="cw8_2">department</span> <span id="cw8_3">set</span> <span id="cw8_4">out</span> <span id="cw8_5">a</span> <span id="cw8_6">work</span> <span id="cw8_7">process.</span></div></div>
+<div class="cg clip" id="cg9" data-start="26.63" data-duration="1.05"><div class="cgp" id="cgp9"><span id="cw9_0">It</span> <span id="cw9_1">starts</span> <span id="cw9_2">with</span> <span id="cw9_3">you,</span></div></div>
+<div class="cg clip" id="cg10" data-start="27.68" data-duration="2.7"><div class="cgp" id="cgp10"><span id="cw10_0">the</span> <span id="cw10_1">Green</span> <span id="cw10_2">Zone</span> <span id="cw10_3">medical</span> <span id="cw10_4">officer.</span></div></div>
+<div class="cg clip" id="cg11" data-start="30.38" data-duration="2.17"><div class="cgp" id="cgp11"><span id="cw11_0">Make</span> <span id="cw11_1">sure</span> <span id="cw11_2">every</span> <span id="cw11_3">patient</span> <span id="cw11_4">on</span> <span id="cw11_5">an</span> <span id="cw11_6">IV</span></div></div>
+<div class="cg clip" id="cg12" data-start="32.55" data-duration="1.87"><div class="cgp" id="cgp12"><span id="cw12_0">antibiotic</span> <span id="cw12_1">plan</span> <span id="cw12_2">has</span> <span id="cw12_3">a</span> <span id="cw12_4">plan</span></div></div>
+<div class="cg clip" id="cg13" data-start="34.42" data-duration="2.39"><div class="cgp" id="cgp13"><span id="cw13_0">for</span> <span id="cw13_1">admission</span> <span id="cw13_2">to</span> <span id="cw13_3">the</span> <span id="cw13_4">ward.</span></div></div>
+<div class="cg clip" id="cg14" data-start="36.81" data-duration="1.8"><div class="cgp" id="cgp14"><span id="cw14_0">Update</span> <span id="cw14_1">the</span> <span id="cw14_2">care</span> <span id="cw14_3">plan,</span></div></div>
+<div class="cg clip" id="cg15" data-start="38.61" data-duration="1.64"><div class="cgp" id="cgp15"><span id="cw15_0">and</span> <span id="cw15_1">complete</span> <span id="cw15_2">the</span> <span id="cw15_3">record,</span></div></div>
+<div class="cg clip" id="cg16" data-start="40.25" data-duration="2.01"><div class="cgp" id="cgp16"><span id="cw16_0">with</span> <span id="cw16_1">the</span> <span id="cw16_2">blood</span> <span id="cw16_3">results,</span></div></div>
+<div class="cg clip" id="cg17" data-start="42.26" data-duration="2.08"><div class="cgp" id="cgp17"><span id="cw17_0">the</span> <span id="cw17_1">X-ray</span> <span id="cw17_2">and</span> <span id="cw17_3">other</span> <span id="cw17_4">documents.</span></div></div>
+<div class="cg clip" id="cg18" data-start="44.34" data-duration="2.81"><div class="cgp" id="cgp18"><span id="cw18_0">Write</span> <span id="cw18_1">the</span> <span id="cw18_2">in-patient</span> <span id="cw18_3">prescription</span> <span id="cw18_4">slip:</span></div></div>
+<div class="cg clip" id="cg19" data-start="47.15" data-duration="2.41"><div class="cgp" id="cgp19"><span id="cw19_0">an</span> <span id="cw19_1">antibiotic</span> <span id="cw19_2">that</span> <span id="cw19_3">is</span> <span id="cw19_4">allowed,</span></div></div>
+<div class="cg clip" id="cg20" data-start="49.56" data-duration="1.64"><div class="cgp" id="cgp20"><span id="cw20_0">at</span> <span id="cw20_1">the</span> <span id="cw20_2">correct</span> <span id="cw20_3">dose,</span></div></div>
+<div class="cg clip" id="cg21" data-start="51.2" data-duration="2.68"><div class="cgp" id="cgp21"><span id="cw21_0">filled</span> <span id="cw21_1">in</span> <span id="cw21_2">completely</span> <span id="cw21_3">and</span> <span id="cw21_4">stamped.</span></div></div>
+<div class="cg clip" id="cg22" data-start="54.48" data-duration="2.2"><div class="cgp" id="cgp22"><span id="cw22_0">The</span> <span id="cw22_1">PPK</span> <span id="cw22_2">puts</span> <span id="cw22_3">a</span> <span id="cw22_4">wristband</span></div></div>
+<div class="cg clip" id="cg23" data-start="56.68" data-duration="1.62"><div class="cgp" id="cgp23"><span id="cw23_0">with</span> <span id="cw23_1">the</span> <span id="cw23_2">patient's</span> <span id="cw23_3">name</span> <span id="cw23_4">on</span></div></div>
+<div class="cg clip" id="cg24" data-start="58.3" data-duration="1.34"><div class="cgp" id="cgp24"><span id="cw24_0">the</span> <span id="cw24_1">right</span> <span id="cw24_2">patient.</span></div></div>
+<div class="cg clip" id="cg25" data-start="59.64" data-duration="1.09"><div class="cgp" id="cgp25"><span id="cw25_0">Then</span> <span id="cw25_1">the</span> <span id="cw25_2">patient</span> <span id="cw25_3">goes</span> <span id="cw25_4">to</span></div></div>
+<div class="cg clip" id="cg26" data-start="60.73" data-duration="1.16"><div class="cgp" id="cgp26"><span id="cw26_0">the</span> <span id="cw26_1">treatment</span> <span id="cw26_2">room,</span></div></div>
+<div class="cg clip" id="cg27" data-start="61.89" data-duration="1.86"><div class="cgp" id="cgp27"><span id="cw27_0">with</span> <span id="cw27_1">the</span> <span id="cw27_2">slip</span> <span id="cw27_3">filled</span> <span id="cw27_4">in.</span></div></div>
+<div class="cg clip" id="cg28" data-start="64.35" data-duration="2.38"><div class="cgp" id="cgp28"><span id="cw28_0">There,</span> <span id="cw28_1">the</span> <span id="cw28_2">PPP</span> <span id="cw28_3">checks</span> <span id="cw28_4">the</span> <span id="cw28_5">slip,</span></div></div>
+<div class="cg clip" id="cg29" data-start="66.73" data-duration="1.95"><div class="cgp" id="cgp29"><span id="cw29_0">takes</span> <span id="cw29_1">an</span> <span id="cw29_2">AMPLE</span> <span id="cw29_3">history,</span></div></div>
+<div class="cg clip" id="cg30" data-start="68.68" data-duration="2.56"><div class="cgp" id="cgp30"><span id="cw30_0">and</span> <span id="cw30_1">makes</span> <span id="cw30_2">sure</span> <span id="cw30_3">of</span> <span id="cw30_4">the</span> <span id="cw30_5">seven</span> <span id="cw30_6">R's,</span></div></div>
+<div class="cg clip" id="cg31" data-start="71.24" data-duration="3.02"><div class="cgp" id="cgp31"><span id="cw31_0">before</span> <span id="cw31_1">giving</span> <span id="cw31_2">the</span> <span id="cw31_3">antibiotic</span> <span id="cw31_4">as</span> <span id="cw31_5">prescribed.</span></div></div>
+<div class="cg clip" id="cg32" data-start="74.26" data-duration="1.69"><div class="cgp" id="cgp32"><span id="cw32_0">The</span> <span id="cw32_1">patient</span> <span id="cw32_2">is</span> <span id="cw32_3">watched</span> <span id="cw32_4">for</span> <span id="cw32_5">thirty</span> <span id="cw32_6">minutes,</span></div></div>
+<div class="cg clip" id="cg33" data-start="75.95" data-duration="2.65"><div class="cgp" id="cgp33"><span id="cw33_0">for</span> <span id="cw33_1">an</span> <span id="cw33_2">allergic</span> <span id="cw33_3">reaction</span> <span id="cw33_4">and</span></div></div>
+<div class="cg clip" id="cg34" data-start="78.6" data-duration="1.96"><div class="cgp" id="cgp34"><span id="cw34_0">the</span> <span id="cw34_1">vital</span> <span id="cw34_2">signs.</span></div></div>
+<div class="cg clip" id="cg35" data-start="80.56" data-duration="2.57"><div class="cgp" id="cgp35"><span id="cw35_0">With</span> <span id="cw35_1">no</span> <span id="cw35_2">allergic</span> <span id="cw35_3">reaction</span> <span id="cw35_4">after</span> <span id="cw35_5">thirty</span> <span id="cw35_6">minutes,</span></div></div>
+<div class="cg clip" id="cg36" data-start="83.13" data-duration="2.51"><div class="cgp" id="cgp36"><span id="cw36_0">the</span> <span id="cw36_1">patient</span> <span id="cw36_2">moves</span> <span id="cw36_3">to</span> <span id="cw36_4">the</span> <span id="cw36_5">tent.</span></div></div>
+<div class="cg clip" id="cg37" data-start="86.54" data-duration="1.79"><div class="cgp" id="cgp37"><span id="cw37_0">Only</span> <span id="cw37_1">four</span> <span id="cw37_2">antibiotics</span> <span id="cw37_3">are</span> <span id="cw37_4">allowed</span></div></div>
+<div class="cg clip" id="cg38" data-start="88.33" data-duration="1.66"><div class="cgp" id="cgp38"><span id="cw38_0">for</span> <span id="cw38_1">patients</span> <span id="cw38_2">in</span> <span id="cw38_3">the</span> <span id="cw38_4">tent:</span></div></div>
+<div class="cg clip" id="cg39" data-start="89.99" data-duration="0.78"><div class="cgp" id="cgp39"><span id="cw39_0">IV</span> <span id="cw39_1">Augmentin,</span></div></div>
+<div class="cg clip" id="cg40" data-start="90.77" data-duration="1.03"><div class="cgp" id="cgp40"><span id="cw40_0">IV</span> <span id="cw40_1">Rocephin,</span></div></div>
+<div class="cg clip" id="cg41" data-start="91.8" data-duration="1.67"><div class="cgp" id="cgp41"><span id="cw41_0">IV</span> <span id="cw41_1">Cefuroxime,</span></div></div>
+<div class="cg clip" id="cg42" data-start="93.47" data-duration="1.68"><div class="cgp" id="cgp42"><span id="cw42_0">and</span> <span id="cw42_1">IV</span> <span id="cw42_2">Unasyn.</span></div></div>
+<div class="cg clip" id="cg43" data-start="96.15" data-duration="1.91"><div class="cgp" id="cgp43"><span id="cw43_0">The</span> <span id="cw43_1">tent</span> <span id="cw43_2">is</span> <span id="cw43_3">a</span> <span id="cw43_4">temporary</span> <span id="cw43_5">zone,</span></div></div>
+<div class="cg clip" id="cg44" data-start="98.06" data-duration="2.72"><div class="cgp" id="cgp44"><span id="cw44_0">with</span> <span id="cw44_1">no</span> <span id="cw44_2">clinical</span> <span id="cw44_3">staff</span> <span id="cw44_4">watching.</span></div></div>
+<div class="cg clip" id="cg45" data-start="100.78" data-duration="2.43"><div class="cgp" id="cgp45"><span id="cw45_0">It</span> <span id="cw45_1">takes</span> <span id="cw45_2">Green</span> <span id="cw45_3">Zone</span> <span id="cw45_4">patients</span> <span id="cw45_5">only,</span></div></div>
+<div class="cg clip" id="cg46" data-start="103.21" data-duration="3.78"><div class="cgp" id="cgp46"><span id="cw46_0">who</span> <span id="cw46_1">are</span> <span id="cw46_2">stable</span> <span id="cw46_3">and</span> <span id="cw46_4">need</span> <span id="cw46_5">no</span> <span id="cw46_6">clinical</span> <span id="cw46_7">monitoring.</span></div></div>
+<div class="cg clip" id="cg47" data-start="106.99" data-duration="3.13"><div class="cgp" id="cgp47"><span id="cw47_0">Patients</span> <span id="cw47_1">sixty-five</span> <span id="cw47_2">and</span> <span id="cw47_3">over</span> <span id="cw47_4">are</span> <span id="cw47_5">advised</span></div></div>
+<div class="cg clip" id="cg48" data-start="110.12" data-duration="1.29"><div class="cgp" id="cgp48"><span id="cw48_0">to</span> <span id="cw48_1">have</span> <span id="cw48_2">a</span> <span id="cw48_3">family</span> <span id="cw48_4">member</span></div></div>
+<div class="cg clip" id="cg49" data-start="111.41" data-duration="1.8"><div class="cgp" id="cgp49"><span id="cw49_0">or</span> <span id="cw49_1">carer</span> <span id="cw49_2">with</span> <span id="cw49_3">them.</span></div></div>
+<div class="cg clip" id="cg50" data-start="113.21" data-duration="3.26"><div class="cgp" id="cgp50"><span id="cw50_0">Patients</span> <span id="cw50_1">eighty-five</span> <span id="cw50_2">and</span> <span id="cw50_3">over</span> <span id="cw50_4">with</span> <span id="cw50_5">sepsis</span> <span id="cw50_6">may</span></div></div>
+<div class="cg clip" id="cg51" data-start="116.47" data-duration="2.68"><div class="cgp" id="cgp51"><span id="cw51_0">not</span> <span id="cw51_1">be</span> <span id="cw51_2">placed</span> <span id="cw51_3">there</span> <span id="cw51_4">for</span> <span id="cw51_5">antibiotics.</span></div></div>
+<div class="cg clip" id="cg52" data-start="119.15" data-duration="1.59"><div class="cgp" id="cgp52"><span id="cw52_0">A</span> <span id="cw52_1">patient</span> <span id="cw52_2">stays</span> <span id="cw52_3">no</span> <span id="cw52_4">more</span> <span id="cw52_5">than</span> <span id="cw52_6">six</span></div></div>
+<div class="cg clip" id="cg53" data-start="120.74" data-duration="2.37"><div class="cgp" id="cgp53"><span id="cw53_0">hours.</span> <span id="cw53_1">Then</span> <span id="cw53_2">staff</span> <span id="cw53_3">reassess:</span></div></div>
+<div class="cg clip" id="cg54" data-start="123.11" data-duration="1.47"><div class="cgp" id="cgp54"><span id="cw54_0">stay,</span> <span id="cw54_1">disposition,</span></div></div>
+<div class="cg clip" id="cg55" data-start="124.58" data-duration="1.35"><div class="cgp" id="cgp55"><span id="cw55_0">or</span> <span id="cw55_1">discharge.</span></div></div>
+<div class="cg clip" id="cg56" data-start="126.73" data-duration="1.41"><div class="cgp" id="cgp56"><span id="cw56_0">Only</span> <span id="cw56_1">patients</span> <span id="cw56_2">may</span> <span id="cw56_3">be</span> <span id="cw56_4">in</span></div></div>
+<div class="cg clip" id="cg57" data-start="128.14" data-duration="0.94"><div class="cgp" id="cgp57"><span id="cw57_0">the</span> <span id="cw57_1">tent,</span></div></div>
+<div class="cg clip" id="cg58" data-start="129.08" data-duration="1.7"><div class="cgp" id="cgp58"><span id="cw58_0">except</span> <span id="cw58_1">a</span> <span id="cw58_2">companion</span> <span id="cw58_3">for</span> <span id="cw58_4">a</span> <span id="cw58_5">patient</span></div></div>
+<div class="cg clip" id="cg59" data-start="130.78" data-duration="2.71"><div class="cgp" id="cgp59"><span id="cw59_0">who</span> <span id="cw59_1">cannot</span> <span id="cw59_2">walk</span> <span id="cw59_3">or</span> <span id="cw59_4">move</span> <span id="cw59_5">about</span> <span id="cw59_6">alone,</span></div></div>
+<div class="cg clip" id="cg60" data-start="133.49" data-duration="2.2"><div class="cgp" id="cgp60"><span id="cw60_0">a</span> <span id="cw60_1">child</span> <span id="cw60_2">of</span> <span id="cw60_3">twelve</span> <span id="cw60_4">or</span> <span id="cw60_5">under,</span></div></div>
+<div class="cg clip" id="cg61" data-start="135.69" data-duration="3.71"><div class="cgp" id="cgp61"><span id="cw61_0">or</span> <span id="cw61_1">a</span> <span id="cw61_2">detained</span> <span id="cw61_3">person</span> <span id="cw61_4">with</span> <span id="cw61_5">the</span> <span id="cw61_6">police.</span></div></div>
+<div class="cg clip" id="cg62" data-start="139.4" data-duration="2.36"><div class="cgp" id="cgp62"><span id="cw62_0">Any</span> <span id="cw62_1">change</span> <span id="cw62_2">in</span> <span id="cw62_3">the</span> <span id="cw62_4">patient's</span> <span id="cw62_5">condition</span> <span id="cw62_6">must</span></div></div>
+<div class="cg clip" id="cg63" data-start="141.76" data-duration="2.72"><div class="cgp" id="cgp63"><span id="cw63_0">be</span> <span id="cw63_1">reported</span> <span id="cw63_2">to</span> <span id="cw63_3">staff</span> <span id="cw63_4">at</span> <span id="cw63_5">once.</span></div></div>
+<div class="cg clip" id="cg64" data-start="145.28" data-duration="0.88"><div class="cgp" id="cgp64"><span id="cw64_0">When</span> <span id="cw64_1">a</span> <span id="cw64_2">bed</span> <span id="cw64_3">is</span> <span id="cw64_4">free</span></div></div>
+<div class="cg clip" id="cg65" data-start="146.16" data-duration="2.6"><div class="cgp" id="cgp65"><span id="cw65_0">in</span> <span id="cw65_1">Yellow</span> <span id="cw65_2">Observation</span> <span id="cw65_3">or</span> <span id="cw65_4">the</span> <span id="cw65_5">ISO</span> <span id="cw65_6">ward,</span></div></div>
+<div class="cg clip" id="cg66" data-start="148.76" data-duration="1.67"><div class="cgp" id="cgp66"><span id="cw66_0">the</span> <span id="cw66_1">patient</span> <span id="cw66_2">moves</span> <span id="cw66_3">there;</span></div></div>
+<div class="cg clip" id="cg67" data-start="150.43" data-duration="2.38"><div class="cgp" id="cgp67"><span id="cw67_0">once</span> <span id="cw67_1">accepted</span> <span id="cw67_2">through</span> <span id="cw67_3">BOAT,</span></div></div>
+<div class="cg clip" id="cg68" data-start="152.81" data-duration="1.58"><div class="cgp" id="cgp68"><span id="cw68_0">to</span> <span id="cw68_1">the</span> <span id="cw68_2">ward.</span></div></div>
+<div class="cg clip" id="cg69" data-start="154.39" data-duration="1.85"><div class="cgp" id="cgp69"><span id="cw69_0">The</span> <span id="cw69_1">PPK</span> <span id="cw69_2">passes</span> <span id="cw69_3">the</span> <span id="cw69_4">case</span> <span id="cw69_5">over</span></div></div>
+<div class="cg clip" id="cg70" data-start="156.24" data-duration="1.43"><div class="cgp" id="cgp70"><span id="cw70_0">at</span> <span id="cw70_1">every</span> <span id="cw70_2">move,</span></div></div>
+<div class="cg clip" id="cg71" data-start="157.67" data-duration="2"><div class="cgp" id="cgp71"><span id="cw71_0">and</span> <span id="cw71_1">you</span> <span id="cw71_2">and</span> <span id="cw71_3">the</span> <span id="cw71_4">PPK</span> <span id="cw71_5">keep</span></div></div>
+<div class="cg clip" id="cg72" data-start="159.67" data-duration="2.05"><div class="cgp" id="cgp72"><span id="cw72_0">the</span> <span id="cw72_1">patient's</span> <span id="cw72_2">move</span> <span id="cw72_3">to</span> <span id="cw72_4">the</span> <span id="cw72_5">tent</span> <span id="cw72_6">known</span></div></div>
+<div class="cg clip" id="cg73" data-start="161.72" data-duration="1.3"><div class="cgp" id="cgp73"><span id="cw73_0">and</span> <span id="cw73_1">recorded.</span></div></div>
+<div class="cg clip" id="cg74" data-start="163.92" data-duration="2.33"><div class="cgp" id="cgp74"><span id="cw74_0">The</span> <span id="cw74_1">memo</span> <span id="cw74_2">and</span> <span id="cw74_3">its</span> <span id="cw74_4">flow</span> <span id="cw74_5">chart</span> <span id="cw74_6">are</span></div></div>
+<div class="cg clip" id="cg75" data-start="166.25" data-duration="1.74"><div class="cgp" id="cgp75"><span id="cw75_0">in</span> <span id="cw75_1">the</span> <span id="cw75_2">Green</span> <span id="cw75_3">Zone</span> <span id="cw75_4">guide.</span></div></div>
+</div>
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#cgp0",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},1.5);
+  tl.fromTo("#cw0_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},1.6);
+  tl.fromTo("#cw0_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},1.89);
+  tl.fromTo("#cw0_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},2.16);
+  tl.fromTo("#cw0_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},2.91);
+  tl.fromTo("#cw0_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},2.95);
+  tl.fromTo("#cw0_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},3.27);
+  tl.fromTo("#cw0_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},3.46);
+  tl.fromTo("#cgp1",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},4.41);
+  tl.fromTo("#cw1_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},4.51);
+  tl.fromTo("#cw1_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},4.77);
+  tl.fromTo("#cw1_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},5.37);
+  tl.fromTo("#cw1_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},5.63);
+  tl.fromTo("#cw1_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},5.89);
+  tl.fromTo("#cw1_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},5.97);
+  tl.fromTo("#cw1_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},6.31);
+  tl.fromTo("#cgp1",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},7.13);
+  tl.fromTo("#cgp2",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},7.25);
+  tl.fromTo("#cw2_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},7.35);
+  tl.fromTo("#cw2_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},7.66);
+  tl.fromTo("#cw2_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},7.69);
+  tl.fromTo("#cw2_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},7.94);
+  tl.fromTo("#cw2_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},8.67);
+  tl.fromTo("#cgp3",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},8.86);
+  tl.fromTo("#cw3_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},8.96);
+  tl.fromTo("#cw3_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},9.12);
+  tl.fromTo("#cw3_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},9.39);
+  tl.fromTo("#cw3_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},10.03);
+  tl.fromTo("#cw3_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},10.21);
+  tl.fromTo("#cgp4",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},10.81);
+  tl.fromTo("#cw4_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},10.91);
+  tl.fromTo("#cw4_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},11.785);
+  tl.fromTo("#cgp5",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},12.56);
+  tl.fromTo("#cw5_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},12.66);
+  tl.fromTo("#cw5_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},12.89);
+  tl.fromTo("#cw5_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},13.45);
+  tl.fromTo("#cw5_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},13.86);
+  tl.fromTo("#cw5_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},14.31);
+  tl.fromTo("#cgp5",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},15.72);
+  tl.fromTo("#cgp6",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},15.84);
+  tl.fromTo("#cw6_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},15.94);
+  tl.fromTo("#cw6_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},16.29);
+  tl.fromTo("#cw6_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},16.42);
+  tl.fromTo("#cw6_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},16.83);
+  tl.fromTo("#cw6_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},17.16);
+  tl.fromTo("#cw6_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},17.8);
+  tl.fromTo("#cw6_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},18.27);
+  tl.fromTo("#cgp7",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},18.37);
+  tl.fromTo("#cw7_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},18.47);
+  tl.fromTo("#cw7_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},19.57);
+  tl.fromTo("#cw7_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},20.27);
+  tl.fromTo("#cw7_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},20.38);
+  tl.fromTo("#cw7_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},20.9);
+  tl.fromTo("#cw7_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},21.04);
+  tl.fromTo("#cw7_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},21.5);
+  tl.fromTo("#cgp8",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},21.74);
+  tl.fromTo("#cw8_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},21.84);
+  tl.fromTo("#cw8_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},22.91);
+  tl.fromTo("#cw8_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},23.38);
+  tl.fromTo("#cw8_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},23.75);
+  tl.fromTo("#cw8_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},23.99);
+  tl.fromTo("#cw8_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},24.17);
+  tl.fromTo("#cw8_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},24.24);
+  tl.fromTo("#cw8_7",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},24.52);
+  tl.fromTo("#cgp8",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},25.51);
+  tl.fromTo("#cgp9",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},26.63);
+  tl.fromTo("#cw9_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},26.73);
+  tl.fromTo("#cw9_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},26.93);
+  tl.fromTo("#cw9_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},27.32);
+  tl.fromTo("#cw9_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},27.51);
+  tl.fromTo("#cgp10",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},27.68);
+  tl.fromTo("#cw10_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},27.78);
+  tl.fromTo("#cw10_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},28.13);
+  tl.fromTo("#cw10_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},28.37);
+  tl.fromTo("#cw10_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},28.67);
+  tl.fromTo("#cw10_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},29.2);
+  tl.fromTo("#cgp10",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},30.26);
+  tl.fromTo("#cgp11",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},30.38);
+  tl.fromTo("#cw11_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},30.48);
+  tl.fromTo("#cw11_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},30.76);
+  tl.fromTo("#cw11_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},31.11);
+  tl.fromTo("#cw11_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},31.59);
+  tl.fromTo("#cw11_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},32.14);
+  tl.fromTo("#cw11_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},32.31);
+  tl.fromTo("#cw11_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},32.48);
+  tl.fromTo("#cgp12",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},32.55);
+  tl.fromTo("#cw12_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},32.65);
+  tl.fromTo("#cw12_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},33.51);
+  tl.fromTo("#cw12_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},33.91);
+  tl.fromTo("#cw12_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},34);
+  tl.fromTo("#cw12_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},34.32);
+  tl.fromTo("#cgp13",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},34.42);
+  tl.fromTo("#cw13_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},34.52);
+  tl.fromTo("#cw13_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},34.75);
+  tl.fromTo("#cw13_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},35.45);
+  tl.fromTo("#cw13_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},35.6);
+  tl.fromTo("#cw13_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},35.85);
+  tl.fromTo("#cgp13",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},36.69);
+  tl.fromTo("#cgp14",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},36.81);
+  tl.fromTo("#cw14_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},36.91);
+  tl.fromTo("#cw14_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},37.49);
+  tl.fromTo("#cw14_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},37.82);
+  tl.fromTo("#cw14_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},38.66);
+  tl.fromTo("#cgp15",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},38.61);
+  tl.fromTo("#cw15_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},38.71);
+  tl.fromTo("#cw15_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},38.9);
+  tl.fromTo("#cw15_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},39.54);
+  tl.fromTo("#cw15_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},39.78);
+  tl.fromTo("#cgp16",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},40.25);
+  tl.fromTo("#cw16_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},40.35);
+  tl.fromTo("#cw16_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},40.59);
+  tl.fromTo("#cw16_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},40.71);
+  tl.fromTo("#cw16_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},40.93);
+  tl.fromTo("#cgp17",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},42.26);
+  tl.fromTo("#cw17_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},42.36);
+  tl.fromTo("#cw17_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},42.58);
+  tl.fromTo("#cw17_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},42.9);
+  tl.fromTo("#cw17_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},43.08);
+  tl.fromTo("#cw17_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},43.4);
+  tl.fromTo("#cgp17",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},44.22);
+  tl.fromTo("#cgp18",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},44.34);
+  tl.fromTo("#cw18_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},44.44);
+  tl.fromTo("#cw18_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},44.92);
+  tl.fromTo("#cw18_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},45.04);
+  tl.fromTo("#cw18_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},45.8);
+  tl.fromTo("#cw18_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},46.74);
+  tl.fromTo("#cgp19",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},47.15);
+  tl.fromTo("#cw19_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},47.25);
+  tl.fromTo("#cw19_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},47.86);
+  tl.fromTo("#cw19_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},48.37);
+  tl.fromTo("#cw19_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},48.78);
+  tl.fromTo("#cw19_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},48.91);
+  tl.fromTo("#cgp20",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},49.56);
+  tl.fromTo("#cw20_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},49.66);
+  tl.fromTo("#cw20_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},50.16);
+  tl.fromTo("#cw20_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},50.19);
+  tl.fromTo("#cw20_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},50.78);
+  tl.fromTo("#cgp21",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},51.2);
+  tl.fromTo("#cw21_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},51.3);
+  tl.fromTo("#cw21_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},51.92);
+  tl.fromTo("#cw21_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},52.04);
+  tl.fromTo("#cw21_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},52.66);
+  tl.fromTo("#cw21_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},52.84);
+  tl.fromTo("#cgp21",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},53.76);
+  tl.fromTo("#cgp22",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},54.48);
+  tl.fromTo("#cw22_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},54.58);
+  tl.fromTo("#cw22_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},54.85);
+  tl.fromTo("#cw22_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},55.18);
+  tl.fromTo("#cw22_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},55.63);
+  tl.fromTo("#cw22_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},55.76);
+  tl.fromTo("#cgp23",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},56.68);
+  tl.fromTo("#cw23_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},56.78);
+  tl.fromTo("#cw23_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},57.15);
+  tl.fromTo("#cw23_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},57.3);
+  tl.fromTo("#cw23_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},57.91);
+  tl.fromTo("#cw23_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},58.22);
+  tl.fromTo("#cgp24",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},58.3);
+  tl.fromTo("#cw24_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},58.4);
+  tl.fromTo("#cw24_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},58.47);
+  tl.fromTo("#cw24_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},58.72);
+  tl.fromTo("#cgp24",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},59.52);
+  tl.fromTo("#cgp25",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},59.64);
+  tl.fromTo("#cw25_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},59.74);
+  tl.fromTo("#cw25_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},59.91);
+  tl.fromTo("#cw25_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},60.09);
+  tl.fromTo("#cw25_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},60.46);
+  tl.fromTo("#cw25_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},60.68);
+  tl.fromTo("#cgp26",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},60.73);
+  tl.fromTo("#cw26_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},60.83);
+  tl.fromTo("#cw26_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},60.95);
+  tl.fromTo("#cw26_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},61.44);
+  tl.fromTo("#cgp27",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},61.89);
+  tl.fromTo("#cw27_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},61.99);
+  tl.fromTo("#cw27_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},62.15);
+  tl.fromTo("#cw27_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},62.38);
+  tl.fromTo("#cw27_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},62.58);
+  tl.fromTo("#cw27_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},62.98);
+  tl.fromTo("#cgp27",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},63.63);
+  tl.fromTo("#cgp28",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},64.35);
+  tl.fromTo("#cw28_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},64.45);
+  tl.fromTo("#cw28_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},65.08);
+  tl.fromTo("#cw28_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},65.28);
+  tl.fromTo("#cw28_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},65.53);
+  tl.fromTo("#cw28_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},66.02);
+  tl.fromTo("#cw28_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},66.27);
+  tl.fromTo("#cgp29",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},66.73);
+  tl.fromTo("#cw29_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},66.83);
+  tl.fromTo("#cw29_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},67.29);
+  tl.fromTo("#cw29_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},67.49);
+  tl.fromTo("#cw29_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},67.95);
+  tl.fromTo("#cgp30",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},68.68);
+  tl.fromTo("#cw30_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},68.78);
+  tl.fromTo("#cw30_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},69.29);
+  tl.fromTo("#cw30_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},69.55);
+  tl.fromTo("#cw30_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},69.93);
+  tl.fromTo("#cw30_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},70.12);
+  tl.fromTo("#cw30_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},70.44);
+  tl.fromTo("#cw30_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},70.7);
+  tl.fromTo("#cgp31",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},71.24);
+  tl.fromTo("#cw31_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},71.34);
+  tl.fromTo("#cw31_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},71.6);
+  tl.fromTo("#cw31_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},72.04);
+  tl.fromTo("#cw31_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},72.23);
+  tl.fromTo("#cw31_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},72.87);
+  tl.fromTo("#cw31_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},73.06);
+  tl.fromTo("#cgp31",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},74.14);
+  tl.fromTo("#cgp32",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},74.26);
+  tl.fromTo("#cw32_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},74.36);
+  tl.fromTo("#cw32_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},74.47);
+  tl.fromTo("#cw32_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},74.84);
+  tl.fromTo("#cw32_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},74.9);
+  tl.fromTo("#cw32_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},75.25);
+  tl.fromTo("#cw32_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},75.42);
+  tl.fromTo("#cw32_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},75.7);
+  tl.fromTo("#cgp33",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},75.95);
+  tl.fromTo("#cw33_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},76.05);
+  tl.fromTo("#cw33_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},76.34);
+  tl.fromTo("#cw33_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},76.68);
+  tl.fromTo("#cw33_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},77.29);
+  tl.fromTo("#cw33_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},78.08);
+  tl.fromTo("#cgp34",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},78.6);
+  tl.fromTo("#cw34_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},78.7);
+  tl.fromTo("#cw34_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},78.72);
+  tl.fromTo("#cw34_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},79.26);
+  tl.fromTo("#cgp34",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},80.44);
+  tl.fromTo("#cgp35",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},80.56);
+  tl.fromTo("#cw35_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},80.66);
+  tl.fromTo("#cw35_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},80.88);
+  tl.fromTo("#cw35_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},81.02);
+  tl.fromTo("#cw35_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},81.57);
+  tl.fromTo("#cw35_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},82.16);
+  tl.fromTo("#cw35_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},82.46);
+  tl.fromTo("#cw35_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},82.75);
+  tl.fromTo("#cgp36",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},83.13);
+  tl.fromTo("#cw36_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},83.23);
+  tl.fromTo("#cw36_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},83.52);
+  tl.fromTo("#cw36_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},83.97);
+  tl.fromTo("#cw36_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},84.34);
+  tl.fromTo("#cw36_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},84.65);
+  tl.fromTo("#cw36_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},84.71);
+  tl.fromTo("#cgp36",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},85.52);
+  tl.fromTo("#cgp37",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},86.54);
+  tl.fromTo("#cw37_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},86.64);
+  tl.fromTo("#cw37_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},86.84);
+  tl.fromTo("#cw37_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},87.09);
+  tl.fromTo("#cw37_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},87.78);
+  tl.fromTo("#cw37_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},87.98);
+  tl.fromTo("#cgp38",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},88.33);
+  tl.fromTo("#cw38_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},88.43);
+  tl.fromTo("#cw38_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},88.58);
+  tl.fromTo("#cw38_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},88.98);
+  tl.fromTo("#cw38_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},89.1);
+  tl.fromTo("#cw38_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},89.23);
+  tl.fromTo("#cgp39",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},89.99);
+  tl.fromTo("#cw39_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},90.09);
+  tl.fromTo("#cw39_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},90.09);
+  tl.fromTo("#cgp40",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},90.77);
+  tl.fromTo("#cw40_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},90.87);
+  tl.fromTo("#cw40_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},91.03);
+  tl.fromTo("#cgp41",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},91.8);
+  tl.fromTo("#cw41_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},91.9);
+  tl.fromTo("#cw41_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},92.09);
+  tl.fromTo("#cgp42",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},93.47);
+  tl.fromTo("#cw42_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},93.57);
+  tl.fromTo("#cw42_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},93.74);
+  tl.fromTo("#cw42_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},93.92);
+  tl.fromTo("#cgp42",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},95.03);
+  tl.fromTo("#cgp43",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},96.15);
+  tl.fromTo("#cw43_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},96.25);
+  tl.fromTo("#cw43_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},96.49);
+  tl.fromTo("#cw43_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},96.96);
+  tl.fromTo("#cw43_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},97.02);
+  tl.fromTo("#cw43_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},97.04);
+  tl.fromTo("#cw43_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},97.8);
+  tl.fromTo("#cgp44",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},98.06);
+  tl.fromTo("#cw44_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},98.16);
+  tl.fromTo("#cw44_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},98.59);
+  tl.fromTo("#cw44_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},98.66);
+  tl.fromTo("#cw44_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},99.25);
+  tl.fromTo("#cw44_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},99.55);
+  tl.fromTo("#cgp44",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},100.66);
+  tl.fromTo("#cgp45",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},100.78);
+  tl.fromTo("#cw45_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},100.88);
+  tl.fromTo("#cw45_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},101.04);
+  tl.fromTo("#cw45_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},101.4);
+  tl.fromTo("#cw45_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},101.76);
+  tl.fromTo("#cw45_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},102.07);
+  tl.fromTo("#cw45_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},102.75);
+  tl.fromTo("#cgp46",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},103.21);
+  tl.fromTo("#cw46_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},103.31);
+  tl.fromTo("#cw46_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},103.61);
+  tl.fromTo("#cw46_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},103.69);
+  tl.fromTo("#cw46_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},104.2);
+  tl.fromTo("#cw46_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},104.47);
+  tl.fromTo("#cw46_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},104.73);
+  tl.fromTo("#cw46_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},104.89);
+  tl.fromTo("#cw46_7",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},105.61);
+  tl.fromTo("#cgp46",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},106.87);
+  tl.fromTo("#cgp47",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},106.99);
+  tl.fromTo("#cw47_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},107.09);
+  tl.fromTo("#cw47_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},107.81);
+  tl.fromTo("#cw47_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},108.39);
+  tl.fromTo("#cw47_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},108.7);
+  tl.fromTo("#cw47_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},109.13);
+  tl.fromTo("#cw47_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},109.44);
+  tl.fromTo("#cgp48",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},110.12);
+  tl.fromTo("#cw48_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},110.22);
+  tl.fromTo("#cw48_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},110.44);
+  tl.fromTo("#cw48_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},110.71);
+  tl.fromTo("#cw48_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},110.88);
+  tl.fromTo("#cw48_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},111.13);
+  tl.fromTo("#cgp49",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},111.41);
+  tl.fromTo("#cw49_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},111.51);
+  tl.fromTo("#cw49_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},111.67);
+  tl.fromTo("#cw49_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},112.06);
+  tl.fromTo("#cw49_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},112.28);
+  tl.fromTo("#cgp49",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},113.09);
+  tl.fromTo("#cgp50",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},113.21);
+  tl.fromTo("#cw50_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},113.31);
+  tl.fromTo("#cw50_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},113.92);
+  tl.fromTo("#cw50_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},114.5);
+  tl.fromTo("#cw50_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},114.85);
+  tl.fromTo("#cw50_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},115.17);
+  tl.fromTo("#cw50_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},115.55);
+  tl.fromTo("#cw50_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},116.14);
+  tl.fromTo("#cgp51",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},116.47);
+  tl.fromTo("#cw51_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},116.57);
+  tl.fromTo("#cw51_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},116.6);
+  tl.fromTo("#cw51_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},116.71);
+  tl.fromTo("#cw51_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},117.22);
+  tl.fromTo("#cw51_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},117.5);
+  tl.fromTo("#cw51_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},117.78);
+  tl.fromTo("#cgp51",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},119.03);
+  tl.fromTo("#cgp52",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},119.15);
+  tl.fromTo("#cw52_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},119.25);
+  tl.fromTo("#cw52_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},119.27);
+  tl.fromTo("#cw52_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},119.71);
+  tl.fromTo("#cw52_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},120.02);
+  tl.fromTo("#cw52_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},120.14);
+  tl.fromTo("#cw52_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},120.39);
+  tl.fromTo("#cw52_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},120.64);
+  tl.fromTo("#cgp53",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},120.74);
+  tl.fromTo("#cw53_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},120.84);
+  tl.fromTo("#cw53_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},121.93);
+  tl.fromTo("#cw53_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},121.98);
+  tl.fromTo("#cw53_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},122.34);
+  tl.fromTo("#cgp54",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},123.11);
+  tl.fromTo("#cw54_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},123.21);
+  tl.fromTo("#cw54_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},123.64);
+  tl.fromTo("#cgp55",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},124.58);
+  tl.fromTo("#cw55_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},124.68);
+  tl.fromTo("#cw55_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},124.73);
+  tl.fromTo("#cgp55",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},125.81);
+  tl.fromTo("#cgp56",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},126.73);
+  tl.fromTo("#cw56_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},126.83);
+  tl.fromTo("#cw56_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},127.09);
+  tl.fromTo("#cw56_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},127.73);
+  tl.fromTo("#cw56_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},127.94);
+  tl.fromTo("#cw56_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},128.09);
+  tl.fromTo("#cgp57",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},128.14);
+  tl.fromTo("#cw57_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},128.24);
+  tl.fromTo("#cw57_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},128.47);
+  tl.fromTo("#cgp58",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},129.08);
+  tl.fromTo("#cw58_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},129.18);
+  tl.fromTo("#cw58_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},129.39);
+  tl.fromTo("#cw58_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},129.44);
+  tl.fromTo("#cw58_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},130.08);
+  tl.fromTo("#cw58_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},130.36);
+  tl.fromTo("#cw58_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},130.36);
+  tl.fromTo("#cgp59",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},130.78);
+  tl.fromTo("#cw59_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},130.88);
+  tl.fromTo("#cw59_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},131.17);
+  tl.fromTo("#cw59_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},131.75);
+  tl.fromTo("#cw59_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},132.15);
+  tl.fromTo("#cw59_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},132.4);
+  tl.fromTo("#cw59_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},132.76);
+  tl.fromTo("#cw59_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},133.13);
+  tl.fromTo("#cgp60",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},133.49);
+  tl.fromTo("#cw60_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},133.59);
+  tl.fromTo("#cw60_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},133.69);
+  tl.fromTo("#cw60_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},134.17);
+  tl.fromTo("#cw60_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},134.37);
+  tl.fromTo("#cw60_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},134.95);
+  tl.fromTo("#cw60_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},135.12);
+  tl.fromTo("#cgp61",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},135.69);
+  tl.fromTo("#cw61_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},135.79);
+  tl.fromTo("#cw61_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},136.07);
+  tl.fromTo("#cw61_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},136.18);
+  tl.fromTo("#cw61_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},136.88);
+  tl.fromTo("#cw61_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},137.49);
+  tl.fromTo("#cw61_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},137.79);
+  tl.fromTo("#cw61_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},138.28);
+  tl.fromTo("#cgp61",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},139.28);
+  tl.fromTo("#cgp62",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},139.4);
+  tl.fromTo("#cw62_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},139.5);
+  tl.fromTo("#cw62_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},139.62);
+  tl.fromTo("#cw62_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},139.98);
+  tl.fromTo("#cw62_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},140.1);
+  tl.fromTo("#cw62_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},140.28);
+  tl.fromTo("#cw62_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},140.84);
+  tl.fromTo("#cw62_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},141.38);
+  tl.fromTo("#cgp63",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},141.76);
+  tl.fromTo("#cw63_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},141.86);
+  tl.fromTo("#cw63_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},141.92);
+  tl.fromTo("#cw63_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},142.63);
+  tl.fromTo("#cw63_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},142.81);
+  tl.fromTo("#cw63_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},143.43);
+  tl.fromTo("#cw63_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},143.46);
+  tl.fromTo("#cgp63",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},144.36);
+  tl.fromTo("#cgp64",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},145.28);
+  tl.fromTo("#cw64_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},145.38);
+  tl.fromTo("#cw64_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},145.65);
+  tl.fromTo("#cw64_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},145.66);
+  tl.fromTo("#cw64_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},145.86);
+  tl.fromTo("#cw64_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},146.05);
+  tl.fromTo("#cgp65",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},146.16);
+  tl.fromTo("#cw65_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},146.26);
+  tl.fromTo("#cw65_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},146.39);
+  tl.fromTo("#cw65_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},146.8);
+  tl.fromTo("#cw65_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},147.61);
+  tl.fromTo("#cw65_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},147.79);
+  tl.fromTo("#cw65_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},148.06);
+  tl.fromTo("#cw65_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},148.33);
+  tl.fromTo("#cgp66",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},148.76);
+  tl.fromTo("#cw66_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},148.86);
+  tl.fromTo("#cw66_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},149.32);
+  tl.fromTo("#cw66_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},149.61);
+  tl.fromTo("#cw66_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},149.98);
+  tl.fromTo("#cgp67",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},150.43);
+  tl.fromTo("#cw67_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},150.53);
+  tl.fromTo("#cw67_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},151.3);
+  tl.fromTo("#cw67_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},151.79);
+  tl.fromTo("#cw67_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},152.4);
+  tl.fromTo("#cgp68",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},152.81);
+  tl.fromTo("#cw68_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},152.91);
+  tl.fromTo("#cw68_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},153.24);
+  tl.fromTo("#cw68_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},153.36);
+  tl.fromTo("#cgp68",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},154.27);
+  tl.fromTo("#cgp69",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},154.39);
+  tl.fromTo("#cw69_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},154.49);
+  tl.fromTo("#cw69_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},154.73);
+  tl.fromTo("#cw69_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},154.93);
+  tl.fromTo("#cw69_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},155.43);
+  tl.fromTo("#cw69_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},155.68);
+  tl.fromTo("#cw69_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},156.01);
+  tl.fromTo("#cgp70",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},156.24);
+  tl.fromTo("#cw70_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},156.34);
+  tl.fromTo("#cw70_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},156.51);
+  tl.fromTo("#cw70_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},156.91);
+  tl.fromTo("#cgp71",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},157.67);
+  tl.fromTo("#cw71_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},157.77);
+  tl.fromTo("#cw71_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},157.9);
+  tl.fromTo("#cw71_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},158.27);
+  tl.fromTo("#cw71_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},158.64);
+  tl.fromTo("#cw71_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},159.06);
+  tl.fromTo("#cw71_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},159.42);
+  tl.fromTo("#cgp72",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},159.67);
+  tl.fromTo("#cw72_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},159.77);
+  tl.fromTo("#cw72_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},159.96);
+  tl.fromTo("#cw72_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},160.66);
+  tl.fromTo("#cw72_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},160.96);
+  tl.fromTo("#cw72_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},161.07);
+  tl.fromTo("#cw72_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},161.28);
+  tl.fromTo("#cw72_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},161.62);
+  tl.fromTo("#cgp73",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},161.72);
+  tl.fromTo("#cw73_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},161.82);
+  tl.fromTo("#cw73_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},161.99);
+  tl.fromTo("#cgp73",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},162.9);
+  tl.fromTo("#cgp74",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},163.92);
+  tl.fromTo("#cw74_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},164.02);
+  tl.fromTo("#cw74_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},164.25);
+  tl.fromTo("#cw74_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},164.65);
+  tl.fromTo("#cw74_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},164.95);
+  tl.fromTo("#cw74_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},165.25);
+  tl.fromTo("#cw74_5",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},165.65);
+  tl.fromTo("#cw74_6",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},166.23);
+  tl.fromTo("#cgp75",{opacity:0,y:8},{opacity:1,y:0,duration:.12,ease:"power2.out"},166.25);
+  tl.fromTo("#cw75_0",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},166.35);
+  tl.fromTo("#cw75_1",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},166.46);
+  tl.fromTo("#cw75_2",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},166.62);
+  tl.fromTo("#cw75_3",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},166.89);
+  tl.fromTo("#cw75_4",{color:"#7b8a83"},{color:"#0f1a15",duration:.1},167.11);
+  tl.fromTo("#cgp75",{opacity:1},{opacity:0,duration:.12,ease:"power2.in",immediateRender:false},167.87);
+  window.__timelines["captions"] = tl;
+})();
+</script>
+</template>

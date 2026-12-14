@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ms" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>IV antibiotik dan khemah</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #e9edeb; }
+      #root { position: relative; width: 100%; height: 100%; }
+      #ground { position: absolute; inset: 0; z-index: 0; background: radial-gradient(130% 90% at 15% 0, #f3f6f4, transparent 55%), #e9edeb; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="181.84" data-width="1920" data-height="1080">
+      <div id="ground"></div>
+      <video id="v-room" class="clip" src="assets/flow/room.mp4" data-start="0" data-duration="8" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
+      <video id="v-tent" class="clip" src="assets/flow/tent.mp4" data-start="95.08" data-duration="8" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
+      <div id="open" data-composition-id="open" data-composition-src="compositions/open.html" data-start="0" data-duration="25.05" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="path" data-composition-id="path" data-composition-src="compositions/path.html" data-start="25.05" data-duration="60.64" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
+      <div id="abx" data-composition-id="abx" data-composition-src="compositions/abx.html" data-start="85.69" data-duration="9.39" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:7"></div>
+      <div id="tent" data-composition-id="tent" data-composition-src="compositions/tent.html" data-start="95.08" data-duration="36.28" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:8"></div>
+      <div id="rules" data-composition-id="rules" data-composition-src="compositions/rules.html" data-start="131.36" data-duration="21.58" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:9"></div>
+      <div id="move" data-composition-id="move" data-composition-src="compositions/move.html" data-start="152.94" data-duration="21.7" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="close" data-composition-id="close" data-composition-src="compositions/close.html" data-start="174.64" data-duration="7.2" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:11"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="181.84" data-track-index="3" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index:30"></div>
+      <audio id="vo-s01" class="clip" src="assets/vo/s01.wav" data-start="1.55" data-duration="5.444" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s02" class="clip" src="assets/vo/s02.wav" data-start="7.25" data-duration="7.527" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s03" class="clip" src="assets/vo/s03.wav" data-start="15.09" data-duration="9.161" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s04" class="clip" src="assets/vo/s04.wav" data-start="25.6" data-duration="3.249" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s05" class="clip" src="assets/vo/s05.wav" data-start="28.91" data-duration="5.058" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s06" class="clip" src="assets/vo/s06.wav" data-start="34.35" data-duration="8.27" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s07" class="clip" src="assets/vo/s07.wav" data-start="42.96" data-duration="7.824" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s08" class="clip" src="assets/vo/s08.wav" data-start="51.65" data-duration="5.656" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s09" class="clip" src="assets/vo/s09.wav" data-start="57.62" data-duration="5.951" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s10" class="clip" src="assets/vo/s10.wav" data-start="64.5" data-duration="9.823" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s11" class="clip" src="assets/vo/s11.wav" data-start="74.69" data-duration="5.345" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s12" class="clip" src="assets/vo/s12.wav" data-start="80.25" data-duration="5.095" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s13" class="clip" src="assets/vo/s13.wav" data-start="86.24" data-duration="8.059" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s14" class="clip" src="assets/vo/s14.wav" data-start="95.64" data-duration="4.708" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s15" class="clip" src="assets/vo/s15.wav" data-start="100.61" data-duration="5.29" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s16" class="clip" src="assets/vo/s16.wav" data-start="106.19" data-duration="5.543" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s17" class="clip" src="assets/vo/s17.wav" data-start="111.41" data-duration="9.749" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s18" class="clip" src="assets/vo/s18.wav" data-start="121.44" data-duration="9.431" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s19" class="clip" src="assets/vo/s19.wav" data-start="131.91" data-duration="13.911" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s20" class="clip" src="assets/vo/s20.wav" data-start="146.08" data-duration="6.225" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s21" class="clip" src="assets/vo/s21.wav" data-start="153.5" data-duration="9.165" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s22" class="clip" src="assets/vo/s22.wav" data-start="162.7" data-duration="11.277" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-s23" class="clip" src="assets/vo/s23.wav" data-start="175.2" data-duration="3.597" data-track-index="4" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="181.84" data-track-index="5" data-volume="0.15" data-fade-in="1.5" data-fade-out="4"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

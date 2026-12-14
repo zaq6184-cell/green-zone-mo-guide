@@ -1,0 +1,186 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,060"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 60
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,060",
+				"to": "00:00:00,330"
+			},
+			"offsets": {
+				"from": 60,
+				"to": 330
+			},
+			"text": " The"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,330",
+				"to": "00:00:00,660"
+			},
+			"offsets": {
+				"from": 330,
+				"to": 660
+			},
+			"text": " PPK"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,660",
+				"to": "00:00:01,110"
+			},
+			"offsets": {
+				"from": 660,
+				"to": 1110
+			},
+			"text": " puts"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,110",
+				"to": "00:00:01,240"
+			},
+			"offsets": {
+				"from": 1110,
+				"to": 1240
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,240",
+				"to": "00:00:02,260"
+			},
+			"offsets": {
+				"from": 1240,
+				"to": 2260
+			},
+			"text": " wristband"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,260",
+				"to": "00:00:02,630"
+			},
+			"offsets": {
+				"from": 2260,
+				"to": 2630
+			},
+			"text": " with"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,630",
+				"to": "00:00:02,780"
+			},
+			"offsets": {
+				"from": 2630,
+				"to": 2780
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,780",
+				"to": "00:00:03,390"
+			},
+			"offsets": {
+				"from": 2780,
+				"to": 3390
+			},
+			"text": " patient's"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,390",
+				"to": "00:00:03,700"
+			},
+			"offsets": {
+				"from": 3390,
+				"to": 3700
+			},
+			"text": " name"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,700",
+				"to": "00:00:03,880"
+			},
+			"offsets": {
+				"from": 3700,
+				"to": 3880
+			},
+			"text": " on"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,880",
+				"to": "00:00:03,950"
+			},
+			"offsets": {
+				"from": 3880,
+				"to": 3950
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,950",
+				"to": "00:00:04,200"
+			},
+			"offsets": {
+				"from": 3950,
+				"to": 4200
+			},
+			"text": " right"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,200",
+				"to": "00:00:04,720"
+			},
+			"offsets": {
+				"from": 4200,
+				"to": 4720
+			},
+			"text": " patient."
+		}
+	]
+}

@@ -1,0 +1,1968 @@
+{
+ "voiceLUFS": -18.4,
+ "gainDb": 2.4,
+ "sentences": [
+  {
+   "id": "s01",
+   "text": "Pesakit Zon Hijau yang memerlukan IV antibiotik, dan sedang menunggu katil di wad.",
+   "dur": 5.444,
+   "heard": "Pesakit zon hijau yang memerlukan AEV antibiotik dan sedang menunggu katil di WAD.",
+   "words": [
+    {
+     "w": "Pesakit",
+     "s": 0.05,
+     "e": 0.56
+    },
+    {
+     "w": "Zon",
+     "s": 0.56,
+     "e": 0.8
+    },
+    {
+     "w": "Hijau",
+     "s": 0.8,
+     "e": 1.21
+    },
+    {
+     "w": "yang",
+     "s": 1.21,
+     "e": 1.52
+    },
+    {
+     "w": "memerlukan",
+     "s": 1.52,
+     "e": 2.32
+    },
+    {
+     "w": "IV",
+     "s": 2.32,
+     "e": 2.56,
+     "guessed": true
+    },
+    {
+     "w": "antibiotik,",
+     "s": 2.56,
+     "e": 3.41
+    },
+    {
+     "w": "dan",
+     "s": 3.41,
+     "e": 3.71
+    },
+    {
+     "w": "sedang",
+     "s": 3.71,
+     "e": 4.02
+    },
+    {
+     "w": "menunggu",
+     "s": 4.02,
+     "e": 4.55
+    },
+    {
+     "w": "katil",
+     "s": 4.55,
+     "e": 4.88
+    },
+    {
+     "w": "di",
+     "s": 4.88,
+     "e": 5.01
+    },
+    {
+     "w": "wad.",
+     "s": 5.01,
+     "e": 5.24
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "text": "Ini memo Jabatan bertarikh 27 Ogos 2026, berkuat kuasa mulai 24 Ogos.",
+   "dur": 7.527,
+   "heard": "Ini memo jabatan bertarikh 27 Ogos 2026. Berkuat kuasa mulai 24 Ogos.",
+   "words": [
+    {
+     "w": "Ini",
+     "s": 0.04,
+     "e": 0.58
+    },
+    {
+     "w": "memo",
+     "s": 0.58,
+     "e": 0.65
+    },
+    {
+     "w": "Jabatan",
+     "s": 0.65,
+     "e": 1.32
+    },
+    {
+     "w": "bertarikh",
+     "s": 1.32,
+     "e": 2.19
+    },
+    {
+     "w": "27",
+     "s": 2.19,
+     "e": 2.71
+    },
+    {
+     "w": "Ogos",
+     "s": 2.71,
+     "e": 3.05
+    },
+    {
+     "w": "2026,",
+     "s": 3.05,
+     "e": 4.26
+    },
+    {
+     "w": "berkuat",
+     "s": 5.18,
+     "e": 5.18
+    },
+    {
+     "w": "kuasa",
+     "s": 5.18,
+     "e": 5.76
+    },
+    {
+     "w": "mulai",
+     "s": 5.76,
+     "e": 5.99
+    },
+    {
+     "w": "24",
+     "s": 5.99,
+     "e": 6.61
+    },
+    {
+     "w": "Ogos.",
+     "s": 6.61,
+     "e": 7.38
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "text": "Kelewatan pemberian IV antibiotik telah menjejaskan kualiti perawatan pesakit, maka Jabatan mengeluarkan carta aliran proses kerja.",
+   "dur": 9.161,
+   "heard": "Kelewatan pemberian AEV antibiotik telah menjejaskan kualiti perawatan pesakit, maka jabatan mengeluarkan carta aliran proses kerja.",
+   "words": [
+    {
+     "w": "Kelewatan",
+     "s": 0.04,
+     "e": 0.84
+    },
+    {
+     "w": "pemberian",
+     "s": 0.84,
+     "e": 1.64
+    },
+    {
+     "w": "IV",
+     "s": 1.64,
+     "e": 1.91,
+     "guessed": true
+    },
+    {
+     "w": "antibiotik",
+     "s": 1.91,
+     "e": 2.87
+    },
+    {
+     "w": "telah",
+     "s": 2.87,
+     "e": 3.24
+    },
+    {
+     "w": "menjejaskan",
+     "s": 3.24,
+     "e": 3.87
+    },
+    {
+     "w": "kualiti",
+     "s": 3.87,
+     "e": 4.33
+    },
+    {
+     "w": "perawatan",
+     "s": 4.33,
+     "e": 4.9
+    },
+    {
+     "w": "pesakit,",
+     "s": 4.9,
+     "e": 5.54
+    },
+    {
+     "w": "maka",
+     "s": 5.54,
+     "e": 6.02
+    },
+    {
+     "w": "Jabatan",
+     "s": 6.02,
+     "e": 6.32
+    },
+    {
+     "w": "mengeluarkan",
+     "s": 6.32,
+     "e": 7.19
+    },
+    {
+     "w": "carta",
+     "s": 7.19,
+     "e": 7.55
+    },
+    {
+     "w": "aliran",
+     "s": 7.55,
+     "e": 7.98
+    },
+    {
+     "w": "proses",
+     "s": 7.98,
+     "e": 8.42
+    },
+    {
+     "w": "kerja.",
+     "s": 8.42,
+     "e": 9.06
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "text": "Ia bermula dengan anda, Pegawai Perubatan Zon Hijau.",
+   "dur": 3.249,
+   "heard": "Ia bermula dengan anda, pegawai perubatan Zon Hijau.",
+   "words": [
+    {
+     "w": "Ia",
+     "s": 0.05,
+     "e": 0.14
+    },
+    {
+     "w": "bermula",
+     "s": 0.14,
+     "e": 0.64
+    },
+    {
+     "w": "dengan",
+     "s": 0.64,
+     "e": 1.07
+    },
+    {
+     "w": "anda,",
+     "s": 1.07,
+     "e": 1.54
+    },
+    {
+     "w": "Pegawai",
+     "s": 1.54,
+     "e": 1.93
+    },
+    {
+     "w": "Perubatan",
+     "s": 1.93,
+     "e": 2.47
+    },
+    {
+     "w": "Zon",
+     "s": 2.47,
+     "e": 2.6
+    },
+    {
+     "w": "Hijau.",
+     "s": 2.6,
+     "e": 3.14
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "text": "Pastikan semua pesakit pelan IV antibiotik mempunyai pelan kemasukan ke wad.",
+   "dur": 5.058,
+   "heard": "Pastikan semua pesakit pelan AEV antibiotik mempunyai pelan kemasukan kewat.",
+   "words": [
+    {
+     "w": "Pastikan",
+     "s": 0.33,
+     "e": 0.66
+    },
+    {
+     "w": "semua",
+     "s": 0.66,
+     "e": 1.08
+    },
+    {
+     "w": "pesakit",
+     "s": 1.08,
+     "e": 1.72
+    },
+    {
+     "w": "pelan",
+     "s": 1.72,
+     "e": 2.06
+    },
+    {
+     "w": "IV",
+     "s": 2.06,
+     "e": 2.38,
+     "guessed": true
+    },
+    {
+     "w": "antibiotik",
+     "s": 2.38,
+     "e": 3.23
+    },
+    {
+     "w": "mempunyai",
+     "s": 3.23,
+     "e": 3.69
+    },
+    {
+     "w": "pelan",
+     "s": 3.69,
+     "e": 3.97
+    },
+    {
+     "w": "kemasukan",
+     "s": 3.97,
+     "e": 4.47
+    },
+    {
+     "w": "ke",
+     "s": 4.47,
+     "e": 4.725,
+     "guessed": true
+    },
+    {
+     "w": "wad.",
+     "s": 4.725,
+     "e": 4.98,
+     "guessed": true
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "text": "Kemas kini pelan rawatan pesakit, dan pastikan RPP pesakit lengkap: keputusan ujian darah, X-ray dan dokumen yang berkaitan.",
+   "dur": 8.27,
+   "heard": "Kemas kini pelan rawatan pesakit dan pastikan RPP pesakit lengkap. Keputusan ujian darah, X ray dan dokumen yang berkaitan.",
+   "words": [
+    {
+     "w": "Kemas",
+     "s": 0.04,
+     "e": 0.49
+    },
+    {
+     "w": "kini",
+     "s": 0.49,
+     "e": 0.74
+    },
+    {
+     "w": "pelan",
+     "s": 0.74,
+     "e": 1.18
+    },
+    {
+     "w": "rawatan",
+     "s": 1.18,
+     "e": 1.73
+    },
+    {
+     "w": "pesakit,",
+     "s": 1.73,
+     "e": 2.53
+    },
+    {
+     "w": "dan",
+     "s": 2.53,
+     "e": 2.54
+    },
+    {
+     "w": "pastikan",
+     "s": 2.54,
+     "e": 3.05
+    },
+    {
+     "w": "RPP",
+     "s": 3.05,
+     "e": 3.24
+    },
+    {
+     "w": "pesakit",
+     "s": 3.24,
+     "e": 3.69
+    },
+    {
+     "w": "lengkap:",
+     "s": 3.69,
+     "e": 4.36
+    },
+    {
+     "w": "keputusan",
+     "s": 4.88,
+     "e": 5
+    },
+    {
+     "w": "ujian",
+     "s": 5,
+     "e": 5.4
+    },
+    {
+     "w": "darah,",
+     "s": 5.4,
+     "e": 5.84
+    },
+    {
+     "w": "X-ray",
+     "s": 5.84,
+     "e": 6.19,
+     "guessed": true
+    },
+    {
+     "w": "dan",
+     "s": 6.19,
+     "e": 6.4
+    },
+    {
+     "w": "dokumen",
+     "s": 6.4,
+     "e": 6.98
+    },
+    {
+     "w": "yang",
+     "s": 6.98,
+     "e": 7.4
+    },
+    {
+     "w": "berkaitan.",
+     "s": 7.4,
+     "e": 8.16
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "text": "Tulis preskripsi ubat in-patient, IV antibiotik yang dibenarkan serta dos yang betul, diisi dengan lengkap dan bercop.",
+   "dur": 7.824,
+   "heard": "Tulis preskripsi ubat inpatient, IV antibiotik yang dibenarkan serta dos yang betul diisi dengan lengkap dan bercop.",
+   "words": [
+    {
+     "w": "Tulis",
+     "s": 0.05,
+     "e": 0.47
+    },
+    {
+     "w": "preskripsi",
+     "s": 0.47,
+     "e": 1.22
+    },
+    {
+     "w": "ubat",
+     "s": 1.22,
+     "e": 1.57
+    },
+    {
+     "w": "in-patient,",
+     "s": 1.57,
+     "e": 2.51
+    },
+    {
+     "w": "IV",
+     "s": 2.51,
+     "e": 3
+    },
+    {
+     "w": "antibiotik",
+     "s": 3,
+     "e": 3.56
+    },
+    {
+     "w": "yang",
+     "s": 3.56,
+     "e": 3.96
+    },
+    {
+     "w": "dibenarkan",
+     "s": 3.96,
+     "e": 4.8
+    },
+    {
+     "w": "serta",
+     "s": 4.8,
+     "e": 5.11
+    },
+    {
+     "w": "dos",
+     "s": 5.11,
+     "e": 5.3
+    },
+    {
+     "w": "yang",
+     "s": 5.3,
+     "e": 5.55
+    },
+    {
+     "w": "betul,",
+     "s": 5.55,
+     "e": 5.87
+    },
+    {
+     "w": "diisi",
+     "s": 5.87,
+     "e": 6.2
+    },
+    {
+     "w": "dengan",
+     "s": 6.2,
+     "e": 6.59
+    },
+    {
+     "w": "lengkap",
+     "s": 6.59,
+     "e": 7.04
+    },
+    {
+     "w": "dan",
+     "s": 7.04,
+     "e": 7.23
+    },
+    {
+     "w": "bercop.",
+     "s": 7.23,
+     "e": 7.64
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "text": "PPK memakaikan gelang tangan yang ditulis nama pesakit, pada pesakit yang betul.",
+   "dur": 5.656,
+   "heard": "PPK memakaikan gelang tangan yang ditulis nama pesakit pada pesakit yang betul.",
+   "words": [
+    {
+     "w": "PPK",
+     "s": 0.05,
+     "e": 0.31
+    },
+    {
+     "w": "memakaikan",
+     "s": 0.31,
+     "e": 1.35
+    },
+    {
+     "w": "gelang",
+     "s": 1.35,
+     "e": 1.97
+    },
+    {
+     "w": "tangan",
+     "s": 1.97,
+     "e": 2.64
+    },
+    {
+     "w": "yang",
+     "s": 2.64,
+     "e": 2.85
+    },
+    {
+     "w": "ditulis",
+     "s": 2.85,
+     "e": 3.24
+    },
+    {
+     "w": "nama",
+     "s": 3.24,
+     "e": 3.62
+    },
+    {
+     "w": "pesakit,",
+     "s": 3.62,
+     "e": 4.44
+    },
+    {
+     "w": "pada",
+     "s": 4.44,
+     "e": 4.52
+    },
+    {
+     "w": "pesakit",
+     "s": 4.52,
+     "e": 4.87
+    },
+    {
+     "w": "yang",
+     "s": 4.87,
+     "e": 5.07
+    },
+    {
+     "w": "betul.",
+     "s": 5.07,
+     "e": 5.52
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "text": "Kemudian pesakit dihantar ke bilik rawatan, dengan slip ubat in-patient diisi dengan lengkap.",
+   "dur": 5.951,
+   "heard": "Kemudian pesakit dihantar ke bilik rawatan dengan slip ubat inpatient diisi dengan lengkap.",
+   "words": [
+    {
+     "w": "Kemudian",
+     "s": 0.05,
+     "e": 0.53
+    },
+    {
+     "w": "pesakit",
+     "s": 0.53,
+     "e": 0.99
+    },
+    {
+     "w": "dihantar",
+     "s": 0.99,
+     "e": 1.52
+    },
+    {
+     "w": "ke",
+     "s": 1.52,
+     "e": 1.68
+    },
+    {
+     "w": "bilik",
+     "s": 1.68,
+     "e": 1.98
+    },
+    {
+     "w": "rawatan,",
+     "s": 1.98,
+     "e": 2.58
+    },
+    {
+     "w": "dengan",
+     "s": 2.58,
+     "e": 3.02
+    },
+    {
+     "w": "slip",
+     "s": 3.02,
+     "e": 3.33
+    },
+    {
+     "w": "ubat",
+     "s": 3.33,
+     "e": 3.74
+    },
+    {
+     "w": "in-patient",
+     "s": 3.74,
+     "e": 4.29
+    },
+    {
+     "w": "diisi",
+     "s": 4.29,
+     "e": 4.61
+    },
+    {
+     "w": "dengan",
+     "s": 4.61,
+     "e": 5.05
+    },
+    {
+     "w": "lengkap.",
+     "s": 5.05,
+     "e": 5.82
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Di sana, PPP menyemak slip, melakukan AMPLE history dan memastikan 7 R dipatuhi sebelum memberi antibiotik seperti yang ditulis dalam preskripsi.",
+   "dur": 9.823,
+   "heard": "Di sana, PPP menyemak slip, melakukan ampel histori, dan memastikan 7R dipatuhi sebelum memberi antibiotik seperti yang ditulis dalam preskripsi.",
+   "words": [
+    {
+     "w": "Di",
+     "s": 0.04,
+     "e": 0.38
+    },
+    {
+     "w": "sana,",
+     "s": 0.38,
+     "e": 0.64
+    },
+    {
+     "w": "PPP",
+     "s": 0.64,
+     "e": 1.1
+    },
+    {
+     "w": "menyemak",
+     "s": 1.1,
+     "e": 1.52
+    },
+    {
+     "w": "slip,",
+     "s": 1.52,
+     "e": 2.28
+    },
+    {
+     "w": "melakukan",
+     "s": 2.28,
+     "e": 2.71
+    },
+    {
+     "w": "AMPLE",
+     "s": 2.71,
+     "e": 3.07,
+     "guessed": true
+    },
+    {
+     "w": "history",
+     "s": 3.07,
+     "e": 4.03
+    },
+    {
+     "w": "dan",
+     "s": 4.03,
+     "e": 4.08
+    },
+    {
+     "w": "memastikan",
+     "s": 4.08,
+     "e": 5.06
+    },
+    {
+     "w": "7",
+     "s": 5.06,
+     "e": 5.27,
+     "guessed": true
+    },
+    {
+     "w": "R",
+     "s": 5.27,
+     "e": 5.48,
+     "guessed": true
+    },
+    {
+     "w": "dipatuhi",
+     "s": 5.48,
+     "e": 5.96
+    },
+    {
+     "w": "sebelum",
+     "s": 5.96,
+     "e": 6.39
+    },
+    {
+     "w": "memberi",
+     "s": 6.39,
+     "e": 6.82
+    },
+    {
+     "w": "antibiotik",
+     "s": 6.82,
+     "e": 7.44
+    },
+    {
+     "w": "seperti",
+     "s": 7.44,
+     "e": 7.87
+    },
+    {
+     "w": "yang",
+     "s": 7.87,
+     "e": 8.12
+    },
+    {
+     "w": "ditulis",
+     "s": 8.12,
+     "e": 8.55
+    },
+    {
+     "w": "dalam",
+     "s": 8.55,
+     "e": 8.85
+    },
+    {
+     "w": "preskripsi.",
+     "s": 8.85,
+     "e": 9.74
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Pesakit dipantau selama 30 minit, untuk kesan reaksi alergi dan tanda vital.",
+   "dur": 5.345,
+   "heard": "Pesakit dipantau selama 30 minit untuk kesan reaksi alergi dan tanda vital.",
+   "words": [
+    {
+     "w": "Pesakit",
+     "s": 0.05,
+     "e": 0.52
+    },
+    {
+     "w": "dipantau",
+     "s": 0.52,
+     "e": 1.13
+    },
+    {
+     "w": "selama",
+     "s": 1.13,
+     "e": 1.59
+    },
+    {
+     "w": "30",
+     "s": 1.59,
+     "e": 2.05
+    },
+    {
+     "w": "minit,",
+     "s": 2.05,
+     "e": 2.78
+    },
+    {
+     "w": "untuk",
+     "s": 2.78,
+     "e": 2.86
+    },
+    {
+     "w": "kesan",
+     "s": 2.86,
+     "e": 3.22
+    },
+    {
+     "w": "reaksi",
+     "s": 3.22,
+     "e": 3.65
+    },
+    {
+     "w": "alergi",
+     "s": 3.65,
+     "e": 4.07
+    },
+    {
+     "w": "dan",
+     "s": 4.07,
+     "e": 4.29
+    },
+    {
+     "w": "tanda",
+     "s": 4.29,
+     "e": 4.65
+    },
+    {
+     "w": "vital.",
+     "s": 4.65,
+     "e": 5.1
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Selepas 30 minit tanpa reaksi alergi, pesakit ditempatkan di khemah.",
+   "dur": 5.095,
+   "heard": "Selepas 30 minit tanpa reaksi alergi, pesakit ditempatkan di kemah.",
+   "words": [
+    {
+     "w": "Selepas",
+     "s": 0.04,
+     "e": 0.64
+    },
+    {
+     "w": "30",
+     "s": 0.64,
+     "e": 1.07
+    },
+    {
+     "w": "minit",
+     "s": 1.07,
+     "e": 1.48
+    },
+    {
+     "w": "tanpa",
+     "s": 1.48,
+     "e": 1.89
+    },
+    {
+     "w": "reaksi",
+     "s": 1.89,
+     "e": 2.41
+    },
+    {
+     "w": "alergi,",
+     "s": 2.41,
+     "e": 3.1
+    },
+    {
+     "w": "pesakit",
+     "s": 3.1,
+     "e": 3.52
+    },
+    {
+     "w": "ditempatkan",
+     "s": 3.52,
+     "e": 4.18
+    },
+    {
+     "w": "di",
+     "s": 4.18,
+     "e": 4.31
+    },
+    {
+     "w": "khemah.",
+     "s": 4.31,
+     "e": 4.64
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "text": "Hanya empat antibiotik dibenarkan untuk pesakit di khemah: IV Augmentin, IV Rocephin, IV Cefuroxime dan IV Unasyn.",
+   "dur": 8.059,
+   "heard": "Hanya empat antibiotik dibenarkan untuk pesakit di kemah, IV augmentin, IV rosfin, IV sefuroxim dan IV unasin.",
+   "words": [
+    {
+     "w": "Hanya",
+     "s": 0.05,
+     "e": 0.39
+    },
+    {
+     "w": "empat",
+     "s": 0.39,
+     "e": 0.6
+    },
+    {
+     "w": "antibiotik",
+     "s": 0.6,
+     "e": 1.27
+    },
+    {
+     "w": "dibenarkan",
+     "s": 1.27,
+     "e": 1.86
+    },
+    {
+     "w": "untuk",
+     "s": 1.86,
+     "e": 2.24
+    },
+    {
+     "w": "pesakit",
+     "s": 2.24,
+     "e": 2.64
+    },
+    {
+     "w": "di",
+     "s": 2.64,
+     "e": 2.79
+    },
+    {
+     "w": "khemah:",
+     "s": 2.79,
+     "e": 3.32
+    },
+    {
+     "w": "IV",
+     "s": 3.32,
+     "e": 3.92
+    },
+    {
+     "w": "Augmentin,",
+     "s": 3.92,
+     "e": 4.52
+    },
+    {
+     "w": "IV",
+     "s": 4.52,
+     "e": 4.97
+    },
+    {
+     "w": "Rocephin,",
+     "s": 4.97,
+     "e": 5.42,
+     "guessed": true
+    },
+    {
+     "w": "IV",
+     "s": 5.42,
+     "e": 6.035
+    },
+    {
+     "w": "Cefuroxime",
+     "s": 6.035,
+     "e": 6.65,
+     "guessed": true
+    },
+    {
+     "w": "dan",
+     "s": 6.65,
+     "e": 6.99
+    },
+    {
+     "w": "IV",
+     "s": 6.99,
+     "e": 7.465
+    },
+    {
+     "w": "Unasyn.",
+     "s": 7.465,
+     "e": 7.94
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "text": "Khemah ialah zon penempatan sementara tanpa pengawasan petugas klinikal.",
+   "dur": 4.708,
+   "heard": "Kemah ialah zon penempatan sementara tanpa pengawasan petugas klinikal.",
+   "words": [
+    {
+     "w": "Khemah",
+     "s": 0.04,
+     "e": 0.36
+    },
+    {
+     "w": "ialah",
+     "s": 0.36,
+     "e": 0.71
+    },
+    {
+     "w": "zon",
+     "s": 0.71,
+     "e": 0.92
+    },
+    {
+     "w": "penempatan",
+     "s": 0.92,
+     "e": 1.62
+    },
+    {
+     "w": "sementara",
+     "s": 1.62,
+     "e": 2.26
+    },
+    {
+     "w": "tanpa",
+     "s": 2.26,
+     "e": 2.61
+    },
+    {
+     "w": "pengawasan",
+     "s": 2.61,
+     "e": 3.33
+    },
+    {
+     "w": "petugas",
+     "s": 3.33,
+     "e": 3.82
+    },
+    {
+     "w": "klinikal.",
+     "s": 3.82,
+     "e": 4.52
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "text": "Hanya pesakit dari Zon Hijau, yang stabil dan tidak memerlukan pemantauan klinikal.",
+   "dur": 5.29,
+   "heard": "Hanya pesakit dari zon hijau yang stabil dan tidak memerlukan pemantauan klinikal.",
+   "words": [
+    {
+     "w": "Hanya",
+     "s": 0.05,
+     "e": 0.52
+    },
+    {
+     "w": "pesakit",
+     "s": 0.52,
+     "e": 1.08
+    },
+    {
+     "w": "dari",
+     "s": 1.08,
+     "e": 1.41
+    },
+    {
+     "w": "Zon",
+     "s": 1.41,
+     "e": 1.67
+    },
+    {
+     "w": "Hijau,",
+     "s": 1.67,
+     "e": 2.41
+    },
+    {
+     "w": "yang",
+     "s": 2.41,
+     "e": 2.42
+    },
+    {
+     "w": "stabil",
+     "s": 2.42,
+     "e": 2.79
+    },
+    {
+     "w": "dan",
+     "s": 2.79,
+     "e": 2.98
+    },
+    {
+     "w": "tidak",
+     "s": 2.98,
+     "e": 3.3
+    },
+    {
+     "w": "memerlukan",
+     "s": 3.3,
+     "e": 3.96
+    },
+    {
+     "w": "pemantauan",
+     "s": 3.96,
+     "e": 4.54
+    },
+    {
+     "w": "klinikal.",
+     "s": 4.54,
+     "e": 5.12
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "text": "Pesakit 65 tahun dan ke atas disarankan ditemani oleh waris atau penjaga.",
+   "dur": 5.543,
+   "heard": "Pesakit 65 tahun dan ke atas disarankan ditemani oleh waris atau penjaga.",
+   "words": [
+    {
+     "w": "Pesakit",
+     "s": 0.04,
+     "e": 0.66
+    },
+    {
+     "w": "65",
+     "s": 0.66,
+     "e": 1.24
+    },
+    {
+     "w": "tahun",
+     "s": 1.24,
+     "e": 1.72
+    },
+    {
+     "w": "dan",
+     "s": 1.72,
+     "e": 2.01
+    },
+    {
+     "w": "ke",
+     "s": 2.01,
+     "e": 2.2
+    },
+    {
+     "w": "atas",
+     "s": 2.2,
+     "e": 2.64
+    },
+    {
+     "w": "disarankan",
+     "s": 2.64,
+     "e": 3.34
+    },
+    {
+     "w": "ditemani",
+     "s": 3.34,
+     "e": 3.83
+    },
+    {
+     "w": "oleh",
+     "s": 3.83,
+     "e": 4.09
+    },
+    {
+     "w": "waris",
+     "s": 4.09,
+     "e": 4.42
+    },
+    {
+     "w": "atau",
+     "s": 4.42,
+     "e": 4.69
+    },
+    {
+     "w": "penjaga.",
+     "s": 4.69,
+     "e": 5.38
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "text": "Pesakit 85 tahun dan ke atas yang didiagnosis dengan sepsis tidak dibenarkan ditempatkan di khemah bagi tujuan pemberian antibiotik.",
+   "dur": 9.749,
+   "heard": "Pesakit 85 tahun dan keatas yang didiagnosis dengan sepsis. Tidak dibenarkan, ditempatkan di kemah bagi tujuan pemberian antibiotik.",
+   "words": [
+    {
+     "w": "Pesakit",
+     "s": 0.66,
+     "e": 1.37
+    },
+    {
+     "w": "85",
+     "s": 1.37,
+     "e": 1.5
+    },
+    {
+     "w": "tahun",
+     "s": 1.5,
+     "e": 2.1
+    },
+    {
+     "w": "dan",
+     "s": 2.1,
+     "e": 2.43
+    },
+    {
+     "w": "ke",
+     "s": 2.43,
+     "e": 2.685,
+     "guessed": true
+    },
+    {
+     "w": "atas",
+     "s": 2.685,
+     "e": 2.94,
+     "guessed": true
+    },
+    {
+     "w": "yang",
+     "s": 2.94,
+     "e": 3.13
+    },
+    {
+     "w": "didiagnosis",
+     "s": 3.13,
+     "e": 3.75
+    },
+    {
+     "w": "dengan",
+     "s": 3.75,
+     "e": 4.09
+    },
+    {
+     "w": "sepsis",
+     "s": 4.09,
+     "e": 4.46
+    },
+    {
+     "w": "tidak",
+     "s": 5.26,
+     "e": 5.26
+    },
+    {
+     "w": "dibenarkan",
+     "s": 5.26,
+     "e": 6.04
+    },
+    {
+     "w": "ditempatkan",
+     "s": 6.04,
+     "e": 7.03
+    },
+    {
+     "w": "di",
+     "s": 7.03,
+     "e": 7.16
+    },
+    {
+     "w": "khemah",
+     "s": 7.16,
+     "e": 7.64
+    },
+    {
+     "w": "bagi",
+     "s": 7.64,
+     "e": 7.88
+    },
+    {
+     "w": "tujuan",
+     "s": 7.88,
+     "e": 8.24
+    },
+    {
+     "w": "pemberian",
+     "s": 8.24,
+     "e": 8.78
+    },
+    {
+     "w": "antibiotik.",
+     "s": 8.78,
+     "e": 9.58
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "text": "Tempoh penempatan tidak melebihi 6 jam. Selepas itu, petugas membuat penilaian semula: teruskan penempatan, destinasi rawatan, atau discaj.",
+   "dur": 9.431,
+   "heard": "Tempoh penempatan tidak melebihi 6 jam. Selepas itu, petugas membuat penilaian semula. Teruskan penempatan, destinasi rawatan, atau discharge.",
+   "words": [
+    {
+     "w": "Tempoh",
+     "s": 0.05,
+     "e": 0.56
+    },
+    {
+     "w": "penempatan",
+     "s": 0.56,
+     "e": 1.05
+    },
+    {
+     "w": "tidak",
+     "s": 1.05,
+     "e": 1.39
+    },
+    {
+     "w": "melebihi",
+     "s": 1.39,
+     "e": 1.92
+    },
+    {
+     "w": "6",
+     "s": 1.92,
+     "e": 2.12
+    },
+    {
+     "w": "jam.",
+     "s": 2.12,
+     "e": 2.62
+    },
+    {
+     "w": "Selepas",
+     "s": 3.2,
+     "e": 3.25
+    },
+    {
+     "w": "itu,",
+     "s": 3.25,
+     "e": 3.41
+    },
+    {
+     "w": "petugas",
+     "s": 3.41,
+     "e": 3.87
+    },
+    {
+     "w": "membuat",
+     "s": 3.87,
+     "e": 4.33
+    },
+    {
+     "w": "penilaian",
+     "s": 4.33,
+     "e": 4.93
+    },
+    {
+     "w": "semula:",
+     "s": 4.93,
+     "e": 5.56
+    },
+    {
+     "w": "teruskan",
+     "s": 5.98,
+     "e": 6.09
+    },
+    {
+     "w": "penempatan,",
+     "s": 6.09,
+     "e": 6.9
+    },
+    {
+     "w": "destinasi",
+     "s": 6.9,
+     "e": 7.48
+    },
+    {
+     "w": "rawatan,",
+     "s": 7.48,
+     "e": 8.08
+    },
+    {
+     "w": "atau",
+     "s": 8.08,
+     "e": 8.35
+    },
+    {
+     "w": "discaj.",
+     "s": 8.35,
+     "e": 9.22,
+     "guessed": true
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "text": "Hanya pesakit dibenarkan di khemah, kecuali peneman bagi pesakit yang tidak mampu berjalan atau menguruskan pergerakan sendiri, kanak-kanak 12 tahun ke bawah, atau Orang Kena Tahan yang diiringi polis.",
+   "dur": 13.911,
+   "heard": "Hanya pesakit dibenarkan dikemah, kecuali peneman bagi pesakit yang tidak mampu berjalan atau menguruskan pergerakan sendiri. Kanak kanak 12 tahun ke bawah atau orang kena tahan yang diiringi polis.",
+   "words": [
+    {
+     "w": "Hanya",
+     "s": 0.05,
+     "e": 0.4
+    },
+    {
+     "w": "pesakit",
+     "s": 0.4,
+     "e": 0.79
+    },
+    {
+     "w": "dibenarkan",
+     "s": 0.79,
+     "e": 1.46
+    },
+    {
+     "w": "di",
+     "s": 1.46,
+     "e": 1.81,
+     "guessed": true
+    },
+    {
+     "w": "khemah,",
+     "s": 1.81,
+     "e": 2.16,
+     "guessed": true
+    },
+    {
+     "w": "kecuali",
+     "s": 2.16,
+     "e": 2.73
+    },
+    {
+     "w": "peneman",
+     "s": 2.73,
+     "e": 3.32
+    },
+    {
+     "w": "bagi",
+     "s": 3.32,
+     "e": 3.65
+    },
+    {
+     "w": "pesakit",
+     "s": 3.65,
+     "e": 4.29
+    },
+    {
+     "w": "yang",
+     "s": 4.29,
+     "e": 4.51
+    },
+    {
+     "w": "tidak",
+     "s": 4.51,
+     "e": 4.8
+    },
+    {
+     "w": "mampu",
+     "s": 4.8,
+     "e": 5.12
+    },
+    {
+     "w": "berjalan",
+     "s": 5.12,
+     "e": 5.7
+    },
+    {
+     "w": "atau",
+     "s": 5.7,
+     "e": 5.99
+    },
+    {
+     "w": "menguruskan",
+     "s": 5.99,
+     "e": 6.72
+    },
+    {
+     "w": "pergerakan",
+     "s": 6.72,
+     "e": 7.31
+    },
+    {
+     "w": "sendiri,",
+     "s": 7.31,
+     "e": 8.02
+    },
+    {
+     "w": "kanak-kanak",
+     "s": 8.76,
+     "e": 8.96
+    },
+    {
+     "w": "12",
+     "s": 9.16,
+     "e": 9.43
+    },
+    {
+     "w": "tahun",
+     "s": 9.43,
+     "e": 9.85
+    },
+    {
+     "w": "ke",
+     "s": 9.85,
+     "e": 10.02
+    },
+    {
+     "w": "bawah,",
+     "s": 10.02,
+     "e": 10.43
+    },
+    {
+     "w": "atau",
+     "s": 10.43,
+     "e": 11.19
+    },
+    {
+     "w": "Orang",
+     "s": 11.19,
+     "e": 11.25
+    },
+    {
+     "w": "Kena",
+     "s": 11.25,
+     "e": 11.52
+    },
+    {
+     "w": "Tahan",
+     "s": 11.52,
+     "e": 11.93
+    },
+    {
+     "w": "yang",
+     "s": 11.93,
+     "e": 12.27
+    },
+    {
+     "w": "diiringi",
+     "s": 12.27,
+     "e": 12.94
+    },
+    {
+     "w": "polis.",
+     "s": 12.94,
+     "e": 13.72
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "text": "Sebarang perubahan keadaan klinikal pesakit hendaklah dilaporkan kepada petugas dengan segera.",
+   "dur": 6.225,
+   "heard": "Sebarang perubahan keadaan klinikal pesakit hendaklah dilaporkan kepada petugas dengan segera.",
+   "words": [
+    {
+     "w": "Sebarang",
+     "s": 0.05,
+     "e": 0.8
+    },
+    {
+     "w": "perubahan",
+     "s": 0.8,
+     "e": 1.57
+    },
+    {
+     "w": "keadaan",
+     "s": 1.57,
+     "e": 2.21
+    },
+    {
+     "w": "klinikal",
+     "s": 2.21,
+     "e": 2.95
+    },
+    {
+     "w": "pesakit",
+     "s": 2.95,
+     "e": 3.73
+    },
+    {
+     "w": "hendaklah",
+     "s": 3.73,
+     "e": 4.13
+    },
+    {
+     "w": "dilaporkan",
+     "s": 4.13,
+     "e": 4.64
+    },
+    {
+     "w": "kepada",
+     "s": 4.64,
+     "e": 4.96
+    },
+    {
+     "w": "petugas",
+     "s": 4.96,
+     "e": 5.29
+    },
+    {
+     "w": "dengan",
+     "s": 5.29,
+     "e": 5.6
+    },
+    {
+     "w": "segera.",
+     "s": 5.6,
+     "e": 6.16
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "text": "Jika ada katil kosong di Yellow Observation atau ISO Ward, pesakit dihantar ke zon berkatil, dan ke wad utama jika diterima melalui proses BOAT.",
+   "dur": 9.165,
+   "heard": "Jika ada katil kosong di Yellow Observation atau IsoWatch, pesakit dihantar ke zon berkatil dan ke Watt utama jika diterima melalui proses bot.",
+   "words": [
+    {
+     "w": "Jika",
+     "s": 0.04,
+     "e": 0.27
+    },
+    {
+     "w": "ada",
+     "s": 0.27,
+     "e": 0.46
+    },
+    {
+     "w": "katil",
+     "s": 0.46,
+     "e": 0.79
+    },
+    {
+     "w": "kosong",
+     "s": 0.79,
+     "e": 1.19
+    },
+    {
+     "w": "di",
+     "s": 1.19,
+     "e": 1.32
+    },
+    {
+     "w": "Yellow",
+     "s": 1.32,
+     "e": 1.72
+    },
+    {
+     "w": "Observation",
+     "s": 1.72,
+     "e": 2.5
+    },
+    {
+     "w": "atau",
+     "s": 2.5,
+     "e": 2.81
+    },
+    {
+     "w": "ISO",
+     "s": 2.81,
+     "e": 3.205,
+     "guessed": true
+    },
+    {
+     "w": "Ward,",
+     "s": 3.205,
+     "e": 3.6,
+     "guessed": true
+    },
+    {
+     "w": "pesakit",
+     "s": 3.6,
+     "e": 4.1
+    },
+    {
+     "w": "dihantar",
+     "s": 4.1,
+     "e": 4.65
+    },
+    {
+     "w": "ke",
+     "s": 4.65,
+     "e": 4.79
+    },
+    {
+     "w": "zon",
+     "s": 4.79,
+     "e": 5
+    },
+    {
+     "w": "berkatil,",
+     "s": 5,
+     "e": 5.56
+    },
+    {
+     "w": "dan",
+     "s": 5.56,
+     "e": 5.91
+    },
+    {
+     "w": "ke",
+     "s": 5.91,
+     "e": 5.98
+    },
+    {
+     "w": "wad",
+     "s": 5.98,
+     "e": 6.22,
+     "guessed": true
+    },
+    {
+     "w": "utama",
+     "s": 6.22,
+     "e": 6.54
+    },
+    {
+     "w": "jika",
+     "s": 6.54,
+     "e": 6.82
+    },
+    {
+     "w": "diterima",
+     "s": 6.82,
+     "e": 7.38
+    },
+    {
+     "w": "melalui",
+     "s": 7.38,
+     "e": 7.87
+    },
+    {
+     "w": "proses",
+     "s": 7.87,
+     "e": 8.29
+    },
+    {
+     "w": "BOAT.",
+     "s": 8.29,
+     "e": 8.74,
+     "guessed": true
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "text": "PPK melakukan case passing over setiap kali pesakit pindah zon atau masuk wad, dan anda serta PPK memaklumkan pergerakan pesakit ke khemah supaya dikenal pasti dan direkodkan.",
+   "dur": 11.277,
+   "heard": "PPK melakukan kes passing over setiap kali pesakit pindah zon atau masuk Watt. Dan anda serta PPK memaklumkan pergerakan pesakit ke kema supaya dikenal pasti dan direkodkan.",
+   "words": [
+    {
+     "w": "PPK",
+     "s": 0.04,
+     "e": 0.25
+    },
+    {
+     "w": "melakukan",
+     "s": 0.25,
+     "e": 1.01
+    },
+    {
+     "w": "case",
+     "s": 1.01,
+     "e": 1.28,
+     "guessed": true
+    },
+    {
+     "w": "passing",
+     "s": 1.28,
+     "e": 1.85
+    },
+    {
+     "w": "over",
+     "s": 1.85,
+     "e": 2.22
+    },
+    {
+     "w": "setiap",
+     "s": 2.22,
+     "e": 2.63
+    },
+    {
+     "w": "kali",
+     "s": 2.63,
+     "e": 2.89
+    },
+    {
+     "w": "pesakit",
+     "s": 2.89,
+     "e": 3.36
+    },
+    {
+     "w": "pindah",
+     "s": 3.36,
+     "e": 3.86
+    },
+    {
+     "w": "zon",
+     "s": 3.86,
+     "e": 4.16
+    },
+    {
+     "w": "atau",
+     "s": 4.16,
+     "e": 4.48
+    },
+    {
+     "w": "masuk",
+     "s": 4.48,
+     "e": 4.87
+    },
+    {
+     "w": "wad,",
+     "s": 4.87,
+     "e": 5.76,
+     "guessed": true
+    },
+    {
+     "w": "dan",
+     "s": 5.76,
+     "e": 5.76
+    },
+    {
+     "w": "anda",
+     "s": 5.76,
+     "e": 5.8
+    },
+    {
+     "w": "serta",
+     "s": 5.8,
+     "e": 6.26
+    },
+    {
+     "w": "PPK",
+     "s": 6.26,
+     "e": 6.33
+    },
+    {
+     "w": "memaklumkan",
+     "s": 6.33,
+     "e": 7.15
+    },
+    {
+     "w": "pergerakan",
+     "s": 7.15,
+     "e": 7.9
+    },
+    {
+     "w": "pesakit",
+     "s": 7.9,
+     "e": 8.43
+    },
+    {
+     "w": "ke",
+     "s": 8.43,
+     "e": 8.65
+    },
+    {
+     "w": "khemah",
+     "s": 8.65,
+     "e": 8.96,
+     "guessed": true
+    },
+    {
+     "w": "supaya",
+     "s": 8.96,
+     "e": 9.35
+    },
+    {
+     "w": "dikenal",
+     "s": 9.35,
+     "e": 9.77
+    },
+    {
+     "w": "pasti",
+     "s": 9.77,
+     "e": 10.18
+    },
+    {
+     "w": "dan",
+     "s": 10.18,
+     "e": 10.28
+    },
+    {
+     "w": "direkodkan.",
+     "s": 10.28,
+     "e": 11.14
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "text": "Memo dan carta alirannya ada dalam Green Zone MO Guide.",
+   "dur": 3.597,
+   "heard": "Memo dan carta alirannya ada dalam Green Zone MO Guide.",
+   "words": [
+    {
+     "w": "Memo",
+     "s": 0.04,
+     "e": 0.41
+    },
+    {
+     "w": "dan",
+     "s": 0.41,
+     "e": 0.49
+    },
+    {
+     "w": "carta",
+     "s": 0.49,
+     "e": 0.84
+    },
+    {
+     "w": "alirannya",
+     "s": 0.84,
+     "e": 1.47
+    },
+    {
+     "w": "ada",
+     "s": 1.47,
+     "e": 1.68
+    },
+    {
+     "w": "dalam",
+     "s": 1.68,
+     "e": 2.03
+    },
+    {
+     "w": "Green",
+     "s": 2.03,
+     "e": 2.38
+    },
+    {
+     "w": "Zone",
+     "s": 2.38,
+     "e": 2.66
+    },
+    {
+     "w": "MO",
+     "s": 2.66,
+     "e": 2.8
+    },
+    {
+     "w": "Guide.",
+     "s": 2.8,
+     "e": 3.44
+    }
+   ]
+  }
+ ]
+}

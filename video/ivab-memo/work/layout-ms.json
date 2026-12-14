@@ -1,0 +1,465 @@
+{
+ "film": 181.84,
+ "scenes": [
+  {
+   "id": "open",
+   "start": 0,
+   "end": 25.05,
+   "dur": 25.05
+  },
+  {
+   "id": "path",
+   "end": 85.69,
+   "start": 25.05,
+   "dur": 60.64
+  },
+  {
+   "id": "abx",
+   "end": 95.08,
+   "start": 85.69,
+   "dur": 9.39
+  },
+  {
+   "id": "tent",
+   "end": 131.36,
+   "start": 95.08,
+   "dur": 36.28
+  },
+  {
+   "id": "rules",
+   "end": 152.94,
+   "start": 131.36,
+   "dur": 21.58
+  },
+  {
+   "id": "move",
+   "end": 174.64,
+   "start": 152.94,
+   "dur": 21.7
+  },
+  {
+   "id": "close",
+   "end": 181.84,
+   "start": 174.64,
+   "dur": 7.2
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s01",
+   "at": 1.55,
+   "end": 6.79,
+   "text": "Pesakit Zon Hijau yang memerlukan IV antibiotik, dan sedang menunggu katil di wad."
+  },
+  {
+   "id": "s02",
+   "at": 7.25,
+   "end": 14.63,
+   "text": "Ini memo Jabatan bertarikh 27 Ogos 2026, berkuat kuasa mulai 24 Ogos."
+  },
+  {
+   "id": "s03",
+   "at": 15.09,
+   "end": 24.15,
+   "text": "Kelewatan pemberian IV antibiotik telah menjejaskan kualiti perawatan pesakit, maka Jabatan mengeluarkan carta aliran proses kerja."
+  },
+  {
+   "id": "s04",
+   "at": 25.6,
+   "end": 28.74,
+   "text": "Ia bermula dengan anda, Pegawai Perubatan Zon Hijau."
+  },
+  {
+   "id": "s05",
+   "at": 28.91,
+   "end": 33.89,
+   "text": "Pastikan semua pesakit pelan IV antibiotik mempunyai pelan kemasukan ke wad."
+  },
+  {
+   "id": "s06",
+   "at": 34.35,
+   "end": 42.51,
+   "text": "Kemas kini pelan rawatan pesakit, dan pastikan RPP pesakit lengkap: keputusan ujian darah, X-ray dan dokumen yang berkaitan."
+  },
+  {
+   "id": "s07",
+   "at": 42.96,
+   "end": 50.6,
+   "text": "Tulis preskripsi ubat in-patient, IV antibiotik yang dibenarkan serta dos yang betul, diisi dengan lengkap dan bercop."
+  },
+  {
+   "id": "s08",
+   "at": 51.65,
+   "end": 57.17,
+   "text": "PPK memakaikan gelang tangan yang ditulis nama pesakit, pada pesakit yang betul."
+  },
+  {
+   "id": "s09",
+   "at": 57.62,
+   "end": 63.44,
+   "text": "Kemudian pesakit dihantar ke bilik rawatan, dengan slip ubat in-patient diisi dengan lengkap."
+  },
+  {
+   "id": "s10",
+   "at": 64.5,
+   "end": 74.24,
+   "text": "Di sana, PPP menyemak slip, melakukan AMPLE history dan memastikan 7 R dipatuhi sebelum memberi antibiotik seperti yang ditulis dalam preskripsi."
+  },
+  {
+   "id": "s11",
+   "at": 74.69,
+   "end": 79.79,
+   "text": "Pesakit dipantau selama 30 minit, untuk kesan reaksi alergi dan tanda vital."
+  },
+  {
+   "id": "s12",
+   "at": 80.25,
+   "end": 84.89,
+   "text": "Selepas 30 minit tanpa reaksi alergi, pesakit ditempatkan di khemah."
+  },
+  {
+   "id": "s13",
+   "at": 86.24,
+   "end": 94.18,
+   "text": "Hanya empat antibiotik dibenarkan untuk pesakit di khemah: IV Augmentin, IV Rocephin, IV Cefuroxime dan IV Unasyn."
+  },
+  {
+   "id": "s14",
+   "at": 95.64,
+   "end": 100.16,
+   "text": "Khemah ialah zon penempatan sementara tanpa pengawasan petugas klinikal."
+  },
+  {
+   "id": "s15",
+   "at": 100.61,
+   "end": 105.73,
+   "text": "Hanya pesakit dari Zon Hijau, yang stabil dan tidak memerlukan pemantauan klinikal."
+  },
+  {
+   "id": "s16",
+   "at": 106.19,
+   "end": 111.57,
+   "text": "Pesakit 65 tahun dan ke atas disarankan ditemani oleh waris atau penjaga."
+  },
+  {
+   "id": "s17",
+   "at": 111.41,
+   "end": 120.99,
+   "text": "Pesakit 85 tahun dan ke atas yang didiagnosis dengan sepsis tidak dibenarkan ditempatkan di khemah bagi tujuan pemberian antibiotik."
+  },
+  {
+   "id": "s18",
+   "at": 121.44,
+   "end": 130.66,
+   "text": "Tempoh penempatan tidak melebihi 6 jam. Selepas itu, petugas membuat penilaian semula: teruskan penempatan, destinasi rawatan, atau discaj."
+  },
+  {
+   "id": "s19",
+   "at": 131.91,
+   "end": 145.63,
+   "text": "Hanya pesakit dibenarkan di khemah, kecuali peneman bagi pesakit yang tidak mampu berjalan atau menguruskan pergerakan sendiri, kanak-kanak 12 tahun ke bawah, atau Orang Kena Tahan yang diiringi polis."
+  },
+  {
+   "id": "s20",
+   "at": 146.08,
+   "end": 152.24,
+   "text": "Sebarang perubahan keadaan klinikal pesakit hendaklah dilaporkan kepada petugas dengan segera."
+  },
+  {
+   "id": "s21",
+   "at": 153.5,
+   "end": 162.24,
+   "text": "Jika ada katil kosong di Yellow Observation atau ISO Ward, pesakit dihantar ke zon berkatil, dan ke wad utama jika diterima melalui proses BOAT."
+  },
+  {
+   "id": "s22",
+   "at": 162.7,
+   "end": 173.84,
+   "text": "PPK melakukan case passing over setiap kali pesakit pindah zon atau masuk wad, dan anda serta PPK memaklumkan pergerakan pesakit ke khemah supaya dikenal pasti dan direkodkan."
+  },
+  {
+   "id": "s23",
+   "at": 175.2,
+   "end": 178.64,
+   "text": "Memo dan carta alirannya ada dalam Green Zone MO Guide."
+  }
+ ],
+ "captions": [
+  [
+   1.5,
+   "Pesakit Zon Hijau yang memerlukan IV antibiotik,"
+  ],
+  [
+   4.86,
+   "dan sedang menunggu katil di wad."
+  ],
+  [
+   7.19,
+   "Ini memo Jabatan bertarikh 27 Ogos 2026,"
+  ],
+  [
+   12.33,
+   "berkuat kuasa mulai 24 Ogos."
+  ],
+  [
+   15.03,
+   "Kelewatan pemberian IV antibiotik telah menjejaskan kualiti"
+  ],
+  [
+   19.32,
+   "perawatan pesakit,"
+  ],
+  [
+   20.53,
+   "maka Jabatan mengeluarkan carta aliran proses kerja."
+  ],
+  [
+   25.55,
+   "Ia bermula dengan anda,"
+  ],
+  [
+   27.04,
+   "Pegawai Perubatan Zon Hijau."
+  ],
+  [
+   29.14,
+   "Pastikan semua pesakit pelan IV antibiotik mempunyai"
+  ],
+  [
+   32.5,
+   "pelan kemasukan ke wad."
+  ],
+  [
+   34.29,
+   "Kemas kini pelan rawatan pesakit,"
+  ],
+  [
+   36.78,
+   "dan pastikan RPP pesakit lengkap:"
+  ],
+  [
+   39.13,
+   "keputusan ujian darah,"
+  ],
+  [
+   40.09,
+   "X-ray dan dokumen yang berkaitan."
+  ],
+  [
+   42.91,
+   "Tulis preskripsi ubat in-patient,"
+  ],
+  [
+   45.37,
+   "IV antibiotik yang dibenarkan serta dos"
+  ],
+  [
+   48.16,
+   "yang betul,"
+  ],
+  [
+   48.73,
+   "diisi dengan lengkap dan bercop."
+  ],
+  [
+   51.6,
+   "PPK memakaikan gelang tangan yang ditulis nama"
+  ],
+  [
+   55.17,
+   "pesakit, pada pesakit yang betul."
+  ],
+  [
+   57.57,
+   "Kemudian pesakit dihantar ke bilik rawatan,"
+  ],
+  [
+   60.1,
+   "dengan slip ubat in-patient diisi dengan lengkap."
+  ],
+  [
+   64.44,
+   "Di sana,"
+  ],
+  [
+   65.04,
+   "PPP menyemak slip,"
+  ],
+  [
+   66.68,
+   "melakukan AMPLE history dan memastikan 7 R"
+  ],
+  [
+   69.88,
+   "dipatuhi sebelum memberi antibiotik seperti"
+  ],
+  [
+   72.27,
+   "yang ditulis dalam preskripsi."
+  ],
+  [
+   74.64,
+   "Pesakit dipantau selama 30 minit,"
+  ],
+  [
+   77.37,
+   "untuk kesan reaksi alergi dan tanda vital."
+  ],
+  [
+   80.19,
+   "Selepas 30 minit tanpa reaksi alergi,"
+  ],
+  [
+   83.25,
+   "pesakit ditempatkan di khemah."
+  ],
+  [
+   86.19,
+   "Hanya empat antibiotik dibenarkan untuk pesakit di"
+  ],
+  [
+   88.93,
+   "khemah: IV Augmentin,"
+  ],
+  [
+   90.66,
+   "IV Rocephin,"
+  ],
+  [
+   91.56,
+   "IV Cefuroxime dan IV Unasyn."
+  ],
+  [
+   95.58,
+   "Khemah ialah zon penempatan sementara tanpa pengawasan"
+  ],
+  [
+   98.87,
+   "petugas klinikal."
+  ],
+  [
+   100.56,
+   "Hanya pesakit dari Zon Hijau,"
+  ],
+  [
+   102.92,
+   "yang stabil dan tidak memerlukan pemantauan klinikal."
+  ],
+  [
+   106.13,
+   "Pesakit 65 tahun dan ke atas disarankan"
+  ],
+  [
+   109.43,
+   "ditemani oleh waris atau penjaga."
+  ],
+  [
+   111.97,
+   "Pesakit 85 tahun dan ke atas"
+  ],
+  [
+   114.25,
+   "yang didiagnosis dengan sepsis tidak dibenarkan ditempatkan"
+  ],
+  [
+   118.34,
+   "di khemah bagi tujuan pemberian antibiotik."
+  ],
+  [
+   121.39,
+   "Tempoh penempatan tidak melebihi 6 jam."
+  ],
+  [
+   124.54,
+   "Selepas itu,"
+  ],
+  [
+   124.75,
+   "petugas membuat penilaian semula:"
+  ],
+  [
+   127.32,
+   "teruskan penempatan,"
+  ],
+  [
+   128.24,
+   "destinasi rawatan,"
+  ],
+  [
+   129.42,
+   "atau discaj."
+  ],
+  [
+   131.86,
+   "Hanya pesakit dibenarkan di khemah,"
+  ],
+  [
+   133.97,
+   "kecuali peneman bagi pesakit yang tidak mampu"
+  ],
+  [
+   136.93,
+   "berjalan atau menguruskan pergerakan sendiri,"
+  ],
+  [
+   140.57,
+   "kanak-kanak 12 tahun ke bawah,"
+  ],
+  [
+   142.24,
+   "atau Orang Kena Tahan yang diiringi polis."
+  ],
+  [
+   146.03,
+   "Sebarang perubahan keadaan klinikal pesakit hendaklah dilaporkan"
+  ],
+  [
+   150.62,
+   "kepada petugas dengan segera."
+  ],
+  [
+   153.44,
+   "Jika ada katil kosong di Yellow Observation"
+  ],
+  [
+   155.9,
+   "atau ISO Ward,"
+  ],
+  [
+   157,
+   "pesakit dihantar ke zon berkatil,"
+  ],
+  [
+   158.96,
+   "dan ke wad utama jika diterima melalui"
+  ],
+  [
+   161.27,
+   "proses BOAT."
+  ],
+  [
+   162.64,
+   "PPK melakukan case passing over setiap kali"
+  ],
+  [
+   165.49,
+   "pesakit pindah zon atau masuk wad,"
+  ],
+  [
+   168.36,
+   "dan anda serta PPK memaklumkan pergerakan pesakit"
+  ],
+  [
+   171.03,
+   "ke khemah supaya dikenal pasti dan direkodkan."
+  ],
+  [
+   175.14,
+   "Memo dan carta alirannya ada dalam Green"
+  ],
+  [
+   177.48,
+   "Zone MO Guide."
+  ]
+ ]
+}

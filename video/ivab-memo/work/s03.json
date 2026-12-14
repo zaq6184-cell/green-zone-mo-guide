@@ -1,0 +1,285 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,400"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 400
+			},
+			"text": " Delays"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,400",
+				"to": "00:00:00,530"
+			},
+			"offsets": {
+				"from": 400,
+				"to": 530
+			},
+			"text": " in"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,530",
+				"to": "00:00:00,940"
+			},
+			"offsets": {
+				"from": 530,
+				"to": 940
+			},
+			"text": " giving"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,940",
+				"to": "00:00:01,270"
+			},
+			"offsets": {
+				"from": 940,
+				"to": 1270
+			},
+			"text": " these"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,270",
+				"to": "00:00:01,910"
+			},
+			"offsets": {
+				"from": 1270,
+				"to": 1910
+			},
+			"text": " patients"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,910",
+				"to": "00:00:02,380"
+			},
+			"offsets": {
+				"from": 1910,
+				"to": 2380
+			},
+			"text": " their"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,380",
+				"to": "00:00:02,580"
+			},
+			"offsets": {
+				"from": 2380,
+				"to": 2580
+			},
+			"text": " IV"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,580",
+				"to": "00:00:03,680"
+			},
+			"offsets": {
+				"from": 2580,
+				"to": 3680
+			},
+			"text": " antibiotics"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,680",
+				"to": "00:00:04,380"
+			},
+			"offsets": {
+				"from": 3680,
+				"to": 4380
+			},
+			"text": " affected"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,380",
+				"to": "00:00:04,490"
+			},
+			"offsets": {
+				"from": 4380,
+				"to": 4490
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,490",
+				"to": "00:00:05,010"
+			},
+			"offsets": {
+				"from": 4490,
+				"to": 5010
+			},
+			"text": " quality"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,010",
+				"to": "00:00:05,150"
+			},
+			"offsets": {
+				"from": 5010,
+				"to": 5150
+			},
+			"text": " of"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,150",
+				"to": "00:00:05,610"
+			},
+			"offsets": {
+				"from": 5150,
+				"to": 5610
+			},
+			"text": " their"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,610",
+				"to": "00:00:05,950"
+			},
+			"offsets": {
+				"from": 5610,
+				"to": 5950
+			},
+			"text": " care,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,950",
+				"to": "00:00:07,020"
+			},
+			"offsets": {
+				"from": 5950,
+				"to": 7020
+			},
+			"text": " so"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,020",
+				"to": "00:00:07,490"
+			},
+			"offsets": {
+				"from": 7020,
+				"to": 7490
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,490",
+				"to": "00:00:07,860"
+			},
+			"offsets": {
+				"from": 7490,
+				"to": 7860
+			},
+			"text": " department"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,860",
+				"to": "00:00:08,100"
+			},
+			"offsets": {
+				"from": 7860,
+				"to": 8100
+			},
+			"text": " set"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,100",
+				"to": "00:00:08,280"
+			},
+			"offsets": {
+				"from": 8100,
+				"to": 8280
+			},
+			"text": " out"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,280",
+				"to": "00:00:08,350"
+			},
+			"offsets": {
+				"from": 8280,
+				"to": 8350
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,350",
+				"to": "00:00:08,630"
+			},
+			"offsets": {
+				"from": 8350,
+				"to": 8630
+			},
+			"text": " work"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,630",
+				"to": "00:00:09,340"
+			},
+			"offsets": {
+				"from": 8630,
+				"to": 9340
+			},
+			"text": " process."
+		}
+	]
+}

@@ -711,7 +711,7 @@
         '"DO NOT put patient in CCA. DO NOT leave patient in waiting area."',
         '"In neutropenic sepsis, blood C&S and timing of antibiotic is important." An urgent FBC is important, and so is the choice of antibiotic'],
         links:[['#gz-rules--sepsis', 'Sepsis found in the Green Zone'], ['#gz-rules--uptri', 'Uptriage: who to tell'], ['#gz-rules--ivab', 'IV antibiotics when no bed is free']],
-        gap:src(E, 'slides 7 to 9, headed "Scenario 3"') + ' The slide names the antibiotics for each branch. They are left out: two of them are not among the four the IV antibiotic memo of 30 Jun 2026 lists, and the choice ' + WAIT + '.'},
+        gap:src(E, 'slides 7 to 9, headed "Scenario 3"') + ' The slide names the antibiotics for each branch. They are left out: two of them are not among the four the IV antibiotic memo of 27 Aug 2026 lists (the same four as on 30 Jun 2026), and the choice ' + WAIT + '.'},
 
       /* ---- Case 4: fever, day 2 (slides 10 to 12). The FBC intervals are left out. ---- */
       c4:{q:'Case 4: fever, day 2. What is your care plan?', hint:src(E, 'slide 10'), info:[

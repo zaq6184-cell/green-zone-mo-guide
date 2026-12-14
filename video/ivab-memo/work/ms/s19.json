@@ -1,0 +1,351 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,400"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 400
+			},
+			"text": " Hanya"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,400",
+				"to": "00:00:00,790"
+			},
+			"offsets": {
+				"from": 400,
+				"to": 790
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,790",
+				"to": "00:00:01,460"
+			},
+			"offsets": {
+				"from": 790,
+				"to": 1460
+			},
+			"text": " dibenarkan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,460",
+				"to": "00:00:02,160"
+			},
+			"offsets": {
+				"from": 1460,
+				"to": 2160
+			},
+			"text": " dikemah,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,160",
+				"to": "00:00:02,730"
+			},
+			"offsets": {
+				"from": 2160,
+				"to": 2730
+			},
+			"text": " kecuali"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,730",
+				"to": "00:00:03,320"
+			},
+			"offsets": {
+				"from": 2730,
+				"to": 3320
+			},
+			"text": " peneman"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,320",
+				"to": "00:00:03,650"
+			},
+			"offsets": {
+				"from": 3320,
+				"to": 3650
+			},
+			"text": " bagi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,650",
+				"to": "00:00:04,290"
+			},
+			"offsets": {
+				"from": 3650,
+				"to": 4290
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,290",
+				"to": "00:00:04,510"
+			},
+			"offsets": {
+				"from": 4290,
+				"to": 4510
+			},
+			"text": " yang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,510",
+				"to": "00:00:04,800"
+			},
+			"offsets": {
+				"from": 4510,
+				"to": 4800
+			},
+			"text": " tidak"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,800",
+				"to": "00:00:05,120"
+			},
+			"offsets": {
+				"from": 4800,
+				"to": 5120
+			},
+			"text": " mampu"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,120",
+				"to": "00:00:05,700"
+			},
+			"offsets": {
+				"from": 5120,
+				"to": 5700
+			},
+			"text": " berjalan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,700",
+				"to": "00:00:05,990"
+			},
+			"offsets": {
+				"from": 5700,
+				"to": 5990
+			},
+			"text": " atau"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,990",
+				"to": "00:00:06,720"
+			},
+			"offsets": {
+				"from": 5990,
+				"to": 6720
+			},
+			"text": " menguruskan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,720",
+				"to": "00:00:07,310"
+			},
+			"offsets": {
+				"from": 6720,
+				"to": 7310
+			},
+			"text": " pergerakan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,310",
+				"to": "00:00:08,020"
+			},
+			"offsets": {
+				"from": 7310,
+				"to": 8020
+			},
+			"text": " sendiri."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,760",
+				"to": "00:00:09,160"
+			},
+			"offsets": {
+				"from": 8760,
+				"to": 9160
+			},
+			"text": " Kanak-kanak"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,160",
+				"to": "00:00:09,430"
+			},
+			"offsets": {
+				"from": 9160,
+				"to": 9430
+			},
+			"text": " 12"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,430",
+				"to": "00:00:09,850"
+			},
+			"offsets": {
+				"from": 9430,
+				"to": 9850
+			},
+			"text": " tahun"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,850",
+				"to": "00:00:10,020"
+			},
+			"offsets": {
+				"from": 9850,
+				"to": 10020
+			},
+			"text": " ke"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,020",
+				"to": "00:00:10,430"
+			},
+			"offsets": {
+				"from": 10020,
+				"to": 10430
+			},
+			"text": " bawah"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,430",
+				"to": "00:00:11,190"
+			},
+			"offsets": {
+				"from": 10430,
+				"to": 11190
+			},
+			"text": " atau"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,190",
+				"to": "00:00:11,250"
+			},
+			"offsets": {
+				"from": 11190,
+				"to": 11250
+			},
+			"text": " orang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,250",
+				"to": "00:00:11,520"
+			},
+			"offsets": {
+				"from": 11250,
+				"to": 11520
+			},
+			"text": " kena"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,520",
+				"to": "00:00:11,930"
+			},
+			"offsets": {
+				"from": 11520,
+				"to": 11930
+			},
+			"text": " tahan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,930",
+				"to": "00:00:12,270"
+			},
+			"offsets": {
+				"from": 11930,
+				"to": 12270
+			},
+			"text": " yang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,270",
+				"to": "00:00:12,940"
+			},
+			"offsets": {
+				"from": 12270,
+				"to": 12940
+			},
+			"text": " diiringi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,940",
+				"to": "00:00:13,720"
+			},
+			"offsets": {
+				"from": 12940,
+				"to": 13720
+			},
+			"text": " polis."
+		}
+	]
+}

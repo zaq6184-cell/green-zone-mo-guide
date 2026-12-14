@@ -1,0 +1,197 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,210"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 210
+			},
+			"text": " It"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,210",
+				"to": "00:00:00,570"
+			},
+			"offsets": {
+				"from": 210,
+				"to": 570
+			},
+			"text": " takes"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,570",
+				"to": "00:00:00,930"
+			},
+			"offsets": {
+				"from": 570,
+				"to": 930
+			},
+			"text": " green"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,930",
+				"to": "00:00:01,240"
+			},
+			"offsets": {
+				"from": 930,
+				"to": 1240
+			},
+			"text": " zone"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,240",
+				"to": "00:00:01,920"
+			},
+			"offsets": {
+				"from": 1240,
+				"to": 1920
+			},
+			"text": " patients"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,920",
+				"to": "00:00:02,480"
+			},
+			"offsets": {
+				"from": 1920,
+				"to": 2480
+			},
+			"text": " only,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,480",
+				"to": "00:00:02,780"
+			},
+			"offsets": {
+				"from": 2480,
+				"to": 2780
+			},
+			"text": " who"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,780",
+				"to": "00:00:02,860"
+			},
+			"offsets": {
+				"from": 2780,
+				"to": 2860
+			},
+			"text": " are"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,860",
+				"to": "00:00:03,370"
+			},
+			"offsets": {
+				"from": 2860,
+				"to": 3370
+			},
+			"text": " stable"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,370",
+				"to": "00:00:03,640"
+			},
+			"offsets": {
+				"from": 3370,
+				"to": 3640
+			},
+			"text": " and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,640",
+				"to": "00:00:03,900"
+			},
+			"offsets": {
+				"from": 3640,
+				"to": 3900
+			},
+			"text": " need"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,900",
+				"to": "00:00:04,060"
+			},
+			"offsets": {
+				"from": 3900,
+				"to": 4060
+			},
+			"text": " no"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,060",
+				"to": "00:00:04,780"
+			},
+			"offsets": {
+				"from": 4060,
+				"to": 4780
+			},
+			"text": " clinical"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,780",
+				"to": "00:00:05,760"
+			},
+			"offsets": {
+				"from": 4780,
+				"to": 5760
+			},
+			"text": " monitoring."
+		}
+	]
+}

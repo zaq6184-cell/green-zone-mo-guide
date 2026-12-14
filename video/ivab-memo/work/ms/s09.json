@@ -1,0 +1,186 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,530"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 530
+			},
+			"text": " Kemudian"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,530",
+				"to": "00:00:00,990"
+			},
+			"offsets": {
+				"from": 530,
+				"to": 990
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,990",
+				"to": "00:00:01,520"
+			},
+			"offsets": {
+				"from": 990,
+				"to": 1520
+			},
+			"text": " dihantar"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,520",
+				"to": "00:00:01,680"
+			},
+			"offsets": {
+				"from": 1520,
+				"to": 1680
+			},
+			"text": " ke"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,680",
+				"to": "00:00:01,980"
+			},
+			"offsets": {
+				"from": 1680,
+				"to": 1980
+			},
+			"text": " bilik"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,980",
+				"to": "00:00:02,580"
+			},
+			"offsets": {
+				"from": 1980,
+				"to": 2580
+			},
+			"text": " rawatan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,580",
+				"to": "00:00:03,020"
+			},
+			"offsets": {
+				"from": 2580,
+				"to": 3020
+			},
+			"text": " dengan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,020",
+				"to": "00:00:03,330"
+			},
+			"offsets": {
+				"from": 3020,
+				"to": 3330
+			},
+			"text": " slip"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,330",
+				"to": "00:00:03,740"
+			},
+			"offsets": {
+				"from": 3330,
+				"to": 3740
+			},
+			"text": " ubat"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,740",
+				"to": "00:00:04,290"
+			},
+			"offsets": {
+				"from": 3740,
+				"to": 4290
+			},
+			"text": " inpatient"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,290",
+				"to": "00:00:04,610"
+			},
+			"offsets": {
+				"from": 4290,
+				"to": 4610
+			},
+			"text": " diisi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,610",
+				"to": "00:00:05,050"
+			},
+			"offsets": {
+				"from": 4610,
+				"to": 5050
+			},
+			"text": " dengan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,050",
+				"to": "00:00:05,820"
+			},
+			"offsets": {
+				"from": 5050,
+				"to": 5820
+			},
+			"text": " lengkap."
+		}
+	]
+}

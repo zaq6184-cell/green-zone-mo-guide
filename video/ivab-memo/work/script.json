@@ -1,0 +1,37 @@
+{"film": "IV antibiotics and the tent: memo of 27 Aug 2026",
+ "source": "Memo HKL/JK/98/188/3( )26, 27 Ogos 2026, RALAT: Arahan pemberian IV antibiotik dan pengurusan penempatan zon tanpa pengawasan (TENT) pesakit Zon Hijau; Lampiran A (flow chart) and Lampiran B (tent criteria and terms)",
+ "voice_note": "`say` is the voice's spelling only when it differs from `text` (the caption is always `text`)",
+ "beats": [
+  {"b": "open", "lines": [
+    ["s01", "Green Zone patients who need IV antibiotics, and are waiting for a ward bed.", "memo para 2"],
+    ["s02", "This is the department's memo of the twenty-seventh of August, twenty twenty-six, in force from the twenty-fourth.", "memo header; para 4"],
+    ["s03", "Delays in giving these patients their IV antibiotics affected the quality of their care, so the department set out a work process.", "memo paras 2 and 3"]]},
+  {"b": "mo", "lines": [
+    ["s04", "It starts with you, the Green Zone medical officer.", "Lampiran A: Tindakan, Pegawai Perubatan Zon Hijau"],
+    ["s05", "Make sure every patient on an IV antibiotic plan has a plan for admission to the ward.", "Lampiran A, nota penting 1"],
+    ["s06", "Update the care plan, and complete the record, with the blood results, the X-ray and other documents.", "Lampiran A: PELAN IV ANTIBIOTIK"],
+    ["s07", "Write the in-patient prescription slip: an antibiotic that is allowed, at the correct dose, filled in completely and stamped.", "Lampiran A: SEDIAKAN PRISKRIPSI; nota penting 2"]]},
+  {"b": "band", "lines": [
+    ["s08", "The PPK puts a wristband with the patient's name on the right patient.", "Lampiran A: PASANG WRIST BAND"],
+    ["s09", "Then the patient goes to the treatment room, with the slip filled in.", "Lampiran A: HANTAR KE BILIK RAWATAN"]]},
+  {"b": "room", "lines": [
+    ["s10", "There, the PPP checks the slip, takes an AMPLE history, and makes sure of the seven R's, before giving the antibiotic as prescribed.", "Lampiran A: TERIMA KES ANTIBIOTIK; PEMBERIAN IV ANTIBIOTIK"],
+    ["s11", "The patient is watched for thirty minutes, for an allergic reaction and the vital signs.", "Lampiran A: PEMANTAUAN PESAKIT"],
+    ["s12", "With no allergic reaction after thirty minutes, the patient moves to the tent.", "Lampiran A: PINDAH KE TENT"]]},
+  {"b": "abx", "lines": [
+    ["s13", "Only four antibiotics are allowed for patients in the tent: IV Augmentin, IV Rocephin, IV Cefuroxime, and IV Unasyn.", "Lampiran A, nota penting 3"]]},
+  {"b": "tent", "lines": [
+    ["s14", "The tent is a temporary zone, with no clinical staff watching.", "Lampiran B: Terma 1"],
+    ["s15", "It takes Green Zone patients only, who are stable and need no clinical monitoring.", "Lampiran B: Kriteria 1 and 2"],
+    ["s16", "Patients sixty-five and over are advised to have a family member or carer with them.", "Lampiran B: Kriteria 3, kategori umur yang dibenarkan"],
+    ["s17", "Patients eighty-five and over with sepsis may not be placed there for antibiotics.", "Lampiran B: Kriteria 3, kategori umur yang tidak dibenarkan"],
+    ["s18", "A patient stays no more than six hours. Then staff reassess: stay, disposition, or discharge.", "Lampiran B: Kriteria 7"]]},
+  {"b": "rules", "lines": [
+    ["s19", "Only patients may be in the tent, except a companion for a patient who cannot walk or move about alone, a child of twelve or under, or a detained person with the police.", "Lampiran B: Terma 3"],
+    ["s20", "Any change in the patient's condition must be reported to staff at once.", "Lampiran B: Terma 8"]]},
+  {"b": "move", "lines": [
+    ["s21", "When a bed is free in Yellow Observation or the ISO ward, the patient moves there; once accepted through BOAT, to the ward.", "Lampiran A: PINDAH ZON / ADMIT"],
+    ["s22", "The PPK passes the case over at every move, and you and the PPK keep the patient's move to the tent known and recorded.", "Lampiran A: PASSING OVER; nota penting 4"]]},
+  {"b": "close", "lines": [
+    ["s23", "The memo and its flow chart are in the Green Zone guide.", "the guide, gz-rules--ivab"]]}
+ ]}

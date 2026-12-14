@@ -194,7 +194,12 @@ own:[
   ["pengsan",["syncope"]],
   ["where next",["where"]],
   ["emacc date",["calc-tca"]],
-  ["follow up date",["calc-tca"]]
+  ["follow up date",["calc-tca"]],
+  ["tent",["gz-rules--ivtent","gz-rules--tentok","gz-rules--ivab"]],
+  ["khemah",["gz-rules--ivtent","gz-rules--tentok","gz-rules--ivab"]],
+  ["bilik rawatan",["gz-rules--ivab"]],
+  ["iv antibiotic no bed",["gz-rules--ivab"]],
+  ["cca chair",["gz-rules--ivcca","gz-rules--ivab"]]
 ],
 heldout:[
   ["fever and cough",["pneumonia"]],

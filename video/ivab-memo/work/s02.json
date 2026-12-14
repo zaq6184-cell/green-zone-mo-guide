@@ -1,0 +1,219 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,360"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 360
+			},
+			"text": " This"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,360",
+				"to": "00:00:00,390"
+			},
+			"offsets": {
+				"from": 360,
+				"to": 390
+			},
+			"text": " is"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,390",
+				"to": "00:00:00,640"
+			},
+			"offsets": {
+				"from": 390,
+				"to": 640
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,640",
+				"to": "00:00:01,370"
+			},
+			"offsets": {
+				"from": 640,
+				"to": 1370
+			},
+			"text": " Department's"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,370",
+				"to": "00:00:01,660"
+			},
+			"offsets": {
+				"from": 1370,
+				"to": 1660
+			},
+			"text": " memo"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,660",
+				"to": "00:00:01,820"
+			},
+			"offsets": {
+				"from": 1660,
+				"to": 1820
+			},
+			"text": " of"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,820",
+				"to": "00:00:02,090"
+			},
+			"offsets": {
+				"from": 1820,
+				"to": 2090
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,090",
+				"to": "00:00:02,730"
+			},
+			"offsets": {
+				"from": 2090,
+				"to": 2730
+			},
+			"text": " 27th"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,730",
+				"to": "00:00:02,910"
+			},
+			"offsets": {
+				"from": 2730,
+				"to": 2910
+			},
+			"text": " of"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,910",
+				"to": "00:00:03,610"
+			},
+			"offsets": {
+				"from": 2910,
+				"to": 3610
+			},
+			"text": " August,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,610",
+				"to": "00:00:05,360"
+			},
+			"offsets": {
+				"from": 3610,
+				"to": 5360
+			},
+			"text": " 2026,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,360",
+				"to": "00:00:05,590"
+			},
+			"offsets": {
+				"from": 5360,
+				"to": 5590
+			},
+			"text": " in"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,590",
+				"to": "00:00:06,150"
+			},
+			"offsets": {
+				"from": 5590,
+				"to": 6150
+			},
+			"text": " force"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,150",
+				"to": "00:00:06,560"
+			},
+			"offsets": {
+				"from": 6150,
+				"to": 6560
+			},
+			"text": " from"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,560",
+				"to": "00:00:07,010"
+			},
+			"offsets": {
+				"from": 6560,
+				"to": 7010
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,010",
+				"to": "00:00:08,140"
+			},
+			"offsets": {
+				"from": 7010,
+				"to": 8140
+			},
+			"text": " 24th."
+		}
+	]
+}

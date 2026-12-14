@@ -1,0 +1,241 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,560"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 560
+			},
+			"text": " Tempoh"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,560",
+				"to": "00:00:01,050"
+			},
+			"offsets": {
+				"from": 560,
+				"to": 1050
+			},
+			"text": " penempatan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,050",
+				"to": "00:00:01,390"
+			},
+			"offsets": {
+				"from": 1050,
+				"to": 1390
+			},
+			"text": " tidak"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,390",
+				"to": "00:00:01,920"
+			},
+			"offsets": {
+				"from": 1390,
+				"to": 1920
+			},
+			"text": " melebihi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,920",
+				"to": "00:00:02,120"
+			},
+			"offsets": {
+				"from": 1920,
+				"to": 2120
+			},
+			"text": " 6"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,120",
+				"to": "00:00:02,620"
+			},
+			"offsets": {
+				"from": 2120,
+				"to": 2620
+			},
+			"text": " jam."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,200",
+				"to": "00:00:03,250"
+			},
+			"offsets": {
+				"from": 3200,
+				"to": 3250
+			},
+			"text": " Selepas"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,250",
+				"to": "00:00:03,410"
+			},
+			"offsets": {
+				"from": 3250,
+				"to": 3410
+			},
+			"text": " itu,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,410",
+				"to": "00:00:03,870"
+			},
+			"offsets": {
+				"from": 3410,
+				"to": 3870
+			},
+			"text": " petugas"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,870",
+				"to": "00:00:04,330"
+			},
+			"offsets": {
+				"from": 3870,
+				"to": 4330
+			},
+			"text": " membuat"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,330",
+				"to": "00:00:04,930"
+			},
+			"offsets": {
+				"from": 4330,
+				"to": 4930
+			},
+			"text": " penilaian"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,930",
+				"to": "00:00:05,560"
+			},
+			"offsets": {
+				"from": 4930,
+				"to": 5560
+			},
+			"text": " semula."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,980",
+				"to": "00:00:06,090"
+			},
+			"offsets": {
+				"from": 5980,
+				"to": 6090
+			},
+			"text": " Teruskan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,090",
+				"to": "00:00:06,900"
+			},
+			"offsets": {
+				"from": 6090,
+				"to": 6900
+			},
+			"text": " penempatan,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,900",
+				"to": "00:00:07,480"
+			},
+			"offsets": {
+				"from": 6900,
+				"to": 7480
+			},
+			"text": " destinasi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,480",
+				"to": "00:00:08,080"
+			},
+			"offsets": {
+				"from": 7480,
+				"to": 8080
+			},
+			"text": " rawatan,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,080",
+				"to": "00:00:08,350"
+			},
+			"offsets": {
+				"from": 8080,
+				"to": 8350
+			},
+			"text": " atau"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,350",
+				"to": "00:00:09,220"
+			},
+			"offsets": {
+				"from": 8350,
+				"to": 9220
+			},
+			"text": " discharge."
+		}
+	]
+}

@@ -1,0 +1,175 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,660"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 660
+			},
+			"text": " Pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,660",
+				"to": "00:00:01,240"
+			},
+			"offsets": {
+				"from": 660,
+				"to": 1240
+			},
+			"text": " 65"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,240",
+				"to": "00:00:01,720"
+			},
+			"offsets": {
+				"from": 1240,
+				"to": 1720
+			},
+			"text": " tahun"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,720",
+				"to": "00:00:02,010"
+			},
+			"offsets": {
+				"from": 1720,
+				"to": 2010
+			},
+			"text": " dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,010",
+				"to": "00:00:02,200"
+			},
+			"offsets": {
+				"from": 2010,
+				"to": 2200
+			},
+			"text": " ke"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,200",
+				"to": "00:00:02,640"
+			},
+			"offsets": {
+				"from": 2200,
+				"to": 2640
+			},
+			"text": " atas"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,640",
+				"to": "00:00:03,340"
+			},
+			"offsets": {
+				"from": 2640,
+				"to": 3340
+			},
+			"text": " disarankan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,340",
+				"to": "00:00:03,830"
+			},
+			"offsets": {
+				"from": 3340,
+				"to": 3830
+			},
+			"text": " ditemani"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,830",
+				"to": "00:00:04,090"
+			},
+			"offsets": {
+				"from": 3830,
+				"to": 4090
+			},
+			"text": " oleh"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,090",
+				"to": "00:00:04,420"
+			},
+			"offsets": {
+				"from": 4090,
+				"to": 4420
+			},
+			"text": " waris"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,420",
+				"to": "00:00:04,690"
+			},
+			"offsets": {
+				"from": 4420,
+				"to": 4690
+			},
+			"text": " atau"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,690",
+				"to": "00:00:05,380"
+			},
+			"offsets": {
+				"from": 4690,
+				"to": 5380
+			},
+			"text": " penjaga."
+		}
+	]
+}

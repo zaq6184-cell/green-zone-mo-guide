@@ -1,0 +1,175 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,580"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 580
+			},
+			"text": " Ini"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,580",
+				"to": "00:00:00,650"
+			},
+			"offsets": {
+				"from": 580,
+				"to": 650
+			},
+			"text": " memo"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,650",
+				"to": "00:00:01,320"
+			},
+			"offsets": {
+				"from": 650,
+				"to": 1320
+			},
+			"text": " jabatan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,320",
+				"to": "00:00:02,190"
+			},
+			"offsets": {
+				"from": 1320,
+				"to": 2190
+			},
+			"text": " bertarikh"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,190",
+				"to": "00:00:02,710"
+			},
+			"offsets": {
+				"from": 2190,
+				"to": 2710
+			},
+			"text": " 27"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,710",
+				"to": "00:00:03,050"
+			},
+			"offsets": {
+				"from": 2710,
+				"to": 3050
+			},
+			"text": " Ogos"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,050",
+				"to": "00:00:04,260"
+			},
+			"offsets": {
+				"from": 3050,
+				"to": 4260
+			},
+			"text": " 2026."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,180",
+				"to": "00:00:05,180"
+			},
+			"offsets": {
+				"from": 5180,
+				"to": 5180
+			},
+			"text": " Berkuat"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,180",
+				"to": "00:00:05,760"
+			},
+			"offsets": {
+				"from": 5180,
+				"to": 5760
+			},
+			"text": " kuasa"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,760",
+				"to": "00:00:05,990"
+			},
+			"offsets": {
+				"from": 5760,
+				"to": 5990
+			},
+			"text": " mulai"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,990",
+				"to": "00:00:06,610"
+			},
+			"offsets": {
+				"from": 5990,
+				"to": 6610
+			},
+			"text": " 24"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,610",
+				"to": "00:00:07,380"
+			},
+			"offsets": {
+				"from": 6610,
+				"to": 7380
+			},
+			"text": " Ogos."
+		}
+	]
+}

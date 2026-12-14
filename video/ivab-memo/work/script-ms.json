@@ -1,0 +1,144 @@
+{
+ "film": "IV antibiotik dan khemah: memo 27 Ogos 2026 (Bahasa Melayu)",
+ "note": "The guide's own Malay, line for line with script.json, checked against the memo's page images on 14 Dec 2026: the fourth field says how each line stands against the print. `say` is the spelling sent to the voice (VoiceStudio Malay Kore, 0.95); the caption is `text`. Not heard by ear. For Krishna's check before it goes into the guide.",
+ "lines": [
+  [
+   "s01",
+   "Pesakit Zon Hijau yang memerlukan IV antibiotik, dan sedang menunggu katil di wad.",
+   "Pesakit Zon Hijau yang memerlukan ai vi antibiotik, dan sedang menunggu katil di wad.",
+   "own: joins para 2 (menunggu penempatan katil di wad) and para 3 (memerlukan iv antibiotik)"
+  ],
+  [
+   "s02",
+   "Ini memo Jabatan bertarikh 27 Ogos 2026, berkuat kuasa mulai 24 Ogos.",
+   "Ini memo Jabatan bertarikh dua puluh tujuh Ogos dua ribu dua puluh enam, berkuat kuasa mulai dua puluh empat Ogos.",
+   "memo header and para 4 (berkuat kuasa serta-merta mulai 24 Ogos 2026)"
+  ],
+  [
+   "s03",
+   "Kelewatan pemberian IV antibiotik telah menjejaskan kualiti perawatan pesakit, maka Jabatan mengeluarkan carta aliran proses kerja.",
+   "Kelewatan pemberian ai vi antibiotik, telah menjejaskan kualiti perawatan pesakit. Maka Jabatan mengeluarkan carta aliran proses kerja.",
+   "near para 2 and 3; drops \"tersebut\" and \"kepada\" (kualiti perawatan kepada pesakit)"
+  ],
+  [
+   "s04",
+   "Ia bermula dengan anda, Pegawai Perubatan Zon Hijau.",
+   null,
+   "Lampiran A, Tindakan: Pegawai Perubatan Zon Hijau"
+  ],
+  [
+   "s05",
+   "Pastikan semua pesakit pelan IV antibiotik mempunyai pelan kemasukan ke wad.",
+   "Pastikan semua pesakit pelan ai vi antibiotik mempunyai pelan kemasukan ke wad.",
+   "note 1, but the memo prints \"plan kemasukan\"; spoken and shown as \"pelan\""
+  ],
+  [
+   "s06",
+   "Kemas kini pelan rawatan pesakit, dan pastikan RPP pesakit lengkap: keputusan ujian darah, X-ray dan dokumen yang berkaitan.",
+   "Kemas kini pelan rawatan pesakit, dan pastikan R P P pesakit lengkap: keputusan ujian darah, eks-rei dan dokumen yang berkaitan.",
+   "Lampiran A box 1; drops \"lain-lain\" (lain-lain dokumen yang berkaitan)"
+  ],
+  [
+   "s07",
+   "Tulis preskripsi ubat in-patient, IV antibiotik yang dibenarkan serta dos yang betul, diisi dengan lengkap dan bercop.",
+   "Tulis preskripsi ubat in-pesyen, ai vi antibiotik yang dibenarkan serta dos yang betul, diisi dengan lengkap dan bercop.",
+   "Lampiran A box 2 and note 2; the memo prints \"priskripsi\", spoken and shown as \"preskripsi\""
+  ],
+  [
+   "s08",
+   "PPK memakaikan gelang tangan yang ditulis nama pesakit, pada pesakit yang betul.",
+   "P P K memakaikan gelang tangan yang ditulis nama pesakit, pada pesakit yang betul.",
+   "own wording of Lampiran A box 3 (gelang tangan ditulis nama pesakit serta dipakaikan kepada pesakit yang betul)"
+  ],
+  [
+   "s09",
+   "Kemudian pesakit dihantar ke bilik rawatan, dengan slip ubat in-patient diisi dengan lengkap.",
+   "Kemudian pesakit dihantar ke bilik rawatan, dengan slip ubat in-pesyen diisi dengan lengkap.",
+   "own wording of Lampiran A box 4"
+  ],
+  [
+   "s10",
+   "Di sana, PPP menyemak slip, melakukan AMPLE history dan memastikan 7 R dipatuhi sebelum memberi antibiotik seperti yang ditulis dalam preskripsi.",
+   "Di sana, P P P menyemak slip, melakukan ampel histori dan memastikan tujuh R dipatuhi sebelum memberi antibiotik seperti yang ditulis dalam preskripsi.",
+   "Lampiran A boxes 5 and 6, shortened"
+  ],
+  [
+   "s11",
+   "Pesakit dipantau selama 30 minit, untuk kesan reaksi alergi dan tanda vital.",
+   "Pesakit dipantau selama tiga puluh minit, untuk kesan reaksi alergi dan tanda vital.",
+   "Lampiran A box 7 (kesan riaksi allergic dan tanda vital); spelt \"alergi\" as standard Malay"
+  ],
+  [
+   "s12",
+   "Selepas 30 minit tanpa reaksi alergi, pesakit ditempatkan di khemah.",
+   "Selepas tiga puluh minit tanpa reaksi alergi, pesakit ditempatkan di khemah.",
+   "Lampiran A box 8; \"Selepas\" for the printed \"Setelah\""
+  ],
+  [
+   "s13",
+   "Hanya empat antibiotik dibenarkan untuk pesakit di khemah: IV Augmentin, IV Rocephin, IV Cefuroxime dan IV Unasyn.",
+   "Hanya empat antibiotik dibenarkan untuk pesakit di khemah: ai vi Augmentin, ai vi Rosefin, ai vi Sefuroksim dan ai vi Yunasin.",
+   "note 3 (the four antibiotics as printed)"
+  ],
+  [
+   "s14",
+   "Khemah ialah zon penempatan sementara tanpa pengawasan petugas klinikal.",
+   null,
+   "Terma 1; \"Khemah ialah\" for the printed \"Zon ini merupakan\""
+  ],
+  [
+   "s15",
+   "Hanya pesakit dari Zon Hijau, yang stabil dan tidak memerlukan pemantauan klinikal.",
+   null,
+   "Kriteria 1 and 2"
+  ],
+  [
+   "s16",
+   "Pesakit 65 tahun dan ke atas disarankan ditemani oleh waris atau penjaga.",
+   "Pesakit enam puluh lima tahun dan ke atas, disarankan ditemani oleh waris atau penjaga.",
+   "Kriteria 3 (65 tahun dan ke atas, disarankan ditemani oleh waris/penjaga)"
+  ],
+  [
+   "s17",
+   "Pesakit 85 tahun dan ke atas yang didiagnosis dengan sepsis tidak dibenarkan ditempatkan di khemah bagi tujuan pemberian antibiotik.",
+   "Pesakit lapan puluh lima tahun dan ke atas yang didiagnosis dengan sepsis, tidak dibenarkan ditempatkan di khemah bagi tujuan pemberian antibiotik.",
+   "Kriteria 3, not allowed; \"ditempatkan di khemah\" added so it is not heard as \"antibiotics not allowed\" (the list sits under the criteria for placing in the tent)"
+  ],
+  [
+   "s18",
+   "Tempoh penempatan tidak melebihi 6 jam. Selepas itu, petugas membuat penilaian semula: teruskan penempatan, destinasi rawatan, atau discaj.",
+   "Tempoh penempatan tidak melebihi enam jam. Selepas itu, petugas membuat penilaian semula: teruskan penempatan, destinasi rawatan, atau discaj.",
+   "Kriteria 7, shortened"
+  ],
+  [
+   "s19",
+   "Hanya pesakit dibenarkan di khemah, kecuali peneman bagi pesakit yang tidak mampu berjalan atau menguruskan pergerakan sendiri, kanak-kanak 12 tahun ke bawah, atau Orang Kena Tahan yang diiringi polis.",
+   "Hanya pesakit dibenarkan di khemah, kecuali peneman bagi pesakit yang tidak mampu berjalan atau menguruskan pergerakan sendiri, kanak-kanak dua belas tahun ke bawah, atau Orang Kena Tahan yang diiringi polis.",
+   "Terma 3, shortened (\"Waris tidak dibenarkan\" folded into \"kecuali peneman\")"
+  ],
+  [
+   "s20",
+   "Sebarang perubahan keadaan klinikal pesakit hendaklah dilaporkan kepada petugas dengan segera.",
+   null,
+   "Terma 8; drops \"semasa berada di khemah\""
+  ],
+  [
+   "s21",
+   "Jika ada katil kosong di Yellow Observation atau ISO Ward, pesakit dihantar ke zon berkatil, dan ke wad utama jika diterima melalui proses BOAT.",
+   "Jika ada katil kosong di Yelo Obsevesyen atau Aiso Wad, pesakit dihantar ke zon berkatil, dan ke wad utama jika diterima melalui proses Bot.",
+   "Lampiran A box 9, own wording"
+  ],
+  [
+   "s22",
+   "PPK melakukan case passing over setiap kali pesakit pindah zon atau masuk wad, dan anda serta PPK memaklumkan pergerakan pesakit ke khemah supaya dikenal pasti dan direkodkan.",
+   "P P K melakukan kes pasing ova setiap kali pesakit pindah zon atau masuk wad, dan anda serta P P K memaklumkan pergerakan pesakit ke khemah supaya dikenal pasti dan direkodkan.",
+   "Lampiran A box 10 and note 4, own wording"
+  ],
+  [
+   "s23",
+   "Memo dan carta alirannya ada dalam Green Zone MO Guide.",
+   "Memo dan carta alirannya, ada dalam Grin Zon Em O Gaid.",
+   "close, own"
+  ]
+ ]
+}

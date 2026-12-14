@@ -1,0 +1,208 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,060"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 60
+			},
+			"text": " A"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,060",
+				"to": "00:00:00,500"
+			},
+			"offsets": {
+				"from": 60,
+				"to": 500
+			},
+			"text": " patient"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,500",
+				"to": "00:00:00,810"
+			},
+			"offsets": {
+				"from": 500,
+				"to": 810
+			},
+			"text": " stays"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,810",
+				"to": "00:00:00,930"
+			},
+			"offsets": {
+				"from": 810,
+				"to": 930
+			},
+			"text": " no"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,930",
+				"to": "00:00:01,180"
+			},
+			"offsets": {
+				"from": 930,
+				"to": 1180
+			},
+			"text": " more"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,180",
+				"to": "00:00:01,430"
+			},
+			"offsets": {
+				"from": 1180,
+				"to": 1430
+			},
+			"text": " than"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,430",
+				"to": "00:00:01,630"
+			},
+			"offsets": {
+				"from": 1430,
+				"to": 1630
+			},
+			"text": " six"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,630",
+				"to": "00:00:02,160"
+			},
+			"offsets": {
+				"from": 1630,
+				"to": 2160
+			},
+			"text": " hours."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,720",
+				"to": "00:00:02,770"
+			},
+			"offsets": {
+				"from": 2720,
+				"to": 2770
+			},
+			"text": " Then"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,770",
+				"to": "00:00:03,130"
+			},
+			"offsets": {
+				"from": 2770,
+				"to": 3130
+			},
+			"text": " staff"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,130",
+				"to": "00:00:04,000"
+			},
+			"offsets": {
+				"from": 3130,
+				"to": 4000
+			},
+			"text": " reassess"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,000",
+				"to": "00:00:04,430"
+			},
+			"offsets": {
+				"from": 4000,
+				"to": 4430
+			},
+			"text": " stay,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,430",
+				"to": "00:00:05,470"
+			},
+			"offsets": {
+				"from": 4430,
+				"to": 5470
+			},
+			"text": " disposition,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,470",
+				"to": "00:00:05,520"
+			},
+			"offsets": {
+				"from": 5470,
+				"to": 5520
+			},
+			"text": " or"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,520",
+				"to": "00:00:06,320"
+			},
+			"offsets": {
+				"from": 5520,
+				"to": 6320
+			},
+			"text": " discharge."
+		}
+	]
+}

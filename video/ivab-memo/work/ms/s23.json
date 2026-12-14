@@ -1,0 +1,153 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,410"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 410
+			},
+			"text": " Memo"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,410",
+				"to": "00:00:00,490"
+			},
+			"offsets": {
+				"from": 410,
+				"to": 490
+			},
+			"text": " dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,490",
+				"to": "00:00:00,840"
+			},
+			"offsets": {
+				"from": 490,
+				"to": 840
+			},
+			"text": " carta"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,840",
+				"to": "00:00:01,470"
+			},
+			"offsets": {
+				"from": 840,
+				"to": 1470
+			},
+			"text": " alirannya"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,470",
+				"to": "00:00:01,680"
+			},
+			"offsets": {
+				"from": 1470,
+				"to": 1680
+			},
+			"text": " ada"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,680",
+				"to": "00:00:02,030"
+			},
+			"offsets": {
+				"from": 1680,
+				"to": 2030
+			},
+			"text": " dalam"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,030",
+				"to": "00:00:02,380"
+			},
+			"offsets": {
+				"from": 2030,
+				"to": 2380
+			},
+			"text": " Green"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,380",
+				"to": "00:00:02,660"
+			},
+			"offsets": {
+				"from": 2380,
+				"to": 2660
+			},
+			"text": " Zone"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,660",
+				"to": "00:00:02,800"
+			},
+			"offsets": {
+				"from": 2660,
+				"to": 2800
+			},
+			"text": " MO"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,800",
+				"to": "00:00:03,440"
+			},
+			"offsets": {
+				"from": 2800,
+				"to": 3440
+			},
+			"text": " Guide."
+		}
+	]
+}

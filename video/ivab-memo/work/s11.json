@@ -1,0 +1,208 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,060"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 60
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,060",
+				"to": "00:00:00,170"
+			},
+			"offsets": {
+				"from": 60,
+				"to": 170
+			},
+			"text": " The"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,170",
+				"to": "00:00:00,540"
+			},
+			"offsets": {
+				"from": 170,
+				"to": 540
+			},
+			"text": " patient"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,540",
+				"to": "00:00:00,600"
+			},
+			"offsets": {
+				"from": 540,
+				"to": 600
+			},
+			"text": " is"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,600",
+				"to": "00:00:00,950"
+			},
+			"offsets": {
+				"from": 600,
+				"to": 950
+			},
+			"text": " watched"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,950",
+				"to": "00:00:01,120"
+			},
+			"offsets": {
+				"from": 950,
+				"to": 1120
+			},
+			"text": " for"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,120",
+				"to": "00:00:01,400"
+			},
+			"offsets": {
+				"from": 1120,
+				"to": 1400
+			},
+			"text": " 30"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,400",
+				"to": "00:00:01,750"
+			},
+			"offsets": {
+				"from": 1400,
+				"to": 1750
+			},
+			"text": " minutes"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,750",
+				"to": "00:00:02,040"
+			},
+			"offsets": {
+				"from": 1750,
+				"to": 2040
+			},
+			"text": " for"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,040",
+				"to": "00:00:02,380"
+			},
+			"offsets": {
+				"from": 2040,
+				"to": 2380
+			},
+			"text": " an"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,380",
+				"to": "00:00:02,990"
+			},
+			"offsets": {
+				"from": 2380,
+				"to": 2990
+			},
+			"text": " allergic"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,990",
+				"to": "00:00:03,780"
+			},
+			"offsets": {
+				"from": 2990,
+				"to": 3780
+			},
+			"text": " reaction"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,780",
+				"to": "00:00:04,400"
+			},
+			"offsets": {
+				"from": 3780,
+				"to": 4400
+			},
+			"text": " and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,400",
+				"to": "00:00:04,420"
+			},
+			"offsets": {
+				"from": 4400,
+				"to": 4420
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,420",
+				"to": "00:00:04,960"
+			},
+			"offsets": {
+				"from": 4420,
+				"to": 4960
+			},
+			"text": " vital"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,960",
+				"to": "00:00:05,860"
+			},
+			"offsets": {
+				"from": 4960,
+				"to": 5860
+			},
+			"text": " signs."
+		}
+	]
+}

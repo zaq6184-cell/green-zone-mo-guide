@@ -1,0 +1,164 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,290"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 290
+			},
+			"text": " The"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,290",
+				"to": "00:00:00,760"
+			},
+			"offsets": {
+				"from": 290,
+				"to": 760
+			},
+			"text": " tent"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,760",
+				"to": "00:00:00,820"
+			},
+			"offsets": {
+				"from": 760,
+				"to": 820
+			},
+			"text": " is"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,820",
+				"to": "00:00:00,840"
+			},
+			"offsets": {
+				"from": 820,
+				"to": 840
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,840",
+				"to": "00:00:01,600"
+			},
+			"offsets": {
+				"from": 840,
+				"to": 1600
+			},
+			"text": " temporary"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,600",
+				"to": "00:00:01,960"
+			},
+			"offsets": {
+				"from": 1600,
+				"to": 1960
+			},
+			"text": " zone"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,960",
+				"to": "00:00:02,390"
+			},
+			"offsets": {
+				"from": 1960,
+				"to": 2390
+			},
+			"text": " with"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,390",
+				"to": "00:00:02,460"
+			},
+			"offsets": {
+				"from": 2390,
+				"to": 2460
+			},
+			"text": " no"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,460",
+				"to": "00:00:03,050"
+			},
+			"offsets": {
+				"from": 2460,
+				"to": 3050
+			},
+			"text": " clinical"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,050",
+				"to": "00:00:03,350"
+			},
+			"offsets": {
+				"from": 3050,
+				"to": 3350
+			},
+			"text": " staff"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,350",
+				"to": "00:00:04,180"
+			},
+			"offsets": {
+				"from": 3350,
+				"to": 4180
+			},
+			"text": " watching."
+		}
+	]
+}

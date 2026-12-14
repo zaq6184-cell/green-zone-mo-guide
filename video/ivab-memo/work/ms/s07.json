@@ -1,0 +1,230 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,470"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 470
+			},
+			"text": " Tulis"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,470",
+				"to": "00:00:01,220"
+			},
+			"offsets": {
+				"from": 470,
+				"to": 1220
+			},
+			"text": " preskripsi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,220",
+				"to": "00:00:01,570"
+			},
+			"offsets": {
+				"from": 1220,
+				"to": 1570
+			},
+			"text": " ubat"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,570",
+				"to": "00:00:02,510"
+			},
+			"offsets": {
+				"from": 1570,
+				"to": 2510
+			},
+			"text": " inpatient,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,510",
+				"to": "00:00:03,000"
+			},
+			"offsets": {
+				"from": 2510,
+				"to": 3000
+			},
+			"text": " IV"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,000",
+				"to": "00:00:03,560"
+			},
+			"offsets": {
+				"from": 3000,
+				"to": 3560
+			},
+			"text": " antibiotik"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,560",
+				"to": "00:00:03,960"
+			},
+			"offsets": {
+				"from": 3560,
+				"to": 3960
+			},
+			"text": " yang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,960",
+				"to": "00:00:04,800"
+			},
+			"offsets": {
+				"from": 3960,
+				"to": 4800
+			},
+			"text": " dibenarkan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,800",
+				"to": "00:00:05,110"
+			},
+			"offsets": {
+				"from": 4800,
+				"to": 5110
+			},
+			"text": " serta"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,110",
+				"to": "00:00:05,300"
+			},
+			"offsets": {
+				"from": 5110,
+				"to": 5300
+			},
+			"text": " dos"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,300",
+				"to": "00:00:05,550"
+			},
+			"offsets": {
+				"from": 5300,
+				"to": 5550
+			},
+			"text": " yang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,550",
+				"to": "00:00:05,870"
+			},
+			"offsets": {
+				"from": 5550,
+				"to": 5870
+			},
+			"text": " betul"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,870",
+				"to": "00:00:06,200"
+			},
+			"offsets": {
+				"from": 5870,
+				"to": 6200
+			},
+			"text": " diisi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,200",
+				"to": "00:00:06,590"
+			},
+			"offsets": {
+				"from": 6200,
+				"to": 6590
+			},
+			"text": " dengan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,590",
+				"to": "00:00:07,040"
+			},
+			"offsets": {
+				"from": 6590,
+				"to": 7040
+			},
+			"text": " lengkap"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,040",
+				"to": "00:00:07,230"
+			},
+			"offsets": {
+				"from": 7040,
+				"to": 7230
+			},
+			"text": " dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,230",
+				"to": "00:00:07,640"
+			},
+			"offsets": {
+				"from": 7230,
+				"to": 7640
+			},
+			"text": " bercop."
+		}
+	]
+}

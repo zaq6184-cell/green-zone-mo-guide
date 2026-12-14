@@ -1,0 +1,122 @@
+<template>
+<style>
+@font-face{font-family:'Figtree';src:url('assets/fonts/figtree-700-latin.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Figtree';src:url('assets/fonts/figtree-800-latin.woff2') format('woff2');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'Figtree';src:url('assets/fonts/figtree-900-latin.woff2') format('woff2');font-weight:900;font-style:normal;font-display:block}
+#root, #root *{box-sizing:border-box}
+#root{position:absolute;inset:0;font-family:'Figtree',sans-serif;color:#0f1a15;-webkit-font-smoothing:antialiased}
+#root p,#root h1,#root h2,#root h3{margin:0}
+.src{position:absolute;right:70px;top:46px;font-weight:700;font-size:28px;color:#4f5c56;letter-spacing:.01em}
+.hd{position:absolute;left:110px;top:56px;font-weight:900;font-size:50px;letter-spacing:-.02em;color:#0f1a15}
+.hd em{font-style:normal;color:#0a5a3b}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 9px;border-radius:999px;font-weight:800;font-size:26px;color:#fff;letter-spacing:.02em}
+.j-emerald{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#0d7049,#0a5a3b 55%,#063d28);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #063d28,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-plum{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#6a3473,#4a2150 55%,#2f1334);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #2f1334,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-teal{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#157481,#0f5a64 55%,#093d45);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #093d45,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-indigo{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#3a3f8c,#282c6a 55%,#181b47);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #181b47,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-slate{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#4b5b66,#34424b 55%,#202b32);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #202b32,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-garnet{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#8e2a35,#6d1f28 55%,#47131a);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #47131a,0 14px 26px -18px rgba(15,26,21,.35)}
+.j-bronze{background:radial-gradient(120% 85% at 0 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(150deg,#8b5c24,#6b4519 55%,#432a0e);box-shadow:0 2px 2px rgba(0,0,0,.05),0 44px 70px -40px #432a0e,0 14px 26px -18px rgba(15,26,21,.35)}
+#ground{position:absolute;inset:0;background:radial-gradient(130% 90% at 15% 0,#f3f6f4,transparent 55%),#e9edeb}
+.pw{position:absolute;left:110px;top:150px;width:640px}
+.pw ol{list-style:none;margin:0;padding:0;position:relative}
+.pw .rail{position:absolute;left:27px;top:28px;width:4px;height:630px;border-radius:4px;background:#d3dbd7}
+.pw .fill{position:absolute;left:27px;top:28px;width:4px;height:630px;border-radius:4px;background:linear-gradient(#0d7049,#43dd8c);transform-origin:top}
+.pw li{position:relative;display:flex;align-items:center;gap:20px;height:70px;opacity:.42}
+.pw .dot{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #c9d3ce;display:grid;place-items:center;font-weight:900;font-size:28px;color:#4f5c56}
+.pw .lb{display:flex;flex-direction:column;gap:2px}
+.pw .lb b{font-weight:800;font-size:32px;line-height:1.1;color:#0f1a15}
+.pw .lb small{display:none}
+.pw .rl{margin-left:auto;font-weight:800;font-size:28px;letter-spacing:.04em;padding:4px 12px;border-radius:999px;color:#fff}
+.card{position:absolute;left:860px;top:210px;width:960px;min-height:470px;border-radius:40px;padding:46px 54px 104px;color:#fff;opacity:0;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);pointer-events:none}
+.card .who{font-weight:800;font-size:28px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.card h2{margin-top:18px !important;font-weight:900;font-size:66px;line-height:1.04;letter-spacing:-.025em}
+.card p{margin-top:24px !important;font-weight:700;font-size:36px;line-height:1.32;color:rgba(255,255,255,.92)}
+.card .mal{position:absolute;left:54px;bottom:38px;font-weight:800;font-size:28px;letter-spacing:.06em;color:rgba(255,255,255,.82)}
+.card.has-ring p:not(.who):not(.mal){max-width:600px}
+.ring{position:absolute;right:56px;bottom:46px;width:190px;height:190px}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:rgba(255,255,255,.2)}
+.ring .fg{stroke:#ffd9f0;stroke-linecap:round;transform:rotate(-90deg);transform-origin:95px 95px}
+.ring text{fill:#fff;font-weight:900;font-size:44px;text-anchor:middle}
+.ring .u{font-size:28px;font-weight:800;fill:rgba(255,255,255,.8)}
+</style>
+<div id="root" data-composition-id="path" data-width="1920" data-height="1080">
+<div id="ground"></div>
+<p class="hd">Lampiran A: <em>tindakan siapa</em></p>
+<p class="src">Memo 27 Ogos 2026, Lampiran A</p>
+<div class="pw"><div class="rail"></div><div class="fill" id="path-fill"></div><ol><li id="path-n0"><span class="dot" id="path-d0">1</span><span class="lb"><b>Pelan IV antibiotik</b><small>PELAN IV ANTIBIOTIK</small></span><span class="rl" style="background:#0d7049">MO</span></li><li id="path-n1"><span class="dot" id="path-d1">2</span><span class="lb"><b>Sediakan priskripsi</b><small>SEDIAKAN PRISKRIPSI</small></span><span class="rl" style="background:#0d7049">MO</span></li><li id="path-n2"><span class="dot" id="path-d2">3</span><span class="lb"><b>Pasang 'wrist band'</b><small>PASANG 'WRIST BAND'</small></span><span class="rl" style="background:#157481">PPK</span></li><li id="path-n3"><span class="dot" id="path-d3">4</span><span class="lb"><b>Hantar ke bilik rawatan</b><small>HANTAR KE BILIK RAWATAN</small></span><span class="rl" style="background:#3a3f8c">MO / PPK</span></li><li id="path-n4"><span class="dot" id="path-d4">5</span><span class="lb"><b>Terima kes antibiotik</b><small>TERIMA KES ANTIBIOTIK</small></span><span class="rl" style="background:#6a3473">PPP</span></li><li id="path-n5"><span class="dot" id="path-d5">6</span><span class="lb"><b>Pemberian IV antibiotik</b><small>PEMBERIAN IV ANTIBIOTIK</small></span><span class="rl" style="background:#6a3473">PPP</span></li><li id="path-n6"><span class="dot" id="path-d6">7</span><span class="lb"><b>Pemantauan pesakit</b><small>PEMANTAUAN PESAKIT</small></span><span class="rl" style="background:#6a3473">PPP</span></li><li id="path-n7"><span class="dot" id="path-d7">8</span><span class="lb"><b>Pindah ke tent</b><small>PINDAH KE TENT</small></span><span class="rl" style="background:#6a3473">PPP</span></li><li id="path-n8"><span class="dot" id="path-d8">9</span><span class="lb"><b>Pindah zon / admit</b><small>PINDAH ZON / ADMIT</small></span><span class="rl" style="background:#3a3f8c">MO / PPK</span></li><li id="path-n9"><span class="dot" id="path-d9">10</span><span class="lb"><b>'Passing over'</b><small>'PASSING OVER'</small></span><span class="rl" style="background:#157481">PPK</span></li></ol></div>
+<div class="card j-emerald" id="path-c0"><p class="who">Anda, Pegawai Perubatan Zon Hijau</p><h2>Bermula dengan anda</h2><p>Tindakan: Pegawai Perubatan Zon Hijau. Dua kotak pertama carta aliran ialah tugas anda.</p><p class="mal">PELAN IV ANTIBIOTIK</p></div>
+<div class="card j-emerald" id="path-c1"><p class="who">MO</p><h2>Plan kemasukan ke wad</h2><p>Pastikan semua pesakit pelan iv antibiotik mempunyai plan kemasukan ke wad (nota 1).</p><p class="mal">PELAN IV ANTIBIOTIK</p></div>
+<div class="card j-emerald" id="path-c2"><p class="who">MO</p><h2>Kemaskini pelan rawatan</h2><p>Pastikan RPP pesakit lengkap: keputusan ujian darah, X-ray dan lain-lain dokumen yang berkaitan.</p><p class="mal">PELAN IV ANTIBIOTIK</p></div>
+<div class="card j-emerald" id="path-c3"><p class="who">MO</p><h2>Priskripsi ubat (in-patient)</h2><p>IV antibiotik yang dibenarkan serta dos yang betul. Slip di isi dengan lengkap dan bercop (nota 2).</p><p class="mal">SEDIAKAN PRISKRIPSI</p></div>
+<div class="card j-teal" id="path-c4"><p class="who">PPK Zon Hijau</p><h2>Gelang tangan</h2><p>Ditulis nama pesakit, dan dipakaikan kepada pesakit yang betul.</p><p class="mal">PASANG 'WRIST BAND'</p></div>
+<div class="card j-indigo" id="path-c5"><p class="who">MO / PPK</p><h2>Ke bilik rawatan</h2><p>Dibekalkan slip ubat in-patient, dan detail di isi dengan lengkap.</p><p class="mal">HANTAR KE BILIK RAWATAN</p></div>
+<div class="card j-plum" id="path-c6"><p class="who">PPP bilik rawatan</p><h2>Terima, tempatkan, semak slip</h2><p>Lakukan semakan slip priskripsi ubat (in-patient).</p><p class="mal">TERIMA KES ANTIBIOTIK</p></div>
+<div class="card j-plum" id="path-c7"><p class="who">PPP bilik rawatan</p><h2>Kemudian beri</h2><p>Lakukan AMPLE history dan pastikan 7 'R dipatuhi sebelum pemberian. Diberikan seperti yang ditulis dalam priskripsi ubat.</p><p class="mal">PEMBERIAN IV ANTIBIOTIK</p></div>
+<div class="card j-plum has-ring" id="path-c8"><p class="who">PPP bilik rawatan</p><h2>30 minit</h2><p>Pemantauan di bilik rawatan: kesan reaksi alergi dan tanda vital.</p><svg class="ring" viewBox="0 0 190 190"><circle class="bg" cx="95" cy="95" r="80"/><circle class="fg" id="path-rg8" cx="95" cy="95" r="80" stroke-dasharray="502.655" stroke-dashoffset="502.655"/><text x="95" y="106">30</text><text class="u" x="95" y="138">min</text></svg><p class="mal">PEMANTAUAN PESAKIT</p></div>
+<div class="card j-plum" id="path-c9"><p class="who">PPP bilik rawatan</p><h2>Ke tent</h2><p>Setelah 30 minit tiada reaksi alergi: ditempatkan di tent tanpa pengawasan.</p><p class="mal">PINDAH KE TENT</p></div>
+</div>
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#path-fill",{scaleY:0},0);
+  tl.fromTo("#path .pw",{opacity:0,x:-30},{opacity:1,x:0,duration:.6,ease:"power3.out"},.05);
+  tl.fromTo("#path .hd",{opacity:0,y:-16},{opacity:1,y:0,duration:.5,ease:"power3.out"},.1);
+  tl.fromTo("#path-c0",{opacity:0,y:34,rotation:1.2},{opacity:1,y:0,rotation:0,duration:.5,ease:"power3.out"},0.5);
+  tl.to("#path-n0",{opacity:1,duration:.3},0.5);
+  tl.to("#path-d0",{backgroundColor:"#0d7049",color:"#fff",boxShadow:"0 0 0 8px #0d704933",duration:.35,ease:"power2.out"},0.5);
+  tl.to("#path-d0",{boxShadow:"0 0 0 0px #0d704900",duration:.6,ease:"power2.out"},1);
+  tl.to("#path-c0",{opacity:0,y:-20,duration:.22,ease:"power2.in"},3.89);
+  tl.fromTo("#path-c1",{opacity:0,y:34,rotation:1.2},{opacity:1,y:0,rotation:0,duration:.5,ease:"power3.out"},4.19);
+  tl.to("#path-c1",{opacity:0,y:-20,duration:.22,ease:"power2.in"},9.04);
+  tl.fromTo("#path-c2",{opacity:0,y:34,rotation:1.2},{opacity:1,y:0,rotation:0,duration:.5,ease:"power3.out"},9.34);
+  tl.to("#path-c2",{opacity:0,y:-20,duration:.22,ease:"power2.in"},17.66);
+  tl.fromTo("#path-c3",{opacity:0,y:34,rotation:1.2},{opacity:1,y:0,rotation:0,duration:.5,ease:"power3.out"},17.96);
+  tl.to("#path-n1",{opacity:1,duration:.3},17.96);
+  tl.to("#path-d1",{backgroundColor:"#0d7049",color:"#fff",boxShadow:"0 0 0 8px #0d704933",duration:.35,ease:"power2.out"},17.96);
+  tl.to("#path-d1",{boxShadow:"0 0 0 0px #0d704900",duration:.6,ease:"power2.out"},18.46);
+  tl.to("#path-fill",{scaleY:0.111,duration:.5,ease:"power2.inOut"},17.96);
+  tl.to("#path-c3",{opacity:0,y:-20,duration:.22,ease:"power2.in"},26.35);
+  tl.fromTo("#path-c4",{opacity:0,y:34,rotation:1.2},{opacity:1,y:0,rotation:0,duration:.5,ease:"power3.out"},26.65);
+  tl.to("#path-n2",{opacity:1,duration:.3},26.65);
+  tl.to("#path-d2",{backgroundColor:"#157481",color:"#fff",boxShadow:"0 0 0 8px #15748133",duration:.35,ease:"power2.out"},26.65);
+  tl.to("#path-d2",{boxShadow:"0 0 0 0px #15748100",duration:.6,ease:"power2.out"},27.15);
+  tl.to("#path-fill",{scaleY:0.222,duration:.5,ease:"power2.inOut"},26.65);
+  tl.to("#path-c4",{opacity:0,y:-20,duration:.22,ease:"power2.in"},32.32);
+  tl.fromTo("#path-c5",{opacity:0,y:34,rotation:1.2},{opacity:1,y:0,rotation:0,duration:.5,ease:"power3.out"},32.62);
+  tl.to("#path-n3",{opacity:1,duration:.3},32.62);
+  tl.to("#path-d3",{backgroundColor:"#3a3f8c",color:"#fff",boxShadow:"0 0 0 8px #3a3f8c33",duration:.35,ease:"power2.out"},32.62);
+  tl.to("#path-d3",{boxShadow:"0 0 0 0px #3a3f8c00",duration:.6,ease:"power2.out"},33.12);
+  tl.to("#path-fill",{scaleY:0.333,duration:.5,ease:"power2.inOut"},32.62);
+  tl.to("#path-c5",{opacity:0,y:-20,duration:.22,ease:"power2.in"},39.19);
+  tl.fromTo("#path-c6",{opacity:0,y:34,rotation:1.2},{opacity:1,y:0,rotation:0,duration:.5,ease:"power3.out"},39.49);
+  tl.to("#path-n4",{opacity:1,duration:.3},39.49);
+  tl.to("#path-d4",{backgroundColor:"#6a3473",color:"#fff",boxShadow:"0 0 0 8px #6a347333",duration:.35,ease:"power2.out"},39.49);
+  tl.to("#path-d4",{boxShadow:"0 0 0 0px #6a347300",duration:.6,ease:"power2.out"},39.99);
+  tl.to("#path-fill",{scaleY:0.444,duration:.5,ease:"power2.inOut"},39.49);
+  tl.to("#path-c6",{opacity:0,y:-20,duration:.22,ease:"power2.in"},41.86);
+  tl.fromTo("#path-c7",{opacity:0,y:34,rotation:1.2},{opacity:1,y:0,rotation:0,duration:.5,ease:"power3.out"},42.16);
+  tl.to("#path-n5",{opacity:1,duration:.3},42.16);
+  tl.to("#path-d5",{backgroundColor:"#6a3473",color:"#fff",boxShadow:"0 0 0 8px #6a347333",duration:.35,ease:"power2.out"},42.16);
+  tl.to("#path-d5",{boxShadow:"0 0 0 0px #6a347300",duration:.6,ease:"power2.out"},42.66);
+  tl.to("#path-fill",{scaleY:0.556,duration:.5,ease:"power2.inOut"},42.16);
+  tl.to("#path-c7",{opacity:0,y:-20,duration:.22,ease:"power2.in"},49.39);
+  tl.fromTo("#path-c8",{opacity:0,y:34,rotation:1.2},{opacity:1,y:0,rotation:0,duration:.5,ease:"power3.out"},49.69);
+  tl.to("#path-n6",{opacity:1,duration:.3},49.69);
+  tl.to("#path-d6",{backgroundColor:"#6a3473",color:"#fff",boxShadow:"0 0 0 8px #6a347333",duration:.35,ease:"power2.out"},49.69);
+  tl.to("#path-d6",{boxShadow:"0 0 0 0px #6a347300",duration:.6,ease:"power2.out"},50.19);
+  tl.to("#path-fill",{scaleY:0.667,duration:.5,ease:"power2.inOut"},49.69);
+  tl.to("#path-rg8",{strokeDashoffset:0,duration:5.05,ease:"none"},50.09);
+  tl.to("#path-c8",{opacity:0,y:-20,duration:.22,ease:"power2.in"},54.94);
+  tl.fromTo("#path-c9",{opacity:0,y:34,rotation:1.2},{opacity:1,y:0,rotation:0,duration:.5,ease:"power3.out"},55.24);
+  tl.to("#path-n7",{opacity:1,duration:.3},55.24);
+  tl.to("#path-d7",{backgroundColor:"#6a3473",color:"#fff",boxShadow:"0 0 0 8px #6a347333",duration:.35,ease:"power2.out"},55.24);
+  tl.to("#path-d7",{boxShadow:"0 0 0 0px #6a347300",duration:.6,ease:"power2.out"},55.74);
+  tl.to("#path-fill",{scaleY:0.778,duration:.5,ease:"power2.inOut"},55.24);
+  tl.to("#path-c9",{opacity:0,duration:.35,ease:"power2.in"},60.24);
+  window.__timelines["path"] = tl;
+})();
+</script>
+</template>

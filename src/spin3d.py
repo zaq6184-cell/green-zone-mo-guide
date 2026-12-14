@@ -168,6 +168,62 @@ def scene_route():
     return Vector((0, 0.05, 0.45)), 9.0, 32, 30  # target, distance, elevation (degrees), lens (mm)
 
 
+def scene_ivpath():
+    """IV antibiotics when no bed is free (14 Dec 2026): the places the memo of 27 Aug 2026 names, in its order (Lampiran A):
+    the Green Zone (plan, prescription, wristband), the treatment room (given, then 30 minutes watched), the tent, and from
+    there a bedded zone (Yellow Observation or ISO Ward, when a bed is free) or the main ward (through BOAT).
+    The order of the places only, not a floor plan."""
+    bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, 0)); put(obj_active(), SLATE)
+    P = [(round(2.5 * math.cos(math.radians(a)), 3), round(2.5 * math.sin(math.radians(a)) - 0.4, 3)) for a in (215, 150, 90, 30, -35)]
+    MID = (0.85, 0.45)
+    def ribbon(pts, m, name):
+        cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.035; cu.bevel_resolution = 4
+        sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(pts) - 1)
+        for b, (x, y) in zip(sp.bezier_points, pts):
+            b.co = (x, y, 0.03); b.handle_left_type = b.handle_right_type = 'AUTO'
+        o = bpy.data.objects.new(name, cu); sc.collection.objects.link(o); cu.materials.append(m); return o
+    ribbon(P[:3], MINT, 'path-a')          # Green Zone, treatment room, tent
+    ribbon(P[2:4], MINT, 'path-b')         # tent to a bedded zone
+    ribbon([P[2], MID, P[4]], MINT, 'path-c')  # tent to the main ward
+    def chevron(a, b, t, m):
+        x = a[0] + (b[0] - a[0]) * t; y = a[1] + (b[1] - a[1]) * t
+        ang = math.atan2(b[1] - a[1], b[0] - a[0])
+        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.16, depth=0.05, location=(x, y, 0.05), rotation=(0, 0, ang - math.pi / 2))
+        o = obj_active(); o.scale = (1, 1.4, 1); put(o, m)
+    chevron(P[0], P[1], 0.5, MINT); chevron(P[1], P[2], 0.5, MINT); chevron(P[2], P[3], 0.5, MINT)
+    chevron(P[2], MID, 0.55, MINT); chevron(MID, P[4], 0.5, MINT)
+    for i, (x, y) in enumerate(P):
+        tent = i == 2
+        cyl((x, y, 0.14), 0.62, 0.28, AMBER if tent else GLASS, w=0.08)
+        torus((x, y, 0.02), 0.66, 0.018, AMBER_GLOW if tent else MINT)
+        z = 0.28
+        before = set(bpy.data.objects)
+        if i == 0:   # the Green Zone: the MO's desk with the prescription slip, and a wristband
+            box((x, y, z + 0.22), (0.8, 0.45, 0.06), CLEAR); box((x - 0.3, y, z + 0.1), (0.06, 0.4, 0.2), CLEAR); box((x + 0.3, y, z + 0.1), (0.06, 0.4, 0.2), CLEAR)
+            box((x - 0.1, y, z + 0.26), (0.28, 0.36, 0.015), MINT_SOFT, w=0.005)
+            torus((x + 0.22, y + 0.02, z + 0.28), 0.09, 0.018, MINT)
+        elif i == 1: # the treatment room: a chair and the drip on its stand
+            box((x - 0.15, y, z + 0.16), (0.34, 0.34, 0.32), MINT_SOFT, w=0.05); box((x - 0.15, y + 0.15, z + 0.42), (0.34, 0.05, 0.34), MINT_SOFT, w=0.02)
+            cyl((x + 0.3, y, z + 0.45), 0.025, 0.9, CLEAR, w=0.01, v=16); box((x + 0.3, y, z + 0.82), (0.2, 0.1, 0.3), MINT_SOFT, w=0.05)
+            cyl((x + 0.3, y, z + 0.02), 0.2, 0.04, CLEAR, w=0.015)
+        elif i == 2: # the tent: a glass tent over a chair, with no staff in it
+            bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.62, depth=0.85, location=(x, y, z + 0.425), rotation=(0, 0, math.radians(45)))
+            put(bevel(obj_active(), 0.03), GLASS)
+            box((x, y, z + 0.12), (0.24, 0.24, 0.24), AMBER, w=0.04); box((x, y + 0.1, z + 0.3), (0.24, 0.04, 0.22), AMBER, w=0.015)
+        elif i == 3: # a bedded zone: a bed
+            box((x, y, z + 0.2), (0.5, 0.9, 0.12), GLASS, w=0.04); box((x, y + 0.32, z + 0.3), (0.38, 0.18, 0.08), MINT_SOFT, w=0.03)
+            for dx in (-0.22, 0.22):
+                for dy in (-0.4, 0.4): cyl((x + dx, y + dy, z + 0.07), 0.025, 0.14, CLEAR, w=0.008, v=12)
+        else:        # the main ward: two beds side by side under a glass frame
+            for dx in (-0.22, 0.22):
+                box((x + dx, y, z + 0.18), (0.36, 0.8, 0.1), GLASS, w=0.03); box((x + dx, y + 0.28, z + 0.26), (0.28, 0.16, 0.06), MINT_SOFT, w=0.02)
+            box((x, y + 0.5, z + 0.4), (0.9, 0.04, 0.8), CLEAR, w=0.02)
+        for o in set(bpy.data.objects) - before:
+            o.location = (x + (o.location.x - x) * 1.5, y + (o.location.y - y) * 1.5, z + (o.location.z - z) * 1.5); o.scale = tuple(c * 1.5 for c in o.scale)
+        ANCHORS.append(('s%d' % (i + 1), Vector((x, y, 1.75))))
+    return Vector((0, 0.05, 0.45)), 9.0, 32, 30
+
+
 # ---------- banner scenes (21 Nov 2026): a still and a 7-second loop for an entry's banner, the group in the right third ----------
 ANIM = []  # callables f(t), t from 0 to 1 over the loop
 pb = lambda m: next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
@@ -490,7 +546,7 @@ def scene_nose():
     bg.inputs[0].default_value = (0.006, 0.008, 0.009, 1)
     return Vector((0, -0.7, -0.08)), 1.75, 4, 55
 
-SCENES = {'finger': scene_finger, 'eye': scene_eye, 'nose': scene_nose, 'burns': scene_burns,'route': scene_route,'b-antidote': scene_b_antidote, 'b-abbrev': scene_b_abbrev, 'b-ctbrain': scene_b_ctbrain, 'b-aggress': scene_b_aggress, 'b-where': scene_b_where}
+SCENES = {'finger': scene_finger, 'eye': scene_eye, 'nose': scene_nose, 'burns': scene_burns,'route': scene_route, 'ivpath': scene_ivpath,'b-antidote': scene_b_antidote, 'b-abbrev': scene_b_abbrev, 'b-ctbrain': scene_b_ctbrain, 'b-aggress': scene_b_aggress, 'b-where': scene_b_where}
 BANNER = KEY.startswith('b-')
 if BANNER:
     bg.inputs[0].default_value = (0.006, 0.008, 0.009, 1)  # the backdrop meets the slate floor with no horizon line

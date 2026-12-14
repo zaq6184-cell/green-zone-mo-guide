@@ -1,0 +1,175 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,520"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 520
+			},
+			"text": " Pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,520",
+				"to": "00:00:01,130"
+			},
+			"offsets": {
+				"from": 520,
+				"to": 1130
+			},
+			"text": " dipantau"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,130",
+				"to": "00:00:01,590"
+			},
+			"offsets": {
+				"from": 1130,
+				"to": 1590
+			},
+			"text": " selama"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,590",
+				"to": "00:00:02,050"
+			},
+			"offsets": {
+				"from": 1590,
+				"to": 2050
+			},
+			"text": " 30"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,050",
+				"to": "00:00:02,780"
+			},
+			"offsets": {
+				"from": 2050,
+				"to": 2780
+			},
+			"text": " minit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,780",
+				"to": "00:00:02,860"
+			},
+			"offsets": {
+				"from": 2780,
+				"to": 2860
+			},
+			"text": " untuk"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,860",
+				"to": "00:00:03,220"
+			},
+			"offsets": {
+				"from": 2860,
+				"to": 3220
+			},
+			"text": " kesan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,220",
+				"to": "00:00:03,650"
+			},
+			"offsets": {
+				"from": 3220,
+				"to": 3650
+			},
+			"text": " reaksi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,650",
+				"to": "00:00:04,070"
+			},
+			"offsets": {
+				"from": 3650,
+				"to": 4070
+			},
+			"text": " alergi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,070",
+				"to": "00:00:04,290"
+			},
+			"offsets": {
+				"from": 4070,
+				"to": 4290
+			},
+			"text": " dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,290",
+				"to": "00:00:04,650"
+			},
+			"offsets": {
+				"from": 4290,
+				"to": 4650
+			},
+			"text": " tanda"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,650",
+				"to": "00:00:05,100"
+			},
+			"offsets": {
+				"from": 4650,
+				"to": 5100
+			},
+			"text": " vital."
+		}
+	]
+}

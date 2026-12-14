@@ -1,0 +1,406 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,310"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 310
+			},
+			"text": " Only"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,310",
+				"to": "00:00:00,950"
+			},
+			"offsets": {
+				"from": 310,
+				"to": 950
+			},
+			"text": " patients"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,950",
+				"to": "00:00:01,160"
+			},
+			"offsets": {
+				"from": 950,
+				"to": 1160
+			},
+			"text": " may"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,160",
+				"to": "00:00:01,310"
+			},
+			"offsets": {
+				"from": 1160,
+				"to": 1310
+			},
+			"text": " be"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,310",
+				"to": "00:00:01,460"
+			},
+			"offsets": {
+				"from": 1310,
+				"to": 1460
+			},
+			"text": " in"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,460",
+				"to": "00:00:01,690"
+			},
+			"offsets": {
+				"from": 1460,
+				"to": 1690
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,690",
+				"to": "00:00:02,400"
+			},
+			"offsets": {
+				"from": 1690,
+				"to": 2400
+			},
+			"text": " tent,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,400",
+				"to": "00:00:02,610"
+			},
+			"offsets": {
+				"from": 2400,
+				"to": 2610
+			},
+			"text": " except"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,610",
+				"to": "00:00:02,660"
+			},
+			"offsets": {
+				"from": 2610,
+				"to": 2660
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,660",
+				"to": "00:00:03,300"
+			},
+			"offsets": {
+				"from": 2660,
+				"to": 3300
+			},
+			"text": " companion"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,300",
+				"to": "00:00:03,580"
+			},
+			"offsets": {
+				"from": 3300,
+				"to": 3580
+			},
+			"text": " for"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,580",
+				"to": "00:00:03,580"
+			},
+			"offsets": {
+				"from": 3580,
+				"to": 3580
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,580",
+				"to": "00:00:04,100"
+			},
+			"offsets": {
+				"from": 3580,
+				"to": 4100
+			},
+			"text": " patient"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,100",
+				"to": "00:00:04,390"
+			},
+			"offsets": {
+				"from": 4100,
+				"to": 4390
+			},
+			"text": " who"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,390",
+				"to": "00:00:04,970"
+			},
+			"offsets": {
+				"from": 4390,
+				"to": 4970
+			},
+			"text": " cannot"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,970",
+				"to": "00:00:05,370"
+			},
+			"offsets": {
+				"from": 4970,
+				"to": 5370
+			},
+			"text": " walk"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,370",
+				"to": "00:00:05,620"
+			},
+			"offsets": {
+				"from": 5370,
+				"to": 5620
+			},
+			"text": " or"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,620",
+				"to": "00:00:05,980"
+			},
+			"offsets": {
+				"from": 5620,
+				"to": 5980
+			},
+			"text": " move"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,980",
+				"to": "00:00:06,350"
+			},
+			"offsets": {
+				"from": 5980,
+				"to": 6350
+			},
+			"text": " about"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,350",
+				"to": "00:00:06,810"
+			},
+			"offsets": {
+				"from": 6350,
+				"to": 6810
+			},
+			"text": " alone,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,810",
+				"to": "00:00:06,910"
+			},
+			"offsets": {
+				"from": 6810,
+				"to": 6910
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,910",
+				"to": "00:00:07,390"
+			},
+			"offsets": {
+				"from": 6910,
+				"to": 7390
+			},
+			"text": " child"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,390",
+				"to": "00:00:07,590"
+			},
+			"offsets": {
+				"from": 7390,
+				"to": 7590
+			},
+			"text": " of"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,590",
+				"to": "00:00:08,170"
+			},
+			"offsets": {
+				"from": 7590,
+				"to": 8170
+			},
+			"text": " 12"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,170",
+				"to": "00:00:08,340"
+			},
+			"offsets": {
+				"from": 8170,
+				"to": 8340
+			},
+			"text": " or"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,340",
+				"to": "00:00:09,010"
+			},
+			"offsets": {
+				"from": 8340,
+				"to": 9010
+			},
+			"text": " under,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,010",
+				"to": "00:00:09,290"
+			},
+			"offsets": {
+				"from": 9010,
+				"to": 9290
+			},
+			"text": " or"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,290",
+				"to": "00:00:09,400"
+			},
+			"offsets": {
+				"from": 9290,
+				"to": 9400
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,400",
+				"to": "00:00:10,100"
+			},
+			"offsets": {
+				"from": 9400,
+				"to": 10100
+			},
+			"text": " detained"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,100",
+				"to": "00:00:10,710"
+			},
+			"offsets": {
+				"from": 10100,
+				"to": 10710
+			},
+			"text": " person"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,710",
+				"to": "00:00:11,010"
+			},
+			"offsets": {
+				"from": 10710,
+				"to": 11010
+			},
+			"text": " with"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,010",
+				"to": "00:00:11,500"
+			},
+			"offsets": {
+				"from": 11010,
+				"to": 11500
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,500",
+				"to": "00:00:12,220"
+			},
+			"offsets": {
+				"from": 11500,
+				"to": 12220
+			},
+			"text": " police."
+		}
+	]
+}

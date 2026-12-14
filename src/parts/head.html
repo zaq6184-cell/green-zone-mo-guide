@@ -3036,6 +3036,55 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
   .run-hero{min-height:0;gap:6px;padding:10px 16px 11px}.run-hero h1{max-width:none;font-size:1.5rem}#v-run .vw{padding-top:10px}
   .vhead{padding-block:0;margin-bottom:8px}.vhead h1{font-size:1.6rem}.phx-hero{display:none}
 }
+/* The 14 Dec 2026 round: IV antibiotics and the tent (FIGS.ivflow, memo of 27 Aug 2026) */
+.figiv{padding:12px;display:grid;gap:10px}
+.iv-k{margin:0;font-size:var(--fs-sm);color:var(--ink-2)}
+.iv-k span{font:800 var(--fs-cap)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-right:6px}
+.ivf{list-style:none;margin:0;padding:0 0 0 14px;display:grid;gap:6px;position:relative}
+.ivf::before{content:"";position:absolute;left:4px;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(var(--emerald-1),var(--teal-1),var(--plum-1),var(--indigo-1));transform-origin:top;animation:ivRail 1.1s var(--ease) both}
+@keyframes ivRail{from{transform:scaleY(0)}}
+.iv-s{position:relative;animation:ivIn .45s var(--ease) var(--d) both}
+@keyframes ivIn{from{opacity:0;transform:translateY(10px)}}
+.iv-s details{border-radius:var(--r-sm);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.iv-s summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;border-radius:inherit}
+.iv-s summary::-webkit-details-marker{display:none}
+.iv-s summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.iv-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 var(--fs-sm)/1 var(--body);color:#fff;background:var(--j)}
+.iv-t{display:grid;gap:1px;min-width:0}
+.iv-t b{font:800 var(--fs-sm)/1.25 var(--body);color:var(--ink)}
+.iv-t small{font:700 var(--fs-cap)/1.2 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.iv-r{display:inline-block;padding:2px 8px;border-radius:999px;font:800 var(--fs-cap)/1.4 var(--body);color:#fff;background:var(--j);white-space:nowrap}
+.j-emerald{--j:var(--emerald-2)}.j-teal{--j:var(--teal-2)}.j-plum{--j:var(--plum-2)}.j-indigo{--j:var(--indigo-2)}
+.iv-s details[open]{box-shadow:inset 0 0 0 1.5px var(--j),0 8px 22px -16px var(--j)}
+.iv-b{display:flex;gap:12px;align-items:flex-start;padding:0 12px 10px 48px}
+.iv-b ul{margin:0;padding-left:1.1em;font-size:var(--fs-sm);line-height:1.4;color:var(--ink-2);display:grid;gap:4px}
+.iv-s details[open] .iv-b{animation:ivOpen .28s var(--ease) both}
+@keyframes ivOpen{from{opacity:0;transform:translateY(-4px)}}
+.iv-ring{position:relative;flex:none;width:52px;height:52px}
+.iv-ring svg{width:52px;height:52px;transform:rotate(-90deg)}
+.iv-ring circle{fill:none;stroke-width:4;stroke:var(--surface-3)}
+.iv-ring .iv-rg{stroke:var(--j);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.iv-s details[open] .iv-rg{animation:ivRing 1.6s var(--ease) .1s forwards}
+@keyframes ivRing{to{stroke-dashoffset:0}}
+.iv-ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 var(--fs-sm)/1 var(--body);color:var(--ink)}
+.iv-ring small{display:block;font:700 10px/1.1 var(--body);color:var(--muted)}
+.iv-key{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:var(--fs-cap);color:var(--muted)}
+@media (max-width:380px){.iv-b{padding-left:12px}}
+@media (prefers-reduced-motion:reduce){.ivf::before,.iv-s,.iv-s details[open] .iv-b{animation:none}.iv-s details[open] .iv-rg{animation:none;stroke-dashoffset:0}}
+
+/* The 14 Dec 2026 round: small polish with newer CSS, each behind @supports, so a browser without it keeps what it had */
+/* The IV flow's stations glide open (::details-content, Chrome 131); elsewhere they open at once with the fade they had */
+@supports selector(::details-content){@media (prefers-reduced-motion:no-preference){
+  .iv-s details{interpolate-size:allow-keywords}
+  .iv-s details::details-content{block-size:0;overflow-y:clip;transition:block-size .28s var(--ease),content-visibility .28s allow-discrete}
+  .iv-s details[open]::details-content{block-size:auto}
+}}
+/* On a pathway, a hairline under the top bar fills as you read down the page (a scroll-driven animation, Chrome 115 and
+   Safari 26); it is decoration only, so it is hidden from screen readers by being a pseudo-element, and absent with reduced motion */
+@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
+  html:has(#v-run:not([hidden])) #topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--emerald-1),#43dd8c);transform-origin:0 50%;animation:gzRead linear both;animation-timeline:scroll(root);pointer-events:none}
+  @keyframes gzRead{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
@@ -3434,6 +3483,8 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
     <div class="set"><div><b>Smart search</b><small>Finds the guide's pages by meaning, not only by your words, on this phone: nothing is sent. <span id="st-aistate">It downloads (about 8 MB, once) the first time you search.</span></small></div><div class="seg" id="st-ai" role="group" aria-label="Smart search"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set" id="st-asrrow"><div><b>Voice on this phone</b><small>English voice search runs on this phone, so the sound never leaves it. It downloads about 35 MB the first time you use it. Malay (BM) still uses the browser's speech service.</small></div><div class="seg" id="st-asr" role="group" aria-label="Voice on this phone"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set" id="st-buzzrow"><div><b>Vibration</b><small>A short buzz when you copy, answer, reach an outcome or tick a stop sign, and a long one when the 20WBCT timer runs out. Android phones.</small></div><div class="seg" id="st-buzz" role="group" aria-label="Vibration"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
+    <div class="set" id="st-chimerow"><div><b>Reminder sound</b><small>A short chime when a bedside reminder, a clock or the 20WBCT timer comes due, with the buzz. The sound loads on the tap that starts one. For an iPhone, which cannot vibrate from a web page; on silent it may not play.</small></div><div class="seg" id="st-chime" role="group" aria-label="Reminder sound"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
+    <div class="set" id="st-awakerow"><div><b>Keep the screen on</b><small>While a bedside reminder or the 20WBCT timer runs, hands-free is on or the Code Blue page is open, the screen does not dim. It goes back to normal when none is running.</small></div><div class="seg" id="st-awake" role="group" aria-label="Keep the screen on"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set" id="st-autorow"><div><b>Shift autopilot</b><small>The home page follows the shift: the team leader's start-of-shift checks, the last case to the team leader's room, and handover, at the times the department's memos give. Keeps only this setting.</small></div><div class="seg" id="st-auto" role="group" aria-label="Shift autopilot"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set" id="st-tabcrow"><div><b>Compact tab bar while scrolling</b><small>On a phone, the tab bar folds to its icons while you scroll down and opens again when you scroll up. Off by default; never with reduced motion.</small></div><div class="seg" id="st-tabc" role="group" aria-label="Compact tab bar while scrolling"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div></div>
     <div class="set"><div><b>Saved, recent and quiz score</b><small id="st-count">Kept in this browser only.</small></div><button type="button" id="st-clear" class="sm">Clear</button></div>

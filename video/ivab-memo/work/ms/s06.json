@@ -1,0 +1,241 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,490"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 490
+			},
+			"text": " Kemas"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,490",
+				"to": "00:00:00,740"
+			},
+			"offsets": {
+				"from": 490,
+				"to": 740
+			},
+			"text": " kini"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,740",
+				"to": "00:00:01,180"
+			},
+			"offsets": {
+				"from": 740,
+				"to": 1180
+			},
+			"text": " pelan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,180",
+				"to": "00:00:01,730"
+			},
+			"offsets": {
+				"from": 1180,
+				"to": 1730
+			},
+			"text": " rawatan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,730",
+				"to": "00:00:02,530"
+			},
+			"offsets": {
+				"from": 1730,
+				"to": 2530
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,530",
+				"to": "00:00:02,540"
+			},
+			"offsets": {
+				"from": 2530,
+				"to": 2540
+			},
+			"text": " dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,540",
+				"to": "00:00:03,050"
+			},
+			"offsets": {
+				"from": 2540,
+				"to": 3050
+			},
+			"text": " pastikan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,050",
+				"to": "00:00:03,240"
+			},
+			"offsets": {
+				"from": 3050,
+				"to": 3240
+			},
+			"text": " RPP"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,240",
+				"to": "00:00:03,690"
+			},
+			"offsets": {
+				"from": 3240,
+				"to": 3690
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,690",
+				"to": "00:00:04,360"
+			},
+			"offsets": {
+				"from": 3690,
+				"to": 4360
+			},
+			"text": " lengkap."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,880",
+				"to": "00:00:05,000"
+			},
+			"offsets": {
+				"from": 4880,
+				"to": 5000
+			},
+			"text": " Keputusan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,000",
+				"to": "00:00:05,400"
+			},
+			"offsets": {
+				"from": 5000,
+				"to": 5400
+			},
+			"text": " ujian"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,400",
+				"to": "00:00:05,840"
+			},
+			"offsets": {
+				"from": 5400,
+				"to": 5840
+			},
+			"text": " darah,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,840",
+				"to": "00:00:06,190"
+			},
+			"offsets": {
+				"from": 5840,
+				"to": 6190
+			},
+			"text": " X-ray"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,190",
+				"to": "00:00:06,400"
+			},
+			"offsets": {
+				"from": 6190,
+				"to": 6400
+			},
+			"text": " dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,400",
+				"to": "00:00:06,980"
+			},
+			"offsets": {
+				"from": 6400,
+				"to": 6980
+			},
+			"text": " dokumen"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,980",
+				"to": "00:00:07,400"
+			},
+			"offsets": {
+				"from": 6980,
+				"to": 7400
+			},
+			"text": " yang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,400",
+				"to": "00:00:08,160"
+			},
+			"offsets": {
+				"from": 7400,
+				"to": 8160
+			},
+			"text": " berkaitan."
+		}
+	]
+}

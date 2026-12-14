@@ -1,0 +1,340 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,250"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 250
+			},
+			"text": " PPK"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,250",
+				"to": "00:00:01,010"
+			},
+			"offsets": {
+				"from": 250,
+				"to": 1010
+			},
+			"text": " melakukan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,010",
+				"to": "00:00:01,280"
+			},
+			"offsets": {
+				"from": 1010,
+				"to": 1280
+			},
+			"text": " kes"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,280",
+				"to": "00:00:01,850"
+			},
+			"offsets": {
+				"from": 1280,
+				"to": 1850
+			},
+			"text": " passing"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,850",
+				"to": "00:00:02,220"
+			},
+			"offsets": {
+				"from": 1850,
+				"to": 2220
+			},
+			"text": " over"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,220",
+				"to": "00:00:02,630"
+			},
+			"offsets": {
+				"from": 2220,
+				"to": 2630
+			},
+			"text": " setiap"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,630",
+				"to": "00:00:02,890"
+			},
+			"offsets": {
+				"from": 2630,
+				"to": 2890
+			},
+			"text": " kali"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,890",
+				"to": "00:00:03,360"
+			},
+			"offsets": {
+				"from": 2890,
+				"to": 3360
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,360",
+				"to": "00:00:03,860"
+			},
+			"offsets": {
+				"from": 3360,
+				"to": 3860
+			},
+			"text": " pindah"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,860",
+				"to": "00:00:04,160"
+			},
+			"offsets": {
+				"from": 3860,
+				"to": 4160
+			},
+			"text": " zon"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,160",
+				"to": "00:00:04,480"
+			},
+			"offsets": {
+				"from": 4160,
+				"to": 4480
+			},
+			"text": " atau"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,480",
+				"to": "00:00:04,870"
+			},
+			"offsets": {
+				"from": 4480,
+				"to": 4870
+			},
+			"text": " masuk"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,870",
+				"to": "00:00:05,200"
+			},
+			"offsets": {
+				"from": 4870,
+				"to": 5200
+			},
+			"text": " Watt."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,760",
+				"to": "00:00:05,760"
+			},
+			"offsets": {
+				"from": 5760,
+				"to": 5760
+			},
+			"text": " Dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,760",
+				"to": "00:00:05,800"
+			},
+			"offsets": {
+				"from": 5760,
+				"to": 5800
+			},
+			"text": " anda"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,800",
+				"to": "00:00:06,260"
+			},
+			"offsets": {
+				"from": 5800,
+				"to": 6260
+			},
+			"text": " serta"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,260",
+				"to": "00:00:06,330"
+			},
+			"offsets": {
+				"from": 6260,
+				"to": 6330
+			},
+			"text": " PPK"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,330",
+				"to": "00:00:07,150"
+			},
+			"offsets": {
+				"from": 6330,
+				"to": 7150
+			},
+			"text": " memaklumkan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,150",
+				"to": "00:00:07,900"
+			},
+			"offsets": {
+				"from": 7150,
+				"to": 7900
+			},
+			"text": " pergerakan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,900",
+				"to": "00:00:08,430"
+			},
+			"offsets": {
+				"from": 7900,
+				"to": 8430
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,430",
+				"to": "00:00:08,650"
+			},
+			"offsets": {
+				"from": 8430,
+				"to": 8650
+			},
+			"text": " ke"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,650",
+				"to": "00:00:08,960"
+			},
+			"offsets": {
+				"from": 8650,
+				"to": 8960
+			},
+			"text": " kema"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,960",
+				"to": "00:00:09,350"
+			},
+			"offsets": {
+				"from": 8960,
+				"to": 9350
+			},
+			"text": " supaya"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,350",
+				"to": "00:00:09,770"
+			},
+			"offsets": {
+				"from": 9350,
+				"to": 9770
+			},
+			"text": " dikenal"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,770",
+				"to": "00:00:10,180"
+			},
+			"offsets": {
+				"from": 9770,
+				"to": 10180
+			},
+			"text": " pasti"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,180",
+				"to": "00:00:10,280"
+			},
+			"offsets": {
+				"from": 10180,
+				"to": 10280
+			},
+			"text": " dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,280",
+				"to": "00:00:11,140"
+			},
+			"offsets": {
+				"from": 10280,
+				"to": 11140
+			},
+			"text": " direkodkan."
+		}
+	]
+}

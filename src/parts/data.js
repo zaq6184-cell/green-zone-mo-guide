@@ -81,7 +81,7 @@ P['cellulitis'] = {
     partial:{end:'admit', title:'Admit and treat as partially treated cellulitis', items:[]},
     pc:{check:'any', q:'Any practical concerns?', items:genConcerns, opts:[['Yes, present','pcadmit'],['None','opd']]},
     pcadmit:{end:'admit', title:'Consider admission', items:['The ebook advises considering admission when any practical concern is present.']},
-    opd:{end:'discharge', title:'Manage as outpatient', items:['Discharge with antibiotics and symptomatic relief medicine','TCA EMWATCH, EMACC, PC clinic or KK','Come to the nearest health facility if the condition worsens'], gap:'The ebook does not name an antibiotic for outpatient cellulitis. If IV antibiotics are planned and no bed is free, see the IV antibiotic / CCA memo (30 Jun 2026).'}
+    opd:{end:'discharge', title:'Manage as outpatient', items:['Discharge with antibiotics and symptomatic relief medicine','TCA EMWATCH, EMACC, PC clinic or KK','Come to the nearest health facility if the condition worsens'], gap:'The ebook does not name an antibiotic for outpatient cellulitis. If IV antibiotics are planned and no bed is free, see the IV antibiotic memo (27 Aug 2026).'}
   },
   advice:['Discharge with antibiotics and symptomatic relief medicine','TCA EMWATCH, EMACC, PC clinic or KK','Come to the nearest health facility if the condition worsens'],
   concerns:genConcerns,

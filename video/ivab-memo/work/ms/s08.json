@@ -1,0 +1,175 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,050"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 50
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,050",
+				"to": "00:00:00,310"
+			},
+			"offsets": {
+				"from": 50,
+				"to": 310
+			},
+			"text": " PPK"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,310",
+				"to": "00:00:01,350"
+			},
+			"offsets": {
+				"from": 310,
+				"to": 1350
+			},
+			"text": " memakaikan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,350",
+				"to": "00:00:01,970"
+			},
+			"offsets": {
+				"from": 1350,
+				"to": 1970
+			},
+			"text": " gelang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,970",
+				"to": "00:00:02,640"
+			},
+			"offsets": {
+				"from": 1970,
+				"to": 2640
+			},
+			"text": " tangan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,640",
+				"to": "00:00:02,850"
+			},
+			"offsets": {
+				"from": 2640,
+				"to": 2850
+			},
+			"text": " yang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,850",
+				"to": "00:00:03,240"
+			},
+			"offsets": {
+				"from": 2850,
+				"to": 3240
+			},
+			"text": " ditulis"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,240",
+				"to": "00:00:03,620"
+			},
+			"offsets": {
+				"from": 3240,
+				"to": 3620
+			},
+			"text": " nama"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,620",
+				"to": "00:00:04,440"
+			},
+			"offsets": {
+				"from": 3620,
+				"to": 4440
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,440",
+				"to": "00:00:04,520"
+			},
+			"offsets": {
+				"from": 4440,
+				"to": 4520
+			},
+			"text": " pada"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,520",
+				"to": "00:00:04,870"
+			},
+			"offsets": {
+				"from": 4520,
+				"to": 4870
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,870",
+				"to": "00:00:05,070"
+			},
+			"offsets": {
+				"from": 4870,
+				"to": 5070
+			},
+			"text": " yang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,070",
+				"to": "00:00:05,520"
+			},
+			"offsets": {
+				"from": 5070,
+				"to": 5520
+			},
+			"text": " betul."
+		}
+	]
+}

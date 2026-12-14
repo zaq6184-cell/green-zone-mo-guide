@@ -1,0 +1,142 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,360"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 360
+			},
+			"text": " Kemah"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,360",
+				"to": "00:00:00,710"
+			},
+			"offsets": {
+				"from": 360,
+				"to": 710
+			},
+			"text": " ialah"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,710",
+				"to": "00:00:00,920"
+			},
+			"offsets": {
+				"from": 710,
+				"to": 920
+			},
+			"text": " zon"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,920",
+				"to": "00:00:01,620"
+			},
+			"offsets": {
+				"from": 920,
+				"to": 1620
+			},
+			"text": " penempatan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,620",
+				"to": "00:00:02,260"
+			},
+			"offsets": {
+				"from": 1620,
+				"to": 2260
+			},
+			"text": " sementara"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,260",
+				"to": "00:00:02,610"
+			},
+			"offsets": {
+				"from": 2260,
+				"to": 2610
+			},
+			"text": " tanpa"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,610",
+				"to": "00:00:03,330"
+			},
+			"offsets": {
+				"from": 2610,
+				"to": 3330
+			},
+			"text": " pengawasan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,330",
+				"to": "00:00:03,820"
+			},
+			"offsets": {
+				"from": 3330,
+				"to": 3820
+			},
+			"text": " petugas"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,820",
+				"to": "00:00:04,520"
+			},
+			"offsets": {
+				"from": 3820,
+				"to": 4520
+			},
+			"text": " klinikal."
+		}
+	]
+}

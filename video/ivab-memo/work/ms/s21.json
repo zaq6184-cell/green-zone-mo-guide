@@ -1,0 +1,296 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,270"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 270
+			},
+			"text": " Jika"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,270",
+				"to": "00:00:00,460"
+			},
+			"offsets": {
+				"from": 270,
+				"to": 460
+			},
+			"text": " ada"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,460",
+				"to": "00:00:00,790"
+			},
+			"offsets": {
+				"from": 460,
+				"to": 790
+			},
+			"text": " katil"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,790",
+				"to": "00:00:01,190"
+			},
+			"offsets": {
+				"from": 790,
+				"to": 1190
+			},
+			"text": " kosong"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,190",
+				"to": "00:00:01,320"
+			},
+			"offsets": {
+				"from": 1190,
+				"to": 1320
+			},
+			"text": " di"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,320",
+				"to": "00:00:01,720"
+			},
+			"offsets": {
+				"from": 1320,
+				"to": 1720
+			},
+			"text": " Yellow"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,720",
+				"to": "00:00:02,500"
+			},
+			"offsets": {
+				"from": 1720,
+				"to": 2500
+			},
+			"text": " Observation"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,500",
+				"to": "00:00:02,810"
+			},
+			"offsets": {
+				"from": 2500,
+				"to": 2810
+			},
+			"text": " atau"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,810",
+				"to": "00:00:03,600"
+			},
+			"offsets": {
+				"from": 2810,
+				"to": 3600
+			},
+			"text": " IsoWatch,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,600",
+				"to": "00:00:04,100"
+			},
+			"offsets": {
+				"from": 3600,
+				"to": 4100
+			},
+			"text": " pesakit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,100",
+				"to": "00:00:04,650"
+			},
+			"offsets": {
+				"from": 4100,
+				"to": 4650
+			},
+			"text": " dihantar"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,650",
+				"to": "00:00:04,790"
+			},
+			"offsets": {
+				"from": 4650,
+				"to": 4790
+			},
+			"text": " ke"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,790",
+				"to": "00:00:05,000"
+			},
+			"offsets": {
+				"from": 4790,
+				"to": 5000
+			},
+			"text": " zon"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,000",
+				"to": "00:00:05,560"
+			},
+			"offsets": {
+				"from": 5000,
+				"to": 5560
+			},
+			"text": " berkatil"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,560",
+				"to": "00:00:05,910"
+			},
+			"offsets": {
+				"from": 5560,
+				"to": 5910
+			},
+			"text": " dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,910",
+				"to": "00:00:05,980"
+			},
+			"offsets": {
+				"from": 5910,
+				"to": 5980
+			},
+			"text": " ke"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,980",
+				"to": "00:00:06,220"
+			},
+			"offsets": {
+				"from": 5980,
+				"to": 6220
+			},
+			"text": " Watt"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,220",
+				"to": "00:00:06,540"
+			},
+			"offsets": {
+				"from": 6220,
+				"to": 6540
+			},
+			"text": " utama"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,540",
+				"to": "00:00:06,820"
+			},
+			"offsets": {
+				"from": 6540,
+				"to": 6820
+			},
+			"text": " jika"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,820",
+				"to": "00:00:07,380"
+			},
+			"offsets": {
+				"from": 6820,
+				"to": 7380
+			},
+			"text": " diterima"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,380",
+				"to": "00:00:07,870"
+			},
+			"offsets": {
+				"from": 7380,
+				"to": 7870
+			},
+			"text": " melalui"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,870",
+				"to": "00:00:08,290"
+			},
+			"offsets": {
+				"from": 7870,
+				"to": 8290
+			},
+			"text": " proses"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,290",
+				"to": "00:00:08,740"
+			},
+			"offsets": {
+				"from": 8290,
+				"to": 8740
+			},
+			"text": " bot."
+		}
+	]
+}

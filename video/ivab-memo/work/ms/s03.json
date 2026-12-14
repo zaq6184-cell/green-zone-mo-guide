@@ -1,0 +1,219 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,840"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 840
+			},
+			"text": " Kelewatan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,840",
+				"to": "00:00:01,640"
+			},
+			"offsets": {
+				"from": 840,
+				"to": 1640
+			},
+			"text": " pemberian"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,640",
+				"to": "00:00:01,910"
+			},
+			"offsets": {
+				"from": 1640,
+				"to": 1910
+			},
+			"text": " AEV"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,910",
+				"to": "00:00:02,870"
+			},
+			"offsets": {
+				"from": 1910,
+				"to": 2870
+			},
+			"text": " antibiotik"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,870",
+				"to": "00:00:03,240"
+			},
+			"offsets": {
+				"from": 2870,
+				"to": 3240
+			},
+			"text": " telah"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,240",
+				"to": "00:00:03,870"
+			},
+			"offsets": {
+				"from": 3240,
+				"to": 3870
+			},
+			"text": " menjejaskan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,870",
+				"to": "00:00:04,330"
+			},
+			"offsets": {
+				"from": 3870,
+				"to": 4330
+			},
+			"text": " kualiti"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,330",
+				"to": "00:00:04,900"
+			},
+			"offsets": {
+				"from": 4330,
+				"to": 4900
+			},
+			"text": " perawatan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,900",
+				"to": "00:00:05,540"
+			},
+			"offsets": {
+				"from": 4900,
+				"to": 5540
+			},
+			"text": " pesakit,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,540",
+				"to": "00:00:06,020"
+			},
+			"offsets": {
+				"from": 5540,
+				"to": 6020
+			},
+			"text": " maka"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,020",
+				"to": "00:00:06,320"
+			},
+			"offsets": {
+				"from": 6020,
+				"to": 6320
+			},
+			"text": " jabatan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,320",
+				"to": "00:00:07,190"
+			},
+			"offsets": {
+				"from": 6320,
+				"to": 7190
+			},
+			"text": " mengeluarkan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,190",
+				"to": "00:00:07,550"
+			},
+			"offsets": {
+				"from": 7190,
+				"to": 7550
+			},
+			"text": " carta"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,550",
+				"to": "00:00:07,980"
+			},
+			"offsets": {
+				"from": 7550,
+				"to": 7980
+			},
+			"text": " aliran"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,980",
+				"to": "00:00:08,420"
+			},
+			"offsets": {
+				"from": 7980,
+				"to": 8420
+			},
+			"text": " proses"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,420",
+				"to": "00:00:09,060"
+			},
+			"offsets": {
+				"from": 8420,
+				"to": 9060
+			},
+			"text": " kerja."
+		}
+	]
+}

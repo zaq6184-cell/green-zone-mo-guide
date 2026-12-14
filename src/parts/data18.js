@@ -298,7 +298,7 @@ const MEMOS = {
     opts:[['A blood result', 'bres'], ['The patient, or an X-ray report', 'urg'], ['Only the clinic\'s hours and slots', 'clinic']]};
   E.nodes.bres = {end:'refer', title:'A blood result to review: EM WATCH, not EMACC', items:['"Bagi kes-kes yang memerlukan review blood result perlu dirujuk ke EMWATCH": cases that need a blood result reviewed are referred to EM WATCH (12)'],
     links:[['#em-watch', 'EM Watch: telemedicine follow-up']], gap:E24('Lampiran A, 12')};
-  E.nodes.urg = {q:'Is it an urgent review?', hint:'The first visit is no earlier than day 4 (urgent) or day 5, so the X-ray report is back by then (12). The day of discharge is day 1, weekends count, and a public holiday does not (the guide owner, 13 Dec 2026).',
+  E.nodes.urg = {q:'Is it an urgent review?', hint:'The first visit is no earlier than day 4 (urgent) or day 5, so the X-ray report is back by then (12). The day of discharge is day 1, even on a public holiday; weekends count, and a public holiday after it does not (the guide owner, 13 and 14 Dec 2026).',
     opts:[['Urgent review', 'bku'], ['Not urgent', 'bkn']]};
   const HOW = [
     'Write the TCA date on the slip hijau, and send the patient with it to Counter 10, the ED Registration Counter, for the EMACC card and the appointment date; the Pembantu Tadbir records every TCA (7, 11; Lampiran B1)',

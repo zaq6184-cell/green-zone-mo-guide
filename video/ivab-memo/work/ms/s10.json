@@ -1,0 +1,263 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "C:/Users/user/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ms",
+		"translate": false
+	},
+	"result": {
+		"language": "ms"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 40
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,040",
+				"to": "00:00:00,380"
+			},
+			"offsets": {
+				"from": 40,
+				"to": 380
+			},
+			"text": " Di"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,380",
+				"to": "00:00:00,640"
+			},
+			"offsets": {
+				"from": 380,
+				"to": 640
+			},
+			"text": " sana,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,640",
+				"to": "00:00:01,100"
+			},
+			"offsets": {
+				"from": 640,
+				"to": 1100
+			},
+			"text": " PPP"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,100",
+				"to": "00:00:01,520"
+			},
+			"offsets": {
+				"from": 1100,
+				"to": 1520
+			},
+			"text": " menyemak"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,520",
+				"to": "00:00:02,280"
+			},
+			"offsets": {
+				"from": 1520,
+				"to": 2280
+			},
+			"text": " slip,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,280",
+				"to": "00:00:02,710"
+			},
+			"offsets": {
+				"from": 2280,
+				"to": 2710
+			},
+			"text": " melakukan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,710",
+				"to": "00:00:03,070"
+			},
+			"offsets": {
+				"from": 2710,
+				"to": 3070
+			},
+			"text": " ampel"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,070",
+				"to": "00:00:04,030"
+			},
+			"offsets": {
+				"from": 3070,
+				"to": 4030
+			},
+			"text": " histori,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,030",
+				"to": "00:00:04,080"
+			},
+			"offsets": {
+				"from": 4030,
+				"to": 4080
+			},
+			"text": " dan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,080",
+				"to": "00:00:05,060"
+			},
+			"offsets": {
+				"from": 4080,
+				"to": 5060
+			},
+			"text": " memastikan"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,060",
+				"to": "00:00:05,480"
+			},
+			"offsets": {
+				"from": 5060,
+				"to": 5480
+			},
+			"text": " 7R"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,480",
+				"to": "00:00:05,960"
+			},
+			"offsets": {
+				"from": 5480,
+				"to": 5960
+			},
+			"text": " dipatuhi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,960",
+				"to": "00:00:06,390"
+			},
+			"offsets": {
+				"from": 5960,
+				"to": 6390
+			},
+			"text": " sebelum"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,390",
+				"to": "00:00:06,820"
+			},
+			"offsets": {
+				"from": 6390,
+				"to": 6820
+			},
+			"text": " memberi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,820",
+				"to": "00:00:07,440"
+			},
+			"offsets": {
+				"from": 6820,
+				"to": 7440
+			},
+			"text": " antibiotik"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,440",
+				"to": "00:00:07,870"
+			},
+			"offsets": {
+				"from": 7440,
+				"to": 7870
+			},
+			"text": " seperti"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,870",
+				"to": "00:00:08,120"
+			},
+			"offsets": {
+				"from": 7870,
+				"to": 8120
+			},
+			"text": " yang"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,120",
+				"to": "00:00:08,550"
+			},
+			"offsets": {
+				"from": 8120,
+				"to": 8550
+			},
+			"text": " ditulis"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,550",
+				"to": "00:00:08,850"
+			},
+			"offsets": {
+				"from": 8550,
+				"to": 8850
+			},
+			"text": " dalam"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,850",
+				"to": "00:00:09,740"
+			},
+			"offsets": {
+				"from": 8850,
+				"to": 9740
+			},
+			"text": " preskripsi."
+		}
+	]
+}

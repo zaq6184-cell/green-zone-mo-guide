@@ -116,3 +116,16 @@ video/whatsnew/work/check*.json
 video/whatsnew/assets/flow/
 video/whatsnew/assets/vo/
 video/whatsnew/assets/music.mp3
+# The IV antibiotic memo film (14 Dec 2026): renders, voice takes, Flow clips and music stay on this PC
+video/ivab-memo/.hyperframes/
+video/ivab-memo/work/*.wav
+video/ivab-memo/work/vo-raw/
+video/ivab-memo/work/vo-raw-ms/
+video/ivab-memo/assets/vo-ms/
+video/ivab-memo/work/w16/
+video/ivab-memo/assets/flow/
+video/ivab-memo/assets/vo/
+video/ivab-memo/assets/music.mp3
+video/ivab-memo-ms/.hyperframes/
+video/ivab-memo-ms/assets/
+video/ivab-memo-ms-raw.mp4

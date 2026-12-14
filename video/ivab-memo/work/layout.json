@@ -1,0 +1,493 @@
+{
+ "film": 170.79,
+ "scenes": [
+  {
+   "id": "open",
+   "start": 0,
+   "end": 26.13,
+   "dur": 26.13
+  },
+  {
+   "id": "path",
+   "end": 86.04,
+   "start": 26.13,
+   "dur": 59.91
+  },
+  {
+   "id": "abx",
+   "end": 95.65,
+   "start": 86.04,
+   "dur": 9.61
+  },
+  {
+   "id": "tent",
+   "end": 126.23,
+   "start": 95.65,
+   "dur": 30.58
+  },
+  {
+   "id": "rules",
+   "end": 144.78,
+   "start": 126.23,
+   "dur": 18.55
+  },
+  {
+   "id": "move",
+   "end": 163.42,
+   "start": 144.78,
+   "dur": 18.64
+  },
+  {
+   "id": "close",
+   "end": 170.79,
+   "start": 163.42,
+   "dur": 7.37
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s01",
+   "at": 1.55,
+   "end": 6.85,
+   "text": "Green Zone patients who need IV antibiotics, and are waiting for a ward bed."
+  },
+  {
+   "id": "s02",
+   "at": 7.3,
+   "end": 15.44,
+   "text": "This is the department's memo of the twenty-seventh of August, twenty twenty-six, in force from the twenty-fourth."
+  },
+  {
+   "id": "s03",
+   "at": 15.89,
+   "end": 25.23,
+   "text": "Delays in giving these patients their IV antibiotics affected the quality of their care, so the department set out a work process."
+  },
+  {
+   "id": "s04",
+   "at": 26.68,
+   "end": 29.98,
+   "text": "It starts with you, the Green Zone medical officer."
+  },
+  {
+   "id": "s05",
+   "at": 30.43,
+   "end": 36.41,
+   "text": "Make sure every patient on an IV antibiotic plan has a plan for admission to the ward."
+  },
+  {
+   "id": "s06",
+   "at": 36.86,
+   "end": 43.94,
+   "text": "Update the care plan, and complete the record, with the blood results, the X-ray and other documents."
+  },
+  {
+   "id": "s07",
+   "at": 44.4,
+   "end": 53.48,
+   "text": "Write the in-patient prescription slip: an antibiotic that is allowed, at the correct dose, filled in completely and stamped."
+  },
+  {
+   "id": "s08",
+   "at": 54.52,
+   "end": 59.24,
+   "text": "The PPK puts a wristband with the patient's name on the right patient."
+  },
+  {
+   "id": "s09",
+   "at": 59.69,
+   "end": 63.35,
+   "text": "Then the patient goes to the treatment room, with the slip filled in."
+  },
+  {
+   "id": "s10",
+   "at": 64.4,
+   "end": 73.86,
+   "text": "There, the PPP checks the slip, takes an AMPLE history, and makes sure of the seven R's, before giving the antibiotic as prescribed."
+  },
+  {
+   "id": "s11",
+   "at": 74.3,
+   "end": 80.16,
+   "text": "The patient is watched for thirty minutes, for an allergic reaction and the vital signs."
+  },
+  {
+   "id": "s12",
+   "at": 80.6,
+   "end": 85.24,
+   "text": "With no allergic reaction after thirty minutes, the patient moves to the tent."
+  },
+  {
+   "id": "s13",
+   "at": 86.59,
+   "end": 94.75,
+   "text": "Only four antibiotics are allowed for patients in the tent: IV Augmentin, IV Rocephin, IV Cefuroxime, and IV Unasyn."
+  },
+  {
+   "id": "s14",
+   "at": 96.2,
+   "end": 100.38,
+   "text": "The tent is a temporary zone, with no clinical staff watching."
+  },
+  {
+   "id": "s15",
+   "at": 100.83,
+   "end": 106.59,
+   "text": "It takes Green Zone patients only, who are stable and need no clinical monitoring."
+  },
+  {
+   "id": "s16",
+   "at": 106.95,
+   "end": 112.81,
+   "text": "Patients sixty-five and over are advised to have a family member or carer with them."
+  },
+  {
+   "id": "s17",
+   "at": 113.15,
+   "end": 118.75,
+   "text": "Patients eighty-five and over with sepsis may not be placed there for antibiotics."
+  },
+  {
+   "id": "s18",
+   "at": 119.21,
+   "end": 125.53,
+   "text": "A patient stays no more than six hours. Then staff reassess: stay, disposition, or discharge."
+  },
+  {
+   "id": "s19",
+   "at": 126.78,
+   "end": 139,
+   "text": "Only patients may be in the tent, except a companion for a patient who cannot walk or move about alone, a child of twelve or under, or a detained person with the police."
+  },
+  {
+   "id": "s20",
+   "at": 139.44,
+   "end": 144.08,
+   "text": "Any change in the patient's condition must be reported to staff at once."
+  },
+  {
+   "id": "s21",
+   "at": 145.33,
+   "end": 153.99,
+   "text": "When a bed is free in Yellow Observation or the ISO ward, the patient moves there; once accepted through BOAT, to the ward."
+  },
+  {
+   "id": "s22",
+   "at": 154.44,
+   "end": 162.62,
+   "text": "The PPK passes the case over at every move, and you and the PPK keep the patient's move to the tent known and recorded."
+  },
+  {
+   "id": "s23",
+   "at": 163.95,
+   "end": 167.59,
+   "text": "The memo and its flow chart are in the Green Zone guide."
+  }
+ ],
+ "captions": [
+  [
+   1.5,
+   "Green Zone patients who need IV antibiotics,"
+  ],
+  [
+   4.41,
+   "and are waiting for a ward bed."
+  ],
+  [
+   7.25,
+   "This is the department's memo"
+  ],
+  [
+   8.86,
+   "of the twenty-seventh of August,"
+  ],
+  [
+   10.81,
+   "twenty twenty-six,"
+  ],
+  [
+   12.56,
+   "in force from the twenty-fourth."
+  ],
+  [
+   15.84,
+   "Delays in giving these patients their IV"
+  ],
+  [
+   18.37,
+   "antibiotics affected the quality of their care,"
+  ],
+  [
+   21.74,
+   "so the department set out a work process."
+  ],
+  [
+   26.63,
+   "It starts with you,"
+  ],
+  [
+   27.68,
+   "the Green Zone medical officer."
+  ],
+  [
+   30.38,
+   "Make sure every patient on an IV"
+  ],
+  [
+   32.55,
+   "antibiotic plan has a plan"
+  ],
+  [
+   34.42,
+   "for admission to the ward."
+  ],
+  [
+   36.81,
+   "Update the care plan,"
+  ],
+  [
+   38.61,
+   "and complete the record,"
+  ],
+  [
+   40.25,
+   "with the blood results,"
+  ],
+  [
+   42.26,
+   "the X-ray and other documents."
+  ],
+  [
+   44.34,
+   "Write the in-patient prescription slip:"
+  ],
+  [
+   47.15,
+   "an antibiotic that is allowed,"
+  ],
+  [
+   49.56,
+   "at the correct dose,"
+  ],
+  [
+   51.2,
+   "filled in completely and stamped."
+  ],
+  [
+   54.48,
+   "The PPK puts a wristband"
+  ],
+  [
+   56.68,
+   "with the patient's name on"
+  ],
+  [
+   58.3,
+   "the right patient."
+  ],
+  [
+   59.64,
+   "Then the patient goes to"
+  ],
+  [
+   60.73,
+   "the treatment room,"
+  ],
+  [
+   61.89,
+   "with the slip filled in."
+  ],
+  [
+   64.35,
+   "There, the PPP checks the slip,"
+  ],
+  [
+   66.73,
+   "takes an AMPLE history,"
+  ],
+  [
+   68.68,
+   "and makes sure of the seven R's,"
+  ],
+  [
+   71.24,
+   "before giving the antibiotic as prescribed."
+  ],
+  [
+   74.26,
+   "The patient is watched for thirty minutes,"
+  ],
+  [
+   75.95,
+   "for an allergic reaction and"
+  ],
+  [
+   78.6,
+   "the vital signs."
+  ],
+  [
+   80.56,
+   "With no allergic reaction after thirty minutes,"
+  ],
+  [
+   83.13,
+   "the patient moves to the tent."
+  ],
+  [
+   86.54,
+   "Only four antibiotics are allowed"
+  ],
+  [
+   88.33,
+   "for patients in the tent:"
+  ],
+  [
+   89.99,
+   "IV Augmentin,"
+  ],
+  [
+   90.77,
+   "IV Rocephin,"
+  ],
+  [
+   91.8,
+   "IV Cefuroxime,"
+  ],
+  [
+   93.47,
+   "and IV Unasyn."
+  ],
+  [
+   96.15,
+   "The tent is a temporary zone,"
+  ],
+  [
+   98.06,
+   "with no clinical staff watching."
+  ],
+  [
+   100.78,
+   "It takes Green Zone patients only,"
+  ],
+  [
+   103.21,
+   "who are stable and need no clinical monitoring."
+  ],
+  [
+   106.99,
+   "Patients sixty-five and over are advised"
+  ],
+  [
+   110.12,
+   "to have a family member"
+  ],
+  [
+   111.41,
+   "or carer with them."
+  ],
+  [
+   113.21,
+   "Patients eighty-five and over with sepsis may"
+  ],
+  [
+   116.47,
+   "not be placed there for antibiotics."
+  ],
+  [
+   119.15,
+   "A patient stays no more than six"
+  ],
+  [
+   120.74,
+   "hours. Then staff reassess:"
+  ],
+  [
+   123.11,
+   "stay, disposition,"
+  ],
+  [
+   124.58,
+   "or discharge."
+  ],
+  [
+   126.73,
+   "Only patients may be in"
+  ],
+  [
+   128.14,
+   "the tent,"
+  ],
+  [
+   129.08,
+   "except a companion for a patient"
+  ],
+  [
+   130.78,
+   "who cannot walk or move about alone,"
+  ],
+  [
+   133.49,
+   "a child of twelve or under,"
+  ],
+  [
+   135.69,
+   "or a detained person with the police."
+  ],
+  [
+   139.4,
+   "Any change in the patient's condition must"
+  ],
+  [
+   141.76,
+   "be reported to staff at once."
+  ],
+  [
+   145.28,
+   "When a bed is free"
+  ],
+  [
+   146.16,
+   "in Yellow Observation or the ISO ward,"
+  ],
+  [
+   148.76,
+   "the patient moves there;"
+  ],
+  [
+   150.43,
+   "once accepted through BOAT,"
+  ],
+  [
+   152.81,
+   "to the ward."
+  ],
+  [
+   154.39,
+   "The PPK passes the case over"
+  ],
+  [
+   156.24,
+   "at every move,"
+  ],
+  [
+   157.67,
+   "and you and the PPK keep"
+  ],
+  [
+   159.67,
+   "the patient's move to the tent known"
+  ],
+  [
+   161.72,
+   "and recorded."
+  ],
+  [
+   163.92,
+   "The memo and its flow chart are"
+  ],
+  [
+   166.25,
+   "in the Green Zone guide."
+  ]
+ ]
+}
