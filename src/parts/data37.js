@@ -38,7 +38,7 @@
     'The PPP takes an AMPLE history and makes sure the 7 \'R are met before giving the antibiotic, and gives it as written on the prescription',
     'The PPP watches the patient for 30 minutes in the treatment room, for signs of an allergic reaction and the vital signs',
     'After 30 minutes with no allergic reaction, the patient is placed in the tent, with no staff watching (tent tanpa pengawasan)',
-    'Only patients on one of these IV antibiotics may be placed in the tent: IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn (note 3)',
+    'The antibiotics allowed for a patient placed in the tent are IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn (note 3: \"Kategori pesakit dan antibiotik yang dibenarkan untuk ditempatkan di tent\")',
     'A bed is free in Yellow Observation or the ISO Ward: the MO or PPK sends the patient to that bedded zone. Accepted through BOAT: the patient moves to the main ward',
     'The Green Zone PPK does the routine case passing over whenever the patient changes zone or goes to the ward (BOAT)',
     'You and the PPK keep the patient\'s move to the tent up to date and made known, so the patient\'s status and location are known and recorded (note 4)'];
@@ -49,7 +49,7 @@
 
   G.nodes.ivcca = {end:'neutral', title:'The CCA chair, ISO 3 and YZ Extension (memo of 30 Jun 2026)', items:CCA,
     links:[['#gz-rules--ivab', 'IV antibiotics when no bed is free'], ['#gz-rules--ivtent', 'The tent: who may wait there']],
-    gap:'Source: memo HKL/JK/98/188/3(10)26, 30 Jun 2026 (Arahan pengurusan penempatan dan pemberian IV antibiotik pesakit Zon Hijau), with its flow chart. The memo of 27 Aug 2026 corrects it and does not repeat these lines; the guide owner said on 14 Dec 2026 that they still stand ("yes still stand"). The two memos do not say how the CCA chair and the tent are shared.'};
+    gap:'Source: memo HKL/JK/98/188/3(10)26, 30 Jun 2026 (Arahan pengurusan penempatan dan pemberian IV antibiotik pesakit Zon Hijau), with its flow chart. The memo of 27 Aug 2026 corrects it and does not repeat these lines; the guide owner said on 14 Dec 2026 that they still stand ("yes still stand"). The two memos do not say how the CCA chair and the tent are shared. Where they differ on who gives the antibiotic and who does the passing over (30 Jun: the bedded zone\'s or the YZ Extension\'s PPP or nurse; 27 Aug: the treatment room\'s PPP, and the Green Zone PPK), the memo of 27 Aug 2026 is the later one; which applies is under Still to confirm.'};
 
   G.nodes.ivtent = {q:'May this patient wait in the tent?', check:'all', fig:'memo-2026-ivtent',
     hint:'Lampiran B of the memo of 27 Aug 2026, as printed.',
@@ -57,12 +57,13 @@
       'A Green Zone patient: "Hanya pesakit dari Zon Hijau sahaja" (1)',
       'Stable, and needs no clinical monitoring (2)',
       'Not 85 or over with a diagnosis of sepsis, there for antibiotics: the age group not allowed (3)',
-      'One of the patients the list names: on an IV drip from the Green Zone; on antibiotics from the Green Zone; waiting for admission to the ward; or discharged and waiting for family to collect them (3 to 6)'],
+      'One of the patients the list names: on an IV drip from the Green Zone; on antibiotics from the Green Zone; waiting for admission to the ward; or discharged and waiting for family to collect them (3 to 6)',
+    'Not on an IV antibiotic, or on one that Lampiran A allows in the tent: IV Augmentin, IV Rocephin, IV Cefuroxime or IV Unasyn (note 3)'],
     opts:[['All of these hold', 'tentok'], ['Not all of these hold', 'tentno']]};
 
   G.nodes.tentok = {end:'neutral', title:'The tent: the terms while the patient waits', items:[
     'Ages allowed: 64 and under; 65 and over, "disarankan ditemani oleh waris/penjaga" (a family member or carer with them is advised) (criterion 3)',
-    'Only patients on IV Augmentin, IV Rocephin, IV Cefuroxime or IV Unasyn may be placed in the tent (Lampiran A, note 3)',
+    'A patient on an IV antibiotic: the antibiotics allowed in the tent are IV Augmentin, IV Rocephin, IV Cefuroxime and IV Unasyn (Lampiran A, note 3)',
     'The patient stays no more than 6 hours. After 6 hours staff reassess whether the patient stays, the destination of care (disposition), or discharge from the zone (criterion 7)',
     'Who reassesses: the PPP reassesses after 6 hours, or the PPK repeats the vital signs (the guide owner, 14 Dec 2026: "the PPP reassesses after 6 hours or Ppk repeats the vital signs")',
     'The tent is a temporary zone with no clinical staff watching, used only for the purpose its criteria set (terms 1 and 2)',
@@ -78,10 +79,10 @@
   G.nodes.tentno = {end:'neutral', title:'Not for the tent', items:[
     'The tent takes only patients who meet Lampiran B\'s criteria',
     'Patients 85 and over diagnosed with sepsis are not placed there for antibiotics (criterion 3): they are uptriaged to a higher zone, such as the Yellow Zone, and to Resus if unstable (the guide owner, 14 Dec 2026: "Patients aged 85 or over with sepsis may not go there for antibiotics but need to be uptriaged to higher zone like yellow zone and resus if unstable")',
-    'A patient who does not meet the criteria stays in the Green Zone for the antibiotic, not in the tent',
+    'Any other patient who does not meet the criteria stays in the Green Zone, not in the tent',
     'A patient who is unstable is uptriaged to another zone (the guide owner, 14 Dec 2026: "they stay in but if unstable need to be uptriaged to other zones")'],
     links:[['#gz-rules--ivab', 'IV antibiotics when no bed is free'], ['#gz-rules--sepsis', 'Sepsis found in the Green Zone'], ['#gz-rules--uptri', 'Uptriage: who to tell'], ['#yellow-zone', 'Yellow Zone'], ['#gz-rules--wait', 'Patients who should not wait outside']],
-    gap:SRC('Lampiran B') + ' The memo does not say where a patient who does not meet the criteria waits for the antibiotic; the guide owner answered on 14 Dec 2026, as quoted above (his second answer that day, which replaces the first, "will wait outside the green zone waiting area").'};
+    gap:SRC('Lampiran B') + ' The memo does not say where a patient who does not meet the criteria waits; the guide owner answered on 14 Dec 2026, as quoted above.'};
 
   G.refs = [...G.refs.map(r => /^Memo HKL\/JK\/98\/188\/3\(10\)26/.test(r) ? r + ' (corrected by the memo of 27 Aug 2026)' : r),
     'Memo HKL/JK/98/188/3( )26 (running number blank as printed): RALAT: Arahan pemberian IV antibiotik dan pengurusan penempatan zon tanpa pengawasan (TENT) pesakit Zon Hijau, 27 Aug 2026, in force from 24 Aug 2026, with Lampiran A (flow chart) and Lampiran B (the tent)'];

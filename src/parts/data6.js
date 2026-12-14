@@ -693,7 +693,7 @@ P['diabetic-foot-cpg'] = {
       'If proven osteomyelitis: at least 4-6 weeks. Shorter duration if the entire infected bone are removed (3 to 5 days may be sufficient).',
       'If antibiotic-resistant organisms are likely, treat as severe infection.'],
       links:[['#diabetic-foot-cpg--sevx','Severe infection'],['#gz-rules--ivab','IV antibiotics when no bed is free']],
-      gap:'CPG Appendix 9 (p51). Ceftriaxone is printed without a route. The CPG does not say whether a moderate infection needs admission. The IV antibiotic memo (27 Aug 2026) places in the tent only patients on IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime or IV Unasyn.'},
+      gap:'CPG Appendix 9 (p51). Ceftriaxone is printed without a route. The CPG does not say whether a moderate infection needs admission. The IV antibiotic memo (27 Aug 2026) allows IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime or IV Unasyn for a patient placed in the tent.'},
     sevx:{end:'neutral', title:'Severe infection: IV antibiotics', items:[
       'Preferred: Piperacillin/Tazobactam 4.5 g IV q6-8h',
       'Alternative: Cefepime 1-2g IV q8h',

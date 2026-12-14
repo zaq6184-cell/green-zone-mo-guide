@@ -162,13 +162,13 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await q.locator('#cur .iv-s summary').nth(6).click(); await q.waitForTimeout(300);
     ok(await q.evaluate(() => { const d = document.querySelectorAll('#cur .iv-s details')[6]; return d.open && /30 minutes/.test(d.textContent) && !!d.querySelector('.iv-ring'); }), 'a flow station opens on a tap to what it asks, the 30 minutes with its ring');
     await q.goto(base + '#gz-rules--ivtent'); await q.waitForTimeout(700);
-    ok(await q.locator('#cur .checks input').count() === 4, 'the tent check lists Lampiran B\'s four conditions');
+    ok(await q.locator('#cur .checks input').count() === 5, 'the tent check lists Lampiran B\'s four conditions and Lampiran A\'s note 3');
     for (const b of await q.locator('#cur .checks input').all()) await b.check();
     ok(await q.evaluate(() => document.querySelector('#cur button.opt[data-go="0"]').classList.contains('sugg')), 'ticking all four suggests the tent');
     await q.locator('#cur button.opt[data-go="0"]').click(); await q.waitForTimeout(700);
     ok(await q.evaluate(() => /no more than 6 hours/.test(document.querySelector('#cur').textContent) && document.querySelectorAll('#cur li').length >= 10 && !!document.querySelector('#run [data-remind]')), 'the tent\'s terms show, with its 6-hour clock');
     ok(await q.evaluate(() => { const c = P['gz-rules'].nodes.ivcca; return !!c && c.items.length === 5 && /HO in the CCA/.test(c.items.join(' ')) && /YZ Extension/.test(c.items.join(' ')) && /yes still stand/.test(c.gap) && /yes still stand/.test(P['gz-rules'].nodes.ivab.items.join(' ')); }), 'the CCA chair, ISO 3 and YZ Extension of 30 Jun 2026 keep their own step, still standing on the guide owner\'s word');
-    ok(await q.evaluate(() => (t => /stays in the Green Zone/.test(t) && /they stay in but if unstable need to be uptriaged to other zones/.test(t) && !/waits for the antibiotic outside/.test(t))(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--uptri') && /uptriaged to a higher zone, such as the Yellow Zone, and to Resus if unstable/.test(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--sepsis') && /the PPP reassesses after 6 hours or Ppk repeats the vital signs/.test(P['gz-rules'].nodes.tentok.items.join(' ')) && !CONFIRM.some(c => /who reassesses a patient after 6 hours/.test(c)) && !CONFIRM.some(c => /does not meet the tent/.test(c)) && CONFIRM.some(c => /RALAT of memo \(10\)26/.test(c)) && V8.slice(0, 3).some(v => v[0] === 'IV antibiotics and the tent') && MEMOS['2026-ivtent'].list === false), 'the CCA question is under Still to confirm, who reassesses in the tent and where a patient 85 or over with sepsis goes follow the guide owner\'s answers, and What\'s new names the round');
+    ok(await q.evaluate(() => (t => /stays in the Green Zone/.test(t) && /they stay in but if unstable need to be uptriaged to other zones/.test(t) && !/waits for the antibiotic outside/.test(t))(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--uptri') && /uptriaged to a higher zone, such as the Yellow Zone, and to Resus if unstable/.test(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--sepsis') && /the PPP reassesses after 6 hours or Ppk repeats the vital signs/.test(P['gz-rules'].nodes.tentok.items.join(' ')) && !CONFIRM.some(c => /who reassesses a patient after 6 hours/.test(c)) && !CONFIRM.some(c => /does not meet the tent/.test(c)) && CONFIRM.some(c => /RALAT of memo \(10\)26/.test(c)) && V8.slice(0, 4).some(v => v[0] === 'IV antibiotics and the tent') && MEMOS['2026-ivtent'].list === false), 'the CCA question is under Still to confirm, who reassesses in the tent and where a patient 85 or over with sepsis goes follow the guide owner\'s answers, and What\'s new names the round');
     // EMACC follows memo (01)24 of 11 Jan 2024 (Krishna, 12 Nov 2026)
     await q.goto(base + '#emacc--need'); await q.waitForTimeout(700);
     ok(await q.evaluate(() => /blood result/i.test(document.querySelector('#cur').textContent) && !!document.querySelector('#cur .figmemo') && /3\(01\)24/.test(document.querySelector('#cur .figmemo').textContent)), 'EMACC asks what the follow-up reviews, with the 2024 memo');
@@ -1081,7 +1081,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await go(p, '#mau-admission', 450);
     ok(await p.evaluate(() => [...document.querySelectorAll('#run [role="tab"], #run .ptab-bar button')].some(x => /2025 criteria/.test(x.textContent)) && /2025 criteria tab/.test(P['mau-admission'].nodes.crit.hint)), 'MAU: the 2025 criteria from General Medicine are a dated tab beside the 2022 checklist');
     ok(await p.evaluate(() => P['gz-rules'].nodes.gzm.opts.length === 13 && P['yellow-zone'].nodes.hd && P['abdominal-pain'].dept.some(d => /Bil\. 9\/2024/.test(d.src) && d.fig === 'memo-kpk-ectopic') && P['infection-alerts'].nodes.nipah.fig === 'memo-2026-nipah'
-      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 14 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
+      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 15 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
     ok(await p.evaluate(() => Object.entries({'measles':'#infection-alerts', 'campak':'#infection-alerts', 'dispatch book':'#blood-tests', 'winspirin':'#prescribing', 'phq-9':'#referral-rules'}).every(([q, h]) => { const r = findMore(q), a = (r.r || r)[0]; return !!a && a.href.startsWith(h); })), 'search: measles, campak, dispatch book, winspirin and PHQ-9 open their new steps');
     if (guardRe('announcements')) { const re = new RegExp(guardRe('announcements')), art = fs.readFileSync(path.join(__dirname, '..', 'green-zone-pathways.html'), 'utf8'), idx = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
       ok(!re.test(art) && !re.test(idx) && await p.evaluate(r => !new RegExp(r).test(JSON.stringify(P) + JSON.stringify(MEMOS) + document.body.textContent), guardRe('announcements')), 'no patient, password, link or registration number from these documents is anywhere in the guide, page or data'); }
@@ -1339,6 +1339,46 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   ok(await p.evaluate(() => rems.length === 1 && rems[0].at > 0 && window.__wl.length === 0 && !document.documentElement.classList.contains('awake')), 'a clock of hours (the tent\'s 6 hours) does not keep the screen on');
   await p.evaluate(() => { rems = []; remDraw(); });
   ok(await p.evaluate(() => Object.keys(localStorage).every(k => !/wake|chime/i.test(k) || ['gz-awake', 'gz-chime'].includes(k))), 'neither keeps anything but its own setting');
+  /* 15 Dec 2026, from the audits: one ring a tick; a refused wake lock is asked again only on a tap; hands-free stops after two silences */
+  {
+    const two = await p.evaluate(() => { let rings = 0; const keep = window.remRing; window.remRing = r => { rings++; keep(r); };
+      remStart('asthma--m1', 0); remStart('gz-rules--ivab', 0); rems.forEach(r => { r.end = Date.now() - 1; }); remTick(); window.remRing = keep;
+      const n = rems.filter(r => r.due).length; rems = []; remDraw(); return {rings, n}; });
+    ok(two.rings === 1 && two.n === 2, 'two reminders due in the same second ring once ' + JSON.stringify(two));
+    const no = await p.evaluate(async () => { let asks = 0; Object.defineProperty(navigator, 'wakeLock', {configurable:true, value:{request:() => { asks++; return Promise.reject(new Error('refused')); }}});
+      remStart('asthma--m1', 0); await new Promise(r => setTimeout(r, 50)); for (let i = 0; i < 5; i++) wakeSync(); await new Promise(r => setTimeout(r, 50)); const quiet = asks;
+      remStart('asthma--m1', 0); await new Promise(r => setTimeout(r, 50)); const again = asks; rems = []; remDraw(); return {quiet, again}; });
+    ok(no.quiet === 1 && no.again === 2, 'a refused wake lock is not asked again every second, but is on the next tap ' + JSON.stringify(no));
+    const hs = await p.evaluate(() => { const said = [], keep = window.hfSayShort; window.hfSayShort = t => said.push(t); hfOn = true; hfQuiet = 0;
+      hfSilent(); const after1 = hfOn; hfSilent(); const after2 = hfOn; window.hfSayShort = keep; hfStop(true); return {after1, after2, said:said.length, need:wakeNeed()}; });
+    ok(hs.after1 && !hs.after2 && hs.said === 1 && !hs.need, 'hands-free: silence asks once more, a second silence stops it and lets the screen dim ' + JSON.stringify(hs));
+    const cb = await p.context().newPage();
+    await cb.addInitScript(() => { window.__wl = []; Object.defineProperty(navigator, 'wakeLock', {configurable:true, value:{request:t => { window.__wl.push(t); const l = new EventTarget(); l.release = () => Promise.resolve(); return Promise.resolve(l); }}}); });
+    await cb.goto(U + '#code-blue'); await cb.waitForFunction(() => document.documentElement.classList.contains('awake'), null, {timeout:5000}).catch(() => {});
+    ok(await cb.evaluate(() => window.__wl.join() === 'screen' && document.documentElement.classList.contains('awake')), 'a link straight to the Code Blue page keeps the screen on from the start');
+    /* the holiday audit's cases (15 Dec 2026) */
+    const hc = await cb.evaluate(() => { const T = x => CALCS.tca.run(x).outs[0];
+      return {eve:hoursState(HOURS.find(h => h.k === 'fast'), {dow:4, min:1020, iso:'2026-12-24'}).line, morn:hoursState(HOURS.find(h => h.k === 'fast'), {dow:4, min:400, iso:'2026-12-24'}).line,
+        endW:T({kind:'w', d0:'2027-12-30'}), endN:T({kind:'n', d0:'2027-12-30'}), pre:T({kind:'n', d0:'2026-11-30'}), jun:T({kind:'n', d0:'2027-06-01'})}; });
+    ok(/closed tomorrow, a public holiday \(Christmas\)/.test(hc.eve) && /until 8 am/.test(hc.morn) && hc.endW[2] === 'warn' && /not checked/.test(hc.endW[3]) && hc.endN[2] === 'warn'
+      && hc.pre[2] === 'good' && !/not in the guide/.test(hc.pre[3] || '') && hc.jun[1] === 'Wed 9 Jun' && /day 5 is Sat 5 Jun/.test(hc.jun[3]) && /EMACC is also closed on Sun 6 Jun/.test(hc.jun[3]) && !/Not counted/.test(hc.jun[3]),
+      'holidays: the MAU FAST clinic is not promised for a holiday morning; a date past the list warns; the days counted, not the discharge day, decide; holidays after the counted day are named as closed days ' + JSON.stringify([hc.eve, hc.endW[2], hc.pre[2], hc.jun[3]]));
+    await cb.close();
+    /* Hand this step to a colleague (15 Dec 2026): the Link button shows the step's address as a QR code, the same code src/qr.js draws */
+    {
+      const sq = await p.context().newPage(); await sq.setViewportSize({width:390, height:844});
+      await sq.goto(U + '#renal-colic--pain'); await sq.waitForFunction(() => typeof QRE !== 'undefined', null, {timeout:10000}).catch(() => {}); await sq.waitForTimeout(400);
+      await sq.evaluate(() => document.querySelector('.thumbbar [data-link]').scrollIntoView({block:'center'})); await sq.click('.thumbbar [data-link]'); await sq.waitForTimeout(250);
+      const st = await sq.evaluate(() => ({open:!document.querySelector('#ptq').hidden, h:document.querySelector('#h-ptq').textContent, url:document.querySelector('#ptqu').textContent,
+        d:(document.querySelector('#stqpath') || {}).getAttribute ? document.querySelector('#stqpath').getAttribute('d') : '', wide:document.documentElement.scrollWidth <= innerWidth, stored:Object.keys(localStorage).filter(k => /stq|qr/i.test(k)).length}));
+      const QR = require('./qr.js'), want = QR.path(QR.encode(st.url, 'M'));
+      ok(st.open && st.h === 'Hand this step to a colleague' && /#renal-colic--pain$/.test(st.url) && st.d === want && st.wide && st.stored === 0, 'hand a step to a colleague: Link opens the step\'s address as a QR code (the same as src/qr.js draws), with Copy link; nothing kept ' + JSON.stringify({open:st.open, h:st.h, url:st.url, same:st.d === want}));
+      await sq.screenshot({path:out + '/p-step-qr.png'});
+      await sq.click('#ptqclose'); await sq.waitForTimeout(150);
+      ok(await sq.evaluate(() => document.querySelector('#ptq').hidden), 'the sheet closes');
+      await sq.close();
+    }
+  }
   await p.tap('[data-remind]'); await p.waitForTimeout(200);
   await p.evaluate(() => document.querySelector('.thumbbar').scrollIntoView({block:'center'})); await p.waitForTimeout(200);
   await p.tap('.thumbbar [data-map]'); await p.waitForTimeout(450);
@@ -2604,9 +2644,23 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     const r4 = await q.evaluate(() => { const lib = document.querySelector('.run-hero .chip.lib'), last = document.querySelector('.trailx button.last'); return {lib:!!lib && getComputedStyle(lib).display !== 'none' && lib.getAttribute('href') === '#pathways', top:getComputedStyle(document.querySelector('.run-top')).display, tq:last && getComputedStyle(last.querySelector('.tq')).display !== 'none' && last.querySelector('.tq').textContent.length > 3, qTop:document.querySelector('#cur').getBoundingClientRect().top / innerHeight}; });
     ok(r4.lib && r4.top === 'none' && r4.tq && r4.qTop < 0.4, 'runner on a phone: the library link is the banner\'s first chip, the newest route chip names its question, and the question starts in the top 40%' + (r4.lib && r4.tq ? '' : ' ' + JSON.stringify(r4)));
 
+    /* 15 Dec 2026, from the audit: smart search's model landing does not reorder the results under a reader who has moved down them */
+    {
+      await q.goto(U + '#home'); await settle(600);
+      await q.evaluate(() => openPal('chest pain')); await settle(500);
+      await q.waitForFunction(() => AI.state === 'ready' || AI.state === 'failed', null, {timeout:30000}).catch(() => {});
+      await q.focus('#gq'); await q.keyboard.press('ArrowDown'); await q.keyboard.press('ArrowDown'); await settle(150);
+      const mv = await q.evaluate(async () => { const hrefs = () => [...document.querySelectorAll('#gres a')].map(a => a.getAttribute('href')).join(); const before = hrefs(), sel = palSel;
+        AI.state = 'idle'; aiTried = false; await aiLoad(); return {same:hrefs() === before, sel:palSel === sel && sel === 2, ready:AI.state === 'ready'}; });
+      ok(mv.same && mv.sel && mv.ready, 'search: the model arriving keeps the results and the selection of a reader who has arrowed down ' + JSON.stringify(mv));
+      ok(await q.evaluate(() => /split\(\/\\s\+\/\)/.test(search.toString()) && search('blood in urine')[0].href === '#renal-colic'), 'search: words typed together count as a phrase ("blood in urine" opens renal colic)');
+      await q.keyboard.press('Escape'); await settle(200);
+    }
     /* 5. Grouped search: heads with counts, the order the search gave, one listbox the arrows walk */
     await q.goto(U + '#home'); await settle(600);
     await q.evaluate(() => openPal('ceftriaxone')); await settle(700); /* its results run from the guide's pages into the drug lists */
+    /* smart search's model reorders the results when it lands: read them once it has (15 Dec 2026, from the audit) */
+    await q.waitForFunction(() => AI.state === 'ready' || AI.state === 'failed', null, {timeout:30000}).catch(() => {}); await settle(200);
     await q.focus('#gq');
     const s5 = await q.evaluate(() => { const hrefs = () => [...document.querySelectorAll('#gres a')].map(a => a.getAttribute('href') + (a.dataset.rx || a.dataset.dg || a.dataset.ab || a.dataset.ax || ''));
       const grouped = hrefs(), heads = [...document.querySelectorAll('#gres .pal-gh')].map(h => h.textContent), keep = palGrouped;
@@ -2725,7 +2779,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
       if (sv){ sv.focus(); sv.dispatchEvent(new KeyboardEvent('keydown', {key:'Home', bubbles:true})); r.home = tr.querySelector('.al-read').textContent;
         sv.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowRight', bubbles:true})); r.next = tr.querySelector('.al-read').textContent;
         const b = sv.getBoundingClientRect(); sv.dispatchEvent(new PointerEvent('pointermove', {bubbles:true, clientX:b.right - 1, clientY:b.top + 10})); r.ptr = tr.querySelector('.al-read').textContent;
-        r.label = /weeks 36 to 48/.test(sv.getAttribute('aria-label')) && sv.tabIndex === 0; }
+        r.label = /weeks 36 to 49/.test(sv.getAttribute('aria-label')) && sv.tabIndex === 0; }
       const ALd = ALERTS.find(a => a.k === 'dengue').fig; r.sum = ALd.v.reduce((s, v) => s + v, 0);
       r.pins = mp ? [...mp.querySelectorAll('.al-pin')].map(g => g.dataset.pin).join() : '';
       const kd = mp && mp.querySelector('.al-pin[data-pin="kedah"]'); if (kd) kd.dispatchEvent(new MouseEvent('click', {bubbles:true}));
@@ -2734,19 +2788,19 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
       r.second = !!el.querySelector('[data-alk="rabies"] a[href*="2026/09/27"]');
       r.wide = document.documentElement.scrollWidth <= innerWidth; r.stored = Object.keys(localStorage).filter(k => /alert|al-/i.test(k)).length;
       return r; });
-    ok(fg.pts === 13 && fg.last === 'Week 48 (29 Nov to 5 Dec): 994 cases' && fg.home === 'Week 36 (6 to 12 Sep): 1,016 cases' && fg.next === 'Week 37 (13 to 19 Sep): 758 cases' && fg.ptr === 'Week 48 (29 Nov to 5 Dec): 994 cases' && fg.label
-      && fg.sum === 37414 - 29132 + 1016 && fg.pins === 'sarawak,kedah' && fg.kedah === 'Kedah: 1 of 7 deaths' && fg.credit && fg.ebola && fg.second && fg.wide && fg.stored === 0,
-      'current alerts: the dengue trend has weeks 36 to 48 (their sum matches the reports\' running totals), reads out a week by arrow key and pointer; the rabies map marks Sarawak and Kedah and reads out Kedah\'s share; the Ebola line cites WHO; nothing stored, nothing sideways' + (fg.pts === 13 && fg.kedah ? '' : ' ' + JSON.stringify(fg)));
+    ok(fg.pts === 14 && fg.last === 'Week 49 (6 to 12 Dec): 1,023 cases' && fg.home === 'Week 36 (6 to 12 Sep): 1,016 cases' && fg.next === 'Week 37 (13 to 19 Sep): 758 cases' && fg.ptr === 'Week 49 (6 to 12 Dec): 1,023 cases' && fg.label
+      && fg.sum === 38437 - 29132 + 1016 && fg.pins === 'sarawak,kedah' && fg.kedah === 'Kedah: 1 of 7 deaths' && fg.credit && fg.ebola && fg.second && fg.wide && fg.stored === 0,
+      'current alerts: the dengue trend has weeks 36 to 49 (their sum matches the reports\' running totals), reads out a week by arrow key and pointer; the rabies map marks Sarawak and Kedah and reads out Kedah\'s share; the Ebola line cites WHO; nothing stored, nothing sideways' + (fg.pts === 14 && fg.kedah ? '' : ' ' + JSON.stringify(fg)));
     await q.screenshot({path:out + '/p-home-alert-figs.png'});
     /* A line past its date hides itself (Malaysia time), and the card hides when none is in date */
     const dt = await q.evaluate(() => { const keys = () => [...document.querySelectorAll('#alerts .al-r')].map(r => r.dataset.alk).join(), real = Date.now, r = {};
-      Date.now = () => Date.parse('2026-12-20T15:59:00Z'); renderAlerts(); r.last = keys();   /* 20 Dec, 11.59 pm in Malaysia: the dengue line's last minute */
-      Date.now = () => Date.parse('2026-12-20T16:01:00Z'); renderAlerts(); r.next = keys(); r.n = document.querySelector('#alerts .al-h .tag').textContent; /* 21 Dec, 12.01 am */
+      Date.now = () => Date.parse('2026-12-27T15:59:00Z'); renderAlerts(); r.last = keys();   /* 27 Dec, 11.59 pm in Malaysia: the dengue line's last minute */
+      Date.now = () => Date.parse('2026-12-27T16:01:00Z'); renderAlerts(); r.next = keys(); r.n = document.querySelector('#alerts .al-h .tag').textContent; /* 28 Dec, 12.01 am */
       Date.now = real;
       renderAlerts('2027-03-31'); r.flood = keys();
       renderAlerts('2027-04-01'); r.none = document.querySelector('#alerts').hidden && !document.querySelector('#alerts').innerHTML;
       return r; });
-    ok(dt.last === 'dengue,rabies,flood,ebola' && dt.next === 'rabies,flood,ebola' && /3$/.test(dt.n) && dt.flood === 'flood' && dt.none, 'current alerts: a line hides itself after its date in Malaysia time (the dengue line goes at midnight on 20 Dec 2026), and the card hides when none is in date' + (dt.next === 'rabies,flood' && dt.none ? '' : ' ' + JSON.stringify(dt)));
+    ok(dt.last === 'dengue,rabies,flood,ebola' && dt.next === 'rabies,flood,ebola' && /3$/.test(dt.n) && dt.flood === 'flood' && dt.none, 'current alerts: a line hides itself after its date in Malaysia time (the dengue line goes at midnight on 27 Dec 2026), and the card hides when none is in date' + (dt.next === 'rabies,flood' && dt.none ? '' : ' ' + JSON.stringify(dt)));
     /* Its pills open the guide's own pages, the second part's dengue CPG too */
     await q.evaluate(() => { renderAlerts('2026-11-26'); if (!document.querySelector('#alerts').classList.contains('open')) document.querySelector('#alerts .al-more').click(); });
     await q.click('#alerts a.al-go[href="#animal-bites"]'); await settle(700);
@@ -2827,7 +2881,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(/Surat Pekeliling Ketua Pengarah Kesihatan Bil\.4\/2024/.test(kb.t) && /19 April 2024/.test(kb.t) && !/prints no issuer/.test(kb.t) && kb.a && kb.c, 'abbreviations: the source line names circular Bil.4/2024 of 19 April 2024 with its link, and Still to confirm keeps only the do-not-use list');
 
     /* What's new: one round naming every entry whose content changed */
-    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 14 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && (W => !!W && W[2][0][0] === '#where')(V8.find(r => /^Where next at HKL/.test(r[0]))) && V8.some(r => /^Easier to read/.test(r[0])) && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
+    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 15 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && (W => !!W && W[2][0][0] === '#where')(V8.find(r => /^Where next at HKL/.test(r[0]))) && V8.some(r => /^Easier to read/.test(r[0])) && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
     await ctx.close();
 
     /* On a wide screen the card shows each source's full name, the pill's full label and every line in full */

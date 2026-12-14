@@ -1843,7 +1843,7 @@ details.dgrp summary small{font:700 var(--fs-meta) var(--mono);color:var(--muted
 .empty + .rows{margin-top:10px}
 #viewport:focus,#viewport:focus-visible,#cur:focus,#cur:focus-visible,#qcard:focus,#qcard:focus-visible,#run-title:focus-visible,#introbox:focus{outline:none}
 @media (max-width:560px){.top.has-title .brand .bt{display:none}.top-title{color:var(--ink)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 /* ---------- The ED extension directory (12 Nov 2026): each extension a key you press to copy it ---------- */
 .ext{margin:0 0 6px}
 .ext-hero h2.ext-big{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0}
@@ -8974,7 +8974,7 @@ const READ_MS = {
     'The PPP takes an AMPLE history and makes sure the 7 \'R are met before giving the antibiotic, and gives it as written on the prescription',
     'The PPP watches the patient for 30 minutes in the treatment room, for signs of an allergic reaction and the vital signs',
     'After 30 minutes with no allergic reaction, the patient is placed in the tent, with no staff watching (tent tanpa pengawasan)',
-    'Only patients on one of these IV antibiotics may be placed in the tent: IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn (note 3)',
+    'The antibiotics allowed for a patient placed in the tent are IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn (note 3: \"Kategori pesakit dan antibiotik yang dibenarkan untuk ditempatkan di tent\")',
     'A bed is free in Yellow Observation or the ISO Ward: the MO or PPK sends the patient to that bedded zone. Accepted through BOAT: the patient moves to the main ward',
     'The Green Zone PPK does the routine case passing over whenever the patient changes zone or goes to the ward (BOAT)',
     'You and the PPK keep the patient\'s move to the tent up to date and made known, so the patient\'s status and location are known and recorded (note 4)'];
@@ -8985,7 +8985,7 @@ const READ_MS = {
 
   G.nodes.ivcca = {end:'neutral', title:'The CCA chair, ISO 3 and YZ Extension (memo of 30 Jun 2026)', items:CCA,
     links:[['#gz-rules--ivab', 'IV antibiotics when no bed is free'], ['#gz-rules--ivtent', 'The tent: who may wait there']],
-    gap:'Source: memo HKL/JK/98/188/3(10)26, 30 Jun 2026 (Arahan pengurusan penempatan dan pemberian IV antibiotik pesakit Zon Hijau), with its flow chart. The memo of 27 Aug 2026 corrects it and does not repeat these lines; the guide owner said on 14 Dec 2026 that they still stand ("yes still stand"). The two memos do not say how the CCA chair and the tent are shared.'};
+    gap:'Source: memo HKL/JK/98/188/3(10)26, 30 Jun 2026 (Arahan pengurusan penempatan dan pemberian IV antibiotik pesakit Zon Hijau), with its flow chart. The memo of 27 Aug 2026 corrects it and does not repeat these lines; the guide owner said on 14 Dec 2026 that they still stand ("yes still stand"). The two memos do not say how the CCA chair and the tent are shared. Where they differ on who gives the antibiotic and who does the passing over (30 Jun: the bedded zone\'s or the YZ Extension\'s PPP or nurse; 27 Aug: the treatment room\'s PPP, and the Green Zone PPK), the memo of 27 Aug 2026 is the later one; which applies is under Still to confirm.'};
 
   G.nodes.ivtent = {q:'May this patient wait in the tent?', check:'all', fig:'memo-2026-ivtent',
     hint:'Lampiran B of the memo of 27 Aug 2026, as printed.',
@@ -8993,12 +8993,13 @@ const READ_MS = {
       'A Green Zone patient: "Hanya pesakit dari Zon Hijau sahaja" (1)',
       'Stable, and needs no clinical monitoring (2)',
       'Not 85 or over with a diagnosis of sepsis, there for antibiotics: the age group not allowed (3)',
-      'One of the patients the list names: on an IV drip from the Green Zone; on antibiotics from the Green Zone; waiting for admission to the ward; or discharged and waiting for family to collect them (3 to 6)'],
+      'One of the patients the list names: on an IV drip from the Green Zone; on antibiotics from the Green Zone; waiting for admission to the ward; or discharged and waiting for family to collect them (3 to 6)',
+    'Not on an IV antibiotic, or on one that Lampiran A allows in the tent: IV Augmentin, IV Rocephin, IV Cefuroxime or IV Unasyn (note 3)'],
     opts:[['All of these hold', 'tentok'], ['Not all of these hold', 'tentno']]};
 
   G.nodes.tentok = {end:'neutral', title:'The tent: the terms while the patient waits', items:[
     'Ages allowed: 64 and under; 65 and over, "disarankan ditemani oleh waris/penjaga" (a family member or carer with them is advised) (criterion 3)',
-    'Only patients on IV Augmentin, IV Rocephin, IV Cefuroxime or IV Unasyn may be placed in the tent (Lampiran A, note 3)',
+    'A patient on an IV antibiotic: the antibiotics allowed in the tent are IV Augmentin, IV Rocephin, IV Cefuroxime and IV Unasyn (Lampiran A, note 3)',
     'The patient stays no more than 6 hours. After 6 hours staff reassess whether the patient stays, the destination of care (disposition), or discharge from the zone (criterion 7)',
     'Who reassesses: the PPP reassesses after 6 hours, or the PPK repeats the vital signs (the guide owner, 14 Dec 2026: "the PPP reassesses after 6 hours or Ppk repeats the vital signs")',
     'The tent is a temporary zone with no clinical staff watching, used only for the purpose its criteria set (terms 1 and 2)',
@@ -9014,10 +9015,10 @@ const READ_MS = {
   G.nodes.tentno = {end:'neutral', title:'Not for the tent', items:[
     'The tent takes only patients who meet Lampiran B\'s criteria',
     'Patients 85 and over diagnosed with sepsis are not placed there for antibiotics (criterion 3): they are uptriaged to a higher zone, such as the Yellow Zone, and to Resus if unstable (the guide owner, 14 Dec 2026: "Patients aged 85 or over with sepsis may not go there for antibiotics but need to be uptriaged to higher zone like yellow zone and resus if unstable")',
-    'A patient who does not meet the criteria stays in the Green Zone for the antibiotic, not in the tent',
+    'Any other patient who does not meet the criteria stays in the Green Zone, not in the tent',
     'A patient who is unstable is uptriaged to another zone (the guide owner, 14 Dec 2026: "they stay in but if unstable need to be uptriaged to other zones")'],
     links:[['#gz-rules--ivab', 'IV antibiotics when no bed is free'], ['#gz-rules--sepsis', 'Sepsis found in the Green Zone'], ['#gz-rules--uptri', 'Uptriage: who to tell'], ['#yellow-zone', 'Yellow Zone'], ['#gz-rules--wait', 'Patients who should not wait outside']],
-    gap:SRC('Lampiran B') + ' The memo does not say where a patient who does not meet the criteria waits for the antibiotic; the guide owner answered on 14 Dec 2026, as quoted above (his second answer that day, which replaces the first, "will wait outside the green zone waiting area").'};
+    gap:SRC('Lampiran B') + ' The memo does not say where a patient who does not meet the criteria waits; the guide owner answered on 14 Dec 2026, as quoted above.'};
 
   G.refs = [...G.refs.map(r => /^Memo HKL\/JK\/98\/188\/3\(10\)26/.test(r) ? r + ' (corrected by the memo of 27 Aug 2026)' : r),
     'Memo HKL/JK/98/188/3( )26 (running number blank as printed): RALAT: Arahan pemberian IV antibiotik dan pengurusan penempatan zon tanpa pengawasan (TENT) pesakit Zon Hijau, 27 Aug 2026, in force from 24 Aug 2026, with Lampiran A (flow chart) and Lampiran B (the tent)'];
@@ -9028,6 +9029,7 @@ const READ_MS = {
 })();
 
 P['scrotal-pain'].see = [...(P['scrotal-pain'].see || []), ['#testicular-torsion', 'Acute scrotum: teaching notes and the TWIST score']]; // @light
+
 /* ================= The page in two parts (23 Nov 2026) =================
    Krishna: "Build 1 to 5" (1: open faster on a weak signal). Measured on 23 Nov 2026 (a phone at CPU slowed 4 times, slowed 4G):
    the home screen painted at about 0.7 s, but the guide answered taps only at about 5 s, when the whole page had arrived. The
@@ -9105,8 +9107,9 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 14 Dec 2026';
+const APP_VER = 'Version 8, updated 15 Dec 2026';
 const V8 = [
+  [`Hand a step to a colleague, and the guide checked again`, `A step's Link button now shows the step as a QR code: a colleague points their phone camera at it and the same step opens on their phone, with Copy link and Share beside it. The code holds only the guide's address. Three fresh reads of the newest rounds corrected the tent step (the memo lists the IV antibiotics allowed for a patient in the tent; it does not say that only patients on them may wait there), hands-free now stops after two silences instead of keeping the screen lit, search reads a phrase you type as a phrase, search results no longer jump when smart search finishes loading, and the MAU FAST clinic is no longer promised for the morning of a public holiday. The dengue alert follows week 49.`, [['#gz-rules--ivtent', 'The tent: who may wait there'], ['#where', 'Where next at HKL']], ['#gz-rules']],
   [`The acute scrotum and the TWIST score`, `A new entry gathers what open teaching sites and the MOH paediatric protocols say about testicular torsion: the signs and their limits, why an ultrasound must never delay the surgeon, the clock, waiting for theatre and manual detorsion, and torsion of the appendix testis. The TWIST score is built in as a calculator, five ticks from 0 to 7, with what each study found in each band; no band is green, and the ebook's Acute scrotal pain pathway stays the department's route.`, [['#testicular-torsion', 'Acute scrotum: teaching notes'], ['#calc-twist', 'TWIST calculator']], ['#testicular-torsion']],
   [`A screen that stays on, a chime, and the IV antibiotic way in 3D`, `While a bedside reminder runs, the 20WBCT timer counts, hands-free is on or the Code Blue page is open, the screen no longer dims (where the browser allows it). A reminder that comes due now chimes as well as buzzing, so an iPhone, which cannot vibrate from a web page, can hear it too if its sound is on; the sound loads only when you start a reminder. Both can be switched off in Settings. The IV antibiotic step adds the way a patient goes, in 3D: the Green Zone, the treatment room, the tent, then a bedded zone or the ward, as the memo of 27 Aug 2026 orders them, and its film now comes in Bahasa Melayu too. On a pathway, a thin bar under the top bar fills as you read down.`, [['#gz-rules--ivab', 'IV antibiotics when no bed is free']]],
   [`IV antibiotics and the tent`, `The department's memo of 27 Aug 2026 corrects the IV antibiotic directive for Green Zone patients waiting for a ward bed, in force from 24 Aug 2026. Its flow chart is now ten stations you can tap, each with who does it (MO, PPK or PPP) and what it asks, as Lampiran A prints it: the plan and the prescription slip, the wristband, the treatment room, 30 minutes of watching, then the tent. A new step checks whether a patient may wait in the tent (Lampiran B) and lists the tent's terms, with a 6-hour clock. A narrated film of under 3 minutes walks through it, every word on screen. The memo's pages are a tap away, its signature covered. The CCA chair, ISO 3 and YZ Extension from the memo of 30 Jun 2026 still stand, in their own step.`, [['#gz-rules--ivab', 'IV antibiotics when no bed is free'], ['#gz-rules--ivtent', 'The tent: who may wait there'], ['#gz-rules--ivcca', 'The CCA chair, still standing']], ['#gz-rules']],
@@ -9293,7 +9296,7 @@ const QUIZ = [
   {q:'You need to down-triage a Green Zone patient. What must happen?', o:['The EP allows it, and you examine the patient properly first, then document it on the triage form','You down-triage from the triage notes, then tell the EP at the end of the shift','The PPP down-triages in the treatment room after the vital signs','The triage nurse down-triages whenever the Green Zone queue is long'], a:0,
    why:'Only the EP can allow a down-triage. Down-triage is not allowed unless the MO has examined the patient first, and the MO documents it on the triage form; the PPP makes sure it is documented (memo, 4 Oct 2022).', href:'#gz-rules--down'},
   {q:'A Green Zone patient on IV antibiotics is waiting for a ward bed. On which antibiotic may the patient be placed in the tent?', o:['Ceftriaxone','Meropenem','Vancomycin','Piperacillin-tazobactam'], a:0,
-   why:'Only patients on one of four may be placed in the tent: IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn. The PPP gives it in the treatment room and watches the patient for 30 minutes first (memo, 27 Aug 2026).', href:'#gz-rules--ivab'},
+   why:'For a patient placed in the tent, the memo allows four IV antibiotics: IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn. The PPP gives it in the treatment room and watches the patient for 30 minutes first (memo, 27 Aug 2026).', href:'#gz-rules--ivab'},
   {q:'You see a shoulder dislocation in the Green Zone. Who do you refer to?', o:['The ortho MO on call 1 or 2, before or after reduction','The orthopaedic clinic at Wisma Kayu, with a letter','No one, as long as it reduces','The orthopaedic team, as an opinion only'], a:0,
    why:'Refer every joint dislocation, including the shoulder, to the ortho MO on call 1 or 2, before or after reduction, not to the clinic. Make a formal referral: opinion-only referrals are not accepted.', href:'#referral-rules--ortho'},
   /* 6 Dec 2026: eleven more, each answered in the guide's own words with its step (the three CPGs of that round, the shift, EMACC, EM Watch and the Animal Bite Clinic) */
@@ -9366,6 +9369,7 @@ const V7 = [
 ];
 const NEW7 = [['#gz-rules--oneway','One-way flow: no repeat tests'],['#gz-rules--down','Down-triage: only the EP can allow it'],['#gz-rules--ivab','IV antibiotics when no bed is free'],['#gz-rules--ep4','When the primary team is delayed'],['#gz-rules--kk','Redirect to a KK or private GP'],['#referral-rules--ortho','Orthopaedic referral: on call or clinic'],['#referral-rules--ipr','Transfer to IPR (respiratory)']];
 const CONFIRM = [
+  'From the guide checked again (15 Dec 2026). Still to confirm: (1) a public holiday on a Sunday: the guide leaves out both the Sunday and its replacement Monday from EMACC\'s count (on 7 Feb, 6 Jun and 15 Aug 2027), so a discharge on Sat 14 Aug 2027 gives Fri 20 Aug, where counting the Sunday as a weekend day would give Thu 19 Aug; (2) whether the waiting tent of the Green Zone flow ("wait in the waiting tent") is the tent of the IV antibiotic memo of 27 Aug 2026, whose criteria keep some patients out of it.',
   'From the testicular torsion notes and the TWIST score (14 Dec 2026). Still to confirm: (1) whether the department uses the TWIST score, and with which bands: 0 to 2, 3 to 4, 5 to 7 (Barbosa 2013, as Manohar 2018 prints them), 0, 1 to 5, 6 to 7 (Sheth 2016) or a high score of 7 (Frohlich 2017); (2) whether a high score may go to theatre without a scan, as Sheth 2016 allows, beside the ebook\'s referral clocks; (3) manual detorsion while waiting: whether, by whom and how (180 degrees repeated, WikEM; at least 360 degrees, RCEM); neither the ebook nor the MOH paediatric protocols describe it; (4) the scan figures: the ebook prints sensitivity 96 to 100% and specificity 84 to 95% for the urgent scrotal ultrasound (p61), the MOH paediatric protocols 85% and 100% for colour Doppler (4th ed., p570); (5) what the 2014 erratum to the TWIST derivation paper (J Urol 2014;192:619) corrects: it could not be read.',
   'From Where next at HKL and the follow-up date calculator (13 Dec 2026). Still to confirm: (1) the days the MAU FAST clinic runs: the course slide prints 8:00 am to 4:30 pm only; (2) which hour the 48 hours for a neuromedical CT brain review run from, and what "neuromedical" covers (memo 3(21)23).',
   'From the content check of 13 Dec 2026. Still to confirm: (1) dengue, the men\'s haematocrit: the ebook\'s warning sign is 46% under 60 years and 42% over 60 (p32), where the department\'s discharge bloods (Dengue SOP 2.0, Oct 2023) ask for under 45 (men under 60) and under 40 (men over 60); (2) hyperglycaemia at 4 hours: the ebook prints no branch for 10 to 15 mmol/L (p41); (3) a child\'s epididymitis: cephalexin is printed "25-50mg tds/qid" with no per-kilogram unit (p62); (4) behavioural disturbance: a patient with a history of violence who scores BARS 4 has no branch (p5).',
@@ -9421,7 +9425,7 @@ const CONFIRM = [
   'The 48-hour EMWATCH appointment for a CT brain review (memo HKL/JK/98/188/3(21)23, 10 Oct 2023): which cases count as "neuromedical" (head injury?), and whether it stands beside AK-15\'s 48 to 72 hours. The guide\'s rules, discharge check, journey and quiz say "an EM Watch or EMACC appointment" for a CT brain review, while EMACC now sees patients from day 4 (memo (01)24): should EMACC stay in that line?',
   'Obesity in dengue sits in three zones across the sources: morbid obesity to Red (the department\'s Dengue SOP 2.0 note), the high-risk line of Appendix 7 to Yellow, and Group B1, Green, in the Quick Reference (p5) and Tables 6 and 8, which the guide follows since 12 Nov 2026. Which does the department use for morbid obesity?',
   'Who makes the police report when the next of kin of a patient discharged by Psychiatry cannot be reached within 4 hours (memo HKL/JK/98/188/3(11)23), and for an absconded patient within 24 hours (department policy 2026, 32.4.2)?',
-  'IV antibiotics and the tent (memo HKL/JK/98/188/3( )26, 27 Aug 2026, a RALAT of memo (10)26 of 30 Jun 2026; its running number is blank as printed): it does not repeat the CCA chair, the HO in the CCA, ISO 3 or YZ Extension, and the guide owner said on 14 Dec 2026 that those still stand; and how the CCA chair and the tent are shared, which neither memo says.',
+  'IV antibiotics and the tent (memo HKL/JK/98/188/3( )26, 27 Aug 2026, a RALAT of memo (10)26 of 30 Jun 2026; its running number is blank as printed): it does not repeat the CCA chair, the HO in the CCA, ISO 3 or YZ Extension, and the guide owner said on 14 Dec 2026 that those still stand; how the CCA chair and the tent are shared, which neither memo says; and, where the two memos differ, who gives the antibiotic and who does the passing over (30 Jun: the bedded zone\'s or the YZ Extension\'s PPP or nurse; 27 Aug: the treatment room\'s PPP, and the Green Zone PPK).',
   'Mass casualty incidents: what counts as one (more than 2 casualties in the 2026 hospital plan, p30; 20 or more in PK-03, 2011; tag counts in the business continuity plan); what happens to the patients already in the Green Zone; and an action card for an MO or house officer, which none of the documents read has. The ED\'s internal disaster flow chart and the external disaster action cards on the disaster link page need an MOH sign-in.',
   "Triage course, Lecture 4 (Referral System) (TAG Warrior Course, ETD HKL, 2026): these slides differ from the ebook or a dated department document, or need a source, so they are not in the guide as rules until the department confirms them. (1) Slide 3's footnote \"Low threshold for admission if have recurrent visit to ed or multiple health care facilities in 48 hours\" differs from safe-practice--dc (\"Came back within 48 hours, or after several GP visits: admit\") and gz-rules--reas (a senior look at 24 hours). (2) Slide 3 sends \"Investigating palpitation\" to the Klinik Kesihatan, where its own slide 13 and the outpatient-referral table send palpitations to the MAU FAST clinic. (3) Slide 3 sends \"Thyroid swelling\" to the Klinik Kesihatan (kept in the referral map as printed); the guide sends suspected hyperthyroidism with a TFT pending to MAU FAST. Confirm the two do not overlap. (4) Slide 3's fractures for the on-call MO (\"Long bone fracture, fracture involving joint or growth plate, displaced fracture\") are not the Lampiran 1 list of the memo of 17 May 2024. (5) Slide 3's \"Special situation: early TCA\" under the on-call MO is unclear. (6) Slide 9, memo point 2.1.1 (the ETD team does the CMR first if Orthopaedics cannot reduce a dislocation at once) goes further than referral-rules--orthoc. (7) Slide 10's Lampiran 1 urgent list is wider than the referral-rules--ortho checklist: wounds involving muscle or dirty wounds, ligament injury with gross swelling, fractures with dislocation, angulation or overriding. (8) Slide 13 says \"CURB score 0,1 only\" where outpatient-referral says CURB-65 of 0 to 1. (9) Slide 14's IPR poster lists \"Needing further investigation (CT Scan, OGDS, Colonoscopy)\" and \"biggest diameter >60CM\", which referral-rules--ipr lacks, and does not carry the guide's \"Not on inotropic support\". (10) Slide 27 gives EMACC \"Result: x-ray report\" and EM Watch \"Result: investigation, CT report\": answered on 12 Nov 2026, since memo (01)24 also sends X-ray reports to EMACC and blood results to EM Watch. (11) The memo points in referral-rules--orthmemo (2.1.4, 2.6 to 2.10) were read from a slide image in Malay: check them against the memo PDF.",
   "Triage course, Lecture 4 (Handing over) (TAG Warrior Course, ETD HKL, 2026): these slides differ from the ebook or a dated department document, or need a source, so they are not in the guide as rules until the department confirms them. (1) Slide 4's shift and registration times for MOs and the TL are mistyped (\"230am\", \"730pm\", \"700pm\") and cannot be used as typed. (2) Slide 13's \"NBA>6h to EP\" has no dated department document behind it in the guide; the nearest lines are the 4-hour ones in the dengue notes and gz-rules--ep4. (3) Slides 8 and 9 hand over by a list (Patient, History and DDX, IX, Referral), where communication--hand teaches ISBAR: which format does the department want, and are the two \"Future updates & improvements\" paper forms in use? (4) \"30 minutes before end for the shift\" (in handover--chk, as typed) is ambiguous.",
@@ -9589,7 +9593,7 @@ function wbTick(){
 let wbLate = false;
 function wbDue(){ if (document.visibilityState === 'visible'){ buzz('alarm'); chime('clock'); } else wbLate = true; }
 document.addEventListener('visibilitychange', () => { if (wbLate && document.visibilityState === 'visible'){ wbLate = false; buzz('alarm'); chime('clock'); } });
-function wbctStart(){ chimeArm(); wbEnd = Date.now() + 1200000; clearInterval(wbT); wbT = null; wbTick(); wbT = setInterval(wbTick, 1000); }
+function wbctStart(){ chimeArm(); wakeNo = false; wbEnd = Date.now() + 1200000; clearInterval(wbT); wbT = null; wbTick(); wbT = setInterval(wbTick, 1000); }
 /* ================= Bedside reminders (17 Nov 2026) =================
    Where a step prints a short bedside interval ("Reassess after 10 minutes", "repeat every 20 minutes"), a button starts a
    reminder for that interval, as printed. REMIND lists each step, the minutes and the phrase that sets them, and the test checks
@@ -9633,6 +9637,7 @@ function remBtns(id, k){
   return `<div class="rmd-b">${r.map(([m, ph, c, from], i) => c ? `<button type="button" class="soft" data-remind="${id}--${k}" data-ri="${i}">${svg('clock')}<span>Start the ${remDur(m).replace(' hours', '-hour').replace(' min', '-minute')} clock${from ? ', ' + from : ''}</span></button><small>The guide\'s step says: “${esc(ph)}”. It starts when you tap and tells you when it is due. It is kept only while the guide stays open.</small>` : `<button type="button" class="soft" data-remind="${id}--${k}" data-ri="${i}">${svg('clock')}<span>Remind me in ${m} min</span></button><small>The step says: “${esc(ph)}”. The reminder holds only this step and the time${CAN_BUZZ && prefs.buzz !== 'off' ? ', and buzzes when it is due' + (CHIME_OK() && prefs.chime !== 'off' ? ', with a chime' : '') : CHIME_OK() && prefs.chime !== 'off' ? ': this phone cannot vibrate for it, so it chimes when it is due, if its sound is on, while the guide is on screen' : ': this phone cannot vibrate for it, so watch for it on screen'}.</small>`).join('')}</div>`;
 }
 function remStart(addr, i){
+  wakeNo = false; /* a tap asks the browser again, even after a refusal */
   chimeArm();
   const [m, ph, c] = REMIND[addr][i], [id] = addr.split('--'), old = c ? null : rems.find(r => r.addr === addr && r.i === i);
   if (old){ old.end = Date.now() + m * 60000; old.due = old.late = false; }
@@ -9642,7 +9647,8 @@ function remStart(addr, i){
 }
 function remTick(){
   const now = Date.now(); let rang = false;
-  rems.forEach(r => { if (!r.due && r.end <= now){ r.due = true; rang = true; if (document.visibilityState === 'visible') remRing(r); else r.late = true; } });
+  /* one ring a tick, however many come due together (15 Dec 2026) */
+  rems.forEach(r => { if (!r.due && r.end <= now){ r.due = true; if (document.visibilityState === 'visible'){ if (!rang) remRing(r); } else r.late = true; rang = true; } });
   if (rang) remDraw();
   else $$('#rmd [data-rn]').forEach(o => { const r = rems.find(x => x.n === +o.dataset.rn); if (r && !r.due) o.textContent = remFmt(r.end - now); });
   if (!rems.some(r => !r.due)){ clearInterval(remT); remT = null; }
@@ -9936,7 +9942,7 @@ const IVFLOW = [
   ['PPP', 'TERIMA KES ANTIBIOTIK', 'Receive the case', ['Receive the patient and seat them on a chair', 'Check the in-patient prescription slip']],
   ['PPP', 'PEMBERIAN IV ANTIBIOTIK', 'Give the IV antibiotic', ['Take an AMPLE history, and make sure the 7 \'R are met before giving it', 'Give it as written on the prescription']],
   ['PPP', 'PEMANTAUAN PESAKIT', 'Watch the patient', ['Watch for 30 minutes in the treatment room: signs of an allergic reaction, and the vital signs'], 30],
-  ['PPP', 'PINDAH KE TENT', 'Move to the tent', ['After 30 minutes with no allergic reaction, the patient is placed in the tent, with no staff watching', 'Only patients on one of these four may be placed there: IV Augmentin, IV Rocephin, IV Cefuroxime, IV Unasyn (note 3)']],
+  ['PPP', 'PINDAH KE TENT', 'Move to the tent', ['After 30 minutes with no allergic reaction, the patient is placed in the tent, with no staff watching', 'The antibiotics allowed for a patient in the tent: IV Augmentin, IV Rocephin, IV Cefuroxime, IV Unasyn (note 3)']],
   ['MO / PPK', 'PINDAH ZON / ADMIT', 'Move zone, or admit', ['A bed is free in Yellow Observation or the ISO Ward: send the patient to that bedded zone', 'Accepted through BOAT: the patient moves to the main ward']],
   ['PPK', "'PASSING OVER'", 'Pass the case over', ['Routine case passing over whenever the patient changes zone or goes to the ward (BOAT)', 'MO and PPK keep the patient\'s move to the tent up to date and made known, so the status and location are known and recorded (note 4)']]];
 const IVROLE = {'MO':'emerald', 'PPK':'teal', 'PPP':'plum', 'MO / PPK':'indigo'};
@@ -10286,10 +10292,11 @@ function chimeArm(){
   try { if (!chimeCtx) chimeCtx = new (window.AudioContext || window.webkitAudioContext)(); if (chimeCtx.state === 'suspended') chimeCtx.resume().catch(() => {}); } catch(e){ return; }
   if (!chimeBuf && !chimeGet) chimeGet = fetch(CHIME.src).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
     .then(b => new Promise((ok, no) => chimeCtx.decodeAudioData(b, ok, no))).then(b => { chimeBuf = b; }, () => { chimeGet = null; });
+  return chimeGet;
 }
 function chime(k){
   if (prefs.chime === 'off' || !chimeCtx || !chimeBuf || document.visibilityState !== 'visible') return;
-  try { if (chimeCtx.state === 'suspended') chimeCtx.resume().catch(() => {}); const src = chimeCtx.createBufferSource(); src.buffer = chimeBuf; src.connect(chimeCtx.destination); src.start(0, CHIME[k][0], CHIME[k][1]); window.__gzChime = k; } catch(e){}
+  try { if (chimeCtx.state !== 'running') chimeCtx.resume().catch(() => {}); /* iOS: 'interrupted' after a call or lock too */ const src = chimeCtx.createBufferSource(); src.buffer = chimeBuf; src.connect(chimeCtx.destination); src.start(0, CHIME[k][0], CHIME[k][1]); window.__gzChime = k; } catch(e){}
 }
 /* ================= Keep the screen on (14 Dec 2026, at Krishna's "all seven") =================
    While a bedside reminder runs (5 to 60 minutes; not the hours-long clocks or the autopilot's reminder, which would keep a
@@ -10298,21 +10305,21 @@ function chime(k){
    is running. Settings, Keep the screen on (gz-awake, on unless switched off) is all that is kept. Where the browser has no wake
    lock, or the claude.ai frame refuses it, nothing changes. */
 const WAKE_OK = () => !!(navigator.wakeLock && navigator.wakeLock.request);
-let wakeL = null, wakeAsk = null;
+let wakeL = null, wakeAsk = null, wakeNo = false;
 function wakeNeed(){ return prefs.awake !== 'off' && document.visibilityState === 'visible' && (rems.some(r => !r.due && !r.at && !r.auto) || (!!wbEnd && wbLeft() > 0) || hfOn || /^#code-blue(--|$)/.test(location.hash)); }
 function wakeSync(){
   if (!WAKE_OK()) return;
   const need = wakeNeed();
-  if (need && !wakeL && !wakeAsk){
+  if (need && !wakeL && !wakeAsk && !wakeNo){
     wakeAsk = navigator.wakeLock.request('screen').then(l => {
       wakeAsk = null;
       if (!wakeNeed()){ l.release().catch(() => {}); return; }
       wakeL = l; document.documentElement.classList.add('awake');
       l.addEventListener('release', () => { if (wakeL === l){ wakeL = null; document.documentElement.classList.remove('awake'); } });
-    }, () => { wakeAsk = null; });
+    }, () => { wakeAsk = null; wakeNo = true; }); /* refused (the claude.ai frame, battery saver): not asked again every second (15 Dec 2026) */
   } else if (!need && wakeL){ const l = wakeL; wakeL = null; document.documentElement.classList.remove('awake'); l.release().catch(() => {}); }
 }
-document.addEventListener('visibilitychange', wakeSync);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wakeNo = false; wakeSync(); });
 window.addEventListener('hashchange', wakeSync);
 function copyText(text, o = {}){
   const lab = o.btn ? (o.btn.querySelector('.bl') || o.btn) : null;
@@ -10463,7 +10470,8 @@ function search(q, loose){
   if (!ts.length) return [];
   const res = ts.map(w => termRe(w, loose));
   /* the words as typed, together, in a title or an entry's own search words count for more (7 Dec 2026: "blood in urine") */
-  const ph = q.trim().split(/s+/).length > 1 ? q.toLowerCase().trim().replace(/s+/g, ' ') : null;
+  /* \s, not s (15 Dec 2026, from the audit: the backslashes had been lost, so the bonus never applied) */
+  const ph = q.trim().split(/\s+/).length > 1 ? q.toLowerCase().trim().replace(/\s+/g, ' ') : null;
   return IDX.map(e => {
     let s = 0;
     for (let i = 0; i < ts.length; i++){
@@ -10480,7 +10488,8 @@ function search(q, loose){
     if (ph && (wholeIn(ph, e.title) || wholeIn(ph, e.kw))) s += 4;
     if (e.kind === 'Pathway' || e.kind === 'Guideline') s += .5;
     /* An ED pharmacy drug comes after the pathways, rules and guidelines that mention it (the list keeps its own order) */
-    if (e.kind === 'Drug' || e.kind === 'Dilution' || e.kind === 'Antimicrobial' || e.kind === 'Antidote') s = Math.min(s, 1);
+    /* 0.95, below a step found only in its text (1), which a tie used to put after the drug row (15 Dec 2026) */
+    if (e.kind === 'Drug' || e.kind === 'Dilution' || e.kind === 'Antimicrobial' || e.kind === 'Antidote') s = Math.min(s, .95);
     /* The CPG shelf and the ED links page are outside the guide: after its own pages and the drug lists, as smart search
        already orders them (30 Nov 2026: "stroke" opened the stroke registry's link first, the ebook's CVA and TIA eighth) */
     if (e.kind === 'National CPG' || e.kind === 'Link') s = Math.min(s, .9);
@@ -10634,7 +10643,7 @@ function findMore(q){
    three (words alone: 46; for UTI, tetanus and drunk, which have no page of their own, a page that mentions them), and the
    searches that already worked kept their first result. */
 const AI = {state:'idle', enc:null, vec:null, own:null, txt:null, n:0, D:0};
-let aiTried = false;
+let aiTried = false, aiGen = 0; /* aiGen: the second part's arrival changes the index, so a load under way reads the passages again */
 const AI_SKIP = new Set(['Setting', 'Quiz', 'Update', 'Poster', 'About', 'Video']);
 /* A passage this close joins the results. Below the second the matches are only the nearest, and the palette says so: on
    110 searches the model's scores did not tell a topic the guide covers from one it does not, so it never claims "not covered". */
@@ -10765,17 +10774,21 @@ async function aiIndex(buf, tokOf){
   const M = new Float32Array(vecs.length * D); vecs.forEach((v, j) => M.set(v, j * D));
   return {state:'ready', enc, vec:M, own:Int32Array.from(own), txt, n:vecs.length, D};
 }
+/* The reader has arrowed or scrolled down the results: the model arriving does not reorder them under a tap; the next key does */
+const palMoved = () => palSel > 0 || ['#palbody', '#gres'].some(q => { const el = $(q); return el && el.scrollTop > 8; });
 async function aiLoad(){
   if (AI.state === 'loading' || AI.state === 'ready') return;
   AI.state = 'loading'; aiNote();
   try {
     const [vr, buf] = await Promise.all([aiGet('vocab.txt'), aiBin('model')]);
     const pieces = (await vr.text()).split('\n');
-    Object.assign(AI, await aiIndex(buf, V => { if (pieces.length !== V) throw new Error('word pieces'); return aiTok(new Map(pieces.map((t, i) => [t, i]))); }));
+    const g = aiGen, r = await aiIndex(buf, V => { if (pieces.length !== V) throw new Error('word pieces'); return aiTok(new Map(pieces.map((t, i) => [t, i]))); });
+    if (g !== aiGen){ AI.state = 'idle'; return aiLoad(); }
+    Object.assign(AI, r);
     AI.words = new Set(pieces.filter(t => /^[a-z]{4,}$/.test(t))); /* whole English words: a real word is never "corrected" */
   } catch(e){ AI.state = 'failed'; AI.err = String(e && e.message || e); }
   aiNote();
-  if (!$('#pal').hidden && $('#gq').value.trim() && !askCtl) renderPal(); /* never over a question being asked, or its answer */
+  if (!$('#pal').hidden && $('#gq').value.trim() && !askCtl && !palMoved()) renderPal(); /* never over a question being asked, or its answer, nor under a finger that has moved down the results (15 Dec 2026) */
 }
 /* Malay-aware smart search (13 Nov 2026, the third of the five AI upgrades Krishna asked for). Measured on 63 searches: the
    multilingual model alone lifted Malay (4 to 13 of 30) but cost English (31 to 26 of 33), so the guide routes: a search with
@@ -10800,10 +10813,12 @@ async function aiLoadMs(){
   try {
     const [vr, buf] = await Promise.all([aiGet('ms-vocab.txt'), aiBin('ms-model')]);
     const MV = MS.msVocab(await vr.text());
-    Object.assign(AIMS, await aiIndex(buf, V => { if (MV.pieces.length !== V) throw new Error('word pieces'); return MS.msTok(MV, {lower:true}); }));
+    const g = aiGen, r = await aiIndex(buf, V => { if (MV.pieces.length !== V) throw new Error('word pieces'); return MS.msTok(MV, {lower:true}); });
+    if (g !== aiGen){ AIMS.state = 'idle'; return aiLoadMs(); }
+    Object.assign(AIMS, r);
   } catch(e){ AIMS.state = 'failed'; AIMS.err = String(e && e.message || e); }
   aiNote();
-  if (!$('#pal').hidden && $('#gq').value.trim() && !askCtl) renderPal(); /* never over a question being asked, or its answer */
+  if (!$('#pal').hidden && $('#gq').value.trim() && !askCtl && !palMoved()) renderPal(); /* never over a question being asked, or its answer, nor under a finger that has moved down the results (15 Dec 2026) */
 }
 /* Each entry's closest passage to the search under model M, and which passage it was */
 function aiScores(M, q){
@@ -10984,7 +10999,10 @@ function hoursState(h, now){
     return {on:false, line:shut ? `Closed today, a public holiday (${shut})` : 'Not in session now'};
   }
   if (h.kind === 'span'){ if (h.ph && hol0) return {on:false, line:`Closed today, a public holiday (${hol0})`};
-    const [a, b] = h.span, on = min >= a && min < b; return {on, line:`${on ? h.inT : h.outT}, until ${hm(on ? b : a)}${h.ph && hol0 === null ? ' (unless today is a public holiday)' : ''}`}; }
+    const [a, b] = h.span, on = min >= a && min < b, hol1 = h.ph && !on && min >= b ? holAt(now, 1) : null;
+    /* after closing, the eve of a public holiday: tomorrow it stays closed (15 Dec 2026, from the audit) */
+    if (hol1) return {on, line:`${h.outT}; closed tomorrow, a public holiday (${hol1})`};
+    return {on, line:`${on ? h.inT : h.outT}, until ${hm(on ? b : a)}${h.ph && hol0 === null ? ' (unless today is a public holiday)' : ''}`}; }
   if (h.kind === 'after'){ const on = min >= h.from; return {on, line:on ? h.inT : h.outT}; }
   const s = h.shifts.find(([, a, b]) => a < b ? min >= a && min < b : min >= a || min < b);
   return {on:true, line:`${s[0]} shift, ${hm(s[1])} to ${hm(s[2])}`, shift:s[0]};
@@ -11032,12 +11050,12 @@ document.addEventListener('visibilitychange', () => { nowTick(); if (!document.h
    moh.gov.my); the dengue line on JKN Selangor's own report. Drawn from the page's first part; nothing is stored. */
 const ALERTS = [
   {k:'dengue', s:'Dengue, Selangor', at:'#dengue-cpg', atl:'Dengue CPG, 4th edition', ats:'Dengue CPG',
-   t:'Dengue in Selangor: 37,414 cases in weeks 1 to 48 of 2026, 73.6% more than the same weeks of 2025, and 38 deaths against 6. Week 48 had 994, up 24.6% on the week before.',
-   d:'Week 48, 29 Nov to 5 Dec 2026', src:'JKN Selangor, situation report ME48/2026', sl:'JKN Selangor',
-   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME48_26.pdf', until:'2026-12-20', /* read on 13 Dec 2026; JKN renamed ME47_26.pdf to ME47_2026.pdf a week after it came out, so check this address at the next round */
-   /* 1 Dec 2026: each week's cases as its own JKN Selangor report prints them on page 1 (ME36_26.pdf to ME48_26.pdf, "sebanyak N kes
+   t:'Dengue in Selangor: 38,437 cases in weeks 1 to 49 of 2026, 75.1% more than the same weeks of 2025, and 38 deaths against 6. Week 49 had 1,023, up 2.9% on the week before.',
+   d:'Week 49, 6 to 12 Dec 2026', src:'JKN Selangor, situation report ME49/2026', sl:'JKN Selangor',
+   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME49_26.pdf', until:'2026-12-27', /* read on 15 Dec 2026 (page 1 with pdftotext, each figure checked against the running totals); JKN renamed ME47_26.pdf to ME47_2026.pdf a week after it came out, so check this address at the next round */
+   /* 1 Dec 2026: each week's cases as its own JKN Selangor report prints them on page 1 (ME36_26.pdf to ME49_26.pdf, "sebanyak N kes
       demam denggi telah dilaporkan di Negeri Selangor"); week 36 is 6 to 12 Sep 2026 */
-   fig:{k:'trend', w0:36, d0:'2026-09-06', v:[1016, 758, 677, 611, 604, 547, 557, 622, 638, 674, 802, 798, 994], what:'Selangor, dengue cases a week', src:'JKN Selangor situation reports ME36 to ME48/2026'}},
+   fig:{k:'trend', w0:36, d0:'2026-09-06', v:[1016, 758, 677, 611, 604, 547, 557, 622, 638, 674, 802, 798, 994, 1023], what:'Selangor, dengue cases a week', src:'JKN Selangor situation reports ME36 to ME49/2026'}},
   {k:'rabies', s:'Rabies', at:'#animal-bites', atl:'Animal bites and rabies', ats:'Animal bites',
    t:'Rabies: seven deaths in Malaysia this year as of 12 Oct 2026, six in Sarawak and one in Kedah. The Kedah man, bitten by a stray dog in August, had been seen at a health facility and was not given post-exposure prophylaxis.',
    d:'12 Oct 2026', src:'Veterinary Services Department (22 Oct) and Kedah State Health Department (27 Sep), as reported by Bernama in The Star', sl:'The Star, 22 Oct',
@@ -11612,7 +11630,9 @@ if (window.claude && typeof window.claude.use === 'function') window.claude.use(
   micDict = d;
   d.onPartial(({text}) => { if (!hfOn) micType(text); });
   d.onFinal(({text}) => { if (hfOn){ micOn = false; hfHeard([text]); return; } micBase = (micBase + ' ' + text).trim(); micType(''); });
-  d.onState(({state, reason}) => { if (state === 'idle'){ micUI(false); if (reason === 'not_granted' || reason === 'unavailable'){ micDead = true; micShow(); } } });
+  d.onState(({state, reason}) => { if (state === 'idle'){ micUI(false); if (reason === 'not_granted' || reason === 'unavailable'){ micDead = true; micShow(); }
+    /* hands-free listened and nothing settled: count it as silence (15 Dec 2026) */
+    if (hfOn && micOn){ const my = hfSay; setTimeout(() => { if (hfOn && micOn && my === hfSay){ micOn = false; hfSilent(); } }, 400); } } });
   micShow();
 }).catch(() => {});
 
@@ -11820,9 +11840,10 @@ function renderQuick(){
   }).join('');
 }
 function renderHome(){
-  const d = new Date(), hr = d.getHours();
+  /* Malaysia time, like Open now, whatever the phone's own time zone (15 Dec 2026) */
+  const d = new Date(Date.now() + 8 * 3600e3), hr = d.getUTCHours();
   const g = hr >= 5 && hr < 12 ? 'Good morning' : hr >= 12 && hr < 17 ? 'Good afternoon' : hr >= 17 && hr < 21 ? 'Good evening' : 'Night shift';
-  let day = ''; try { day = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}); } catch(e){}
+  let day = ''; try { day = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}); } catch(e){}
   $('#greet').textContent = g + (day ? ' · ' + day : '');
   if (zSel < 0 && matchMedia('(min-width: 761px)').matches) zSel = 1;
   zoneMap(true);
@@ -11981,7 +12002,7 @@ function draw(focus){
           <button type="button" class="ib" data-save aria-pressed="${saved}" aria-label="${saved ? 'Saved. Tap to remove from your list' : 'Save to your list'}" title="${saved ? 'Saved' : 'Save'}">${svg('star', '', saved)}</button>
           ${pinBtnHTML(sh, 'ib', false)}
           <button type="button" class="ib" data-map aria-label="See the whole pathway" title="Whole pathway">${svg('map')}</button>
-          <button type="button" class="ib" data-link aria-label="Copy a link to this step" title="Copy link">${svg('link')}</button>
+          <button type="button" class="ib" data-link aria-label="Link to this step: copy it, share it or show it as a QR code" title="Link or QR code">${svg('link')}</button>
           <button type="button" class="ib" data-restart aria-label="Start again" title="Start again"${steps ? '' : ' disabled'}>${svg('restart')}</button>
         </div></div>
       ${hk ? `<div class="tile ${p.heroj || c.j} run-hero${p.hero ? '' : ' topic'}">${tileMedia(hk)}${head}</div>` : head}
@@ -12005,7 +12026,7 @@ function draw(focus){
           <button type="button" data-save aria-pressed="${saved}" aria-label="${saved ? 'Saved. Tap to remove from your list' : 'Save to your list'}">${svg('star', '', saved)}<span>${saved ? 'Saved' : 'Save'}</span></button>
           ${pinBtnHTML(sh, '', true)}
           <button type="button" data-map aria-label="See the whole pathway">${svg('map')}<span>Map</span></button>
-          <button type="button" data-link aria-label="Copy a link to this step">${svg('link')}<span>Link</span></button>
+          <button type="button" data-link aria-label="Link to this step: copy it, share it or show it as a QR code">${svg('link')}<span>Link</span></button>
           <button type="button" data-restart aria-label="Start again"${steps ? '' : ' disabled'}>${svg('restart')}<span>Again</span></button>
         </div>
         <div class="flagrow">${sayBtn('cur', 'Read aloud')}${hfBtn()}<button type="button" class="flagb" data-flag>${svg('flag')}<span>Something wrong on this step?</span></button></div>
@@ -12916,17 +12937,19 @@ const CALCS = {
       if (em) while (!open(key, at(n)) || hol(at(n))) n++; else while (n > 0 && wShut(at(n))) n--;
       let dn = 0;
       const moved = n !== first, cells = Array.from({length:Math.max(n, first) + 1}, (_, i) => { const d = at(i), h = i > 0 && hol(d); if (!h) dn++; return {w:W[d.getUTCDay()], d:d.getUTCDate(), l:em ? (h ? 'PH' : 'Day ' + dn) : i ? i * 24 + ' h' : 'Home', c:i === n && n > 0 ? 'pick' : i === 0 ? 'go' : h || !open(key, d) || (!em && wh(d)) ? 'shut' : ''}; });
-      const phs = Array.from({length:n}, (_, i) => at(i + 1)).filter(d => hol(d)), iso = d => d.toISOString().slice(0, 10), known = iso(at(0)) >= HOL_SPAN[0] && iso(at(n)) <= HOL_SPAN[1];
+      /* holidays not counted (up to the counted day), and holidays the clinic is closed on after it (15 Dec 2026, from the audit) */
+      const phs = Array.from({length:first}, (_, i) => at(i + 1)).filter(d => hol(d)), shutPh = Array.from({length:Math.max(0, n - first)}, (_, i) => at(first + i + 1)).filter(d => hol(d)),
+        iso = d => d.toISOString().slice(0, 10), known = iso(at(1)) >= HOL_SPAN[0] && iso(at(Math.max(n, 1))) <= HOL_SPAN[1];
       if (!em){
-        const wk = iso(at(0)) >= HOL_SPAN[0] && iso(at(2)) <= HOL_SPAN[1], gw = 'What counts as “neuromedical”, and which hour of the day the 48 hours run from. ' + (wk ? 'EM Watch is closed on Kuala Lumpur\'s public holidays (the guide owner, 14 Dec 2026), here from the Prime Minister\'s Department\'s lists for 2026 and 2027.' : 'EM Watch is closed on public holidays (the guide owner, 14 Dec 2026); this date is past the list in the guide (to December 2027): check for one.');
+        const wk = iso(at(1)) >= HOL_SPAN[0] && iso(at(2)) <= HOL_SPAN[1], gw = 'What counts as “neuromedical”, and which hour of the day the 48 hours run from. ' + (wk ? 'EM Watch is closed on Kuala Lumpur\'s public holidays (the guide owner, 14 Dec 2026), here from the Prime Minister\'s Department\'s lists for 2026 and 2027.' : 'EM Watch is closed on public holidays (the guide owner, 14 Dec 2026); these days are outside the list in the guide (December 2026 to December 2027): check for one.');
         if (!n){ let k = 3; while (wShut(at(k))) k++;
-          return {outs:[['No session within 48 hours', f(at(k)), 'warn', `The two days after the discharge day are ${why(at(1))} and ${why(at(2))}, when EM Watch is closed. The next session is ${f(at(k))}: the guide does not say what to do, so ask the EP`, {cal:cells}]],
+          return {outs:[['No session within 48 hours', f(at(k)), 'warn', `The two days after the discharge day are ${why(at(1))} and ${why(at(2))}, when EM Watch is closed. The next session is ${f(at(k))}${iso(at(k)) > HOL_SPAN[1] ? ', past the list of public holidays in the guide: check it is not one' : ''}: the guide does not say what to do, so ask the EP`, {cal:cells}]],
             verdict:{cls:'next', h:'No EM Watch session within 48 hours', p:'EM Watch is closed on both days. Ask the EP before the patient goes home.', href:'#em-watch--book', link:'Refer to EM Watch'}, gap:gw}; }
-        return {outs:[['Appointment no later than', f(at(n)), 'good', 'Two days after the discharge day, for an appointment within 48 hours. ' + (moved ? `That is ${why(at(first))}, when EM Watch is closed, so this is the ${n === first - 1 ? NOW_D[at(n).getUTCDay()] : 'day after the discharge'}` : !wShut(at(n - 1)) ? 'If the session falls later in the day than the discharge, take the day before' : `The day before is ${why(at(n - 1))}, when EM Watch is closed: a session later in the day than the discharge falls outside the 48 hours`), {cal:cells}]],
+        return {outs:[['Appointment no later than', f(at(n)), wk ? 'good' : 'warn', (wk ? '' : 'Public holidays not checked: these days are outside the list in the guide. ') + 'Two days after the discharge day, for an appointment within 48 hours. ' + (moved ? `That is ${why(at(first))}, when EM Watch is closed, so this is the ${n === first - 1 ? NOW_D[at(n).getUTCDay()] : 'day after the discharge'}` : !wShut(at(n - 1)) ? 'If the session falls later in the day than the discharge, take the day before' : `The day before is ${why(at(n - 1))}, when EM Watch is closed: a session later in the day than the discharge falls outside the 48 hours`), {cal:cells}]],
           verdict:{cls:'next', h:'EM Watch by ' + f(at(n)), p:'The EP reviews the CT brain images before the patient goes home to EM Watch. Sessions run Monday to Saturday, 8 am to 2 pm, not on public holidays.', href:'#em-watch--book', link:'Refer to EM Watch'},
           gap:gw}; }
       const e = new Date(t), m2 = new Date(Date.UTC(e.getUTCFullYear(), e.getUTCMonth() + 1, 1)), last = new Date(Date.UTC(m2.getUTCFullYear(), m2.getUTCMonth() + 1, 0)).getUTCDate(); m2.setUTCDate(Math.min(e.getUTCDate(), last));
-      return {outs:[['Earliest EMACC date', f(at(n)), 'good', (v.kind === 'u' ? 'Day 4, 12 pm to 3 pm' : 'Day 5, 8 am to 3 pm') + (moved ? `; day ${v.kind === 'u' ? 4 : 5} is a ${at(first).getUTCDay() ? 'Saturday' : 'Sunday'}, so this is the next clinic day` : '') + (phs.length ? '. Not counted, public holiday: ' + phs.map(d => f(d) + ' (' + hol(d).replace('*', '') + ')').join(', ') : '') + (hol(at(0)) ? `. The discharge day is itself a public holiday (${hol(at(0)).replace('*', '')}) and is still day 1 (the guide owner, 14 Dec 2026)` : ''), {cal:cells}],
+      return {outs:[['Earliest EMACC date', f(at(n)), known ? 'good' : 'warn', (known ? '' : 'Public holidays not checked: these days are outside the list in the guide. ') + (v.kind === 'u' ? 'Day 4, 12 pm to 3 pm' : 'Day 5, 8 am to 3 pm') + (moved ? `; day ${v.kind === 'u' ? 4 : 5} is ${f(at(first))}, a ${at(first).getUTCDay() ? 'Saturday' : 'Sunday'}, so this is the next clinic day` : '') + (phs.length ? '. Not counted, public holiday: ' + phs.map(d => f(d) + ' (' + hol(d).replace('*', '') + ')').join(', ') : '') + (shutPh.length ? '. EMACC is also closed on ' + shutPh.map(d => f(d) + ' (' + hol(d).replace('*', '') + ')').join(', ') : '') + (hol(at(0)) ? `. The discharge day is itself a public holiday (${hol(at(0)).replace('*', '')}) and is still day 1 (the guide owner, 14 Dec 2026)` : ''), {cal:cells}],
           ['Any second visit, by', f(m2), '', 'At most 2 EMACC visits within 1 month of discharge']],
         verdict:{cls:'next', h:`No earlier than ${f(at(n))}`, p:'Write the TCA date on the slip hijau, then send the patient with the slip to Counter 10 for the EMACC card and the appointment date.', href:v.kind === 'u' ? '#emacc--bku' : '#emacc--bkn', link:'The steps at Counter 10'},
         gap:(known ? 'The memo does not mention public holidays. This leaves out Kuala Lumpur\'s, from the Prime Minister\'s Department\'s lists for 2026 and 2027, with the next day when one falls on a Sunday. Hari Raya and Deepavali dates can change, and a holiday announced later is not in it.' : 'The public holidays for these dates are not in the guide (it has December 2026 to December 2027), so none has been left out: count one day more for each.') + ' If the patient goes home on a public holiday, that day is still day 1 (the guide owner, 14 Dec 2026).'};
@@ -14347,8 +14370,8 @@ const WHERE = [
       take:['referral-rules--ipr', 'Haemodynamically stable', 'Not on inotropic support', 'On minimal oxygen support (Venturi mask 40% at most)', 'None of the exclusions: ACS, massive haemoptysis, needs several disciplines, or weight over 120 kg'],
       how:['referral-rules--iprok', 'Call the IPR specialist on call', 'Follow the ED HKL approach to respiratory cases for IPR referral'], kw:'institut perubatan respiratori lung copd asthma tb pneumonia'},
     {k:'ivab', t:'IV antibiotics, no ward bed yet', s:'The treatment room, then the tent', at:'#gz-rules--ivab', atl:'The IV antibiotic memo',
-      take:[['gz-rules--ivab', 'Make sure every patient on an IV antibiotic plan has a plan for admission to the ward'], ['gz-rules--ivtent|The tent', 'A Green Zone patient', 'Stable, and needs no clinical monitoring']],
-      how:['gz-rules--ivab', 'Write the in-patient prescription slip, and make sure the IV antibiotic is one that is allowed and the dose is correct', 'The PPP watches the patient for 30 minutes in the treatment room', 'After 30 minutes with no allergic reaction, the patient is placed in the tent', 'Only patients on one of these IV antibiotics may be placed in the tent: IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn'], also:[['#gz-rules--ivtent', 'The tent: who may wait there'], ['#gz-rules--ivcca', 'The CCA chair (30 Jun 2026)'], ['#antibiotics', 'Antimicrobial guides']], kw:'nba no bed available iso ward yellow observation treatment room bilik rawatan tent khemah chair cca'},
+      take:[['gz-rules--ivab', 'Make sure every patient on an IV antibiotic plan has a plan for admission to the ward'], ['gz-rules--ivtent|The tent', 'A Green Zone patient', 'Stable, and needs no clinical monitoring', 'Not 85 or over with a diagnosis of sepsis, there for antibiotics', 'One of the patients the list names: on an IV drip from the Green Zone; on antibiotics from the Green Zone; waiting for admission to the ward; or discharged and waiting for family to collect them', 'Not on an IV antibiotic, or on one that Lampiran A allows in the tent: IV Augmentin, IV Rocephin, IV Cefuroxime or IV Unasyn'], ['gz-rules--tentok|In the tent', 'The patient stays no more than 6 hours']],
+      how:['gz-rules--ivab', 'Write the in-patient prescription slip, and make sure the IV antibiotic is one that is allowed and the dose is correct', 'The PPP watches the patient for 30 minutes in the treatment room', 'After 30 minutes with no allergic reaction, the patient is placed in the tent', 'The antibiotics allowed for a patient placed in the tent are IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn'], also:[['#gz-rules--ivtent', 'The tent: who may wait there'], ['#gz-rules--ivcca', 'The CCA chair (30 Jun 2026)'], ['#antibiotics', 'Antimicrobial guides']], kw:'nba no bed available iso ward yellow observation treatment room bilik rawatan tent khemah chair cca'},
     {k:'eot', t:'Waiting for emergency surgery', s:'A named MO, who tells the team and the OT at once', at:'#gz-rules--eot', atl:'The memo, step by step',
       take:['gz-rules--eot', 'Waiting for emergency surgery'],
       how:[['gz-rules--eot|Tell the primary team and the OT at once', 'if the patient becomes unstable', 'if anything will stop the patient reaching OT within 30 minutes of the time set'], ['gz-rules--eot', 'The zone\'s Team Leader makes sure each patient has a named MO in charge', 'write that MO\'s name clearly in the clinical notes']], kw:'operation theatre ot surgery waiting'}]},
@@ -15460,6 +15483,7 @@ $('#ptbody').addEventListener('click', e => {
 /* The QR dialog, opened from a discharge outcome, the Discharge advice tab or the Home care advice tab */
 let ptqId = null, ptqLang = 'en', ptqFrom = null;
 function drawPtq(){
+  $('#h-ptq').textContent = 'Show to patient';
   const k = ptqId, q = PT_QR[k][ptqLang] || PT_QR[k].en, p = P[k], n = q.n;
   $('#ptqbody').innerHTML = `<p class="ptq-t"><b>${esc(p.leaflet ? p.leaflet[q === PT_QR[k].ms ? 'ms' : 'en'].title : p.title)}</b></p>
     ${PT_QR[k].ms && (p.leaflet || advMs(k)) ? `<div class="seg" id="ptqlang" role="group" aria-label="Language of the advice">${['en', 'ms'].map(x => `<button type="button" data-ptql="${x}" aria-pressed="${ptqLang === x}" lang="${x}">${esc(p.leaflet ? p.leaflet[x].lang : {en:'English', ms:'Bahasa Melayu'}[x])}</button>`).join('')}</div>` : ''}
@@ -15488,6 +15512,25 @@ $('#ptq').addEventListener('click', e => {
   else if (b.hasAttribute('data-ptqopen')) closePtq(false);
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-ptqr]'); if (!b) return; const id = b.dataset.ptqr; openPtq(id, b.dataset.lang || (P[id] && P[id].leaflet ? leafLang : advLang(id))); }); /* the language on screen: the leaflet's, or the advice tab's own */
+/* ================= Hand this step to a colleague (15 Dec 2026) =================
+   The step's Link button opens a sheet with the step's address as a QR code: a colleague points their phone camera at it and
+   the same step opens on their phone, with Copy link and Share beside it. The code holds only the guide's address, nothing
+   about a patient (rule 4), and nothing is kept. The encoder (QRE, data39.js) is in the page's second part; before it has
+   arrived the sheet shows the link alone. */
+function stepUrl(){ const p = P[state.id]; return APP_URL + '#' + state.id + (state.cur === p.start ? '' : '--' + state.cur); }
+function openStq(){
+  const p = P[state.id], n = p.nodes[state.cur], url = stepUrl(), what = n.q || n.step || n.title || p.title;
+  let qr = null; try { if (typeof QRE !== 'undefined') qr = QRE.encode(url, 'M'); } catch(e){}
+  ptqId = null; ptqFrom = document.activeElement;
+  $('#h-ptq').textContent = 'Hand this step to a colleague';
+  $('#ptqbody').innerHTML = `<p class="ptq-t"><b>${esc(p.title)}</b><br><span>${esc(what)}</span></p>
+    ${qr ? `<div class="ptq-c"><svg viewBox="-4 -4 ${qr.size + 8} ${qr.size + 8}" role="img" aria-label="QR code that opens this step on another phone"><rect x="-4" y="-4" width="${qr.size + 8}" height="${qr.size + 8}" fill="#fff"/><path id="stqpath" d="${QRE.path(qr)}" fill="#000" shape-rendering="crispEdges"/></svg></div>
+    <p class="ptq-how">A colleague points their phone camera at the code, and this step opens on their phone. The code holds only the guide's address.</p>` : ''}
+    <div class="ptq-a"><span class="ptq-u" id="ptqu">${esc(url)}</span><button type="button" class="sm" data-ptqcopy>${svg('copy')}<span class="bl">Copy link</span></button>${canShare() ? `<button type="button" class="sm" data-stqshare>${svg('share')}<span class="bl">Share</span></button>` : ''}</div>`;
+  $('#ptq').hidden = false; document.documentElement.style.overflow = 'hidden';
+  $('#ptqclose').focus();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-stqshare]'); if (b) shareGuide(b, $('#ptqu').textContent); });
 const ptqBtn = (id, cls) => ptKey(id) ? `<button type="button" class="${cls || 'sm'}" data-ptqr="${id}">${svg('qr')}<span class="bl">Show to patient</span></button>` : '';
 
 /* ================= Routing ================= */
@@ -15858,7 +15901,7 @@ $('#run').addEventListener('click', e => {
     $$('#run [data-save]').forEach(x => { const tb = !!x.closest('.thumbbar'); x.setAttribute('aria-pressed', on); x.innerHTML = svg('star', '', on) + (tb ? `<span>${on ? 'Saved' : 'Save'}</span>` : ''); if (!tb) x.title = on ? 'Saved' : 'Save';
       x.setAttribute('aria-label', on ? 'Saved. Tap to remove from your list' : 'Save to your list'); });
   }
-  else if (b.hasAttribute('data-link')) copyText(APP_URL + '#' + state.id + (state.cur === p.start ? '' : '--' + state.cur), {ok:'Link to this step copied', fail:'Copying is blocked here. Use Share to copy the link.'});
+  else if (b.hasAttribute('data-link')) openStq();
   else if (b.hasAttribute('data-flag')) openFlag();
   else if (b.hasAttribute('data-copyroute')) copyText(routeText(p, n), {btn:b, ok:'Route copied'});
   else if (b.hasAttribute('data-copyout')) copyText([p.title + ': ' + n.title, ...(n.items || []).map(i => '- ' + i)].join('\n'), {btn:b, el:b.closest('.res').querySelector('.res-b') || b.closest('.res').querySelector('h2')});
@@ -16053,8 +16096,9 @@ $('#settings').addEventListener('click', e => {
     if (key === 'buzz') buzz('ok');
     if (key === 'asr') micShow();
     if (key === 'auto') renderAutop();
-    if (key === 'awake') wakeSync();
-    if (key === 'chime' && prefs.chime === 'on'){ chimeArm(); setTimeout(() => chime('due'), 400); }
+    if (key === 'awake'){ wakeNo = false; wakeSync(); }
+    /* switching the sound on plays it once, so the MO hears what a reminder will sound like (once it has loaded) */
+    if (key === 'chime' && prefs.chime === 'on') Promise.resolve(chimeArm()).then(() => chime('due'), () => {});
     if (key === 'clips') setJourneyClip(prefs.clips === 'on');
     if (key === 'tiles') tileClips();
     if (key === 'tabc') tabcSet(false);
@@ -16222,7 +16266,7 @@ const HF_OK = () => !!TTS && (!!micDict || (!!SPEECH && !FRAMED));
 const HF_NUM = {one:1, first:1, satu:1, two:2, second:2, dua:2, three:3, third:3, tiga:3, four:4, fourth:4, empat:4, five:5, fifth:5, lima:5, six:6, sixth:6, enam:6, seven:7, tujuh:7, eight:8, lapan:8};
 function hfBtn(){ return HF_OK() ? `<button type="button" class="flagb hfb" data-hf aria-pressed="${hfOn}">${svg('mic')}<span>${hfOn ? 'Stop hands-free' : 'Hands-free'}</span></button>` : ''; }
 function hfUI(){ wakeSync(); $$('[data-hf]').forEach(b => { b.setAttribute('aria-pressed', hfOn); b.classList.toggle('on', hfOn); const s = b.querySelector('span'); if (s) s.textContent = hfOn ? 'Stop hands-free' : 'Hands-free'; }); const h = $('#hfhint'); if (h) h.hidden = !hfOn; }
-function hfStop(quiet){ hfOn = false; hfSay++; if (TTS) TTS.cancel(); if (hfRec){ try { hfRec.abort(); } catch(e){} hfRec = null; } if (micDict && micOn) micDict.stop().catch(() => {}); hfUI(); if (!quiet) toast('Hands-free off'); }
+function hfStop(quiet){ hfOn = false; hfQuiet = 0; hfSay++; if (TTS) TTS.cancel(); if (hfRec){ try { hfRec.abort(); } catch(e){} hfRec = null; } if (micDict && micOn) micDict.stop().catch(() => {}); hfUI(); if (!quiet) toast('Hands-free off'); }
 function hfLines(){
   const cur = $('#cur'); if (!cur) return [];
   const n = P[state.id].nodes[state.cur], lines = sayLines(cur).filter(l => !/^Answers: /.test(l));
@@ -16245,10 +16289,10 @@ function hfListen(){
   if (!hfOn) return;
   if (micDict){ micOn = true; micDict.start({language:'en'}).catch(() => hfStop()); return; }
   try {
-    const r = hfRec = new SPEECH(); r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 3; r.continuous = false;
-    r.onresult = e => { const alts = [...e.results[0]].map(a => a.transcript); hfHeard(alts); };
+    const r = hfRec = new SPEECH(), my = hfSay; let got = false; r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 3; r.continuous = false;
+    r.onresult = e => { got = true; hfQuiet = 0; const alts = [...e.results[0]].map(a => a.transcript); hfHeard(alts); };
     r.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)){ hfStop(); toast('The microphone is not available here'); } };
-    r.onend = () => { if (hfRec === r) hfRec = null; };
+    r.onend = () => { if (hfRec === r) hfRec = null; if (!got && hfOn && my === hfSay) hfSilent(); };
     r.start();
   } catch(e){ hfStop(); }
 }
@@ -16272,8 +16316,17 @@ function hfPick(said, n){
   const sc = L.map(l => { const lw = new Set(l.split(' ').filter(x => x.length > 2)); return NEG.test(l) === NEG.test(s) ? [...new Set(w)].filter(x => lw.has(x)).length : 0; }), top = Math.max(...sc);
   return top >= 2 ? one((() => { let k = 0; return () => sc[k++] === top; })()) : null;
 }
+/* Nothing heard (15 Dec 2026, from the audit: after silence the guide stopped listening but stayed in hands-free, keeping the
+   screen on): ask once more, then stop */
+let hfQuiet = 0;
+function hfSilent(){
+  if (!hfOn) return;
+  if (++hfQuiet >= 2){ hfQuiet = 0; hfStop(true); toast('Hands-free stopped: nothing was heard'); return; }
+  hfSayShort('I did not hear an answer. Say the number of the answer, or stop.', true);
+}
 function hfHeard(alts){
   if (!hfOn) return;
+  hfQuiet = 0;
   const n = P[state.id].nodes[state.cur];
   /* Two guesses at what was said that lead to different answers: ask again rather than choose */
   const got = [].concat(alts).map(a => hfPick(a, n)).filter(Boolean), pick = got.length && got.every(x => x.i === got[0].i && x.cmd === got[0].cmd) ? got[0] : null;
@@ -16291,7 +16344,7 @@ function hfSayShort(t, listen){
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-hf]'); if (!b) return;
   if (hfOn){ hfStop(); return; }
-  hfOn = true; hfUI(); toast('Hands-free on: say the answer\'s number. Never say a patient\'s name or details.'); hfSpeak();
+  hfOn = true; hfQuiet = 0; wakeNo = false; hfUI(); toast('Hands-free on: say the answer\'s number. Never say a patient\'s name or details.'); hfSpeak();
 });
 /* every new step speaks itself while hands-free is on; leaving the pathway turns it off */
 const hfAfterDraw = () => { if (hfOn && curView === 'run') setTimeout(hfSpeak, 120); };
@@ -16299,6 +16352,7 @@ window.addEventListener('hashchange', () => { if (hfOn && location.hash.slice(1)
 
 window.addEventListener('hashchange', route);
 route();
+wakeSync(); /* a link straight to the Code Blue page keeps the screen on from the start (15 Dec 2026) */
 /* The guide is ready: the ready bar goes, and pages are drawn while the phone is idle. Until the rest has arrived (gzMore) the
    bar stays and nothing more is drawn, since those pages read it. */
 const moreReady = () => { const bt = $('#gzboot'); if (bt) bt.remove(); requestAnimationFrame(() => setTimeout(lazyIdle, 50)); };
@@ -16313,6 +16367,7 @@ function gzMore(){
   MORE_DO.forEach(f => f());
   HAY_ = null; VOCAB = null; DRUGS = null;
   [AI, AIMS].forEach(M => { if (M.state === 'ready') M.state = 'idle'; }); /* its passages are read again at the next search */
+  aiGen++; aiTried = aiMsTried = false; /* and allowed to load again (15 Dec 2026, from the audit: it stayed off for the visit) */
   renderQuick(); renderMine(); statTiles(); renderPins(); renderSideSaved(); renderResume();
   if (moreWant){ moreWant = false; route(); }
   else if (!$('#pal').hidden && $('#gq').value.trim() && !askCtl) renderPal();
@@ -17624,7 +17679,7 @@ P['diabetic-foot-cpg'] = {
       'If proven osteomyelitis: at least 4-6 weeks. Shorter duration if the entire infected bone are removed (3 to 5 days may be sufficient).',
       'If antibiotic-resistant organisms are likely, treat as severe infection.'],
       links:[['#diabetic-foot-cpg--sevx','Severe infection'],['#gz-rules--ivab','IV antibiotics when no bed is free']],
-      gap:'CPG Appendix 9 (p51). Ceftriaxone is printed without a route. The CPG does not say whether a moderate infection needs admission. The IV antibiotic memo (27 Aug 2026) places in the tent only patients on IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime or IV Unasyn.'},
+      gap:'CPG Appendix 9 (p51). Ceftriaxone is printed without a route. The CPG does not say whether a moderate infection needs admission. The IV antibiotic memo (27 Aug 2026) allows IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime or IV Unasyn for a patient placed in the tent.'},
     sevx:{end:'neutral', title:'Severe infection: IV antibiotics', items:[
       'Preferred: Piperacillin/Tazobactam 4.5 g IV q6-8h',
       'Alternative: Cefepime 1-2g IV q8h',
@@ -23223,6 +23278,154 @@ P['testicular-torsion'] = {
     ['St Emlyn\'s, Paediatric point of care ultrasound, part I','https://www.stemlynsblog.org/paediatric-point-of-care-ultrasound-big-kids-playing-with-toys-or-the-future-of-paediatric-emergency-medicine-part-i/'],['St Emlyn\'s, MLA chapter 6','https://www.stemlynsblog.org/mla-chapter-6-system-examinations/'],['St Emlyn\'s, Paeds tips','https://www.stemlynsblog.org/paeds-tips-wont-find-books-_nmay-smacc-gold/']];
   s[2].refs = [['Barbosa 2013 (PubMed)','https://pubmed.ncbi.nlm.nih.gov/23103800/'],['Manohar 2018 (PMC)','https://pmc.ncbi.nlm.nih.gov/articles/PMC5791452/'],['Tobu 2025 (PMC)','https://pmc.ncbi.nlm.nih.gov/articles/PMC12753124/'],['Sheth 2016','https://pubmed.ncbi.nlm.nih.gov/26835833/'],['Frohlich 2017','https://pubmed.ncbi.nlm.nih.gov/28833896/'],['Barbosa 2021 (adults)','https://pubmed.ncbi.nlm.nih.gov/32844355/'],['Schultz-Swarthfigure 2025 (adults)','https://pubmed.ncbi.nlm.nih.gov/39129651/'],['Hisamatsu 2022','https://pubmed.ncbi.nlm.nih.gov/35970737/'],['Qin and Qu 2022','https://pubmed.ncbi.nlm.nih.gov/35238603/'],['Choudhury 2023','https://pubmed.ncbi.nlm.nih.gov/36811717/'],['Nakamura 2026','https://pubmed.ncbi.nlm.nih.gov/41730670/'],['Wilson 2026','https://pubmed.ncbi.nlm.nih.gov/41246924/']]; }
 P['testicular-torsion'].kinds = {neutral:'What the sources say'};
+
+/* 15 Dec 2026: the QR encoder for "Hand this step to a colleague" (openStq in engine.js). The same code as src/qr.js
+   (byte mode, versions 1 to 10, after the QR Code specification and Project Nayuki's reference implementation), without its
+   reader; test.js checks that both draw the same code. It is in the page's second part, since it is used only on a tap. */
+const QRE = (() => {
+const ECL = {L: [0, 1], M: [1, 0], Q: [2, 3], H: [3, 2]}; /* index into the tables, format bits */
+const ECC_PER_BLOCK = [
+  [7, 10, 15, 20, 26, 18, 20, 24, 30, 18], [10, 16, 26, 18, 24, 16, 18, 22, 22, 26],
+  [13, 22, 18, 26, 18, 24, 18, 22, 20, 24], [17, 28, 22, 16, 22, 28, 26, 26, 24, 28]];
+const BLOCKS = [
+  [1, 1, 1, 1, 1, 2, 2, 2, 2, 4], [1, 1, 1, 2, 2, 4, 4, 4, 5, 5],
+  [1, 1, 2, 2, 4, 4, 6, 6, 8, 8], [1, 1, 2, 4, 4, 4, 5, 6, 8, 8]];
+
+const rawModules = v => { let r = (16 * v + 128) * v + 64; if (v >= 2){ const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+const dataCodewords = (v, e) => Math.floor(rawModules(v) / 8) - ECC_PER_BLOCK[e][v - 1] * BLOCKS[e][v - 1];
+const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--){ z = (z << 1) ^ ((z >>> 7) * 0x11d); z ^= ((y >>> i) & 1) * x; } return z; };
+function divisor(deg){
+  const r = new Array(deg - 1).fill(0).concat(1); let root = 1;
+  for (let i = 0; i < deg; i++){ for (let j = 0; j < r.length; j++){ r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); }
+  return r;
+}
+function remainder(data, div){
+  const r = div.map(() => 0);
+  for (const b of data){ const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); }
+  return r;
+}
+
+/* Text made only of the 45 alphanumeric characters (digits, capitals, space and $%*+-./:) is packed 11 bits to two
+   characters, as the poster's code is; anything else goes byte by byte (UTF-8) */
+const ALNUM = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+function encode(text, level = 'M', forceMask = -1, minVersion = 1){
+  const [e, fbits] = ECL[level];
+  text = String(text);
+  const alnum = [...text].every(c => ALNUM.includes(c)), bytes = [...new TextEncoder().encode(text)];
+  const countBits = v => alnum ? (v < 10 ? 9 : 11) : (v < 10 ? 8 : 16);
+  const payload = alnum ? Math.floor(text.length / 2) * 11 + (text.length % 2) * 6 : bytes.length * 8;
+  let v = minVersion;
+  while (v <= 10 && 4 + countBits(v) + payload > dataCodewords(v, e) * 8) v++;
+  if (v > 10) throw new Error('Too long for a version 10 QR code');
+  const cap = dataCodewords(v, e) * 8, bits = [];
+  const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  if (alnum){
+    put(2, 4); put(text.length, countBits(v));
+    for (let i = 0; i < text.length; i += 2){
+      const a = ALNUM.indexOf(text[i]);
+      if (i + 1 < text.length) put(a * 45 + ALNUM.indexOf(text[i + 1]), 11); else put(a, 6);
+    }
+  } else { put(4, 4); put(bytes.length, countBits(v)); bytes.forEach(b => put(b, 8)); }
+  put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
+  for (let pad = 0xec; bits.length < cap; pad ^= 0xec ^ 0x11) put(pad, 8);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+
+  /* Error correction, block by block, then interleaved */
+  const nb = BLOCKS[e][v - 1], eccLen = ECC_PER_BLOCK[e][v - 1], raw = Math.floor(rawModules(v) / 8);
+  const nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = divisor(eccLen), blocks = [];
+  for (let i = 0, k = 0; i < nb; i++){
+    const d = data.slice(k, k + shortLen - eccLen + (i < nShort ? 0 : 1)); k += d.length;
+    const ecc = remainder(d, div); if (i < nShort) d.push(0); blocks.push(d.concat(ecc));
+  }
+  const words = [];
+  for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - eccLen || j >= nShort) words.push(b[i]); });
+
+  /* The matrix: function patterns first */
+  const size = v * 4 + 17, M = [...Array(size)].map(() => Array(size).fill(false)), F = [...Array(size)].map(() => Array(size).fill(false));
+  const set = (x, y, dark) => { M[y][x] = dark; F[y][x] = true; };
+  for (let i = 0; i < size; i++){ set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++){ const x = cx + dx, y = cy + dy, d = Math.max(Math.abs(dx), Math.abs(dy)); if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4); } };
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  const align = v === 1 ? [] : (() => { const n = Math.floor(v / 7) + 2, step = Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2, r = [6]; for (let p = size - 7; r.length < n; p -= step) r.splice(1, 0, p); return r; })();
+  align.forEach((a, i) => align.forEach((b, j) => {
+    if ((i === 0 && j === 0) || (i === 0 && j === align.length - 1) || (i === align.length - 1 && j === 0)) return;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+  }));
+  const format = mask => {
+    const dat = fbits << 3 | mask; let rem = dat;
+    for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    const b = (dat << 10 | rem) ^ 0x5412, bit = i => ((b >>> i) & 1) === 1;
+    for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+    set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+    for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+    for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+    for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+    set(8, size - 8, true);
+  };
+  format(0);
+  if (v >= 7){
+    let rem = v; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+    const b = v << 12 | rem;
+    for (let i = 0; i < 18; i++){ const dark = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, dark); set(c, a, dark); }
+  }
+  /* The codewords, in the zigzag */
+  let n = 0;
+  for (let right = size - 1; right >= 1; right -= 2){
+    if (right === 6) right = 5;
+    for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++){
+      const x = right - j, y = ((right + 1) & 2) === 0 ? size - 1 - vert : vert;
+      if (!F[y][x] && n < words.length * 8){ M[y][x] = ((words[n >>> 3] >>> (7 - (n & 7))) & 1) === 1; n++; }
+    }
+  }
+  /* The mask with the lowest penalty, unless one is asked for */
+  const masked = mask => M.map((row, y) => row.map((dark, x) => {
+    if (F[y][x]) return dark;
+    const flip = [(x + y) % 2 === 0, y % 2 === 0, x % 3 === 0, (x + y) % 3 === 0, (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0,
+      x * y % 2 + x * y % 3 === 0, (x * y % 2 + x * y % 3) % 2 === 0, ((x + y) % 2 + x * y % 3) % 2 === 0][mask];
+    return flip ? !dark : dark;
+  }));
+  let best = forceMask, grid = null;
+  if (best < 0){
+    let low = Infinity;
+    for (let k = 0; k < 8; k++){ format(k); const g = masked(k), p = penalty(g); if (p < low){ low = p; best = k; } }
+  }
+  format(best); grid = masked(best);
+  return {size, version: v, mask: best, level, modules: grid, func: F};
+}
+
+function penalty(g){
+  const size = g.length; let score = 0;
+  const lines = (get) => {
+    for (let a = 0; a < size; a++){
+      let color = false, run = 0; const hist = [0, 0, 0, 0, 0, 0, 0];
+      const add = len => { if (hist[0] === 0) len += size; hist.pop(); hist.unshift(len); };
+      const count = () => { const n = hist[1], core = n > 0 && hist[2] === n && hist[3] === n * 3 && hist[4] === n && hist[5] === n;
+        return (core && hist[0] >= n * 4 && hist[6] >= n ? 1 : 0) + (core && hist[6] >= n * 4 && hist[0] >= n ? 1 : 0); };
+      for (let b = 0; b < size; b++){
+        if (get(a, b) === color){ run++; if (run === 5) score += 3; else if (run > 5) score++; }
+        else { add(run); if (!color) score += count() * 40; color = get(a, b); run = 1; }
+      }
+      if (color){ add(run); run = 0; }
+      run += size; add(run); score += count() * 40;
+    }
+  };
+  lines((y, x) => g[y][x]); lines((x, y) => g[y][x]);
+  for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++){ const c = g[y][x]; if (c === g[y][x + 1] && c === g[y + 1][x] && c === g[y + 1][x + 1]) score += 3; }
+  const dark = g.flat().filter(Boolean).length, total = size * size;
+  score += (Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
+  return score;
+}
+
+/* Read a QR code back (versions 1 to 9): the format, the mask, every segment (numeric, alphanumeric, byte), and whether
+   each block's error correction matches its data. It is the check on encode(): it reads the poster's code, made by
+   another encoder, and the codes made here. modules: rows of booleans, dark true, without the quiet zone. */
+function path(qr){
+  let d = '';
+  qr.modules.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x]){ let n = 1; while (row[x + n]) n++; d += `M${x} ${y}h${n}v1h-${n}z`; x += n - 1; } });
+  return d;
+}
+return {encode, path};
+})();
 
 gzMore();
 </script>

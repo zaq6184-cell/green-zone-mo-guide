@@ -4,6 +4,11 @@ Moved from `CLAUDE.md` on 10 Nov 2026. The questions still to confirm with the d
 
 Still to confirm with the department (the app lists them under Still to confirm on its What's new page, from `CONFIRM` in `engine.js`):
 
+**The guide checked again (15 Dec 2026)** (also in the app):
+- A public holiday on a Sunday: the follow-up date calculator leaves out both the Sunday and its replacement Monday from EMACC's count (7 Feb, 6 Jun and 15 Aug 2027), so a discharge on Sat 14 Aug 2027 gives Fri 20 Aug; counting the Sunday as a weekend day would give Thu 19 Aug. Which does the department mean?
+- Whether the "waiting tent" of the Green Zone flow is the tent of the IV antibiotic memo of 27 Aug 2026, whose criteria keep some patients out of it.
+- Where the memos of 30 Jun and 27 Aug 2026 differ on who gives the IV antibiotic and who does the passing over (30 Jun: the bedded zone's or the YZ Extension's PPP or nurse; 27 Aug: the treatment room's PPP, and the Green Zone PPK), which applies. The guide owner's "yes still stand" (14 Dec 2026) was read as covering the CCA chair, the HO in the CCA, ISO 3 and YZ Extension.
+
 **The acute scrotum and the TWIST score (14 Dec 2026)** (also in the app; `testicular-torsion`, `sources/edu/torsion.md`, `twist.md` and `torsion-entry-check.md`):
 - Whether the department uses the TWIST score, and with which bands: 0 to 2, 3 to 4, 5 to 7 (Barbosa 2013, as Manohar 2018 prints them), 0, 1 to 5, 6 to 7 (Sheth 2016), or a high score of 7 (Frohlich 2017).
 - Whether a high score may go to theatre without a scan, as Sheth 2016 concludes, beside the ebook's referral clocks.
