@@ -64,6 +64,7 @@
     'Ages allowed: 64 and under; 65 and over, "disarankan ditemani oleh waris/penjaga" (a family member or carer with them is advised) (criterion 3)',
     'Only patients on IV Augmentin, IV Rocephin, IV Cefuroxime or IV Unasyn may be placed in the tent (Lampiran A, note 3)',
     'The patient stays no more than 6 hours. After 6 hours staff reassess whether the patient stays, the destination of care (disposition), or discharge from the zone (criterion 7)',
+    'Who reassesses: the PPP reassesses after 6 hours, or the PPK repeats the vital signs (the guide owner, 14 Dec 2026: "the PPP reassesses after 6 hours or Ppk repeats the vital signs")',
     'The tent is a temporary zone with no clinical staff watching, used only for the purpose its criteria set (terms 1 and 2)',
     'Only patients may be in the tent. Family may not, except as a companion for: a patient who cannot walk or move about on their own; a child aged 12 or under; a detained person (OKT) brought by the police (term 3)',
     'Staff may decide where the patient sits, and may move or transfer the patient as the situation needs (term 4)',
@@ -72,14 +73,14 @@
     'The department gives no food or diet to patients placed in the tent (term 7)',
     'Any change in the patient\'s clinical condition while in the tent must be reported to staff at once (term 8)'],
     links:[['#gz-rules--ivab', 'IV antibiotics when no bed is free'], ['#handover--tl', 'The team leader at the end of the shift']],
-    gap:'The tent is a temporary zone with no clinical staff watching ("zon penempatan sementara tanpa pengawasan petugas klinikal"), used to ease crowding in the CCA (paragraph 4). Lampiran B numbers its list 1, 2, 3, 3, 4, 5, 6, 7, as printed; the guide reads items 3 to 6 as the patients the tent takes, since one patient cannot be both waiting for admission and discharged. ' + SRC('Lampiran B: Kriteria and Terma dan peraturan pesakit di zon tanpa pengawasan (TENT)')};
+    gap:'The tent is a temporary zone with no clinical staff watching ("zon penempatan sementara tanpa pengawasan petugas klinikal"), used to ease crowding in the CCA (paragraph 4). Lampiran B says only "petugas" (staff) reassess after 6 hours; who does is the guide owner\'s answer of 14 Dec 2026, quoted above. Lampiran B numbers its list 1, 2, 3, 3, 4, 5, 6, 7, as printed; the guide reads items 3 to 6 as the patients the tent takes, since one patient cannot be both waiting for admission and discharged. ' + SRC('Lampiran B: Kriteria and Terma dan peraturan pesakit di zon tanpa pengawasan (TENT)')};
 
   G.nodes.tentno = {end:'neutral', title:'Not for the tent', items:[
     'The tent takes only patients who meet Lampiran B\'s criteria',
-    'Patients 85 and over diagnosed with sepsis are not placed there for antibiotics (criterion 3)',
+    'Patients 85 and over diagnosed with sepsis are not placed there for antibiotics (criterion 3): they are uptriaged to a higher zone, such as the Yellow Zone, and to Resus if unstable (the guide owner, 14 Dec 2026: "Patients aged 85 or over with sepsis may not go there for antibiotics but need to be uptriaged to higher zone like yellow zone and resus if unstable")',
     'A patient who does not meet the criteria stays in the Green Zone for the antibiotic, not in the tent',
     'A patient who is unstable is uptriaged to another zone (the guide owner, 14 Dec 2026: "they stay in but if unstable need to be uptriaged to other zones")'],
-    links:[['#gz-rules--ivab', 'IV antibiotics when no bed is free'], ['#gz-rules--wait', 'Patients who should not wait outside'], ['#gz-rules--uptri', 'Uptriage: who to tell']],
+    links:[['#gz-rules--ivab', 'IV antibiotics when no bed is free'], ['#gz-rules--sepsis', 'Sepsis found in the Green Zone'], ['#gz-rules--uptri', 'Uptriage: who to tell'], ['#yellow-zone', 'Yellow Zone'], ['#gz-rules--wait', 'Patients who should not wait outside']],
     gap:SRC('Lampiran B') + ' The memo does not say where a patient who does not meet the criteria waits for the antibiotic; the guide owner answered on 14 Dec 2026, as quoted above (his second answer that day, which replaces the first, "will wait outside the green zone waiting area").'};
 
   G.refs = [...G.refs.map(r => /^Memo HKL\/JK\/98\/188\/3\(10\)26/.test(r) ? r + ' (corrected by the memo of 27 Aug 2026)' : r),
