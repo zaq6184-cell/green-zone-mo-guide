@@ -4,6 +4,13 @@ Moved from `CLAUDE.md` on 10 Nov 2026. The questions still to confirm with the d
 
 Still to confirm with the department (the app lists them under Still to confirm on its What's new page, from `CONFIRM` in `engine.js`):
 
+**The acute scrotum and the TWIST score (14 Dec 2026)** (also in the app; `testicular-torsion`, `sources/edu/torsion.md`, `twist.md` and `torsion-entry-check.md`):
+- Whether the department uses the TWIST score, and with which bands: 0 to 2, 3 to 4, 5 to 7 (Barbosa 2013, as Manohar 2018 prints them), 0, 1 to 5, 6 to 7 (Sheth 2016), or a high score of 7 (Frohlich 2017).
+- Whether a high score may go to theatre without a scan, as Sheth 2016 concludes, beside the ebook's referral clocks.
+- Manual detorsion while waiting for theatre: whether, by whom and how (180 degrees repeated, WikEM; at least 360 degrees, RCEM; 1 to 2 turns, an unreviewed RCEMLearning blog). Neither the ebook nor the MOH paediatric protocols describe it.
+- The scan figures: the ebook prints sensitivity 96 to 100% and specificity 84 to 95% for the urgent scrotal ultrasound (p61); the MOH paediatric protocols, 4th ed., print 85% and 100% for colour Doppler (p570).
+- The TWIST derivation paper's erratum (J Urol 2014;192(2):619) could not be read: what it corrects is not known.
+
 **Where next at HKL and the follow-up date (13 Dec 2026)** (also in the app):
 - EMACC: when the patient is discharged on a public holiday, whether that day is day 1 (as the chart in memo HKL/JK/98/188/3(01)24, Lampiran A, 12, counts the day of discharge) or is not counted. The calculator counts it as day 1. Closed by Krishna on 13 Dec 2026: weekends count ("EMACC's day 4 and day 5 count weekends") and public holidays do not ("No public holiday does not count as a day"); a date on a weekend moves to the next weekday EMACC runs. Closed by Krishna on 14 Dec 2026: a discharge on a public holiday is still day 1 ("yes day 1").
 - The days the MAU FAST clinic runs: the course slide prints 8:00 am to 4:30 pm only.

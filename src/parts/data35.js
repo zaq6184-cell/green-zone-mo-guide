@@ -14,7 +14,7 @@ const E_W2 = 'WikEM, Nasal foreign body', E_W3 = 'WikEM, Ear foreign body', E_R2
 const E_W4 = 'WikEM, Otitis externa', E_W5 = 'WikEM, Malignant otitis externa', E_W6 = 'WikEM, Acute otitis media (a page written for children)', E_R3 = 'RCEMLearning, Ear Disease (A Pearson, 2020; the page says it has not been reviewed for over three years)';
 
 P['nosebleed-ent'] = {
-  title:'Nosebleed, ear and nose', grp:'cpg', own:true, isnew:true, hero:'entbleed',
+  title:'Nosebleed, ear and nose', grp:'cpg', own:true, hero:'entbleed',
   src:'WikEM, RCEMLearning, LITFL and St Emlyn\'s, in the guide\'s own words; the NPC CPG (MaHTAS 2016)',
   lead:'A nosebleed from first aid to cautery and packing, things in the nose or ear, and the painful or discharging ear, from open educational sources read on 26 Nov 2026. No Malaysian guideline read covers nosebleed care (the MOH guideline for AMOs in otorhinolaryngology is a scan and was not read); the nasopharyngeal carcinoma CPG leads on when to refer.',
   kw:'epistaxis nosebleed nose bleed bleeding nose hidung berdarah berdarah hidung little\'s area kiesselbach cautery silver nitrate nasal pack packing rapid rhino merocel tranexamic txa nopac foreign body nose ear insect bead button battery magnet mother\'s kiss otitis externa media malignant necrotising ear pain earache sakit telinga discharge wick mastoiditis npc nasopharyngeal carcinoma',
@@ -178,7 +178,7 @@ const W_LAC = 'WikEM, Laceration repair', W_LA = 'WikEM, Local anesthetics', W_L
 const R_WND = 'RCEMLearning, Surgical Management of Acute Wounds in the ED (reviewed 21 Nov 2024, modified 13 Mar 2026)', R_HAND = 'RCEMLearning, Soft Tissue Injuries of the Hand', R_LA = 'RCEMLearning, Local Anaesthetics module';
 const W_MOH = 'MOH Standard Practice Guidelines for Assistant Medical Officers in Emergency Medicine and Trauma Services (Nov 2023), Appendix 15, p100', L_LAST = 'LITFL, Local Anaesthetic Toxicity', L_TIG = 'LITFL, Tetanus Immunoglobulin (2019)', L_NB = 'LITFL, Nail bed repair (2025)', MY_ANS = 'Guidelines on Safe Use of Medication in Anaesthesia (College of Anaesthesiologists and Malaysian Society of Anaesthesiologists, 2024)';
 P['wounds'] = {
-  title:'Wounds, local anaesthetic and tetanus', grp:'cpg', own:true, isnew:true, hero:'wounds',
+  title:'Wounds, local anaesthetic and tetanus', grp:'cpg', own:true, hero:'wounds',
   src:'WikEM, RCEMLearning and LITFL, in the guide\'s own words; the anaesthesia safety guideline (CoA and MSA, 2024)',
   lead:'A laceration from assessment to closure: what to check and refer, how much local anaesthetic, the digital block, toxicity, tetanus and when the stitches come out. From open educational sources read on 26 Nov 2026; the Malaysian anaesthesia guideline leads on local anaesthetic safety and the MOH antidotes guide on lipid emulsion.',
   kw:'wound wounds laceration lacerations cut luka suture sutures stitch stitches jahit glue tissue adhesive steri-strip staples local anaesthetic anesthetic lidocaine lignocaine bupivacaine maximum dose toxicity last lipid intralipid digital block ring block finger nerve block tetanus att tig sero-tet tetanus toxoid immunoglobulin suture removal stitches out tendon foreign body glass',
@@ -303,7 +303,7 @@ const F_WHA = 'WikEM, Headache', F_WMEN = 'WikEM, Meningitis', F_WGCA = 'WikEM, 
 const F_WLBP = 'WikEM, Lower back pain', F_WCES = 'WikEM, Cauda equina syndrome', F_WSEA = 'WikEM, Spinal epidural abscess', F_RLBP = 'RCEMLearning, Lower Back Pain (reviewed 17 Jan 2025)', F_SCES = 'St Emlyn\'s, Re-evaluating risk factors for cauda equina (on Angus et al., EMJ 2021)', F_SBP = 'St Emlyn\'s, back pain lesson plan (awaiting clinician sign-off; relays NICE)';
 const MY_STROKE = 'CPG Management of Ischaemic Stroke, 3rd edition (Malaysian Society of Neurosciences and the Academy of Medicine of Malaysia, 2020)';
 P['red-flags'] = {
-  title:'Dizziness, headache and back pain: red flags', grp:'cpg', own:true, isnew:true, hero:'redflag',
+  title:'Dizziness, headache and back pain: red flags', grp:'cpg', own:true, hero:'redflag',
   src:'WikEM, RCEMLearning, LITFL and St Emlyn\'s, in the guide\'s own words; the ischaemic stroke CPG (2020)',
   lead:'Three common Green Zone complaints and the few patients among them who must not go home: central vertigo (with HINTS, Dix-Hallpike and Epley), the dangerous headache, and cauda equina, infection or an aneurysm behind back pain. From open educational sources read on 26 Nov 2026; the Malaysian stroke CPG leads on stroke.',
   kw:'dizzy dizziness vertigo pening giddy giddiness hints head impulse nystagmus skew dix-hallpike hallpike epley bppv vestibular neuritis posterior circulation cerebellar stroke headache sakit kepala thunderclap sah subarachnoid meningitis temporal arteritis giant cell carbon monoxide venous sinus postpartum back pain sakit belakang low back pain cauda equina saddle anaesthesia retention bladder scan epidural abscess aaa aneurysm red flags',
@@ -449,7 +449,7 @@ const Y_RCHEM = 'RCEMLearning, Chemical Eye Injuries in the ED (2025)', Y_RCI = 
 const Y_LCHEM = 'LITFL, The Eye In Chemical (2018)', Y_LUV = 'LITFL, Blinded By The Light', Y_LFB = 'LITFL, Something in my eye, Doc', Y_LCJ = 'LITFL, A Gritty Sticky Red Eye', Y_LRE = 'LITFL, The Red Eye Challenge', Y_LAAC = 'LITFL, Blind, Aching and Vomiting', Y_LHY = 'LITFL, Half an 8 ball', Y_SE = 'St Emlyn\'s, The dangers of FOAM (2012)';
 const NAG_A7 = ['https://sites.google.com/moh.gov.my/nag/contents/section-a-adult/a7-ocular-infections', 'NAG 2024, A7: ocular infections'];
 P['eye-red'] = {
-  title:'Red eye and eye injury', grp:'cpg', own:true, isnew:true, hero:'eent',
+  title:'Red eye and eye injury', grp:'cpg', own:true, hero:'eent',
   src:'WikEM, RCEMLearning, LITFL and St Emlyn\'s, in the guide\'s own words; the glaucoma CPG (MaHTAS 2017)',
   lead:'Chemicals in the eye, a scratch or a foreign body, the red eye that must go to the eye team the same day, angle closure, an open globe, hyphaema, arc eye and conjunctivitis. From open educational sources read on 26 Nov 2026; the Malaysian glaucoma CPG leads on angle closure.',
   kw:'eye mata red eye mata merah chemical alkali acid cement lime irrigation ph litmus fluorescein corneal abrasion scratch foreign body rust ring subtarsal evert seidel hyphaema hyphema open globe penetrating rupture shield angle closure glaucoma aac iop timolol acetazolamide pilocarpine mannitol arc eye welding uv keratitis conjunctivitis subconjunctival haemorrhage visual acuity snellen contact lens',

@@ -168,7 +168,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await q.locator('#cur button.opt[data-go="0"]').click(); await q.waitForTimeout(700);
     ok(await q.evaluate(() => /no more than 6 hours/.test(document.querySelector('#cur').textContent) && document.querySelectorAll('#cur li').length >= 10 && !!document.querySelector('#run [data-remind]')), 'the tent\'s terms show, with its 6-hour clock');
     ok(await q.evaluate(() => { const c = P['gz-rules'].nodes.ivcca; return !!c && c.items.length === 5 && /HO in the CCA/.test(c.items.join(' ')) && /YZ Extension/.test(c.items.join(' ')) && /yes still stand/.test(c.gap) && /yes still stand/.test(P['gz-rules'].nodes.ivab.items.join(' ')); }), 'the CCA chair, ISO 3 and YZ Extension of 30 Jun 2026 keep their own step, still standing on the guide owner\'s word');
-    ok(await q.evaluate(() => (t => /stays in the Green Zone/.test(t) && /they stay in but if unstable need to be uptriaged to other zones/.test(t) && !/waits for the antibiotic outside/.test(t))(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--uptri') && /uptriaged to a higher zone, such as the Yellow Zone, and to Resus if unstable/.test(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--sepsis') && /the PPP reassesses after 6 hours or Ppk repeats the vital signs/.test(P['gz-rules'].nodes.tentok.items.join(' ')) && !CONFIRM.some(c => /who reassesses a patient after 6 hours/.test(c)) && !CONFIRM.some(c => /does not meet the tent/.test(c)) && CONFIRM.some(c => /RALAT of memo \(10\)26/.test(c)) && V8.slice(0, 2).some(v => v[0] === 'IV antibiotics and the tent') && MEMOS['2026-ivtent'].list === false), 'the CCA question is under Still to confirm, who reassesses in the tent and where a patient 85 or over with sepsis goes follow the guide owner\'s answers, and What\'s new names the round');
+    ok(await q.evaluate(() => (t => /stays in the Green Zone/.test(t) && /they stay in but if unstable need to be uptriaged to other zones/.test(t) && !/waits for the antibiotic outside/.test(t))(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--uptri') && /uptriaged to a higher zone, such as the Yellow Zone, and to Resus if unstable/.test(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--sepsis') && /the PPP reassesses after 6 hours or Ppk repeats the vital signs/.test(P['gz-rules'].nodes.tentok.items.join(' ')) && !CONFIRM.some(c => /who reassesses a patient after 6 hours/.test(c)) && !CONFIRM.some(c => /does not meet the tent/.test(c)) && CONFIRM.some(c => /RALAT of memo \(10\)26/.test(c)) && V8.slice(0, 3).some(v => v[0] === 'IV antibiotics and the tent') && MEMOS['2026-ivtent'].list === false), 'the CCA question is under Still to confirm, who reassesses in the tent and where a patient 85 or over with sepsis goes follow the guide owner\'s answers, and What\'s new names the round');
     // EMACC follows memo (01)24 of 11 Jan 2024 (Krishna, 12 Nov 2026)
     await q.goto(base + '#emacc--need'); await q.waitForTimeout(700);
     ok(await q.evaluate(() => /blood result/i.test(document.querySelector('#cur').textContent) && !!document.querySelector('#cur .figmemo') && /3\(01\)24/.test(document.querySelector('#cur .figmemo').textContent)), 'EMACC asks what the follow-up reviews, with the 2024 memo');
@@ -445,13 +445,13 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   }
   await go(p, '#calc', 500);
   ok(await p.evaluate(() => document.querySelector('#calcbox').hidden), 'the calculators hub opens with no calculator open');
-  ok(await p.evaluate(() => document.querySelectorAll('#cxlist .cxc').length === 59 && document.querySelectorAll('#cxlist .cxl').length === 6), 'the hub lists 59 calculators and 6 outside links (5 PEMCalc, 1 MDCalc: the QTc)');
+  ok(await p.evaluate(() => document.querySelectorAll('#cxlist .cxc').length === 60 && document.querySelectorAll('#cxlist .cxl').length === 6), 'the hub lists 60 calculators and 6 outside links (5 PEMCalc, 1 MDCalc: the QTc)');
   ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxl a')].every(a => a.target === '_blank' && /noopener/.test(a.rel) && (a.href.startsWith('https://pemcalc.com/') || a.href.startsWith('https://www.mdcalc.com/calc/')) && /(PEMCalc|MDCalc), outside site/.test(a.closest('.pc').textContent))), 'the PEMCalc and MDCalc links open in a new tab and say they are an outside site');
   ok(await p.evaluate(() => document.querySelectorAll('#cxcats button').length === 10 && document.querySelectorAll('#cxcats .tm img').length === 10), 'the ten group tiles have their pictures');
   ok(await p.evaluate(() => document.querySelectorAll('#cxcats .tm video').length > 0), 'the calculator group tiles start their loops');
   await p.screenshot({path:out + '/d-calc-hub.png', fullPage:true});
   await p.click('#cxcats [data-cg="scores"]'); await p.waitForTimeout(150);
-  ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxc')].filter(r => !r.hidden).map(r => r.dataset.id).sort().join() === 'abcd2,alvarado,apef,ciwa,curb,mcisaac,mews,news2,qsofa,sah,wells' && [...document.querySelectorAll('#cxlist .cxl')].filter(r => !r.hidden).length === 0), 'the Scores tile shows its eleven, with ABCD2 and Alvarado now built in and no outside link; was: the Scores tile shows the asthma action plan zones, CURB-65, Wells and McIsaac, with ABCD2, Alvarado and Centor on MDCalc');
+  ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxc')].filter(r => !r.hidden).map(r => r.dataset.id).sort().join() === 'abcd2,alvarado,apef,ciwa,curb,mcisaac,mews,news2,qsofa,sah,twist,wells' && [...document.querySelectorAll('#cxlist .cxl')].filter(r => !r.hidden).length === 0), 'the Scores tile shows its twelve, with ABCD2, Alvarado and TWIST now built in and no outside link; was: the Scores tile shows the asthma action plan zones, CURB-65, Wells and McIsaac, with ABCD2, Alvarado and Centor on MDCalc');
   await p.click('#cxcats [data-cg="all"]'); await p.fill('#cxq', 'clexane'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxc')].filter(r => !r.hidden).map(r => r.dataset.id).join() === 'anticoag'), 'finding "clexane" shows the anticoagulant calculator');
   await p.fill('#cxq', 'zzzz'); await p.waitForTimeout(100);
@@ -503,7 +503,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   // 16 Nov 2026: the calculators built from their own sources (data24.js), in place of MDCalc links
   {
     const r = await p.evaluate(() => {
-      const T = (id, set) => { cState[id] = {}; for (const [k, v] of Object.entries(set)) cPut(id, k, v); const r = CALCS[id].run(calcVals(id).v); const o = Array.isArray(r) ? {outs:r} : (r || {}); return {outs:(o.outs || []).map(x => x[0] + '=' + x[1]).join(' | '), href:o.verdict ? o.verdict.href : ''}; };
+      const T = (id, set) => { cState[id] = {}; for (const [k, v] of Object.entries(set)) cPut(id, k, v); const r = CALCS[id].run(calcVals(id).v); const o = Array.isArray(r) ? {outs:r} : (r || {}); return {outs:(o.outs || []).map(x => x[0] + '=' + x[1]).join(' | '), href:o.verdict ? o.verdict.href : '', cls:o.verdict ? o.verdict.cls : ''}; };
       const ck = (n, t) => Array.from({length:n}, (_, i) => t.includes(i)), w0 = calcMem.wt;
       const out = {
         timi: T('timi', {t:ck(7, [0, 1])}), heart: T('heart', {hr0:'1', hr1:'1', hr2:'1', hr3:'1', hr4:'1'}), cthr: T('cthr', {h:ck(5, []), h_none:true, m:ck(2, [0])}),
@@ -512,7 +512,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
         chads: T('chads', {ag:'75', c:ck(6, [1])}), hasbled: T('hasbled', {b:ck(9, [0, 3, 6])}), mews: T('mews', {mw0:'3', mw1:'4', mw2:'3', mw3:'1', mw4:'0'}),
         abcd2: T('abcd2', {a:ck(3, [0, 1, 2]), cf:'weak', du:'60'}), abcdlo: T('abcd2', {a:ck(3, [0]), cf:'speech', du:'10'}), sah: T('sah', {s:ck(6, []), s_none:true}),
         perc: T('perc', {g:'low', p:ck(8, [0, 1, 2, 3, 4, 5, 6, 7])}), percnot: T('perc', {g:'not'}), ddimer: T('ddimer', {pr:'low', yrs:'72', dd:'650'}), ddhigh: T('ddimer', {pr:'high', yrs:'72'}),
-        sfsr: T('sfsr', {f:ck(5, [1])}), csrs: T('csrs', {c:ck(7, [1, 3]), dx:'card'}), csvv: T('csrs', {c:ck(7, [0]), dx:'vv'}), alvarado: T('alvarado', {a:ck(8, [2, 3, 6])}),
+        sfsr: T('sfsr', {f:ck(5, [1])}), csrs: T('csrs', {c:ck(7, [1, 3]), dx:'card'}), csvv: T('csrs', {c:ck(7, [0]), dx:'vv'}), alvarado: T('alvarado', {a:ck(8, [2, 3, 6])}), twist: T('twist', {t:ck(5, [0, 1, 4])}), twist0: T('twist', {t:ck(5, [2, 3])}), twist3: T('twist', {t:ck(5, [0, 2])}),
         qsofa: T('qsofa', {q:ck(3, [0, 2])}), news2: T('news2', {sc:'1', rr:'22', sp:'95', o2:'Air', sbp:'105', pr:'95', cn:'Alert', tp:'38.5'}),
         news2s2: T('news2', {sc:'2', rr:'16', sp:'95', o2:'Oxygen', sbp:'120', pr:'80', cn:'Alert', tp:'37'}), news2red: T('news2', {sc:'1', rr:'16', sp:'97', o2:'Air', sbp:'120', pr:'80', cn:'CVPU', tp:'37'}),
         ciwa: T('ciwa', {cw0:'1', cw1:'1', cw2:'1', cw3:'1', cw4:'1', cw5:'1', cw6:'1', cw7:'1', cw8:'1', cw9:'0'}),
@@ -543,6 +543,8 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     eq('csrs', 'Canadian Syncope Risk Score=5 | 30-day risk=19.7%', '#ed-scores--csh');
     eq('csvv', 'Canadian Syncope Risk Score=-3 | 30-day risk=0.4%', '#ed-scores--csvl');
     eq('alvarado', 'Alvarado score=5 of 10', '#ed-scores--alv5');
+    eq('twist', 'TWIST score=5 of 7', '#testicular-torsion--tw5'); eq('twist0', 'TWIST score=2 of 7', '#testicular-torsion--tw0'); eq('twist3', 'TWIST score=3 of 7', '#testicular-torsion--tw3');
+    ok(r.twist0.cls !== 'ok' && r.twist3.cls !== 'ok', 'TWIST: no band gives a green verdict (got ' + r.twist0.cls + ', ' + r.twist3.cls + ')');
     eq('qsofa', 'qSOFA=2 of 3', '#ed-scores--qs2');
     eq('news2', 'NEWS2=6 | Parameters that score=5 of 7', '#ed-scores--nw5');
     eq('news2s2', 'NEWS2=4 | Parameters that score=2 of 7', '#ed-scores--nw0');
@@ -2545,8 +2547,8 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     const citeRe = new RegExp(eng.match(/const CITE_RE = \/(.*)\/;/)[1]), gapsAll = new Set();
     fs.readdirSync(parts).filter(f => /\.js$/.test(f)).forEach(f => { const t = fs.readFileSync(path.join(parts, f), 'utf8'); for (const m of t.matchAll(/gap:\s*'((?:[^'\\]|\\.)*)'/g)) gapsAll.add(m[1].replace(/\\'/g, "'")); });
     const cites = [...gapsAll].filter(g => citeRe.test(g)), realStart = [...gapsAll].filter(g => !citeRe.test(g));
-    ok(cites.length === 34 && cites.every(g => /^([A-Z][a-z'-]+ [A-Z]{1,2}( et al|, [A-Z])|Head injury CPG|VTE CPG|AF CPG|Abdominal trauma CPG|CMAJ|RCP|Royal|Victorian)/.test(g)) && !realStart.some(g => /^[A-Z][a-z'-]+ [A-Z]{1,2} et al\b/.test(g) || /^(Head injury|AF|VTE|Abdominal trauma) CPG (19|20)\d\d,/.test(g)),
-      'calculator sources: 34 gap lines open on their citation and read Source:, and no other gap line starts with an author or a source and year' + (cites.length === 34 ? '' : ' (' + cites.length + ')'));
+    ok(cites.length === 37 && cites.every(g => /^([A-Z][a-z'-]+ [A-Z]{1,2}( et al|, [A-Z])|Head injury CPG|VTE CPG|AF CPG|Abdominal trauma CPG|CMAJ|RCP|Royal|Victorian)/.test(g)) && !realStart.some(g => /^[A-Z][a-z'-]+ [A-Z]{1,2} et al\b/.test(g) || /^(Head injury|AF|VTE|Abdominal trauma) CPG (19|20)\d\d,/.test(g)),
+      'calculator sources: 37 gap lines open on their citation and read Source:, and no other gap line starts with an author or a source and year' + (cites.length === 37 ? '' : ' (' + cites.length + ')'));
     await q.goto(U + '#calc-news2'); await settle(900);
     const fill = async vals => q.evaluate(v => { Object.entries(v).forEach(([k, x]) => { const i = document.querySelector('#cf-' + k); i.value = x; i.dispatchEvent(new Event('input', {bubbles:true})); }); }, vals);
     await fill({rr:'28', sp:'90', sbp:'88', pr:'135', tp:'39.5'}); await settle();
@@ -2951,7 +2953,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await go(whq, '#perio-cpg--sys', 400); await whq.tap('#cur .checks label'); await whq.waitForTimeout(200);
     const px = await whq.evaluate(() => ({s:document.querySelectorAll('#cur button.opt.sugg').length, bar:document.querySelector('#ansbar') ? document.querySelector('#ansbar').hidden : true}));
     ok(px.s === 0 && px.bar, 'a tick on a checklist with three answers points to none of them (fever alone no longer offers "life threatening")');
-    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.values(P).filter(p => p.isnew).length === 7 && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the last two rounds\' entries; the quiz says 18 or over');
+    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.values(P).filter(p => p.isnew).length === 4 && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the last two rounds\' entries; the quiz says 18 or over');
     /* The code check of 13 Dec 2026: hands-free, the dengue verdict, burns, 0 ml, and the typing guards */
     const hfp = await whq.evaluate(() => { const say = (i, k, t) => { const n = P[i].nodes[k], r = hfPick(t, n); return r ? (r.cmd || n.opts[r.i][0]) : null; };
       const wrong = [], WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
