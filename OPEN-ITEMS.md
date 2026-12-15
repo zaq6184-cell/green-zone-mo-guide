@@ -4,6 +4,14 @@ Moved from `CLAUDE.md` on 10 Nov 2026. The questions still to confirm with the d
 
 Still to confirm with the department (the app lists them under Still to confirm on its What's new page, from `CONFIRM` in `engine.js`):
 
+**Redirection to a KK from 1 Jan 2027: the HKKV2 minutes (15 Dec 2026)** (also in the app; `data40.js`; the minutes, Bil. 1/2026, meeting of 27 Nov 2026, sent 11 Dec 2026, are in `sources/hkkv2/`, git-ignored). Krishna's four fixes went in from minutes 7.2 to 7.4: the 1 Jan 2027 start, the four Level 5 groups, stable infants under 1 straight to PED HTA, stable OSCC cases under 18 (PEWS 0 to 2) straight to PED HTA from 1 Jan 2027, and the KK, KKKL and UCC HKL hours in place of the 2021 policy's 0730 to 1930. Still open:
+- Closed 15 Dec 2026: the weekend and public holiday hours, 9.00 am to 1.00 pm, are KKKL's only (Krishna: "Apply kkkl"); minute 7.4 i gives them in the KKKL sentence ("Khusus bagi KKKL, perkhidmatan waktu lanjutan beroperasi sehingga jam 9.00 malam (pendaftaran ditutup jam 8.30 malam), dan hujung minggu/cuti umum jam 9.00 pagi – 1.00 tengah hari").
+- Whether the HKL Director's letter to the JKWPKL Director (minute 7.4 iii) has gone out.
+- The slides minute 7.1 refers to ("Rujuk slaid di lampiran") are not in the PDF: Lampiran 1 is a QR code, not opened.
+- PED HTA (minutes) and PEDWCH (the 2019 triage form): the same department?
+- A stable infant under 1 year: minute 7.3 i sends every one straight to PED HTA, while the triage form keeps a trauma or asthma case, or one the primary team prefers, in the ETD. Which applies? The guide shows both and chooses neither.
+- PEWS: the minutes define a stable OSCC case under 18 by a PEWS of 0 to 2; the department's triage form scores the PAT, and the guide has no PEWS score.
+
 **The guide checked again (15 Dec 2026)** (also in the app):
 - A public holiday on a Sunday: the follow-up date calculator leaves out both the Sunday and its replacement Monday from EMACC's count (7 Feb, 6 Jun and 15 Aug 2027), so a discharge on Sat 14 Aug 2027 gives Fri 20 Aug; counting the Sunday as a weekend day would give Thu 19 Aug. Which does the department mean?
 - Whether the "waiting tent" of the Green Zone flow is the tent of the IV antibiotic memo of 27 Aug 2026, whose criteria keep some patients out of it.
