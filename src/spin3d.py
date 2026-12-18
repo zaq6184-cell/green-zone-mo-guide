@@ -546,7 +546,138 @@ def scene_nose():
     bg.inputs[0].default_value = (0.006, 0.008, 0.009, 1)
     return Vector((0, -0.7, -0.08)), 1.75, 4, 55
 
-SCENES = {'finger': scene_finger, 'eye': scene_eye, 'nose': scene_nose, 'burns': scene_burns,'route': scene_route, 'ivpath': scene_ivpath,'b-antidote': scene_b_antidote, 'b-abbrev': scene_b_abbrev, 'b-ctbrain': scene_b_ctbrain, 'b-aggress': scene_b_aggress, 'b-where': scene_b_where}
+# ---------- the 18 Dec 2026 bone scenes: the Ottawa ankle and foot, the Ottawa knee, and the wrist. The bones are BodyParts3D
+# (DBCLS, CC BY 4.0), right side, fetched once into sources/bp3d/objs/ (git-ignored) with their names in sources/bp3d/want.tsv.
+# Units: BodyParts3D is in millimetres, x to the patient's left, y to the back, z up; here 1 unit is 10 cm. A tappable zone is
+# a REGION (an ID pass per view, the outlines traced by spin-pack.py); the zones are cut from the bones at the distances the
+# guide's own steps print (the distal 6 cm of the fibula and tibia), never from memory. ----------
+OCCLUDE = False  # the ID pass paints the other bones black, so a zone behind a bone is hidden as it is in the picture
+BPDIR = os.path.join(ROOT, 'sources', 'bp3d')
+def bp_ids():
+    d = {}
+    for l in open(os.path.join(BPDIR, 'want.tsv'), encoding='utf-8'):
+        a = l.rstrip('\n').split('\t')
+        if len(a) >= 3: d[a[1]] = a[2]
+    return d
+BONE = None
+def bone_mat():
+    global BONE
+    if not BONE: BONE = mat('bone3', base=(0.93, 0.92, 0.86), rough=0.38, coat=0.45, emit=(0.9, 0.88, 0.8), estr=0.04)
+    return BONE
+ZONE = mat('zone', base=(0.45, 0.95, 0.72), rough=0.3, coat=0.5, emit=(0.24, 0.86, 0.59), estr=0.55)
+def bp_load(name, m=None):
+    fid = bp_ids()[name]
+    before = set(bpy.data.objects)
+    bpy.ops.wm.obj_import(filepath=os.path.join(BPDIR, 'objs', fid + '.obj'), forward_axis='Y', up_axis='Z')
+    o = [x for x in bpy.data.objects if x not in before][0]; o.name = name
+    for f in o.data.polygons: f.use_smooth = True
+    return put(o, m or bone_mat())
+def bp_cut(o, z, keep='below', axis=(0, 0, 1), point=None):
+    """Keep the part of o on one side of a plane (through point, or z on the z axis), and close the cut with a cap."""
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    co = point if point is not None else (0, 0, z)
+    r = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=axis, clear_outer=(keep == 'below'), clear_inner=(keep == 'above'))
+    edges = [e for e in bm.edges if e.is_boundary]
+    if edges: bmesh.ops.holes_fill(bm, edges=edges, sides=0)
+    bm.to_mesh(o.data); bm.free()
+    for f in o.data.polygons: f.use_smooth = True
+    return o
+def bp_split(o, z, name, m, axis=(0, 0, 1), point=None, zone='below'):
+    """Split o at a plane into two objects: the zone side (its own material, a REGION) and the rest."""
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+    bpy.ops.object.duplicate(); z2 = obj_active(); z2.name = name
+    bp_cut(z2, z, zone, axis, point); bp_cut(o, z, 'above' if zone == 'below' else 'below', axis, point)
+    return put(z2, m)
+def vz(o, f=min): return f((o.matrix_world @ v.co).z for v in o.data.vertices)
+def centre(o): return o.matrix_world @ (sum((v.co for v in o.data.vertices), Vector()) / len(o.data.vertices))
+def bp_turn(objs, deg):
+    """Turn a group of bones about the origin (degrees about x, y, z) and apply it, so later cuts and zones use the turned axes."""
+    piv = bpy.data.objects.new('turn', None); sc.collection.objects.link(piv)
+    for o in objs: o.parent = piv
+    piv.rotation_euler = tuple(math.radians(d) for d in deg)
+    bpy.context.view_layer.update()
+    for o in objs:
+        mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs: o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    bpy.data.objects.remove(piv, do_unlink=True)
+def bp_frame(objs, size):
+    """Scale millimetres to the scene (1 unit = 10 cm), centre the group on the base and stand it on it; returns its height."""
+    for o in objs: o.scale = (0.01, 0.01, 0.01)
+    bpy.context.view_layer.update()
+    vs = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
+    cx = (min(v.x for v in vs) + max(v.x for v in vs)) / 2; cy = (min(v.y for v in vs) + max(v.y for v in vs)) / 2; z0 = min(v.z for v in vs)
+    for o in objs: o.location = (-cx, -cy, 0.1 - z0)
+    bpy.context.view_layer.update()
+    bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, 0)); put(obj_active(), SLATE)
+    cyl((0, 0, 0.05), size, 0.1, GLASS, w=0.04); torus((0, 0, 0.012), size + 0.04, 0.012, MINT)
+    bg.inputs[0].default_value = (0.006, 0.008, 0.009, 1)
+    return max(o.matrix_world @ v.co for o in objs for v in o.data.vertices).z if False else max((o.matrix_world @ v.co).z for o in objs for v in o.data.vertices)
+
+def scene_ankle():
+    """The right lower leg, ankle and foot, for the Ottawa ankle and foot rules (xray-guide, nodes ank and ft): the distal 6 cm of
+    the fibula and of the tibia (each ending in its malleolus), the base of the 5th metatarsal and the navicular, each a zone."""
+    global OCCLUDE; OCCLUDE = True
+    names = ['right tibia', 'right fibula', 'right talus', 'right calcaneus', 'navicular bone of right foot', 'right cuboid bone', 'right medial cuneiform bone',
+             'right intermediate cuneiform bone', 'right lateral cuneiform bone'] + ['right %s metatarsal bone' % n for n in ('first', 'second', 'third', 'fourth', 'fifth')]
+    toes = [n for n in bp_ids() if 'phalanx of right' in n and 'toe' in n]
+    B = {n: bp_load(n) for n in names + toes}
+    tib, fib = B['right tibia'], B['right fibula']
+    tz, fz = vz(tib), vz(fib)  # the tips of the medial and lateral malleoli (mm)
+    for o in (tib, fib): bp_cut(o, tz + 140, 'below')  # the leg above 14 cm is left out
+    lat = bp_split(fib, fz + 60, 'zone-lat', ZONE)  # Ottawa: the distal 6 cm of the fibula, to the tip of the lateral malleolus
+    med = bp_split(tib, tz + 60, 'zone-med', ZONE)  # and of the tibia, to the tip of the medial malleolus
+    # the base of the 5th metatarsal: its back third, cut across its own length (its far end lies toward the toes, -y)
+    m5 = B['right fifth metatarsal bone']; ys = [(m5.matrix_world @ v.co).y for v in m5.data.vertices]; y0, y1 = min(ys), max(ys)
+    base = bp_split(m5, 0, 'zone-mt5', ZONE, axis=(0, 1, 0), point=(0, y1 - (y1 - y0) / 3, 0), zone='above')
+    nav = put(B['navicular bone of right foot'], ZONE); nav.name = 'zone-nav'
+    allo = [o for o in bpy.data.objects if o.type == 'MESH']
+    bp_turn(allo, (0, 0, 90))  # a quarter turn: the outer side (-x) toward the camera (-y), the toes to the screen's right
+    h = bp_frame(allo, 1.75)
+    for k, (n, o) in enumerate([('lat', lat), ('med', med), ('mt5', base), ('nav', nav)]): REGIONS.append((n, k, o))
+    for n, k, p in REGIONS: ANCHORS.append(('r%d' % (k + 1), centre(p)))
+    return Vector((0, 0, h * 0.45)), 6.3, 14, 50
+
+def scene_knee():
+    """The right knee, for the Ottawa knee rule (xray-guide, node kn): the head of the fibula and the patella, each a zone."""
+    global OCCLUDE; OCCLUDE = True
+    fem, tib, fib, pat = (bp_load(n) for n in ('right femur', 'right tibia', 'right fibula', 'right patella'))
+    jz = vz(tib, max)  # the top of the tibia
+    bp_cut(fem, jz + 140, 'below'); bp_cut(tib, jz - 140, 'above'); bp_cut(fib, jz - 140, 'above')
+    fz = vz(fib, max)
+    head = bp_split(fib, fz - 30, 'zone-fibhead', ZONE, zone='above')  # the head of the fibula: its top 3 cm
+    put(pat, ZONE); pat.name = 'zone-patella'
+    allo = [o for o in bpy.data.objects if o.type == 'MESH']
+    h = bp_frame(allo, 0.95)
+    for k, (n, o) in enumerate([('fibhead', head), ('patella', pat)]): REGIONS.append((n, k, o))
+    for n, k, p in REGIONS: ANCHORS.append(('r%d' % (k + 1), centre(p)))
+    return Vector((0, 0, h * 0.52)), 7.6, 10, 50
+
+def scene_wrist():
+    """The right wrist and hand, for the scaphoid step (xray-guide, node wr): the scaphoid in amber, and pins where the step's
+    signs are felt (WikEM's three). Pins, not zones: the wrist step has no checklist to tick."""
+    hand = [n for n in bp_ids() if any(w in n for w in ('right radius', 'right ulna', 'right scaphoid', 'right lunate', 'right triquetral', 'right pisiform',
+            'right trapezium', 'right trapezoid', 'right capitate', 'right hamate', 'metacarpal bone')) and 'right' in n]
+    fing = [n for n in bp_ids() if 'phalanx of right' in n and ('finger' in n or 'thumb' in n) and not n.startswith('distal phalanx of right') or n == 'distal phalanx of right thumb']
+    SCA = mat('scaph', base=(1.0, 0.72, 0.3), rough=0.28, coat=0.5, emit=(1.0, 0.6, 0.18), estr=1.2)
+    B = {n: bp_load(n, SCA if n == 'right scaphoid' else None) for n in hand + fing}
+    rad, uln = B['right radius'], B['right ulna']
+    wz = vz(rad)  # the radial styloid's tip
+    bp_cut(rad, wz + 80, 'below'); bp_cut(uln, wz + 80, 'below')
+    allo = [o for o in bpy.data.objects if o.type == 'MESH']
+    # the hand hangs fingers down in BodyParts3D, palm forward (-y): turn it half a turn about x, so the fingers point up and the
+    # back of the hand faces the camera; the thumb stays on the patient's right (-x), on the screen's left, as seen from behind
+    bp_turn(allo, (180, 0, 0))  # about x: the fingers up, the back of the hand (+y) now toward the camera (-y)
+    h = bp_frame(allo, 1.05)
+    sca = B['right scaphoid']; c = centre(sca); m1 = B['right first metacarpal bone']; cm = centre(m1); r = centre(rad)
+    # WikEM's three signs, one pin each, set apart so they never overlap on a phone: the snuffbox on the back of the wrist, on
+    # its radial side level with the scaphoid; the radial side of the wrist, lower, at the radius; and the thumb metacarpal
+    ANCHORS.extend([('snuff', Vector((c.x - 0.25, c.y - 0.1, c.z + 0.04))), ('radial', Vector((c.x - 0.22, c.y, c.z - 0.4))), ('axis', cm + (max((m1.matrix_world @ v.co for v in m1.data.vertices), key=lambda q: q.z) - cm) * 0.75)])  # three quarters of the way to the metacarpal's head
+    return Vector((0, 0, h * 0.56)), 4.9, 10, 50
+
+SCENES = {'ankle': scene_ankle, 'knee': scene_knee, 'wrist': scene_wrist, 'finger': scene_finger, 'eye': scene_eye, 'nose': scene_nose, 'burns': scene_burns,'route': scene_route, 'ivpath': scene_ivpath,'b-antidote': scene_b_antidote, 'b-abbrev': scene_b_abbrev, 'b-ctbrain': scene_b_ctbrain, 'b-aggress': scene_b_aggress, 'b-where': scene_b_where}
 BANNER = KEY.startswith('b-')
 if BANNER:
     bg.inputs[0].default_value = (0.006, 0.008, 0.009, 1)  # the backdrop meets the slate floor with no horizon line
@@ -555,7 +686,11 @@ target, dist, elev, lens = SCENES[KEY]()
 
 # ---------- lights and the camera ----------
 # The back (rim) light: stronger for the procedure scenes and the burns figure (27 Nov 2026), so their glass edges stand out
-RIM = 1500 if KEY in ('burns', 'finger', 'eye', 'nose') else 600
+RIM = 1500 if KEY in ('burns', 'finger', 'eye', 'nose', 'ankle', 'knee', 'wrist') else 600
+# Cycles' light tree crashed on the ankle's many faintly glowing bone faces (18 Dec 2026): the bone scenes sample without it
+if KEY in ('ankle', 'knee', 'wrist'):
+    try: sc.cycles.use_light_tree = False
+    except AttributeError: pass
 pivot = bpy.data.objects.new('pivot', None); pivot.location = target; sc.collection.objects.link(pivot)
 # The lights turn with the camera, so the scene seems to turn under a fixed studio light, and only the key light shows in
 # reflections (the others lit the slate floor with hard squares)
@@ -593,7 +728,9 @@ IDCOL = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1), (0, 1, 1), (1, 0
 def id_pass(f):
     keep = (sc.render.engine, sc.view_settings.view_transform, sc.view_settings.look, sc.render.filepath)
     others = [o for o in sc.objects if o.type == 'MESH' and o not in [r[2] for r in REGIONS]]
-    for o in others: o.hide_render = True
+    for o in others:
+        if OCCLUDE: o.color = (0, 0, 0, 1)  # the other bones hide a zone behind them, as they do in the picture
+        else: o.hide_render = True
     for n, k, p in REGIONS: p.color = (*IDCOL[k], 1)
     sc.render.engine = 'BLENDER_WORKBENCH'
     sh = sc.display.shading; sh.light = 'FLAT'; sh.color_type = 'OBJECT'; sh.show_object_outline = False; sh.show_shadows = False; sh.show_cavity = False

@@ -75,8 +75,9 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 15 Dec 2026';
+const APP_VER = 'Version 8, updated 18 Dec 2026';
 const V8 = [
+  [`Real bones in 3D: the Ottawa rules and the scaphoid`, `Reading X-rays now shows real bones you can turn: the ankle and foot, the knee, and the wrist and hand, from the BodyParts3D anatomy models (CC BY 4.0) rendered in Blender. On the ankle, foot and knee steps, and in the Ottawa calculator, the bones the rule names glow; tap one to tick that line of its checklist, and a tick lights its bone. The wrist shows the scaphoid and WikEM's three signs. On newer phones a chosen point keeps its label beside it as the bones turn, banners drift gently as you scroll, and on Android Chrome a Malay search is recognised by the phone itself even without a word from the guide's Malay list.`, [['#xray-guide--ank', 'Ottawa ankle rule'], ['#xray-guide--kn', 'Ottawa knee rule'], ['#xray-guide--wr', 'Wrist injury'], ['#calc-ottawa', 'Ottawa calculator']], ['#xray-guide']],
   [`Redirection from 1 January 2027`, `The redirection step follows the minutes of the HKKV2 primary care meeting of 27 Nov 2026: redirection starts on 1 Jan 2027, the four kinds of Level 5 patient a Klinik Kesihatan takes, and the opening hours and registration cut-offs of the Klinik Kesihatan, KKKL and UCC HKL in place of the 2021 hours. A stable infant under 1 year goes straight to PED HTA, never to a KK or UCC, and from 1 Jan 2027 a stable OSCC case under 18 goes straight to PED HTA too. What the minutes leave open is under Still to confirm.`, [['#gz-rules--kk','Redirect to a Klinik Kesihatan'],['#children--pat','Where to triage a child'],['#oscc--child','Suspected child abuse, under 18']], ['#gz-rules','#children','#oscc']],
   [`Hand a step to a colleague, and the guide checked again`, `A step's Link button now shows the step as a QR code: a colleague points their phone camera at it and the same step opens on their phone, with Copy link and Share beside it. The code holds only the guide's address. Three fresh reads of the newest rounds corrected the tent step (the memo lists the IV antibiotics allowed for a patient in the tent; it does not say that only patients on them may wait there), hands-free now stops after two silences instead of keeping the screen lit, search reads a phrase you type as a phrase, search results no longer jump when smart search finishes loading, and the MAU FAST clinic is no longer promised for the morning of a public holiday. The dengue alert follows week 49.`, [['#gz-rules--ivtent', 'The tent: who may wait there'], ['#where', 'Where next at HKL']], ['#gz-rules']],
   [`The acute scrotum and the TWIST score`, `A new entry gathers what open teaching sites and the MOH paediatric protocols say about testicular torsion: the signs and their limits, why an ultrasound must never delay the surgeon, the clock, waiting for theatre and manual detorsion, and torsion of the appendix testis. The TWIST score is built in as a calculator, five ticks from 0 to 7, with what each study found in each band; no band is green, and the ebook's Acute scrotal pain pathway stays the department's route.`, [['#testicular-torsion', 'Acute scrotum: teaching notes'], ['#calc-twist', 'TWIST calculator']], ['#testicular-torsion']],
@@ -946,7 +947,7 @@ function abdo3dHTML(){
 }
 FIGS.abdo3d = abdo3dHTML;
 /* The 26 Nov 2026 procedure scenes (spin3d.py), shown on the steps that name them */
-['nose', 'finger', 'eye'].forEach(k => { FIGS['spin-' + k] = () => spinHTML(k); });
+['nose', 'finger', 'eye', 'ankle', 'knee', 'wrist'].forEach(k => { FIGS['spin-' + k] = () => spinHTML(k); });
 const a3loaded = new Set();
 /* Shows view i (or, at the front with a region lit, that region's lit view) as its part of a packed picture; data-view says which */
 function a3view(fig, i, on){
@@ -1058,31 +1059,78 @@ Object.assign(SPIN_INFO, {
     hint:'Drag sideways to turn from the cut to the front of the eye, or tap a number.', cap:'The guide\'s own schematic model, cut down the middle, made in Blender: not anatomy to measure from. Each label says only what its step says.',
     label:i => SPIN_PTS.eye[i].label, info:i => SPIN_PTS.eye[i].info()}
 });
+/* The 18 Dec 2026 round (at Krishna's "Ottawa ankle and foot, Ottawa knee, Scaphoid and snuffbox" and "BodyParts3D, CC BY 4.0"):
+   real bones in 3D on the steps of Reading X-rays. The bones are BodyParts3D (DBCLS, CC BY 4.0), rendered in Blender
+   (spin3d.py scenes ankle, knee, wrist). A zone is the bone the rule names, cut where its own checklist says (the distal 6 cm);
+   a tap ticks that line of the checklist beside it, on the step or in the Ottawa calculator, and a tick lights the zone. Each
+   label is the checklist's own words. The list stays the accessible way in, as for the burns figure. Nothing is stored. */
+const BP3D_CREDIT = 'Bones: BodyParts3D, \u00a9 The Database Center for Life Science, licensed under CC Attribution 4.0 International, rendered in Blender for this guide.';
+const OTT_ZONES = {ankle:[['ank', 0, 'Fibula: the distal 6 cm and the tip of the lateral malleolus'], ['ank', 1, 'Tibia: the distal 6 cm and the tip of the medial malleolus'],
+    ['ft', 0, 'Base of the 5th metatarsal'], ['ft', 1, 'Navicular']],
+  knee:[['kn', 1, 'Head of the fibula'], ['kn', 2, 'Patella']]};
+const OTT_RULE = {ank:'Ottawa ankle rule', ft:'Ottawa foot rule', kn:'Ottawa knee rule'};
+/* The checkbox for a zone: on the step, or in the calculator, found by the checklist line's own words */
+function ottBox(fig, k, j){
+  const [n, i] = OTT_ZONES[k][j], txt = P['xray-guide'].nodes[n].items[i], box = fig.closest('#calcbox, #cur');
+  if (!box) return null;
+  return [...box.querySelectorAll('input[type="checkbox"]')].find(c => { const s = c.closest('label') && c.closest('label').querySelector('span'); return s && s.firstChild && s.firstChild.textContent.trim() === txt; }) || null;
+}
+const ottInfo = k => ({regions:true, label:j => OTT_ZONES[k][j][2], on:(j, fig) => { const c = fig && ottBox(fig, k, j); return !!(c && c.checked); },
+  tick:(j, fig) => { const c = ottBox(fig, k, j); if (c){ c.click(); return; }
+    const [n, i] = OTT_ZONES[k][j];
+    return `<p class="hint"><b>${esc(OTT_ZONES[k][j][2])}</b> is in the ${OTT_RULE[n]}: “${esc(P['xray-guide'].nodes[n].items[i])}”.</p><div class="links"><a class="pill" href="#xray-guide--${n}">Open the ${OTT_RULE[n]}${svg('chev')}</a></div>`; }});
+Object.assign(SPIN_INFO, {
+  ankle:Object.assign(ottInfo('ankle'), {t:'Where to press, in 3D', home:'Outer side',
+    alt:'The bones of the right lower leg, ankle and foot on a glass base, with four zones glowing mint: the lower fibula, the lower tibia, the base of the 5th metatarsal and the navicular',
+    hint:'Tap a glowing zone to tick it in the checklist, or drag sideways to turn the foot and see the inner side.',
+    cap:'The zones are the bones the Ottawa ankle and foot rules name; the ankle rule asks for tenderness along the posterior edge of the distal 6 cm, or at the tip of the malleolus. The right foot, its outer side first. ' + BP3D_CREDIT}),
+  knee:Object.assign(ottInfo('knee'), {t:'Where to press, in 3D', home:'Front view',
+    alt:'The bones of the right knee on a glass base: the lower femur, the upper tibia and fibula, with the head of the fibula and the patella glowing mint',
+    hint:'Tap a glowing zone to tick it in the checklist, or drag sideways to turn the knee.',
+    cap:'The zones are the two bones the Ottawa knee rule names. The rest of the rule (age, flexion, weight bearing) is in the checklist. The right knee. ' + BP3D_CREDIT}),
+  wrist:{t:'The scaphoid, in 3D', home:'Back of the hand',
+    alt:'The bones of the right wrist and hand, seen from the back, the scaphoid glowing amber, with three numbered points: the snuffbox, the radial side of the wrist and the thumb metacarpal',
+    hint:'Drag sideways to turn the hand, or tap a number.',
+    cap:'The scaphoid is amber. The three points are WikEM\'s three signs, as the wrist step lists them; their places are a guide. The right hand, from the back. ' + BP3D_CREDIT,
+    label:i => SPIN_PTS.wrist[i].label, info:i => SPIN_PTS.wrist[i].info()}
+});
+SPIN_PTS.wrist = [SPIN_STEP('Anatomical snuffbox', 'Scaphoid films are indicated for wrist pain after trauma with tenderness in the anatomical snuffbox (Radiology Masterclass). WikEM lists it among its three signs.', '#xray-guide--wrs', 'Radiology Masterclass, Trauma X-ray upper limb: wrist; WikEM, Scaphoid fracture'),
+  SPIN_STEP('Radial side of the wrist', 'WikEM\'s first sign: pain on the radial side of the wrist.', '#xray-guide--wr', 'WikEM, Scaphoid fracture'),
+  SPIN_STEP('Along the thumb metacarpal', 'WikEM\'s third sign: pain on pressing along the axis of the thumb metacarpal.', '#xray-guide--wr', 'WikEM, Scaphoid fracture')];
+/* A 3D figure whose zones tick a checklist goes under that checklist, so the question and its ticks stay at the top of a phone screen */
+const figLate = n => !!(n.check && n.fig && /^spin-/.test(n.fig));
 const spinOK = k => typeof SPIN !== 'undefined' && SPIN[k] && SPIN_INFO[k];
+/* A tick in a step's own checklist lights its zone (the calculator redraws its own) */
+document.addEventListener('change', e => { const c = e.target; if (c && c.matches && c.matches('#cur .checks input[type="checkbox"]')) $$('#cur .spin-parts').forEach(spinRegs); });
 const spinReg = k => typeof SPIN_REG !== 'undefined' && SPIN_REG[k]; /* data34.js, in the page's second part */
 /* The parts' outlines on view i, each lit when its row is ticked; the names of the ticked parts under the figure */
 function spinRegs(fig){
   const k = fig.dataset.spin, S = SPIN[k], I = SPIN_INFO[k], R = spinReg(k); if (!R) return;
   const i = +fig.dataset.i, sv = fig.querySelector('.spin-reg');
-  sv.innerHTML = R[i].map(([j, pts]) => `<polygon points="${pts}" data-spin-reg="${j}" class="${I.on(j) ? 'on' : ''}"><title>${esc(I.label(j))}</title></polygon>`).join('');
-  const on = S.regions.map((_, j) => j).filter(I.on);
+  /* each zone twice: the outline you see, then a wide invisible edge on top that only widens the tap target (18 Dec 2026: the
+     5th metatarsal and the navicular are about 14 px across on a phone) */
+  sv.innerHTML = R[i].map(([j, pts]) => `<polygon points="${pts}" data-spin-reg="${j}" class="${I.on(j, fig) ? 'on' : ''}"><title>${esc(I.label(j))}</title></polygon>`).join('') +
+    R[i].map(([j, pts]) => `<polygon class="hit" points="${pts}" data-spin-reg="${j}"></polygon>`).join('');
+  const on = S.regions.map((_, j) => j).filter(j => I.on(j, fig));
   fig.querySelector('.spin-info').innerHTML = on.length ? `<p class="spin-sum">${on.map(j => `<span>${esc(I.label(j))}</span>`).join('')}</p>` : `<p class="hint">${esc(I.hint)}</p>`;
 }
-function spinLabels(k, i, on){
+function spinLabels(k, i, on, u){
   const S = SPIN[k], I = SPIN_INFO[k];
   if (I.regions) return '';
-  return S.at[i][1].map(([x, y, z], j) => `<button type="button" class="spin-pin${on === j ? ' on' : ''}${I.dim && I.dim(j) ? ' dim' : ''}" data-spin-pin="${j}" style="left:${(x / S.w * 100).toFixed(2)}%;top:${(y / S.h * 100).toFixed(2)}%;z-index:${Math.max(1, Math.round(100 - z * 4))}" aria-pressed="${on === j}" aria-label="${esc((j + 1) + '. ' + I.label(j))}"><i>${j + 1}</i><span>${esc(I.label(j))}</span></button>`).join('');
+  return S.at[i][1].map(([x, y, z], j) => `<button type="button" class="spin-pin${on === j ? ' on' : ''}${I.dim && I.dim(j) ? ' dim' : ''}" data-spin-pin="${j}" style="left:${(x / S.w * 100).toFixed(2)}%;top:${(y / S.h * 100).toFixed(2)}%;anchor-name:--s${u || k}p${j};z-index:${Math.max(1, Math.round(100 - z * 4))}" aria-pressed="${on === j}" aria-label="${esc((j + 1) + '. ' + I.label(j))}"><i>${j + 1}</i><span>${esc(I.label(j))}</span></button>`).join('') +
+    (on >= 0 ? `<span class="spin-tip" aria-hidden="true" style="position-anchor:--s${u || k}p${on}">${esc(I.label(on))}</span>` : ''); /* the chosen point's name, held to it by anchor positioning (18 Dec 2026) */
 }
 function spinHTML(k){
   if (!spinOK(k)) return '';
   const S = SPIN[k], I = SPIN_INFO[k], kb = Math.round(S.bytes / 1024);
-  const f0 = S.first || 0;
-  return `<figure class="fig spin${I.regions ? ' spin-parts' : ''}${S.h > S.w ? ' spin-tall' : ''}" data-spin="${k}" data-i="${f0}" data-on="-1"><div class="spin-bar"><b>${esc(I.t)}</b><button type="button" class="sm spin-go" data-spin-go>${svg('play')}<span>Turn in 3D</span><small>${kb} KB</small></button></div>` +
-    `<div class="spin-stage" style="aspect-ratio:${S.w}/${S.h}"><img class="spin-img" src="spin/${k}-0.webp" width="${S.w}" height="${S.h}" loading="lazy" decoding="async" alt="${esc(I.alt)}"><div class="spin-sheet" aria-hidden="true"></div><div class="spin-sheet2" aria-hidden="true"></div>${I.regions ? `<svg class="spin-reg" viewBox="0 0 ${S.w} ${S.h}" aria-hidden="true"></svg>` : ''}<div class="spin-lbl">${spinLabels(k, f0, -1)}</div><span class="spin-wait" aria-hidden="true"></span></div>` +
+  const f0 = S.first || 0, u = 'f' + (++spinUid);
+  return `<figure class="fig spin${I.regions ? ' spin-parts' : ''}${S.h > S.w ? ' spin-tall' : ''}" data-spin="${k}" data-u="${u}" data-i="${f0}" data-on="-1"><div class="spin-bar"><b>${esc(I.t)}</b><button type="button" class="sm spin-go" data-spin-go>${svg('play')}<span>Turn in 3D</span><small>${kb} KB</small></button></div>` +
+    `<div class="spin-stage" style="aspect-ratio:${S.w}/${S.h}"><img class="spin-img" src="spin/${k}-0.webp" width="${S.w}" height="${S.h}" loading="lazy" decoding="async" alt="${esc(I.alt)}"><div class="spin-sheet" aria-hidden="true"></div><div class="spin-sheet2" aria-hidden="true"></div>${I.regions ? `<svg class="spin-reg" viewBox="0 0 ${S.w} ${S.h}" aria-hidden="true"></svg>` : ''}<div class="spin-lbl">${spinLabels(k, f0, -1, u)}</div><span class="spin-wait" aria-hidden="true"></span></div>` +
     `<label class="spin-turn"><span>Turn</span><input type="range" min="0" max="${S.n - 1}" step="1" value="${f0}" data-spin-yaw aria-label="Turn the model" aria-valuetext="${esc(I.home || 'Front view')}"></label>` +
     `<div class="spin-info" aria-live="polite"><p class="hint">${esc(I.hint)}</p></div><figcaption>${esc(I.cap)}</figcaption></figure>`;
 }
 const spinReady = new Set(), spinGet = {};
+let spinUid = 0; /* each figure's own anchor names, so two figures on a page never share one */
 function spinLoad(fig){
   const k = fig.dataset.spin;
   if (spinReady.has(k)) return Promise.resolve();
@@ -1093,7 +1141,7 @@ function spinLoad(fig){
 function spinPaint(fig, i){
   const k = fig.dataset.spin, S = SPIN[k], sh = fig.querySelector('.spin-sheet'), c = i % S.cols, r = Math.floor(i / S.cols);
   if (spinReady.has(k)) sh.style.cssText = `background-image:url(spin/${k}.webp);background-size:${S.cols * 100}% ${S.rows * 100}%;background-position:${S.cols > 1 ? (c / (S.cols - 1) * 100).toFixed(3) : 0}% ${S.rows > 1 ? (r / (S.rows - 1) * 100).toFixed(3) : 0}%`;
-  fig.querySelector('.spin-lbl').innerHTML = spinLabels(k, i, +fig.dataset.on);
+  fig.querySelector('.spin-lbl').innerHTML = spinLabels(k, i, +fig.dataset.on, fig.dataset.u);
   if (S.regions) spinRegs(fig);
   const rg = fig.querySelector('[data-spin-yaw]'); if (+rg.value !== i) rg.value = i;
   const f0 = S.first || 0;
@@ -1163,11 +1211,11 @@ document.addEventListener('click', e => {
   const g = e.target.closest && e.target.closest('[data-spin-go]');
   if (g){ const fig = g.closest('[data-spin]'); spinLoad(fig).then(() => { if (!REDUCED) spinPlay(fig); }); return; }
   const rp = e.target.closest && e.target.closest('[data-spin-reg]');
-  if (rp){ const fig = rp.closest('[data-spin]'); if (fig._moved) return; SPIN_INFO[fig.dataset.spin].tick(+rp.dataset.spinReg); spinRegs(fig); return; }
+  if (rp){ const fig = rp.closest('[data-spin]'); if (fig._moved) return; const m = SPIN_INFO[fig.dataset.spin].tick(+rp.dataset.spinReg, fig); spinRegs(fig); if (m) fig.querySelector('.spin-info').innerHTML = m; return; }
   const p = e.target.closest && e.target.closest('[data-spin-pin]'); if (!p) return;
   const fig = p.closest('[data-spin]'), k = fig.dataset.spin, j = +p.dataset.spinPin, on = +fig.dataset.on === j ? -1 : j, I = SPIN_INFO[k];
   fig.dataset.on = on; fig.classList.toggle('spin-pick', on >= 0);
-  fig.querySelector('.spin-lbl').innerHTML = spinLabels(k, +fig.dataset.i, on);
+  fig.querySelector('.spin-lbl').innerHTML = spinLabels(k, +fig.dataset.i, on, fig.dataset.u);
   fig.querySelector('.spin-info').innerHTML = on < 0 ? `<p class="hint">${esc(I.hint)}</p>` : I.info(on);
   const nb = fig.querySelector(`[data-spin-pin="${j}"]`); if (nb) nb.focus();
 });
@@ -1775,7 +1823,27 @@ const MS_WORDS = new Set(('sakit demam kencing batu sesak nafas semput lelah per
   'pesakit rawatan bagaimana berapa perlu boleh tidak dengan untuk yang dari selepas sebelum minggu sejak masih sangat sikit banyak orang tua ' +
   'lelaki perempuan wanita kerana sebab rujuk rujukan bila apa mana buah buku sakitnya bengkok kesakitan pendarahan cedera terkena kemalangan ' +
   'kencing manis darah tinggi susah bernafas sejuk panas menggigil lesu letih penat sesak dadanya kepalanya perutnya').split(' '));
-const msQuery = q => q.toLowerCase().replace(/-/g, ' ').split(/[^a-z]+/).some(w => MS_WORDS.has(w));
+/* 18 Dec 2026 (at Krishna's "Malay search detection"): on the web app, Chrome's own on-device Language Detector (Chrome on
+   Android 157 and later) also sends a search of two or more words that it reads as Malay (or Indonesian, its near twin) to the
+   Malay model; MS_WORDS stays the way in for every other phone. It runs on the phone, sends nothing and keeps only this visit's
+   answers in memory (rule 4); never inside the claude.ai frame, whose host does not grant it. */
+const LD = {p:null, q:new Map()};
+const ldKey = q => q.toLowerCase().replace(/\s+/g, ' ').trim();
+function ldAsk(q){
+  const key = ldKey(q);
+  if (FRAMED || SAVE_DATA || typeof self.LanguageDetector === 'undefined' || prefs.ai === 'off' || LD.q.has(key) || (key.match(/[a-z]{2,}/g) || []).length < 2) return;
+  LD.q.set(key, false);
+  /* only a detector already on the phone: 'downloadable' would start Chrome's own model download, which the guide never asks for */
+  if (!LD.p) LD.p = Promise.resolve(self.LanguageDetector.availability()).then(a => a === 'available' ? self.LanguageDetector.create() : null).catch(() => null);
+  LD.p.then(d => d && d.detect(key)).then(r => {
+    const t = r && r[0];
+    if (!t || !/^(ms|id)$/.test(t.detectedLanguage) || t.confidence < 0.6) return;
+    LD.q.set(key, true);
+    const g = $('#gq');
+    if (g && ldKey(g.value) === key && !$('#pal').hidden && !askCtl && !palMoved()) renderPal();
+  }).catch(() => {});
+}
+const msQuery = q => q.toLowerCase().replace(/-/g, ' ').split(/[^a-z]+/).some(w => MS_WORDS.has(w)) || LD.q.get(ldKey(q)) === true;
 async function aiLoadMs(){
   if (AIMS.state === 'loading' || AIMS.state === 'ready') return;
   AIMS.state = 'loading'; aiNote();
@@ -2345,6 +2413,7 @@ function renderPal(){
       palEntry({href:'#tools', title:'Discharge safety check', kind:'Tool', meta:'Shift tools', ic:'check', c:'c-meta'}) +
       palEntry({href:'#numbers', title:'Numbers to know', kind:'Number', meta:'Code Blue, Code Stroke, MAU, EMACC, IPR', ic:'phone', c:'c-abdo'}) + '</ul>';
   } else {
+    ldAsk(q);
     const kw = findMore(q);
     /* Smart search downloads the first time it is needed: the first search of three letters or more */
     if ((AI.state === 'idle' || AI.state === 'failed') && !aiTried && prefs.ai !== 'off' && !SAVE_DATA && q.replace(/[^a-z]/gi, '').length >= 3){ aiTried = true; aiLoad(); }
@@ -3016,6 +3085,7 @@ function draw(focus){
   }
   if (!$('#pmap').hidden) renderMap();
   if (typeof hfAfterDraw === 'function') hfAfterDraw();
+  $$('#cur .spin-parts').forEach(spinRegs); /* a step's 3D zones (18 Dec 2026) light from its checklist at once */
 }
 
 function card(n, p){
@@ -3044,7 +3114,7 @@ function card(n, p){
     n.items.map((i, k) => `<li><label><input type="checkbox" id="c${k}"><span>${sc ? esc(i[0]) + ` <b class="pts">(${pts(i[1])})</b>` : esc(i)}</span></label></li>`).join('') + '</ul>' + (sc ? '<p class="score">Score <b id="scv">0</b></p>' : '') : '';
   const info = n.info ? '<ul class="info">' + n.info.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : '';
   return `<div class="stack"><div class="qc"><h2 id="${sq}">${esc(n.q)}</h2>
-    ${n.hint ? `<p class="hint">${esc(n.hint)}</p>` : ''}${n.pn ? `<p class="hint">${esc(n.pn)}</p>` : ''}${n.fig && !memoFig(n) ? figHTML(n.fig) : ''}${info}${checks}
+    ${n.hint ? `<p class="hint">${esc(n.hint)}</p>` : ''}${n.pn ? `<p class="hint">${esc(n.pn)}</p>` : ''}${n.fig && !memoFig(n) && !figLate(n) ? figHTML(n.fig) : ''}${info}${checks}${figLate(n) ? figHTML(n.fig) : ''}
     <div class="opts">${n.opts.map(([l], k) => `<button type="button" class="opt" data-go="${k}">${k < 9 ? `<kbd>${k + 1}</kbd>` : ''}<span>${esc(l)}</span>${svg('chev', 'gt')}</button>`).join('')}</div>${memoFig(n) ? figHTML(n.fig) : ''}</div></div>`;
 }
 /* The suggested answer in thumb reach (13 Nov 2026): when the answer keys sit under the tab bar, a bar just above it carries the
@@ -4408,7 +4478,8 @@ const CALCS = {
   ottawa:{t:'Ottawa ankle, foot and knee rules', g:'head', src:'Reading X-rays (named sources)', path:'#xray-guide--ank', kw:'ottawa ankle rule foot rule knee rule x-ray film sprain fracture malleolus navicular fifth metatarsal patella fibula weight bearing',
     sub:'Whether the injury needs a film, from the checklists in Reading X-rays.',
     fields:v => [{k:'j', type:'seg', label:'Which rule?', re:true, opts:[['ank', 'Ankle'], ['ft', 'Midfoot'], ['kn', 'Knee']]},
-      {k:'r_' + (v.j || 'ank'), type:'check', label:'Tick each one present', none:true, items:() => P['xray-guide'].nodes[v.j || 'ank'].items}],
+      {k:'r_' + (v.j || 'ank'), type:'check', label:'Tick each one present', none:true, items:() => P['xray-guide'].nodes[v.j || 'ank'].items},
+      {type:'fig', html:() => spinHTML(v.j === 'kn' ? 'knee' : 'ankle')}],
     note:'From Reading X-rays (11 Nov 2026), in the guide\'s own words from named sources: the NHS Scotland Ottawa Ankle Rules sheet, Wikipedia and WikEM for the ankle and foot; the ACR narrative (2019), Wikipedia, WikEM and NICE NG38 for the knee. The step lists when not to use the knee rule.',
     run(v){
       const j = v.j || 'ank', k = 'r_' + j;
