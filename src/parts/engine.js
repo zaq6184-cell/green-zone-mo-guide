@@ -75,7 +75,7 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 18 Dec 2026';
+const APP_VER = 'Version 8, updated 20 Dec 2026';
 const V8 = [
   [`Real bones in 3D: the Ottawa rules and the scaphoid`, `Reading X-rays now shows real bones you can turn: the ankle and foot, the knee, and the wrist and hand, from the BodyParts3D anatomy models (CC BY 4.0) rendered in Blender. On the ankle, foot and knee steps, and in the Ottawa calculator, the bones the rule names glow; tap one to tick that line of its checklist, and a tick lights its bone. The wrist shows the scaphoid and WikEM's three signs. On newer phones a chosen point keeps its label beside it as the bones turn, banners drift gently as you scroll, and on Android Chrome a Malay search is recognised by the phone itself even without a word from the guide's Malay list.`, [['#xray-guide--ank', 'Ottawa ankle rule'], ['#xray-guide--kn', 'Ottawa knee rule'], ['#xray-guide--wr', 'Wrist injury'], ['#calc-ottawa', 'Ottawa calculator']], ['#xray-guide']],
   [`Redirection from 1 January 2027`, `The redirection step follows the minutes of the HKKV2 primary care meeting of 27 Nov 2026: redirection starts on 1 Jan 2027, the four kinds of Level 5 patient a Klinik Kesihatan takes, and the opening hours and registration cut-offs of the Klinik Kesihatan, KKKL and UCC HKL in place of the 2021 hours. A stable infant under 1 year goes straight to PED HTA, never to a KK or UCC, and from 1 Jan 2027 a stable OSCC case under 18 goes straight to PED HTA too. What the minutes leave open is under Still to confirm.`, [['#gz-rules--kk','Redirect to a Klinik Kesihatan'],['#children--pat','Where to triage a child'],['#oscc--child','Suspected child abuse, under 18']], ['#gz-rules','#children','#oscc']],
@@ -1120,6 +1120,19 @@ function spinLabels(k, i, on, u){
   return S.at[i][1].map(([x, y, z], j) => `<button type="button" class="spin-pin${on === j ? ' on' : ''}${I.dim && I.dim(j) ? ' dim' : ''}" data-spin-pin="${j}" style="left:${(x / S.w * 100).toFixed(2)}%;top:${(y / S.h * 100).toFixed(2)}%;anchor-name:--s${u || k}p${j};z-index:${Math.max(1, Math.round(100 - z * 4))}" aria-pressed="${on === j}" aria-label="${esc((j + 1) + '. ' + I.label(j))}"><i>${j + 1}</i><span>${esc(I.label(j))}</span></button>`).join('') +
     (on >= 0 ? `<span class="spin-tip" aria-hidden="true" style="position-anchor:--s${u || k}p${on}">${esc(I.label(on))}</span>` : ''); /* the chosen point's name, held to it by anchor positioning (18 Dec 2026) */
 }
+/* The name tag goes to the first side of its point where it stays in the picture and covers no other point (20 Dec 2026); where
+   every side covers one, the side that covers fewest. Only where the browser has anchor positioning: elsewhere the tag is not shown. */
+const SPIN_SIDES = ['right', 'left', 'top span-right', 'top span-left', 'bottom span-right', 'bottom span-left', 'top', 'bottom'];
+function spinTag(fig){
+  const t = fig.querySelector('.spin-tip'); if (!t || !t.offsetWidth) return;
+  const st = fig.querySelector('.spin-stage').getBoundingClientRect(), pins = [...fig.querySelectorAll('.spin-pin')].map(x => x.getBoundingClientRect());
+  let best = null, low = 1e9;
+  t.style.positionTry = 'none';
+  for (const a of SPIN_SIDES){ t.style.positionArea = a; const q = t.getBoundingClientRect();
+    const n = pins.filter(r => r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top).length + (q.left < st.left || q.right > st.right || q.top < st.top || q.bottom > st.bottom ? 100 : 0);
+    if (n < low){ low = n; best = a; } if (!n) break; }
+  t.style.positionArea = best;
+}
 function spinHTML(k){
   if (!spinOK(k)) return '';
   const S = SPIN[k], I = SPIN_INFO[k], kb = Math.round(S.bytes / 1024);
@@ -1141,7 +1154,7 @@ function spinLoad(fig){
 function spinPaint(fig, i){
   const k = fig.dataset.spin, S = SPIN[k], sh = fig.querySelector('.spin-sheet'), c = i % S.cols, r = Math.floor(i / S.cols);
   if (spinReady.has(k)) sh.style.cssText = `background-image:url(spin/${k}.webp);background-size:${S.cols * 100}% ${S.rows * 100}%;background-position:${S.cols > 1 ? (c / (S.cols - 1) * 100).toFixed(3) : 0}% ${S.rows > 1 ? (r / (S.rows - 1) * 100).toFixed(3) : 0}%`;
-  fig.querySelector('.spin-lbl').innerHTML = spinLabels(k, i, +fig.dataset.on, fig.dataset.u);
+  fig.querySelector('.spin-lbl').innerHTML = spinLabels(k, i, +fig.dataset.on, fig.dataset.u); spinTag(fig);
   if (S.regions) spinRegs(fig);
   const rg = fig.querySelector('[data-spin-yaw]'); if (+rg.value !== i) rg.value = i;
   const f0 = S.first || 0;
@@ -1215,7 +1228,7 @@ document.addEventListener('click', e => {
   const p = e.target.closest && e.target.closest('[data-spin-pin]'); if (!p) return;
   const fig = p.closest('[data-spin]'), k = fig.dataset.spin, j = +p.dataset.spinPin, on = +fig.dataset.on === j ? -1 : j, I = SPIN_INFO[k];
   fig.dataset.on = on; fig.classList.toggle('spin-pick', on >= 0);
-  fig.querySelector('.spin-lbl').innerHTML = spinLabels(k, +fig.dataset.i, on, fig.dataset.u);
+  fig.querySelector('.spin-lbl').innerHTML = spinLabels(k, +fig.dataset.i, on, fig.dataset.u); spinTag(fig);
   fig.querySelector('.spin-info').innerHTML = on < 0 ? `<p class="hint">${esc(I.hint)}</p>` : I.info(on);
   const nb = fig.querySelector(`[data-spin-pin="${j}"]`); if (nb) nb.focus();
 });
@@ -4952,6 +4965,7 @@ function fieldHTML(id, f){
 }
 function renderCalc(){
   const c = CALCS[calcTab], g = CALC_G[c.g], box = $('#calcbox'), {list} = calcVals(calcTab);
+  const oldBar = $('#topbar .cxbar'); if (oldBar) box.append(oldBar); /* back into the card, which is redrawn next */
   withTiles(box, `<div class="tile ${g.j} tool-h cx-h">${tileMedia(g.k)}<div class="row"><span class="ic">${svg(g.ic)}</span><h2>${esc(c.t)}</h2></div><p>${esc(c.sub)}</p><div class="tags"><span class="tag">${esc(c.src)}</span><span class="tag">${esc(g.t)}</span></div></div>
     <div class="tool-b"><div class="fields">${list.map(f => fieldHTML(calcTab, f)).join('')}</div>${c.sticky ? '<button type="button" class="cx-sticky" id="cxsticky" hidden></button>' : '<button type="button" class="cxbar" id="cxbar" hidden></button>'}<div class="outs" id="couts" aria-live="polite"></div>
     <p class="calc-note">${esc(c.note)}</p>
@@ -4967,20 +4981,24 @@ function renderCalc(){
    screen, a slim bar above the tab bar (at the foot of the screen elsewhere) carries the figure in mono and the verdict on its own
    flat outcome colour; a tap scrolls to the panel, and it hides whenever the panel is on screen, as the answer bar does. The colour
    comes only from the verdict's own class: with no verdict the bar stays obsidian, so a score that never gives a green verdict
-   (TIMI, HEART, qSOFA, children's vital signs) never turns green here either. The one-screen dengue assessment keeps its own bar. */
+   (TIMI, HEART, qSOFA, children's vital signs) never turns green here either. The one-screen dengue assessment keeps its own bar.
+   Since 20 Dec 2026, up to 980 px wide the bar stands in the top bar, in the title's place, so it never covers a box to tick. */
+const CX_TOP = matchMedia('(max-width:980px)');
 let cxIO = null, cxSeen = true, cxUsed = null;
 const CXB = {ok:'discharge', stop:'admit', refer:'refer', next:'neutral'};
 function cxBarDraw(){
   const bar = $('#cxbar'); if (!bar) return;
+  if (CX_TOP.matches !== !!bar.closest('#topbar')){ if (CX_TOP.matches) $('#toptitle').after(bar); else $('#couts').before(bar); }
   const r = calcLast, vd = r && r.verdict, o = r && r.outs && r.outs.find(x => /\d/.test(x[1]));
   const on = cxUsed === calcTab && !cxSeen && !!(vd || o);
   if (on){
     bar.className = 'cxbar ' + (vd ? 'k-' + (CXB[vd.cls] || 'neutral') : 'k-none');
-    bar.innerHTML = `${o ? `<b>${esc(o[1])}</b>` : ''}<span>${esc(vd ? vd.h : o[0])}</span><small>Result${svg('chev')}</small>`;
+    bar.innerHTML = `${o ? `<b>${esc(o[1])}</b>` : ''}<span>${esc(vd ? vd.h : o[0])}</span><small><i>Result</i>${svg('chev')}</small>`;
     bar.setAttribute('aria-label', 'Result: ' + (o ? o[0] + ' ' + o[1] + '. ' : '') + (vd ? vd.h : '') + '. Tap to see it');
   }
   bar.hidden = !on;
 }
+try { CX_TOP.addEventListener('change', cxBarDraw); } catch(e){}
 let calcLast = null;
 let cxVd = '';
 function calcOut(){
@@ -5034,6 +5052,8 @@ function calcText(){
   return lines.join('\n');
 }
 function fieldOf(k){ return calcVals(calcTab).list.find(f => (Array.isArray(f) ? f[0] : f.k) === k); }
+const cxGo = () => $('#couts').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+$('#topbar').addEventListener('click', e => { if (e.target.closest('#cxbar')) cxGo(); });
 function calcRefocus(sel){ if (!sel) return; const el = $('#calcbox ' + sel); if (el) el.focus(); }
 $('#calcbox').addEventListener('input', e => { const el = e.target.closest('input[type="number"][data-k], input[type="time"][data-k], input[type="date"][data-k]'); if (!el) return; cxUsed = calcTab; cPut(calcTab, el.dataset.k, el.value); calcOut(); });
 $('#calcbox').addEventListener('change', e => {
@@ -5045,7 +5065,7 @@ $('#calcbox').addEventListener('change', e => {
 $('#calcbox').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'cxcopy') return copyText(calcText(), {btn:b, el:$('#couts')});
-  if (b.id === 'cxsticky' || b.id === 'cxbar') return $('#couts').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  if (b.id === 'cxsticky' || b.id === 'cxbar') return cxGo();
   if (b.id === 'cxclear'){ cxUsed = null; delete cState[calcTab]; calcMem.wt = ''; calcMem.age = 'u6'; renderCalc(); return calcRefocus('#cxclear'); }
   const k = b.dataset.k; if (!k) return;
   cxUsed = calcTab;

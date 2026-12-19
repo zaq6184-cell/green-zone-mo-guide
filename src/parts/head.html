@@ -2502,7 +2502,15 @@ input[type="search"]::-webkit-search-cancel-button:hover{background:var(--ink)}
 .cxbar small{display:inline-flex;align-items:center;gap:2px;flex:none;font:700 var(--fs-cap)/1 var(--body);opacity:.92}
 .cxbar small svg{width:15px;height:15px;transform:rotate(90deg)}
 .cxbar.k-admit{background:var(--b-admit)} .cxbar.k-discharge{background:var(--b-discharge)} .cxbar.k-refer{background:var(--b-refer)} .cxbar.k-neutral{background:var(--b-neutral)}
-@media (max-width:760px){.cxbar{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+/* Since 20 Dec 2026, up to 980 px wide: in the top bar, in the title's place, so it covers no box to tick */
+.cxbar i{font-style:normal}
+#topbar .cxbar{display:none}
+html:has(#calcbox:not([hidden])):has(#v-calc:not([hidden])) #topbar .cxbar:not([hidden]){position:static;display:flex;flex:1;min-width:0;min-height:44px;gap:8px;padding:5px 10px 5px 12px;border-radius:var(--r-sm);box-shadow:none}
+html:has(#calcbox:not([hidden])):has(#v-calc:not([hidden])) .top:has(>.cxbar:not([hidden])) .top-title{display:none}
+#topbar .cxbar b{flex:0 1 auto;min-width:0;max-width:62%;font-size:var(--fs-body);line-height:1.1;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media (min-width:1100px){.cxbar{width:min(420px,calc((100vw - 366px)*.43 - 12px))!important}} /* beside the calculator, never over its boxes */
+#topbar .cxbar span{font-size:var(--fs-sm);line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
+@media (max-width:560px){#topbar .cxbar small i{display:none}}
 @media (min-width:981px){.cxbar{left:auto;right:max(40px,env(safe-area-inset-right,0px));bottom:24px;width:min(420px,calc(100vw - 80px))}}
 @media (prefers-reduced-motion:no-preference){.cxbar:not([hidden]){animation:abin .26s var(--ease)}}
 /* 4. The runner's header on a phone: the library link is the banner's first chip; the newest route chip names its question; the
@@ -3092,7 +3100,7 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
 .spin-tip{display:none}
 @supports (anchor-name:--a) and (position-try-fallbacks:flip-block){@media (max-width:760px){
   .spin-pin.on span{display:none}
-  .spin-tip{display:block;position:absolute;position-area:right;margin:0 0 0 8px;position-try-fallbacks:flip-inline;max-width:72%;padding:5px 11px;border-radius:var(--r-pill);background:rgba(8,22,18,.92);box-shadow:inset 0 0 0 1.5px var(--gold),0 8px 20px -6px rgba(0,0,0,.7);color:#fff;font-size:var(--fs-sm);font-weight:750;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;z-index:120}
+  .spin-tip{display:block;position:absolute;position-area:right;margin:4px 8px;position-try-fallbacks:flip-inline;padding:5px 11px;border-radius:var(--r-sm);background:rgba(8,22,18,.92);box-shadow:inset 0 0 0 1.5px var(--gold),0 8px 20px -6px rgba(0,0,0,.7);color:#fff;font-size:var(--fs-sm);font-weight:750;line-height:1.2;white-space:normal;text-wrap:balance;pointer-events:none;z-index:120} /* the name in full: it wraps where the side is narrow (20 Dec 2026) */
 }}
 /* The 18 Dec 2026 round: motion that follows the scroll (scroll-driven animations, Chrome 115 and Safari 26; run off the main
    thread where the browser can). A banner's picture drifts down and dims as the banner leaves the screen, and the top bar gains
