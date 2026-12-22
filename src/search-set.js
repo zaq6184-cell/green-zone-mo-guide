@@ -2,10 +2,35 @@
    (an entry id, an entry--node, a calculator or a view). own: written during the review; heldout: written by a separate reader
    who never saw the code, but its misses were then looked at and words added for them, so it is tuned too; fresh: written by a
    second separate reader, scored once on the pushed page (18 first, 24 in the top three) and once on this build, with nothing
-   changed after. test.js checks the counts, and that each search in first keeps a right page first. A drug view counts as
+   changed after. 22 Dec 2026: eight teaching entries went in (data42.js); their own searches open the own list, and an
+   older search a new entry also answers (hives, boil on buttock, burning when peeing, and the like) takes it as a second
+   right page. test.js checks the counts, and that each search in first keeps a right page first. A drug view counts as
    answered when the drug finder card shows. */
 module.exports = {
 own:[
+  ["high potassium",["electrolytes"]],
+  ["potassium 6.5",["electrolytes"]],
+  ["low sodium",["electrolytes"]],
+  ["hyperkalaemia",["electrolytes"]],
+  ["urticaria",["urticaria"]],
+  ["angioedema",["urticaria"]],
+  ["lips swelling on ace inhibitor",["urticaria"]],
+  ["bleeding in early pregnancy",["early-pregnancy"]],
+  ["ectopic pregnancy",["early-pregnancy"]],
+  ["vomiting in pregnancy",["early-pregnancy"]],
+  ["hyperemesis",["early-pregnancy"]],
+  ["urine infection",["uti"]],
+  ["pyelonephritis",["uti"]],
+  ["needlestick injury",["needlestick"]],
+  ["blood splash in eye staff",["needlestick"]],
+  ["shingles",["zoster"]],
+  ["herpes zoster ophthalmicus",["zoster"]],
+  ["ramsay hunt",["zoster"]],
+  ["dislocated shoulder",["shoulder-dislocation"]],
+  ["shoulder reduction",["shoulder-dislocation"]],
+  ["abscess drainage",["abscess"]],
+  ["incision and drainage",["abscess"]],
+  ["breast abscess",["abscess"]],
   ["chest pain",["acs","acs-cpg"]],
   ["crushing chest pain",["acs","acs-cpg"]],
   ["palpitations",["svt"]],
@@ -69,9 +94,9 @@ own:[
   ["dka",["hyperglycaemia","t2dm-cpg--dka"]],
   ["hypo",["hypoglycaemia"]],
   ["low sugar",["hypoglycaemia"]],
-  ["allergic reaction",["anaphylaxis"]],
-  ["swollen lips",["anaphylaxis"]],
-  ["hives",["anaphylaxis"]],
+  ["allergic reaction",["anaphylaxis","urticaria"]],
+  ["swollen lips",["anaphylaxis","urticaria"]],
+  ["hives",["anaphylaxis","urticaria"]],
   ["paracetamol overdose",["paracetamol-overdose","calc-paraod","calc-nac"]],
   ["nac regimen",["calc-nac","paracetamol-overdose"]],
   ["took 20 panadol",["paracetamol-overdose"]],
@@ -217,7 +242,7 @@ heldout:[
   ["sugar very low",["hypoglycaemia"]],
   ["sugar very high",["hyperglycaemia"]],
   ["painful testicle",["scrotal-pain"]],
-  ["swollen lips after prawns",["anaphylaxis"]],
+  ["swollen lips after prawns",["anaphylaxis","urticaria"]],
   ["overdose panadol",["paracetamol-overdose","calc-paraod","calc-nac"]],
   ["fast heart rate",["svt"]],
   ["BP very high",["hypertensive-urgency"]],
@@ -254,7 +279,7 @@ fresh:[
   ["bee sting throat swelling",["anaphylaxis"]],
   ["chest tightness when walking",["acs","acs-cpg","calc-heart","calc-timi"]],
   ["bitten by monkey",["animal-bites","calc-rabies"]],
-  ["boil on buttock",["cellulitis","wounds"]],
+  ["boil on buttock",["cellulitis","wounds","abscess"]],
   ["fell on outstretched hand",["missed-fractures","xray-guide","calc-ottawa"]],
   ["vomited after head knock",["mild-tbi","head-injury-cpg","calc-cthr"]],
   ["passed out sugar 2.1",["hypoglycaemia","syncope"]],
@@ -283,7 +308,7 @@ fresh:[
   ["melecur air panas",["calc-burns","ed-scores"]],
   ["dada berdebar",["svt","acs"]],
   ["kena gigit kucing",["animal-bites","calc-rabies"]],
-  ["gatal seluruh badan lepas makan",["anaphylaxis"]],
+  ["gatal seluruh badan lepas makan",["anaphylaxis","urticaria"]],
   ["batuk berdahak",["pneumonia","copd-cpg"]],
   ["midazolam",["pharmacy","dilution","behavioural-disturbance"]],
   ["piperacillin tazobactam",["antibiotics","pharmacy","dilution"]],
@@ -295,8 +320,8 @@ first:["pulmonary embolism","bp 200","took 20 panadol","swollen big toe","dengue
 /* dec7: 44 searches written on 7 Dec 2026 before any change of that round, by the session that then improved search (not an
    independent reader), scored once before (21 right first, 26 in the top three) and once after (24 and 30), nothing changed for it */
 dec7:[
-  ["pain passing urine",["renal-colic"]],
-  ["burning when peeing",["renal-colic"]],
+  ["pain passing urine",["renal-colic","uti"]],
+  ["burning when peeing",["renal-colic","uti"]],
   ["kid swallowed battery",["fb-children-cpg"]],
   ["anak tertelan duit syiling",["fb-children-cpg"]],
   ["tooth fell out after fall",["avulsed-tooth-cpg"]],
@@ -313,8 +338,8 @@ dec7:[
   ["heart rate 180",["svt"]],
   ["took 30 paracetamol tablets",["paracetamol-overdose","calc-paraod","calc-nac"]],
   ["ate rat poison",["infection-alerts","antidotes"]],
-  ["lips swelling after antibiotic",["anaphylaxis"]],
-  ["bengkak bibir",["anaphylaxis"]],
+  ["lips swelling after antibiotic",["anaphylaxis","urticaria"]],
+  ["bengkak bibir",["anaphylaxis","urticaria"]],
   ["sakit dada kiri",["acs","acs-cpg"]],
   ["dada sakit macam ditekan",["acs","acs-cpg"]],
   ["breathless lying flat",["heart-failure"]],

@@ -660,7 +660,7 @@ def scene_wrist():
     signs are felt (WikEM's three). Pins, not zones: the wrist step has no checklist to tick."""
     hand = [n for n in bp_ids() if any(w in n for w in ('right radius', 'right ulna', 'right scaphoid', 'right lunate', 'right triquetral', 'right pisiform',
             'right trapezium', 'right trapezoid', 'right capitate', 'right hamate', 'metacarpal bone')) and 'right' in n]
-    fing = [n for n in bp_ids() if 'phalanx of right' in n and ('finger' in n or 'thumb' in n) and not n.startswith('distal phalanx of right') or n == 'distal phalanx of right thumb']
+    fing = [n for n in bp_ids() if 'phalanx of right' in n and ('finger' in n or 'thumb' in n)]  # 22 Dec 2026: every distal phalanx, for the mallet point
     SCA = mat('scaph', base=(1.0, 0.72, 0.3), rough=0.28, coat=0.5, emit=(1.0, 0.6, 0.18), estr=1.2)
     B = {n: bp_load(n, SCA if n == 'right scaphoid' else None) for n in hand + fing}
     rad, uln = B['right radius'], B['right ulna']
@@ -675,9 +675,52 @@ def scene_wrist():
     # WikEM's three signs, one pin each, set apart so they never overlap on a phone: the snuffbox on the back of the wrist, on
     # its radial side level with the scaphoid; the radial side of the wrist, lower, at the radius; and the thumb metacarpal
     ANCHORS.extend([('snuff', Vector((c.x - 0.25, c.y - 0.1, c.z + 0.04))), ('radial', Vector((c.x - 0.22, c.y, c.z - 0.4))), ('axis', cm + (max((m1.matrix_world @ v.co for v in m1.data.vertices), key=lambda q: q.z) - cm) * 0.75)])  # three quarters of the way to the metacarpal's head
+    # 22 Dec 2026, the hand step's two injuries (xray-guide, node hd3): Bennett's at the base of the thumb metacarpal, and mallet
+    # finger at the dorsal base of the distal phalanx (the middle finger's). The fingers point up and the back of the hand faces the
+    # camera (-y), so a base is a bone's lowest part and dorsal is its least y.
+    lo = min((m1.matrix_world @ v.co).z for v in m1.data.vertices); base = [m1.matrix_world @ v.co for v in m1.data.vertices if (m1.matrix_world @ v.co).z < lo + 0.08]
+    bc = sum(base, Vector()) / len(base); ANCHORS.append(('bennett', Vector((bc.x, min(q.y for q in base), bc.z))))
+    dp = B['distal phalanx of right middle finger']; dz = min((dp.matrix_world @ v.co).z for v in dp.data.vertices)
+    db = [dp.matrix_world @ v.co for v in dp.data.vertices if (dp.matrix_world @ v.co).z < dz + 0.03]; dc = sum(db, Vector()) / len(db)
+    ANCHORS.append(('mallet', Vector((dc.x, min(q.y for q in db), dc.z + 0.002))))
     return Vector((0, 0, h * 0.56)), 4.9, 10, 50
 
-SCENES = {'ankle': scene_ankle, 'knee': scene_knee, 'wrist': scene_wrist, 'finger': scene_finger, 'eye': scene_eye, 'nose': scene_nose, 'burns': scene_burns,'route': scene_route, 'ivpath': scene_ivpath,'b-antidote': scene_b_antidote, 'b-abbrev': scene_b_abbrev, 'b-ctbrain': scene_b_ctbrain, 'b-aggress': scene_b_aggress, 'b-where': scene_b_where}
+# ---------- the 22 Dec 2026 bone scenes: the pelvis and hips, the elbow and the shoulder (xray-guide hp3, ell, sh2). Their points
+# are PICKED: a pixel on the first view, cast onto the bone it shows (pick() below), so each sits where it was seen to sit; a pin in a
+# gap (the obturator foramen) takes the depth of a reference pixel. The names are the guide's own step words (SPIN_INFO). ----------
+PICKS = []  # (name, x, y, ref): pixels on the first view at W x H; ref, a pixel whose depth a pick in a gap takes
+def scene_pelvis():
+    """Both hip bones, the sacrum and the top of both femurs, from the front as an AP pelvis film shows them."""
+    B = {n: bp_load(n) for n in ('right hip bone', 'left hip bone', 'sacrum', 'right femur', 'left femur')}
+    for n in ('right femur', 'left femur'): f = B[n]; bp_cut(f, vz(f, max) - 150, 'above')  # the top 15 cm of each femur
+    allo = [o for o in bpy.data.objects if o.type == 'MESH']
+    h = bp_frame(allo, 1.75)
+    # spread over both sides so each pin keeps 24 px of its own on a phone (a11y.js, 22 Dec 2026): the femoral neck, the
+    # arcuate line and the obturator foramen on the patient's right (screen left), Shenton's line and the sacroiliac joint
+    # on the left, the symphysis in the middle; the pubic rami left out (no free place, and the obturator ring shows them)
+    PICKS.extend([('neck', 205, 226, None), ('shenton', 455, 262, None), ('si', 433, 127, None), ('arcuate', 296, 186, None),
+                  ('symphysis', 356, 275, None), ('obturator', 296, 268, (274, 268))])
+    return Vector((0, 0, h * 0.5)), 7.4, 6, 50
+def scene_elbow():
+    """The right elbow from the front: the lower humerus, the top of the radius and ulna."""
+    hum, rad, uln = (bp_load(n) for n in ('right humerus', 'right radius', 'right ulna'))
+    jz = vz(hum)  # the bottom of the humerus (the trochlea)
+    bp_cut(hum, jz + 120, 'below'); bp_cut(rad, jz - 110, 'above'); bp_cut(uln, jz - 110, 'above')
+    allo = [o for o in bpy.data.objects if o.type == 'MESH']
+    h = bp_frame(allo, 0.8)
+    PICKS.extend([('capitellum', 217, 326, None), ('radhead', 192, 371, None), ('trochlea', 265, 356, None), ('medepi', 328, 322, None)])
+    return Vector((0, 0, h * 0.52)), 4.4, 8, 50
+def scene_shoulder():
+    """The right shoulder from the front: the top of the humerus, the scapula and the clavicle."""
+    hum, scp, clv = (bp_load(n) for n in ('right humerus', 'right scapula', 'right clavicle'))
+    bp_cut(hum, vz(hum, max) - 150, 'above')  # the top 15 cm of the humerus
+    allo = [o for o in bpy.data.objects if o.type == 'MESH']
+    h = bp_frame(allo, 1.3)
+    g = centre(scp); hh = vz(hum, max)
+    PICKS.extend([('head', 300, 140, None), ('glenoid', 366, 185, None), ('coracoid', 408, 118, None)])
+    return Vector((g.x - 0.25, 0, hh - 0.55)), 4.3, 8, 50
+
+SCENES = {'pelvis': scene_pelvis, 'elbow': scene_elbow, 'shoulder': scene_shoulder, 'ankle': scene_ankle, 'knee': scene_knee, 'wrist': scene_wrist, 'finger': scene_finger, 'eye': scene_eye, 'nose': scene_nose, 'burns': scene_burns,'route': scene_route, 'ivpath': scene_ivpath,'b-antidote': scene_b_antidote, 'b-abbrev': scene_b_abbrev, 'b-ctbrain': scene_b_ctbrain, 'b-aggress': scene_b_aggress, 'b-where': scene_b_where}
 BANNER = KEY.startswith('b-')
 if BANNER:
     bg.inputs[0].default_value = (0.006, 0.008, 0.009, 1)  # the backdrop meets the slate floor with no horizon line
@@ -686,9 +729,9 @@ target, dist, elev, lens = SCENES[KEY]()
 
 # ---------- lights and the camera ----------
 # The back (rim) light: stronger for the procedure scenes and the burns figure (27 Nov 2026), so their glass edges stand out
-RIM = 1500 if KEY in ('burns', 'finger', 'eye', 'nose', 'ankle', 'knee', 'wrist') else 600
+RIM = 1500 if KEY in ('burns', 'finger', 'eye', 'nose', 'ankle', 'knee', 'wrist', 'pelvis', 'elbow', 'shoulder') else 600
 # Cycles' light tree crashed on the ankle's many faintly glowing bone faces (18 Dec 2026): the bone scenes sample without it
-if KEY in ('ankle', 'knee', 'wrist'):
+if KEY in ('ankle', 'knee', 'wrist', 'pelvis', 'elbow', 'shoulder'):
     try: sc.cycles.use_light_tree = False
     except AttributeError: pass
 pivot = bpy.data.objects.new('pivot', None); pivot.location = target; sc.collection.objects.link(pivot)
@@ -707,6 +750,30 @@ cam.parent = pivot
 e = math.radians(elev)
 cam.location = (0, -dist * math.cos(e), dist * math.sin(e))
 cam.rotation_euler = (math.radians(90) - e, 0, 0)
+
+def pick_all():
+    """Cast each picked pixel of the first view onto the scene (22 Dec 2026); PICKS_ONLY=1 renders the first view with the picks marked."""
+    if not PICKS: return
+    yaw0 = (ARC.get('home', 0) if ARC else 0)
+    pivot.rotation_euler = (0, 0, math.radians(yaw0)); bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get(); mw = cam.matrix_world
+    fr = [mw @ v for v in cam.data.view_frame(scene=sc)]  # top right, bottom right, bottom left, top left
+    o = mw.translation
+    def ray(x, y):
+        u, v = x / W, y / H
+        top = fr[3].lerp(fr[0], u); bot = fr[2].lerp(fr[1], u); p = top.lerp(bot, v)
+        return (p - o).normalized()
+    def hit(x, y):
+        ok, loc, *_ = sc.ray_cast(dg, o, ray(x, y))
+        return loc if ok and loc.z > 0.12 else None  # the floor and the base are not a bone
+    for name, x, y, ref in PICKS:
+        q = hit(x, y)
+        if q is None:
+            r = hit(*ref) if ref else None
+            d = (r - o).length if r is not None else (pivot.location - o).length
+            q = o + ray(x, y) * d
+        ANCHORS.append((name, q))
+pick_all()
 
 if BANNER:
     # FRAMES 1: the still (written to sources/spin/still-<name>.png); more: a seamless loop of that many frames, the camera

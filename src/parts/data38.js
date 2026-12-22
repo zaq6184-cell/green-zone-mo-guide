@@ -21,7 +21,7 @@ const TW_BAR = 'Barbosa JA et al. J Urol 2013;189:1859-64 (abstract)', TW_MAN = 
 const TT_EBOOK = [['#scrotal-pain','Ebook: acute scrotal pain (pp 59 to 63)']];
 
 P['testicular-torsion'] = {
-  title:'Acute scrotum: teaching notes and the TWIST score', grp:'cpg', own:true, isnew:true,
+  title:'Acute scrotum: teaching notes and the TWIST score', grp:'cpg', own:true,
   src:'WikEM, RCEMLearning, LITFL and St Emlyn\'s, in the guide\'s own words; MOH Paediatric Protocols; the TWIST papers',
   lead:'Teaching notes on testicular torsion from open educational sources and the MOH paediatric protocols, and the TWIST score with what its studies found, read on 14 Dec 2026. The department\'s route is the ebook\'s Acute scrotal pain pathway, where the ED medical officer examines the patient no later than 30 minutes from arrival.',
   kw:'twist score workup ischaemia ischemia scrotum scrotal acute scrotum testes blue dot appendix testis appendage hydatid detorsion manual detorsion open the book cremasteric reflex prehn bell clapper intermittent salvage orchidopexy orchidectomy',

@@ -14,20 +14,20 @@ const fs = require('fs');
 const path = require('path');
 
 const dir = path.resolve(process.argv[2] || path.join(__dirname, 'parts'));
-const parts = ['data.js', 'data2.js', 'data3.js', 'data4.js', 'data5.js', 'data6.js', 'data7.js', 'data8.js', 'data9.js', 'data10.js', 'data11.js', 'data12.js', 'data13.js', 'data14.js', 'data15.js', 'data16.js', 'data17.js', 'data18.js', 'data19.js', 'data20.js', 'data21.js', 'data22.js', 'data23.js', 'data24.js', 'data25.js', 'data26.js', 'data27.js', 'data28.js', 'data30.js', 'data31.js', 'data32.js', 'data33.js', 'data34.js', 'data35.js', 'data36.js', 'data37.js', 'data38.js', 'data39.js', 'data40.js', 'data41.js'].filter(f => fs.existsSync(path.join(dir, f)));
+const parts = ['data.js', 'data2.js', 'data3.js', 'data4.js', 'data5.js', 'data6.js', 'data7.js', 'data8.js', 'data9.js', 'data10.js', 'data11.js', 'data12.js', 'data13.js', 'data14.js', 'data15.js', 'data16.js', 'data17.js', 'data18.js', 'data19.js', 'data20.js', 'data21.js', 'data22.js', 'data23.js', 'data24.js', 'data25.js', 'data26.js', 'data27.js', 'data28.js', 'data30.js', 'data31.js', 'data32.js', 'data33.js', 'data34.js', 'data35.js', 'data36.js', 'data37.js', 'data38.js', 'data39.js', 'data40.js', 'data41.js', 'data42.js'].filter(f => fs.existsSync(path.join(dir, f)));
 const src = parts.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nmodule.exports = P;';
 const m = {exports: {}};
 new Function('module', src)(m);
 const P = m.exports;
 
 /* Views of the app that a link may point to (see the route list at the top of engine.js) */
-const VIEWS = ['top', 'home', 'search', 'tour', 'video', 'journey', 'learn', 'rules', 'pathways', 'saved', 'quiz', 'numbers', 'links', 'tools', 'poster', 'new', 'about', 'intro', 'install', 'pharmacy', 'dilution', 'share', 'guidelines', 'antidotes'];
+const VIEWS = ['top', 'home', 'search', 'tour', 'video', 'journey', 'learn', 'rules', 'pathways', 'saved', 'quiz', 'numbers', 'links', 'tools', 'poster', 'new', 'about', 'intro', 'install', 'pharmacy', 'dilution', 'share', 'guidelines', 'antidotes', 'antibiotics', 'abbreviations'];
 /* Every calculator the engine defines: the keys of its CALCS object */
 const CALC_IDS = (() => { const e = fs.readFileSync(path.join(dir, 'engine.js'), 'utf8'), b = e.slice(e.indexOf('const CALCS = {'), e.indexOf('\n};', e.indexOf('const CALCS = {'))); return [...b.matchAll(/^  ([a-z0-9]+):\{t:'/gm)].map(m => m[1]); })();
 const okHref = h => {
   if (/^https:\/\/drive\.google\.com\/(file\/d\/[\w-]+\/view|uc\?export=download&id=[\w-]+)$/.test(h)) return true; /* a source document's PDF in Drive, to open or download */
   if (/^https:\/\/linktr\.ee\/(hkldoctors_starterpack|pusat_sumber_farmasi|medsafehkl)$/.test(h) || h === 'https://sites.google.com/moh.gov.my/mers-bapfkkm/home') return true; /* the hospital's own link pages (starter pack round, 12 Nov 2026) and MOH's error reporting (its current page since 30 Nov 2026: mers.moh.gov.my no longer exists) */
-  if (/^https:\/\/sites\.google\.com\/moh\.gov\.my\/nag\/contents\/section-[a-c]-[\w-]+\/[\w-]+$/.test(h)) return true; /* the National Antimicrobial Guideline's topic pages: links only (26 Nov 2026) */
+  if (/^https:\/\/sites\.google\.com\/moh\.gov\.my\/nag\/contents\/section-[a-c]-[\w-]+\/[\w-]+$/.test(h) || /^https:\/\/sites\.google\.com\/moh\.gov\.my\/nag\/appendices\/[\w-]+$/.test(h)) return true; /* the National Antimicrobial Guideline's topic pages: links only (26 Nov 2026) */
   if (/^https:\/\/www\.moh\.gov\.my\/en\/publications-and-reports\/circulars\/list-of-circulars\/[\w-]+$/.test(h)) return true; /* an MOH circular's own page (the Nipah guideline, 26 Nov 2026) */
   const x = h.slice(1);
   if (P[x]) return true;

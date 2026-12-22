@@ -20,7 +20,9 @@ const VIEWS = [
   /* 26 Nov 2026: the current alerts card opened in full, the Nipah step with the national lines, an outcome with NAG links */
   ['home', 'alerts'], ['infection-alerts--nipah'], ['cellulitis--opd'],
   /* 26 Nov 2026, part 3: the four topics from open teaching sites, the three procedure scenes, the burns figure and the two calculators */
-  ['wounds'], ['eye-red'], ['nosebleed-ent'], ['red-flags'], ['wounds--db'], ['eye-red--chem'], ['xray-guide--kn'], ['xray-guide--wr'], ['calc-ottawa'], ['nosebleed-ent--nbfa'], ['eye-red--aac'], ['calc-burns'], ['calc-lamax'], ['calc-tetanus'], ['where'], ['calc-tca'], ['gz-rules--ivtent'], ['gz-rules--tentok'], ['gz-rules--ivcca']
+  ['wounds'], ['eye-red'], ['nosebleed-ent'], ['red-flags'], ['wounds--db'], ['eye-red--chem'], ['xray-guide--kn'], ['xray-guide--wr'], ['calc-ottawa'], ['nosebleed-ent--nbfa'], ['eye-red--aac'], ['calc-burns'], ['calc-lamax'], ['calc-tetanus'], ['where'], ['calc-tca'], ['gz-rules--ivtent'], ['gz-rules--tentok'], ['gz-rules--ivcca'],
+  /* 22 Dec 2026: the eight teaching entries and the new 3D figures */
+  ['electrolytes'], ['urticaria'], ['early-pregnancy'], ['uti'], ['needlestick'], ['zoster'], ['shoulder-dislocation'], ['abscess'], ['xray-guide--hp3'], ['xray-guide--ell'], ['xray-guide--sh2'], ['xray-guide--hd3']
 ];
 const srv = spawn(process.execPath, [path.join(__dirname, 'serve.js')], {env:{...process.env, PORT:String(port)}, stdio:'ignore'});
 const wait = ms => new Promise(r => setTimeout(r, ms));

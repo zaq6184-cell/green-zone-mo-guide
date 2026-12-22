@@ -119,12 +119,14 @@ const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
     if (titles.length) fs.writeFileSync(seenF, JSON.stringify(titles, null, 1));
   }
 
-  /* 4. Outside links in the built page */
+  /* 4. Outside links in the built page. Brackets are kept inside an address (the old MOH paths had "(KKM)");
+     a closing bracket or full stop at the end is dropped only when it does not close one inside (22 Dec 2026). */
+  const trimUrl = u => { u = u.replace(/[.,]+$/, ''); while (u.endsWith(')') && (u.split('(').length < u.split(')').length)) u = u.slice(0, -1).replace(/[.,]+$/, ''); return u; };
   report.push('', '## 4. Outside links', '');
   if (NO_LINKS) report.push('- Skipped (--no-links).');
   else {
     const page = fs.readFileSync(path.join(ROOT, 'green-zone-pathways.html'), 'utf8');
-    const urls = [...new Set((page.match(/https:\/\/[A-Za-z0-9./?=_%:&#~+-]+/g) || []).map(u => u.replace(/[.,)]+$/, '')))]
+    const urls = [...new Set((page.match(/https:\/\/[A-Za-z0-9./?=_%:&#~+()-]+/g) || []).map(trimUrl))]
       .filter(u => !/fonts\.(googleapis|gstatic)|cdn\.jsdelivr|huggingface|claude\.ai|w3\.org/.test(u) && !/\/(file\/d|forms\/d\/e|calc)\/?$/.test(u));
     const dead = [], refused = []; let i = 0;
     await Promise.all(Array.from({length:6}, async () => { while (i < urls.length){ const u = urls[i++]; const r = await get(u); if (r.status === 404 || r.status === 410 || r.err === 'ENOTFOUND') dead.push(`${u} (${r.status || r.err})`); else if ([401, 403, 429].includes(r.status)) refused.push(u); } }));

@@ -8,7 +8,7 @@
 
 /* Major depressive disorder, 2nd edition (MaHTAS, 2019): suicide risk, referral and admission (2.4 and 2.5, printed p6 to 7) */
 P['suicide-risk-cpg'] = {
-  title:'Suicide risk, referral and admission: MDD CPG 2019', grp:'cpg', src:'CPG Management of Major Depressive Disorder, 2nd ed. (2019)', isnew:true,
+  title:'Suicide risk, referral and admission: MDD CPG 2019', grp:'cpg', src:'CPG Management of Major Depressive Disorder, 2nd ed. (2019)',
   lead:'What the national depression guideline (2019) prints on suicide risk: its twelve risk factors, why no scale decides on its own, and its lists for referral to psychiatric services (which may be through the emergency department) and for admission.',
   kw:'suicide suicidal self harm self-harm depression depressed attempted suicide overdose psychiatry psychiatric referral mental health act bunuh diri cederakan diri murung',
   start:'assess',
@@ -62,7 +62,7 @@ P['suicide-risk-cpg'] = {
 
 /* Tuberculosis, 4th edition (MaHTAS, 2021): the patient who may have TB, first tests, notification, and drug reactions */
 P['tb-cpg'] = {
-  title:'Tuberculosis: CPG 4th edition (2021)', grp:'cpg', src:'CPG Management of Tuberculosis, 4th ed. (2021)', isnew:true,
+  title:'Tuberculosis: CPG 4th edition (2021)', grp:'cpg', src:'CPG Management of Tuberculosis, 4th ed. (2021)',
   lead:'The national TB guideline (2021) for the emergency department: who to suspect, the first tests, notification within seven days, reactions to TB drugs that bring patients back, and when to refer. Isolation is the department\'s memo: the CPG does not cover it.',
   kw:'tb tuberculosis ptb batuk kering cough haemoptysis night sweats sputum afb xpert notification notify anti-tb drug reaction dili hepatitis rash batuk darah',
   start:'menu',
@@ -119,7 +119,7 @@ P['tb-cpg'] = {
 
 /* Periodontal abscess, 2nd edition (Oral Health Division, MOH, December 2016): recognise it, spot systemic spread, antibiotics when indicated, refer */
 P['perio-cpg'] = {
-  title:'Dental (periodontal) abscess: CPG 2016', grp:'cpg', src:'CPG Management of Periodontal Abscess, 2nd ed. (Dec 2016)', isnew:true,
+  title:'Dental (periodontal) abscess: CPG 2016', grp:'cpg', src:'CPG Management of Periodontal Abscess, 2nd ed. (Dec 2016)',
   ack:'the Oral Health Division (OHD), Ministry of Health Malaysia',
   lead:'The national guideline (December 2016) on periodontal abscess, the gum abscess beside a tooth: how it presents, the signs of systemic spread that send it to hospital, pain relief, when antibiotics are indicated and which, and dental review within 24 to 48 hours.',
   kw:'dental abscess tooth abscess toothache gum swelling gum abscess periodontal gusi bengkak sakit gigi bengkak gigi nanah gigi',
