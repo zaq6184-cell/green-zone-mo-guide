@@ -1033,14 +1033,14 @@ P['zoster'] = {
       'In Bell\'s palsy, adding an antiviral to the steroid has not been shown to help; in Ramsay Hunt, RCEM\'s best evidence, though high-quality studies are lacking, favours the two together (RCEM)',
       esrc22(HZ_R1 + '; ' + HZ_L2 + '; ' + HZ_W3 + '; ' + HZ_R5)], next:'rhsend'},
     rhsend:{end:'neutral', title:'Ramsay Hunt: antiviral and steroid, and where', items:[
-      'An antiviral with a steroid: WikEM gives prednisone 60 mg daily for 7 days; RCEM, high-dose steroid with aciclovir, on the best evidence there is (high-quality studies are lacking); LITFL, the steroid\'s benefit is less clear but expert consensus favours it',
+      'An antiviral with a steroid: prednisolone 60 mg daily, the form the ED pharmacy stocks (5 mg tablets), where WikEM names prednisone 60 mg daily for 7 days; how long, 7 days or a taper, is for ORL to say and is under Still to confirm. RCEM, high-dose steroid with aciclovir, on the best evidence there is (high-quality studies are lacking); LITFL, the steroid\'s benefit is less clear but expert consensus favours it',
       'When to start: WikEM says treatment works best started within 3 days of symptoms (its line heads the whole treatment list); LITFL, the antiviral within 72 hours',
       'Severe, with vertigo, tinnitus or hearing loss: consider an IV antiviral first, then oral (LITFL)',
       HZ_AV,
       'Protect the eye; consider ophthalmology if the eye will not close (LITFL)',
       'Where it goes differs: primary care follow-up (WikEM); neurology review for every case, and many may need admission (LITFL)'],
       links:[HZ_NAG_A14,['#ckd-cpg--abx','CKD CPG: antivirals by kidney function (its Doses tab)'],['#red-flags--dz1','Dizziness or vertigo: red flags']],
-      gap:esrc22(HZ_W3 + '; ' + HZ_R1 + '; ' + HZ_L2) + ' The team that takes it, and the steroid, are the department\'s choice (Still to confirm).'},
+      gap:esrc22(HZ_W3 + '; ' + HZ_R1 + '; ' + HZ_L2) + ' The team that takes it, and how long the steroid runs, are under Still to confirm.'},
 
     imm:{step:'Widespread zoster, or an immunocompromised patient', items:[
       'Disseminated: more than 20 lesions outside the main and neighbouring dermatomes (WikEM; its footnote adds 3 or more dermatomes); it can spread to the liver, lung and brain',
@@ -1094,7 +1094,7 @@ P['zoster'] = {
         'Zoster near the eye: a rash under 1 week old (WikEM) against within 72 hours, but considered in almost every case (LITFL)',
         'Ramsay Hunt: treatment best within 3 days (WikEM, a line over its whole treatment list) or the antiviral within 72 hours (LITFL)']},
       {h:'Ramsay Hunt', src:'Read 22 Dec 2026', items:[
-        'Steroid: prednisone 60 mg daily for 7 days (WikEM), high-dose on the best evidence there is, high-quality studies lacking (RCEM), favoured by expert consensus on less clear evidence (LITFL)',
+        'Steroid: 60 mg daily for 7 days of prednisone (WikEM; the guide names prednisolone, the form the ED pharmacy stocks), high-dose on the best evidence there is, high-quality studies lacking (RCEM), favoured by expert consensus on less clear evidence (LITFL)',
         'Where it goes: primary care follow-up (WikEM) against neurology review for every case, with many needing admission (LITFL)']},
       {h:'Disseminated zoster', src:'WikEM', items:['More than 20 lesions outside the main and neighbouring dermatomes (WikEM\'s text) against 3 or more dermatomes (its footnote); no other source read defines it']}]},
     {l:'Sources', notes:[
@@ -1122,6 +1122,11 @@ eduSteps('zoster');
    background from the sources, never the department's procedure; who reduces is already under Still to confirm (the
    orthopaedic memo's point 2.1.1). The MOH SPG for AMOs in Emergency Medicine and Trauma Services is cited only (rule 3).
    The CoA and MSA anaesthesia medication guideline (MY_ANS, data35.js) was not read for sedation: nothing here comes from it.
+   24 Dec 2026, at Krishna's "Yes, pass all seven on" (the dose review, his Claude Doc "Green Zone guide: doses to confirm"):
+   the sedation step takes its doses from the department's dosing and dilution guide (pp 105, 125), the MOH ETD pain
+   guideline, 2nd ed., 2020 (pp 28, 37, 40; in the guide's own words, as its copyright reserves all rights; rule 3
+   applies to its advisor, so it is cited only) and the RCEM Best Practice Guideline on procedural sedation (Aug 2022, p31),
+   each read on its page that day. The lignocaine maximum stays under Still to confirm, for Pharmacy.
    No advice array: return advice after a reduction is not in the sources read (row 114). */
 const SH_READ = '22 Dec 2026';
 const SH_WA = 'WikEM, Anterior shoulder dislocation', SH_WS = 'WikEM, Shoulder dislocation', SH_WP = 'WikEM, Posterior shoulder dislocation', SH_WI = 'WikEM, Inferior shoulder dislocation', SH_WX = 'WikEM, Axillary neuropathy', SH_WSED = 'WikEM, Sedative agents (the table on its Procedural sedation page)';
@@ -1131,6 +1136,7 @@ const SH_SP = 'St Emlyn\'s, FRCEM revision guide: procedure stations', SH_SN = '
 const SH_MOH = 'MOH Standard Practice Guidelines for Assistant Medical Officers in Emergency Medicine and Trauma Services (Nov 2023), Chapter 18, pp 44 to 45, and Appendix 16, p101';
 const SH_DEPT = 'Department: joint dislocation reminder, 26 Jun 2023; Orthopaedic Department letter, 17 Jan 2018; orthopaedic referral memo HKL/JK/98/188/3(8)24, 17 May 2024 (the guide\'s referral rules).';
 const SH_DEPT_LINE = 'The department: every joint dislocation, the shoulder included, goes to the ortho MO on call 1 or 2, before or after reduction, not to the orthopaedic clinic';
+const SH_DOSE = 'the department\'s dosing and dilution guide (3rd ed., Jan 2026), printed pp 105 and 125; MOH, Pain Management in Emergency & Trauma Department, 2nd ed., 2020, printed pp 28, 37 and 40 (in the guide\'s own words: its copyright reserves all rights); RCEM Best Practice Guideline, Procedural Sedation in the Emergency Department (Aug 2022), p31; ' + SH_RP + '. Doses read 24 Dec 2026';
 const SH_REF = [['#referral-rules--orthoc','Refer to the orthopaedic team on call'],['#referral-rules--ortho','Orthopaedics: on call or clinic?']];
 const SH_XR = [['#xray-guide--sh','Shoulder films: two views'],['#xray-guide--sh2','Where is the humeral head? (the shoulder in 3D)'],['#xray-guide--sh3','Do not miss a posterior dislocation']];
 
@@ -1220,17 +1226,22 @@ P['shoulder-dislocation'] = {
     sed:{end:'neutral', title:'Shoulder dislocation: pain relief and sedation in the sources', items:[
       'The sooner it is diagnosed, the easier it is to reduce, often under Entonox or Penthrox alone (RCEM). Neither is on the ED pharmacy list or in the department\'s dosing and dilution guide',
       'Procedural sedation is often needed (WikEM); it should follow a locally approved policy, with monitoring (RCEM)',
-      'An opioid with a benzodiazepine: RCEM says giving them together is not regarded as safe practice, and that an opioid, when needed, goes first and is given time to work fully before the sedative; WikEM\'s table pairs fentanyl with midazolam, fentanyl first',
-      'Doses as the sources print them (UK and US practice, not the department\'s): midazolam 2 to 2.5 mg IV at first, then further 1 mg doses repeated after 2 to 5 minutes, titrated to effect, starting lower, 0.5 to 1 mg and then 0.5 mg doses, in adults over 60 and the chronically ill or debilitated (RCEM); WikEM, adult doses, IV: ketamine 1 to 2 mg/kg; propofol 0.5 to 1 mg/kg over 3 to 5 minutes; fentanyl 0.5 to 1 mcg/kg with midazolam 1 to 2 mg',
+      'Where: reducing a dislocation of a major joint under these drugs belongs in a monitored clinical area, with enough staff, by clinicians with advanced airway skills and training in these drugs (MOH ETD pain guideline, printed p28)',
+      'Midazolam, adult IV: 0.5 to 2.5 mg as a slow bolus over 1 to 2 minutes, repeated every 2 to 5 minutes as needed; usual total 5 mg (dosing guide, printed p125). Over 60, or chronically ill or debilitated: start at 0.5 to 1 mg, then 0.5 mg doses, a total under 3.5 mg (RCEMLearning)',
+      'Ketamine, adult IV: start at 1 mg/kg, where the dosing guide\'s 1 to 2 mg/kg over 1 to 2 minutes (printed p105; repeat 0.5 to 1 mg/kg every 5 to 10 minutes) and the MOH guideline\'s 0.5 to 1 mg/kg (then 0.25 to 0.5 mg/kg) meet. 65 and over: 0.25 to 0.5 mg/kg, then 0.25 mg/kg (MOH, Table 6, printed p40)',
+      'Propofol, adult IV: 0.5 to 1 mg/kg over 1 minute, then 0.5 mg/kg. 65 and over: 0.5 mg/kg over 3 minutes, then 0.25 mg/kg (MOH, Table 6, printed p40)',
+      'Fentanyl with midazolam: the MOH guideline lists the pair for closed manual reduction of a fracture or dislocation, beside ketamine with or without midazolam and fentanyl with propofol (printed p37). Give fentanyl first, a few minutes before the sedative, and no more than 0.5 mcg/kg with another sedative (RCEM Best Practice Guideline, Aug 2022, p31)',
+      'Where the sources differ on the pair: RCEMLearning says an opioid with a benzodiazepine together is not regarded as safe practice, and that an opioid, when needed, goes first and is given time to work fully before the sedative; WikEM pairs fentanyl with midazolam, fentanyl first',
       'Propofol is often used for orthopaedic reductions for its muscle relaxation, but can depress breathing and lower the blood pressure; ketamine needs caution in the elderly and with known heart disease; etomidate\'s myoclonus is unwelcome for a reduction (WikEM). RCEM lists airway instability or tracheal disease among ketamine\'s relative contraindications',
       'The department\'s dosing and dilution guide has fentanyl (printed pp 59 to 60), ketamine (pp 105 to 107), midazolam (pp 125 to 127), propofol (pp 174 to 176) and lignocaine (pp 115 to 116), all on the hospital\'s 2026 high alert list: it leads on the drug, the dose and the dilution',
       'Staff and monitoring (RCEM, UK practice): three people for IV moderate sedation, a doctor sedating, an operator and a nurse; heart rate, blood pressure, respiratory rate, oxygen saturation and continuous waveform capnography',
       'Fasting: no clear evidence that breaking elective fasting rules raises the risk of aspiration (RCEM); home with written advice after sedation, and a responsible adult (RCEM)',
-      'Intra-articular lignocaine instead of sedation: 10 to 20 ml (WikEM, anterior page), or 20 ml of 1%, with fewer complications, equal pain control and a shorter stay than sedation (WikEM, shoulder page, from a trial it cites); RCEM: reported to be useful, though at operation on an acute dislocation the injection is often found misplaced. Check the dose against the maximum (the calculator) and know the toxicity step',
+      'Intra-articular lignocaine instead of sedation: 20 ml of 1% (200 mg), with fewer complications, equal pain control and a shorter stay than sedation (WikEM, shoulder page, from a trial it cites); RCEM: reported to be useful, though at operation on an acute dislocation the injection is often found misplaced',
+      'Check the strength: the dosing guide\'s lignocaine is 2% (100 mg in 5 ml, printed p115), and 20 ml of 2% is 400 mg, twice that dose. The maximum for this use is under Still to confirm with Pharmacy; check the dose against the calculator and know the toxicity step',
       'The department: the orthopaedic memo has the ED do the procedural sedation for a fracture that needs closed manipulation (CMR); it says nothing specific on shoulder dislocations',
       'A UK department set up a "shoulder bench" after finding it sedated more than half its patients and did not meet RCEM\'s standard of 75% within 2 hours (St Emlyn\'s, a conference report)'],
       links:[['#dilution','ED dosing and dilution guide'],['#calc-lamax','Local anaesthetic: maximum dose calculator'],['#wounds--la','Local anaesthetic: how much'],['#wounds--last','Local anaesthetic toxicity'],SH_REF[0]],
-      gap:esrc22(SH_R + '; ' + SH_WA + '; ' + SH_WS + '; ' + SH_WSED + '; ' + SH_RA + '; ' + SH_RP + '; ' + SH_SN) + ' The Malaysian anaesthesia medication guideline (' + MY_ANS + ') is cited in this guide for local anaesthetic only (Wounds), and was not read for sedation. Which drugs, doses and staff the department uses for a shoulder is under Still to confirm.'},
+      gap:esrc22(SH_R + '; ' + SH_WA + '; ' + SH_WS + '; ' + SH_WSED + '; ' + SH_RA + '; ' + SH_RP + '; ' + SH_SN) + ' Doses: ' + SH_DOSE + '. The Malaysian anaesthesia medication guideline (' + MY_ANS + ') is cited in this guide for local anaesthetic only (Wounds), and was not read for sedation. Who sedates, with what staff, and the lignocaine maximum for this use are under Still to confirm.'},
 
     tech:{step:'Reduction techniques: background from the sources', items:[
       'No technique is proven better than another (RCEM). A network meta-analysis of 14 studies and 1189 patients found no significant difference in success against Kocher, the reference method (RCEM FOAMed)',
@@ -1270,8 +1281,12 @@ P['shoulder-dislocation'] = {
         'Axillary nerve injury: 42% (WikEM\'s background, from StatPearls) against up to 14% (WikEM\'s complications, the same page)',
         'Views: three with a modified axillary, the Y view to tell anterior from posterior (WikEM); two, AP and modified axial, the axial preferred and the Y view not recommended for a posterior dislocation (RCEM)',
         'A film before reduction: may be skipped in some patients (WikEM) against always in older patients or with any hint of trauma (RCEM FOAMed, the reviewer\'s bottom line)',
-        'Sedation: an opiate with a benzodiazepine together is not safe practice (RCEM) against fentanyl with midazolam, fentanyl first (WikEM); midazolam 2 to 2.5 mg then further 1 mg doses, starting lower over 60 or when chronically ill or debilitated (RCEM) against 1 to 2 mg with fentanyl (WikEM)',
-        'Intra-articular lignocaine: 10 to 20 ml, fewer complications than sedation (WikEM) against useful but often found misplaced at operation (RCEM)',
+        'Sedation: an opiate with a benzodiazepine together is not safe practice (RCEMLearning) against fentanyl with midazolam, fentanyl first (WikEM), and the pair listed for closed manual reduction (MOH ETD pain guideline, p37)',
+        'Midazolam: 2 to 2.5 mg at first, then 1 mg doses after 2 to 5 minutes (RCEMLearning), against 0.5 to 2.5 mg, usual total 5 mg (the dosing guide, p125), 1 to 2 mg with fentanyl (WikEM) and 0.02 to 0.03 mg/kg, then 0.01 to 0.02 mg/kg (MOH, p40)',
+        'Ketamine: 1 to 2 mg/kg (the dosing guide, p105; WikEM) against 0.5 to 1 mg/kg (MOH, p40); the step starts at 1 mg/kg, where they meet',
+        'Propofol: 0.5 to 1 mg/kg over 1 minute (MOH, p40) against over 3 to 5 minutes (WikEM)',
+        'Fentanyl: 0.5 to 1 mcg/kg with midazolam (WikEM) against no more than 0.5 mcg/kg with another sedative (RCEM Best Practice Guideline, p31) and 1 to 2 mcg/kg, then 0.5 to 1 mcg/kg, for any procedure (MOH, p40)',
+        'Intra-articular lignocaine: 20 ml of 1%, fewer complications than sedation (WikEM) against useful but often found misplaced at operation (RCEM)',
         'Chronic dislocation: over 4 weeks, 3 to 4 weeks, over 3 weeks (WikEM\'s pages)',
         'Sling: about a week, then 1 to 3 weeks, in adduction and internal rotation (WikEM) against three weeks traditionally, or an external rotation splint (RCEM)',
         'Posterior: procedural sedation and an immobiliser in adduction and internal rotation (WikEM) against a general anaesthetic and neutral or external rotation for 4 weeks (LITFL)',
@@ -1282,11 +1297,13 @@ P['shoulder-dislocation'] = {
         'RCEMLearning (Royal College of Emergency Medicine): Shoulder and Brachial Plexus Injury; Safe Sedation Procedures in Adults; FOAMed, May 2023. rcemlearning.co.uk, CC BY-NC 3.0. Two module pages (Anterior/Inferior Gleno-humeral Dislocation; Medico-legal and Other Considerations) print no licence: facts only',
         'LITFL: Posterior Shoulder Dislocation; FARES method; Cunningham Shoulder Technique; Spaso technique; Bankart Lesion; Hill-Sachs defect; Axillary Nerve Lesions; Dislocated? Put your shoulder into it! litfl.com, CC BY-NC-SA 4.0',
         'St Emlyn\'s: FRCEM revision guide, procedure stations; NEM Conference 2018. stemlynsblog.org, CC BY-NC-SA 4.0',
-        'Each in the guide\'s own words, credited to its source; none endorses this guide'],
+        'Each in the guide\'s own words, credited to its source; none endorses this guide',
+        'The sedation doses, read 24 Dec 2026: the department\'s dosing and dilution guide (3rd ed., Jan 2026); MOH, Pain Management in Emergency & Trauma Department, 2nd ed., 2020, in the guide\'s own words, as its copyright reserves all rights; RCEM Best Practice Guideline, Procedural Sedation in the Emergency Department (Aug 2022), facts only'],
         refs:[['WikEM, Anterior shoulder dislocation','https://wikem.org/wiki/Anterior_shoulder_dislocation'],['WikEM, Shoulder dislocation','https://wikem.org/wiki/Shoulder_dislocation'],['WikEM, Posterior shoulder dislocation','https://wikem.org/wiki/Posterior_shoulder_dislocation'],['WikEM, Inferior shoulder dislocation','https://wikem.org/wiki/Inferior_shoulder_dislocation'],['WikEM, Axillary neuropathy','https://wikem.org/wiki/Axillary_neuropathy'],['WikEM, Sedative agents','https://wikem.org/wiki/Template:Sedative_agents'],
           ['RCEMLearning, Shoulder and Brachial Plexus Injury','https://www.rcemlearning.co.uk/reference/shoulder-and-brachial-plexus-injury/'],['RCEMLearning module, Anterior/Inferior Gleno-humeral Dislocation','https://www.rcemlearning.co.uk/modules/shoulder-and-brachial-plexus/lessons/management-50/topic/traumatic-conditions-dislocations-anteriorinferior-glenohumeral-dislocation/'],['RCEMLearning module, Medico-legal and Other Considerations','https://www.rcemlearning.co.uk/modules/shoulder-and-brachial-plexus/lessons/medicolegal-and-other-considerations/'],['RCEMLearning FOAMed, May 2023','https://www.rcemlearning.co.uk/foamed/may-2023/'],['RCEMLearning, Safe Sedation Procedures in Adults','https://www.rcemlearning.co.uk/reference/adult-procedural-sedation/'],
           ['LITFL, Posterior Shoulder Dislocation','https://litfl.com/posterior-shoulder-dislocation/'],['LITFL, FARES method','https://litfl.com/fares-method-for-shoulder-reduction/'],['LITFL, Cunningham Shoulder Technique','https://litfl.com/cunningham-shoulder-technique/'],['LITFL, Spaso technique','https://litfl.com/spaso-technique/'],['LITFL, Bankart Lesion','https://litfl.com/bankart-lesion/'],['LITFL, Hill-Sachs defect','https://litfl.com/hill-sachs-lesion/'],['LITFL, Axillary Nerve Lesions','https://litfl.com/axillary-nerve-lesions/'],['LITFL, Dislocated? Put your shoulder into it!','https://litfl.com/dislocated-put-your-shoulder-into-it/'],
           ['St Emlyn\'s, procedure stations','https://www.stemlynsblog.org/chapter-9-procedure-stations/'],['St Emlyn\'s, NEM Conference 2018','https://www.stemlynsblog.org/st-emlyns-goes-further-north-nem-conference-nemc18/'],
+          ['RCEM Best Practice Guideline, Procedural Sedation in the ED (Aug 2022)','https://rcem.ac.uk/wp-content/uploads/2022/08/RCEM_BPC_Procedural_Sedation_Final_Aug_22.pdf'],['MOH, Pain Management in Emergency & Trauma Department, 2nd ed. (2020)','https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/Program-Bebas-Kesakitan/Pain_Management_in_ETD_2020_2nd_Ed._.pdf'],
           ['The department\'s dosing and dilution guide: fentanyl, ketamine, lignocaine, midazolam, propofol','#dilution']]},
       {h:'Malaysian and department sources', src:'MOH; the department', items:[
         SH_MOH + ': limb assessment and splint checks, cited only, in the guide\'s own words',
