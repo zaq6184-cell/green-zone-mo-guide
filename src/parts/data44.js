@@ -10,6 +10,7 @@
    The PD_ constants are the printed tables the calculators read (CALCS in engine.js, with CALC_FACTS). */
 const PD5 = 'MOH, Paediatric Protocols for Malaysian Hospitals, 5th edition (2025)';
 const pdsrc = (pp, more) => 'Source: ' + PD5 + ', ' + pp + (more ? '; ' + more : '') + '. In the guide\'s own words, read 26 Dec 2026.';
+const EDDG_T = 'ED dosing and dilution guide, 3rd edition (January 2026)';
 const PD_MPA = 'Malaysian Paediatric Association, Guidelines on the Management of Acute Diarrhoea in Children, 2nd edition (2026)';
 /* Normal values, p2: [age, guide weight, breathing rate and heart rate from the 5th to the 95th centile] */
 const PD_VITALS = [['Birth', 3.5, '25–50', '120–170'], ['1 month', 4, '25–50', '120–170'], ['3 months', 5, '25–45', '115–160'], ['6 months', 8, '20–40', '110–160'], ['12 months', 10, '20–40', '110–160'],
@@ -117,7 +118,7 @@ P['paeds-scores'] = {
         'Admit instead (p184): no answer to standard home treatment or to nebulised salbutamol, or a relapse within 4 hours of it'],
       links:[['#calc-pas', 'PAS with doses'], ['#children--asthma', 'The department\'s asthma poster'], ['#asthma-zone', 'Asthma Zone flow']], gap:pdsrc('p184 to p187')},
     pasmo:{end:'observe', title:'Moderate asthma attack (PAS 8 to 11)', items:[
-        'Salbutamol by MDI and spacer now and every 20 minutes for 3 doses, or oxygen-driven nebulised salbutamol',
+        'Salbutamol by MDI and spacer, 3 doses 20 minutes apart, the first now; or oxygen-driven nebulised salbutamol',
         'Oxygen to keep SpO2 at 94 to 98%',
         'Oral steroid as soon as possible after the first salbutamol, within 60 minutes of triage',
         'Vital signs and PAS every 30 to 60 minutes',
@@ -127,7 +128,7 @@ P['paeds-scores'] = {
       links:[['#calc-pas', 'PAS with doses'], ['#children--asthma', 'The department\'s asthma poster']], gap:pdsrc('p184, p186 and p187')},
     passe:{end:'admit', title:'Severe asthma attack (PAS 12 to 15)', items:[
         'Oxygen to keep SpO2 at 94 to 98%',
-        'Oxygen-driven nebulised salbutamol, ipratropium and steroid now and every 20 minutes for 3 doses',
+        'Oxygen-driven nebulised salbutamol, ipratropium and steroid: 3 doses, 20 minutes apart, the first now',
         'Oral or IV steroid as soon as possible after the first dose, within 20 minutes of triage; consider IV access or a blood gas',
         'Vital signs and PAS every 20 to 30 minutes',
         'PAS the same: nebulised salbutamol and ipratropium every 20 minutes for 3 more, and IV magnesium sulphate or SC terbutaline',
@@ -136,23 +137,23 @@ P['paeds-scores'] = {
       links:[['#calc-pas', 'PAS with doses'], ['#gz-rules--uphow', 'Uptriage: who to tell']], gap:pdsrc('p184, p186 and p187')},
     pasli:{end:'admit', title:'Life-threatening asthma: respiratory failure', items:[
         'See the child at once: 100% oxygen, support the ventilation without over-ventilating, continuous cardiopulmonary monitoring',
-        'Oxygen-driven nebulised salbutamol, ipratropium and steroid every 20 minutes for 3 doses, back to back or continuous',
+        'Oxygen-driven nebulised salbutamol (consider it neat, p187), ipratropium and steroid: 3 doses, 20 minutes apart, back to back or continuous',
         'Systemic steroid as soon as possible after the first nebuliser, within 20 minutes of triage',
-        'IV magnesium sulphate (it can lower the blood pressure) or SC terbutaline; IV access and a blood gas',
-        'No better: add IV salbutamol on continuous ECG monitoring, IV fluid, a chest X-ray, and PICU or PHDU'],
-      links:[['#calc-pas', 'PAS with doses'], ['#gz-rules--uphow', 'Uptriage: who to tell']], gap:pdsrc('p186')},
+        'IV magnesium sulphate (it can lower the blood pressure) or SC terbutaline 5 to 10 micrograms/kg, at most 0.5 mg (p187); IV access and a blood gas',
+        'No better: add IV salbutamol, one bolus of 5 to 15 micrograms/kg over 10 minutes, then 1 to 5 micrograms/kg a minute (p187), on continuous ECG monitoring; IV fluid, a chest X-ray, and PICU or PHDU'],
+      links:[['#calc-pas', 'PAS with doses'], ['#gz-rules--uphow', 'Uptriage: who to tell']], gap:pdsrc('p186 and p187')},
 
     /* ---- Croup: Westley ---- */
     croup:{calc:'croup', q:'Westley croup score: which band?', hint:'Five signs, 0 to 17 points (p193). The calculator adds them. Keep the child calm: a blood gas does not help and may distress the child.', info:PD_CROUP.map(([h, o]) => h + ': ' + o.map(([n, t]) => t.replace(/^[A-Z]/, m => m.toLowerCase()) + ' ' + n).join(', ')),
       opts:[['2 or less: mild', 'crmi'], ['3 to 7: moderate', 'crmo'], ['8 to 11: severe', 'crse'], ['Over 12: impending respiratory failure', 'crif']]},
     crmi:{end:'discharge', title:'Mild croup (2 or less): treat as an outpatient', items:[
-        'Dexamethasone 0.15 mg/kg once, by mouth or injection (preferred); it may be repeated at 12 and 24 hours',
+        'Dexamethasone 0.15 mg/kg once, by mouth or injection: the preferred drug. It may be repeated at 12 and 24 hours',
         'Or oral prednisolone 1 to 2 mg/kg once; or, if vomiting, nebulised budesonide 2 mg once',
-        'Better: home. No better, or worse: nebulised adrenaline 1:1000, 0.5 ml/kg, at most 5 ml, and treat as moderate',
+        'Better: home. No better, or worse: nebulised adrenaline 1:1000, 0.5 ml/kg, at most 5 ml, which the chart places under moderate croup, an admission',
         'Admit instead if under 6 months, drinking poorly, looking toxic or sick, or living far away without reliable transport (p193)'],
       links:[['#calc-croup', 'Westley score with doses'], ['#children--croup', 'The department\'s croup notes']], gap:pdsrc('p193 and p194')},
     crmo:{end:'admit', title:'Moderate croup (3 to 7): admit', items:[
-        'Dexamethasone 0.3 to 0.6 mg/kg once, by mouth or injection, and/or nebulised budesonide 2 mg, then 1 mg every 12 hours',
+        'Dexamethasone 0.3 to 0.6 mg/kg once, by mouth or injection (a footnote still advises 0.6 mg/kg), and/or nebulised budesonide 2 mg, then 1 mg every 12 hours',
         'No better, or worse: nebulised adrenaline 1:1000, 0.5 ml/kg, at most 5 ml',
         'Antibiotics only if a bacterial infection on top is strongly suspected or the child is very ill; IV fluids only if the child cannot drink (p193)'],
       links:[['#calc-croup', 'Westley score with doses'], ['#children--pat', 'Where to send a child']], gap:pdsrc('p193 and p194')},
@@ -273,20 +274,23 @@ P['paeds-scores'] = {
     fit1:{calc:'pfit', step:'Fitting for 5 minutes: the first drug', items:[
         'Airway, breathing, circulation, high-flow oxygen; IV access and bloods, above all glucose and electrolytes',
         'The child\'s own emergency plan comes first, and doses given before hospital count',
-        'With IV access: midazolam 0.2 mg/kg, at most 10 mg; or diazepam 0.15 to 0.2 mg/kg, at most 5 mg in an infant and 10 mg in a child',
+        'With IV access: midazolam 0.2 mg/kg, at most 10 mg; or diazepam 0.15 to 0.2 mg/kg, at most 5 mg in an infant and 10 mg in a child; each at 2 mg a minute (p277)',
         'No IV access: rectal diazepam 0.5 mg/kg under 5 years, 0.3 mg/kg at 6 to 11 years, 0.2 mg/kg over 12 years, at most 10 mg',
         'Or midazolam, at most 10 mg: buccal 0.2 to 0.5 mg/kg, intranasal 0.2 mg/kg, or intramuscular 0.2 mg/kg (5 mg at 13 to 40 kg, 10 mg over 40 kg)',
-        'Check again 5 minutes after the first dose: still fitting, go on', pdsrc('p276')], next:'fit2'},
+        'Check again 5 minutes after the first dose: still fitting, go on', pdsrc('p276 and p277')], next:'fit2'},
     fit2:{step:'Still fitting 5 minutes after the first dose', items:[
         'Check airway, breathing and circulation, then give a second benzodiazepine dose: 2 doses at most, counting any before hospital',
         'Get the second-line drug ready now', 'Check again 5 minutes after the second dose: still fitting, go on', pdsrc('p276')], next:'fit3'},
     fit3:{calc:'pfit', step:'Still fitting 5 minutes after the second dose (10 to 30 minutes)', items:[
-        'Any one of: levetiracetam 40 mg/kg over 5 to 10 minutes; phenytoin 20 mg/kg over 20 to 30 minutes on a cardiac monitor, at most 1.25 g; phenobarbitone 20 mg/kg over 20 to 30 minutes, at most 1 g; sodium valproate 20 mg/kg over 5 to 10 minutes, at most 1.25 g; or midazolam 0.2 mg/kg then an infusion',
+        'Any one of: levetiracetam 40 mg/kg over 5 to 10 minutes, no maximum printed; phenytoin 20 mg/kg over 20 to 30 minutes on a cardiac monitor, at most 1.25 g; phenobarbitone 20 mg/kg over 20 to 30 minutes, at most 1 g; sodium valproate 20 mg/kg over 5 to 10 minutes, at most 1.25 g; or midazolam 0.2 mg/kg, at most 10 mg, at 2 mg a minute, then an infusion of 1 to 5 micrograms/kg a minute (p276), or 3 to 5 and at most 15 (p277)',
+        'After 2 doses of a benzodiazepine, change quickly to a drug that is not one (p276)',
+        'The two pages differ on speed. Levetiracetam: over 5 to 10 minutes, or 10. Phenobarbitone: over 20 to 30 minutes, or at 25 to 50 mg a minute. Valproate: over 5 to 10 minutes (p276), or 1 to 5 minutes at 20 to 50 mg a minute (p277), a rate that takes much longer than that in all but a small child: ask the paediatric team how fast',
+        'Phenytoin goes in 0.9% saline, 10 mg/ml at most (p277)',
         'Already on phenytoin: use another one, unless the child\'s plan says otherwise',
         'Prepare for intubation: past 30 minutes it is likely', pdsrc('p276 and p277')], next:'fit4'},
     fit4:{end:'admit', title:'Still fitting at 30 minutes: refractory status epilepticus', items:[
         'Another second-line drug, then a coma induced with an anaesthetic infusion; in children, midazolam', 'Critical care with EEG monitoring', 'Consult the paediatric neurologist and tell PICU'],
-      links:[['#calc-pfit', 'Seizure drug doses'], ['#code-blue', 'Code Blue']], gap:pdsrc('p276 and p277') + ' The two pages differ: valproate over 5 to 10 or 1 to 5 minutes; the midazolam infusion 1 to 5, or 3 to 5 and up to 15 mcg/kg/min.'},
+      links:[['#calc-pfit', 'Seizure drug doses'], ['#code-blue', 'Code Blue']], gap:pdsrc('p276 and p277') + ' The two pages differ on speeds and on the midazolam infusion: the step before this lists them.'},
 
     /* ---- Child GCS ---- */
     pgcs:{end:'neutral', title:'Glasgow Coma Scale for infants and children', items:[
@@ -413,21 +417,21 @@ P['paeds-scores'] = {
         'Stable with a normal ECG, 5.5 to 6.0: consider salbutamol, bicarbonate for acidosis, and resonium',
         'Calcium 0.1 mmol/kg: calcium gluconate 10% 0.5 ml/kg, at most 20 ml, or calcium chloride 0.2 ml/kg, at most 10 ml; over 2 to 5 minutes if unstable, 15 to 20 minutes if stable, on a cardiac monitor',
         'Salbutamol 2.5 to 5 mg nebulised, repeated as needed',
-        'Glucose 10% at 5 ml/kg an hour, or 20% at 2.5 ml/kg an hour; once the sugar is over 10 mmol/L and the potassium is not falling, add insulin 0.05 units/kg an hour',
-        'Sodium bicarbonate 1 to 2 mmol/kg, over 5 minutes if severe, 30 minutes if mild to moderate; calcium resonium 0.3 to 0.6 g/kg every 6 hours by mouth or rectum'],
+        'Glucose 10% at 5 ml/kg an hour, or 20% at 2.5 ml/kg an hour; once the sugar is over 10 mmol/L and the potassium is not falling, add IV insulin 0.05 units/kg an hour, adjusted to the glucose',
+        'Sodium bicarbonate 1 to 2 mmol/kg, over 5 minutes if severe, 30 minutes if mild to moderate; calcium resonium 0.3 to 0.6 g/kg (adult 15 to 30 g) every 6 hours by mouth or rectum'],
       links:[['#calc-phyperk', 'Doses by weight'], ['#electrolytes', 'High potassium in an adult']], gap:pdsrc('p70')}
   },
   tables:[
     {title:'Normal values (p2)', head:['Age', 'Guide weight (kg)', 'Breathing rate (/min)', 'Heart rate (/min)'], rows:PD_VITALS.map(r => r.map(String))},
     {title:'Asthma drug doses (p187)', head:['Drug', 'Route', 'Dose'], rows:[
-      ['Salbutamol', 'MDI and spacer', '6 years and under 4 to 6 puffs; over 6 years 8 to 10 puffs; may be given every 20 minutes for 3'],
+      ['Salbutamol', 'MDI and spacer', '6 years and under 4 to 6 puffs; over 6 years 8 to 10 puffs; may be given every 20 minutes for 3 doses'],
       ['Salbutamol', 'Nebulised', '0.15 mg/kg; 5 years and under 2.5 mg; over 5 years 5 mg'],
       ['Salbutamol', 'IV', 'One bolus of 5 to 15 mcg/kg over 10 minutes, then 1 to 5 mcg/kg/min'],
       ['Terbutaline', 'Nebulised', '0.2 to 0.3 mg/kg a dose; or under 20 kg 2.5 mg, 20 kg and over 5 mg'],
       ['Terbutaline', 'SC', '5 to 10 mcg/kg a dose, at most 0.5 mg'],
-      ['Ipratropium', 'Nebulised, with salbutamol', 'Under 6 years 125 to 250 mcg; 6 years and over 250 to 500 mcg; every 20 minutes for 3 in the first hour, can repeat in the second hour, then 6-hourly'],
-      ['Ipratropium', 'MDI and spacer (20 mcg a puff)', 'Under 6 years 2 puffs, 6 to 12 years 4 to 8 puffs, 12 years and over 8 puffs, every 20 minutes for 3'],
-      ['Magnesium sulphate 50%', 'IV', '0.1 ml/kg (50 mg/kg) over 20 minutes'],
+      ['Ipratropium', 'Nebulised, with salbutamol', 'Under 6 years 125 to 250 mcg; 6 years and over 250 to 500 mcg; every 20 minutes for 3 doses in the first hour, can repeat in the second hour, then 6-hourly'],
+      ['Ipratropium', 'MDI and spacer (20 mcg a puff)', 'Under 6 years 2 puffs, 6 to 12 years 4 to 8 puffs, 12 years and over 8 puffs, every 20 minutes for 3 doses'],
+      ['Magnesium sulphate 50%', 'IV', '0.1 ml/kg (50 mg/kg) over 20 minutes; no maximum printed'],
       ['Prednisolone', 'Oral', '1 to 2 mg/kg/day for 3 to 7 days; most in a day: under 2 years 10 mg, 2 to 5 years 20 mg, 6 to 11 years 30 to 40 mg, 12 years and over 40 to 50 mg for 5 to 7 days'],
       ['Hydrocortisone', 'IV', '4 to 5 mg/kg a dose every 6 hours, at most 100 mg'],
       ['Methylprednisolone', 'IV', '1 mg/kg every 6 hours on day 1, every 12 hours on day 2, then every 24 hours'],
@@ -437,10 +441,13 @@ P['paeds-scores'] = {
   ],
   notes:[
     {l:'Where sources differ', notes:[
-      {h:'Croup steroid', src:PD5 + ', p194; Paediatrics 101 notes', items:['Mild croup: the protocol gives dexamethasone 0.15 mg/kg; the department\'s teaching notes give 0.3 to 0.6 mg/kg and name no severity']},
+      {h:'Croup steroid', src:PD5 + ', p187 and p194; Paediatrics 101 notes', items:['For croup the protocol prints no maximum for dexamethasone or prednisolone (p194). In asthma its most is dexamethasone 16 mg by mouth or 15 mg by IM injection, and prednisolone 10 to 50 mg a day by age (p187)', 'Mild croup: the protocol gives dexamethasone 0.15 mg/kg; the department\'s teaching notes give 0.3 to 0.6 mg/kg and name no severity']},
       {h:'Asthma', src:PD5 + ', p187; the department\'s paediatric asthma posters', items:[
-        'Prednisolone: 1 to 2 mg/kg/day for 3 to 7 days with a most by age (protocol); 1 mg/kg/day for 3 days, at most 30 to 40 mg (poster)',
-        'Ipratropium by MDI in a severe attack: 2 puffs under 6 years and 4 to 8 puffs from 6 (protocol); 4 puffs under 6 and 8 puffs over 6 (poster)']},
+        'Prednisolone: 1 to 2 mg/kg/day for 3 to 7 days, or 5 to 7 from 12 years, with a most by age (protocol); 1 mg/kg/day for 3 days, at most 30 to 40 mg (poster)',
+        'Ipratropium by MDI in a severe attack: 2 puffs under 6 years, 4 to 8 at 6 to 12 and 8 from 12 (protocol); 4 puffs under 6 and 8 puffs over 6 (poster)',
+        'Magnesium by vein: 50 mg/kg over 20 minutes, no maximum printed (protocol, p187); 2.47 g over 20 minutes once, one ampoule made up to 20 ml with 0.9% saline (' + EDDG_T + ', p117 and p119); in adults, a single 2 g over 20 minutes (asthma in adults CPG, p41)']},
+      {h:'Levetiracetam in status epilepticus', src:PD5 + ', p276 and p277; ' + EDDG_T + ', p113', items:['40 mg/kg over 5 to 10 minutes, no maximum printed (protocol); 1,000 to 3,000 mg, or 40 to 60 mg/kg with at most 4,500 mg in one dose, by pump over 15 minutes unless Neurology asks for faster; marked for Neuromedical and Neurosurgical only (ED dosing guide, p113)']},
+      {h:'Bicarbonate for a high potassium', src:PD5 + ', p70; ' + EDDG_T + ', p197', items:['1 to 2 mmol/kg over 5 minutes if severe, 30 minutes if mild to moderate, no maximum printed (protocol); 150 mEq in 1 L of 5% dextrose over 2 to 4 hours with metabolic acidosis, and 50 mEq (50 ml of 8.4%) over 5 minutes in cardiac arrest (ED dosing guide, p197)']},
       {h:'Diarrhoea and vomiting', src:PD5 + ', p74; ' + PD_MPA + ', p27 and p34', items:[
         'ORS for moderate dehydration: 75 ml/kg (protocol) or 50 to 100 ml/kg (2026 guideline), both over 4 hours',
         'One oral dose of ondansetron may be considered (2026 guideline, p34); the protocol advises against antiemetics, as possibly harmful (p79)']},

@@ -11,8 +11,10 @@
    PO is the one table that the calculator (CALCS.poral), the steps, the table and the drug finder card all read. In the second part.
    A row: l what it is for; lo, hi mg/kg (a dose, or a day when day is set); n times a day; t those times in words, when n is not enough;
    max the most in a dose and dmax in a day, in mg; nomax when the source prints none; fix, fixhi a dose that does not go by weight;
-   pd a dose whose times a day are not printed; ad an amount for a day whose doses are not; by a dose by weight band, its first end not counted when it is marked 1; from, to the weights a row is for; a the ages it is for; dur how long; pg the protocol's page; note. */
+   pd a dose whose times a day are not printed; ad an amount for a day whose doses are not; by a dose by weight band, its first end not counted when it is marked 1; from, to the weights a row is for; a the ages it is for; inf a baby's row, left out over INF_KG until an age is chosen; dur how long; pg the protocol's page; note. */
 const PEMC_KG = 80; /* PEMCalc works doses out on no more than 80 kg */
+const INF_KG = 15; /* the end of the protocol's first oseltamivir band from 1 year (p197): over it, with no age chosen, a baby's row would only mislead ("under 9 months: 147 mg" at 49 kg) */
+const PEM_NONE = 'no maximum for a dose, only a top weight of ' + PEMC_KG + ' kg'; /* said of PEMCalc's rows (they carry no page) */
 const PO_G = [['abx', 'Antibiotics'], ['av', 'Antivirals'], ['ot', 'Fever, stomach, steroid and sedation']];
 const PO_AGE = {osel:[['a', 'Under 3 months'], ['b', '3 to 5 months'], ['c', '6 to 8 months'], ['d', '9 to 11 months'], ['e', '1 to 12 years'], ['f', 'Over 12 years']],
   pred:[['a', 'Under 2 years'], ['b', '2 to 5 years'], ['c', '6 to 11 years'], ['d', '12 years and over']]};
@@ -33,7 +35,7 @@ const PO = [
   {k:'azith', n:'Azithromycin', g:'abx', rx:[22],
     m:[{l:'Pneumonia, 5 days: day 1', lo:10, n:1, dmax:500, pg:199}, {l:'Then days 2 to 5', lo:5, n:1, dmax:250, pg:199}, {l:'Or pneumonia, 3 days', lo:10, n:1, dur:'3 days', pg:199, nomax:1, note:'The 5-day course holds the same dose at 500 mg a day'}],
     p:[{l:'Atypical infection: day 1', lo:15, n:1, max:500}, {l:'Then days 2 to 5', lo:7.5, n:1, max:250}, {l:'Or one dose throughout', lo:15, n:1, max:500, dur:'3 to 7 days'},
-      {l:'Whooping cough, under 5 months', lo:10, n:1, dur:'5 to 7 days', nomax:1}, {l:'Whooping cough, over 6 months: day 1', lo:10, n:1, max:500}, {l:'Then days 2 to 5 (whooping cough)', lo:5, n:1, max:250}],
+      {l:'Whooping cough, under 5 months', lo:10, n:1, dur:'5 to 7 days', nomax:1, inf:1}, {l:'Whooping cough, over 6 months: day 1', lo:10, n:1, max:500}, {l:'Then days 2 to 5 (whooping cough)', lo:5, n:1, max:250}],
     say:['For whooping cough PEMCalc gives no dose from 5 to 6 months']},
   {k:'cefur', n:'Cefuroxime', g:'abx', rx:[36], m:[{...PO_PNEU, lo:30}, {...PO_IMP, lo:15, n:2}], p:[{l:'Usual dose', lo:15, n:2, max:500}], say:[PO_ODD]},
   {k:'ceph', n:'Cephalexin', g:'abx', rx:[38],
@@ -60,9 +62,9 @@ const PO = [
     p:[{l:'Chickenpox', lo:20, n:4, max:800}, {l:'Herpes simplex', lo:40, hi:80, day:1, n:4, dmax:1000, note:'In 3 or 4 doses: worked out here for 4'}, {l:'Shingles, over 12 years', fix:800, n:5}],
     say:['The protocol names acyclovir by mouth (p356, p436) but prints no dose']},
   {k:'osel', n:'Oseltamivir', b:'Tamiflu', g:'av', rx:[112],
-    m:[{l:'Influenza, under 9 months', lo:3, n:2, dur:'5 days', pg:197, nomax:1, a:'abc'}, {l:'Influenza, 9 to 11 months', lo:3.5, n:2, dur:'5 days', pg:197, nomax:1, a:'d'},
+    m:[{l:'Influenza, under 9 months', lo:3, n:2, dur:'5 days', pg:197, nomax:1, a:'abc', inf:1}, {l:'Influenza, 9 to 11 months', lo:3.5, n:2, dur:'5 days', pg:197, nomax:1, a:'d', inf:1},
       {l:'Influenza, 1 to 12 years', by:[[15, 30], [23, 45], [40, 60], [0, 75]], shared:1, n:2, dur:'5 days', pg:197, a:'e'}],
-    p:[{l:'Influenza, under 3 months', fix:12, n:2, dur:'5 days', a:'a'}, {l:'Influenza, 3 to 5 months', fix:20, n:2, dur:'5 days', a:'b'}, {l:'Influenza, 6 to 11 months', fix:25, n:2, dur:'5 days', a:'cd'},
+    p:[{l:'Influenza, under 3 months', fix:12, n:2, dur:'5 days', a:'a', inf:1}, {l:'Influenza, 3 to 5 months', fix:20, n:2, dur:'5 days', a:'b', inf:1}, {l:'Influenza, 6 to 11 months', fix:25, n:2, dur:'5 days', a:'cd', inf:1},
       {l:'Influenza, 1 year and over', by:[[15, 30, 1], [23, 45], [40, 60], [0, 75]], n:2, dur:'5 days', a:'ef'}],
     say:['To prevent influenza PEMCalc says once a day, and gives no amounts']},
   {k:'pcm', n:'Paracetamol', b:'Panadol', g:'ot', rx:[115, 114, 116],
@@ -89,7 +91,7 @@ const poBands = by => by.map(([k, mg, lt], i) => (!k ? 'over ' + by[i - 1][0] : 
 const poHow = r => r.by ? poBands(r.by) + '; each ' + PO_T[r.n]
   : r.fix ? (r.fixhi ? r.fix + ' to ' + r.fixhi : poN(r.fix)) + ' mg, ' + (r.t || PO_T[r.n])
   : (r.hi ? r.lo + ' to ' + r.hi : r.lo) + ' mg/kg' + (r.pd ? ' a dose' : r.ad ? ' a day' : r.day ? ' a day' + (r.n > 1 ? ' in ' + r.n + ' doses' : ', ' + (r.t || PO_T[r.n])) : ', ' + (r.t || PO_T[r.n]));
-const poCap = r => r.max ? 'at most ' + poN(r.max) + ' mg a dose' : r.dmax ? 'at most ' + (r.cap || poN(r.dmax)) + ' mg a day' : r.nomax ? 'no maximum printed' : '';
+const poCap = r => r.max ? 'at most ' + poN(r.max) + ' mg a dose' : r.dmax ? 'at most ' + (r.cap || poN(r.dmax)) + ' mg a day' : r.nomax ? (r.pg ? 'no maximum printed' : PEM_NONE) : '';
 const poLine = r => r.l + ': ' + [poHow(r), poCap(r), r.dur ? 'for ' + r.dur : ''].filter(Boolean).join(', ') + (r.pg ? ' (p' + r.pg + ')' : '') + (r.note ? '. ' + r.note : '');
 /* The dose in mg for a weight: [least, most, held at the maximum]. Two bands that share an end (23 kg) give both of their doses */
 function poMg(r, w, pem){
@@ -101,7 +103,7 @@ function poMg(r, w, pem){
   return [a, b, b < raw - 1e-9];
 }
 /* The rows that fit a weight and an age: a row for another weight or age is left out once they are known */
-const poFits = (r, w, a) => (!w || ((!r.from || w >= r.from) && (!r.to || w < r.to))) && (!a || !r.a || r.a.includes(a));
+const poFits = (r, w, a) => (!w || ((!r.from || w >= r.from) && (!r.to || w < r.to))) && (a ? !r.a || r.a.includes(a) : !(r.inf && w > INF_KG));
 
 const poPages = d => [...new Set([...d.m.map(r => r.pg), ...[...(d.say || []), ...d.m.map(r => r.note || '')].flatMap(s => (s.match(/\bp\d{2,3}\b/g) || []).map(x => +x.slice(1)))])].sort((x, y) => x - y).map(x => 'p' + x).join(', ');
 const PEM_ORAL = 'https://pemcalc.com/oral.html';
@@ -159,24 +161,28 @@ P['children'].see = [...(P['children'].see || []), ['#paeds-oral', 'Children: me
 const PEMC_SRC = 'PEMCalc (Dr Kiran Nesarajah, pemcalc.com), read 27 Dec 2026';
 const pdsrc7 = (pp, pem) => 'Source: ' + PD5 + ', ' + pp + (pem ? '; PEMCalc (Dr Kiran Nesarajah, pemcalc.com)' : '') + '. In the guide\'s own words, read 27 Dec 2026.';
 const pemsrc = more => 'Source: ' + (more ? more + '; ' : '') + PEMC_SRC + '. In the guide\'s own words.';
-/* A drug row: l its name and route; lo, hi by kg; u the unit; max the most in a dose; t how often; pg the protocol's page; f painful p, painless n, reversal r */
+/* A drug row: l its name and route; lo, hi by kg; u the unit; max the most in a dose, tot a limit printed for all the doses together; t how often; pg the protocol's page;
+   f painful p, painless n, reversal r; over what another source gives as one dose, said when this one passes it; ad what to use from 50 kg, where no maximum for a dose is printed (p744, read again on its page image on 27 Dec 2026) */
 const PD_SED = [
-  {l:'Chloral hydrate, by mouth', lo:25, hi:50, u:'mg', max:2000, pg:744, f:'n', note:'Works in 15 to 30 minutes, lasts 2 to 3 hours'},
+  {l:'Chloral hydrate, by mouth', lo:25, hi:50, u:'mg', max:2000, pg:744, f:'n', note:'Works in 15 to 30 minutes, lasts 2 to 3 hours. Above 50 mg/kg, ask a paediatrician or anaesthetist'},
   {l:'Fentanyl, IV', lo:1, hi:2, u:'micrograms', pg:744, f:'p', note:'Works in 2 to 3 minutes, lasts 20 to 60 minutes'},
-  {l:'Midazolam, IV', lo:.05, hi:.1, u:'mg', max:5, pg:744, f:'pn', note:'May be repeated, at most 0.4 mg/kg (10 mg) in all. Works in 1 to 2 minutes, lasts 30 to 60'},
+  {l:'Midazolam, IV', lo:.05, hi:.1, u:'mg', max:5, pg:744, f:'pn', note:'May be repeated: in all at most 0.4 mg/kg, and never more than 10 mg. Works in 1 to 2 minutes, lasts 30 to 60'},
   {l:'Diazepam, IV', lo:.1, hi:.2, u:'mg', pg:744, f:'p', note:'Works in 2 to 3 minutes, lasts 30 to 90 minutes'},
   {l:'Ketamine, IV', lo:.5, hi:2, u:'mg', pg:744, f:'pn', note:'By a senior doctor, better with an anaesthetist there (p743). Works in 1 to 2 minutes, lasts 15 to 60'},
-  {l:'Naloxone, IV (reverses an opioid given for sedation, when breathing slows)', lo:1, hi:10, u:'micrograms', t:'every 1 to 2 minutes', pg:744, f:'r', note:'For after sedation only: for an opioid overdose the protocol starts higher (p721)'},
-  {l:'Flumazenil, IV (reverses a benzodiazepine, when breathing slows)', lo:.01, hi:.02, u:'mg', t:'every 1 to 2 minutes', pg:744, f:'r', note:'At most 1 mg in all'}
+  {l:'Naloxone, IV (reverses an opioid given for sedation, when breathing slows)', lo:1, hi:10, u:'micrograms', t:'every 1 to 2 minutes', pg:744, f:'r', over:[400, 'PEMCalc\'s maximum for a dose, 400 micrograms'],
+    ad:'The page prints no maximum, so no figure is worked out from 50 kg. The ED dosing guide gives 0.1 mg up to 0.4 mg every 1 to 2 minutes, until the patient wakes or breathes faster than 10 a minute (p135)', note:'Repeat small doses. To dilute: one 0.4 mg ampoule made up to 4 ml with 0.9% saline is 100 micrograms/ml (ED dosing guide, p135). For after sedation only: for an opioid overdose the protocol starts higher (p721)'},
+  {l:'Flumazenil, IV (reverses a benzodiazepine, when breathing slows)', lo:.01, hi:.02, u:'mg', t:'every 1 to 2 minutes', pg:744, f:'r', tot:'At most 1 mg in all', over:[.2, '0.2 mg (200 micrograms), PEMCalc\'s maximum for a dose and the ED dosing guide\'s dose (p62)'],
+    ad:'The page\'s maximum, 1 mg, is for all the doses together, so no figure for one dose is worked out from 50 kg. The ED dosing guide gives 0.2 mg over 30 seconds, again each minute if needed, at most 1 mg in all (p62)', note:'Over 30 seconds, undiluted (ED dosing guide, p62). Sedation can come back: keep watching'}
 ];
 const PD_SEDP = [
   {l:'Ketamine, IV', lo:1, hi:1.5, u:'mg', f:'p', note:'Slowly, over 30 to 60 seconds; then 0.5 to 1 mg/kg every 5 to 10 minutes if needed. Never under 3 months'},
   {l:'Ketamine, IM', lo:4, u:'mg', f:'p', note:'2 to 4 mg/kg more after 10 minutes if it is not enough. Never under 3 months'},
-  {l:'Fentanyl, into the nose', lo:1.5, u:'micrograms', max:100, f:'p', note:'0.5 to 1 microgram/kg more after 10 minutes if needed, at most 3 micrograms/kg in all'},
-  {l:'Midazolam, into the nose', lo:.3, u:'mg', max:10, f:'pn', note:'It stings. Works in 5 to 10 minutes'},
-  {l:'Midazolam, by mouth', lo:.5, u:'mg', max:20, f:'pn', note:'20 to 30 minutes before'},
-  {l:'Dexmedetomidine, into the nose', lo:2, hi:3, u:'micrograms', max:200, f:'n', note:'No pain relief. Works in 25 to 40 minutes; watch for a slow heart and a low blood pressure'},
+  {l:'Fentanyl, into the nose', lo:1.5, u:'micrograms', max:100, f:'p', note:'50 micrograms/ml, by atomiser, half in each nostril. 0.5 to 1 microgram/kg more after 10 minutes if needed, at most 3 micrograms/kg in all'},
+  {l:'Midazolam, into the nose', lo:.3, u:'mg', max:10, f:'pn', note:'For anxiety, not pain. 5 mg/ml undiluted, split between the nostrils. It stings. Works in 5 to 10 minutes'},
+  {l:'Midazolam, by mouth', lo:.5, u:'mg', max:20, f:'pn', note:'For anxiety, not pain. 20 to 30 minutes before'},
+  {l:'Dexmedetomidine, into the nose', lo:2, hi:3, u:'micrograms', max:200, f:'n', note:'100 micrograms/ml undiluted. No pain relief. Works in 25 to 40 minutes; watch for a slow heart and a low blood pressure'},
   {l:'Naloxone, IV (reverses an opioid given for sedation, when breathing slows)', lo:10, u:'micrograms', max:400, t:'every 2 to 3 minutes', f:'r'},
+  {l:'Naloxone, IV, full reversal in an arrest', lo:.1, u:'mg', max:2, f:'r', note:'0.1 mg/kg is 100 micrograms/kg'},
   {l:'Flumazenil, IV (reverses a benzodiazepine, when breathing slows)', lo:10, u:'micrograms', max:200, t:'every minute', f:'r', note:'At most 1 mg in all. Avoid it in a seizure disorder'}
 ];
 const PD_CAMG = [
@@ -185,8 +191,9 @@ const PD_CAMG = [
   {l:'Magnesium sulphate, IV', lo:.1, hi:.2, u:'mmol', max:8, ml:2, mlt:'of 50%, diluted', note:'With specialist advice, for symptoms or under 0.5 mmol/L. Over 2 to 4 hours, or 10 to 20 minutes for torsades or a fit; up to 0.4 mmol/kg, less in kidney disease; watch the blood pressure, reflexes and breathing'},
   {l:'Magnesium by mouth', lo:.1, hi:.2, u:'mmol', t:'3 times a day', note:'For a mildly low level with no symptoms'}
 ];
-const pdRule = r => (r.hi ? r.lo + ' to ' + r.hi : r.lo) + ' ' + r.u.replace(/^(\w+)/, '$1/kg') + (r.t ? ' ' + r.t : ''), pdCap = r => r.max ? 'At most ' + poN(r.max) + ' ' + r.u + ' a dose' : '';
-const pdHow = r => pdRule(r) + (r.max ? ', ' + pdCap(r).toLowerCase() : '');
+const pdRule = r => (r.hi ? r.lo + ' to ' + r.hi : r.lo) + ' ' + r.u.replace(/^(\w+)/, '$1/kg') + (r.t ? ' ' + r.t : ''), pdCap = r => r.max ? 'At most ' + poN(r.max) + ' ' + r.u + ' a dose' : r.tot || '';
+const pdNone = r => r.pg ? 'No maximum printed' : PEM_NONE.replace(/^./, c => c.toUpperCase());
+const pdHow = r => pdRule(r) + ', ' + (pdCap(r) || pdNone(r)).replace(/^./, c => c.toLowerCase());
 const pdLine = r => r.l + ': ' + pdHow(r) + (r.pg ? ' (p' + r.pg + ')' : '') + (r.note ? '. ' + r.note : '');
 const PD_BMS = [['Bacteria on the CSF Gram stain', 2], ['CSF neutrophils of 1,000 cells/µL or more', 1], ['CSF protein of 0.8 g/L (80 mg/dL) or more', 1], ['Blood neutrophils of 10 ×10⁹/L (10,000/µL) or more', 1], ['A seizure at or before arrival', 1]];
 (function(){
@@ -227,12 +234,12 @@ const PD_BMS = [['Bacteria on the CSF Gram stain', 2], ['CSF neutrophils of 1,00
     seddo:{end:'neutral', title:'Sedation for a child\'s procedure: what to have ready, and the doses', items:[
         'Staff: a senior medical officer or above, ideally with PLS or APLS training, and a nurse who can monitor and resuscitate. Take consent (p741)',
         'Ready: oxygen, suction, resuscitation equipment, a defibrillator, and pulse oximeter, ECG and blood pressure monitors (p742)',
-        'Fasting for a major procedure: 6 hours for solids and 4 for milk; an infant may have clear fluids until 2 hours before (p742). PEMCalc\'s usual minimum before elective sedation is 6 hours after formula or cow\'s milk and 4 after breast milk, and it does not hold up an urgent procedure for fasting alone',
+        'Fasting for a major procedure: 6 hours for solids and 4 for milk; an infant may have clear fluids until 2 hours before (p742). PEMCalc\'s usual minimum before elective sedation is 6 hours after formula or cow\'s milk and 4 after breast milk, and it does not hold up an urgent procedure for fasting alone: weigh the urgency, how deep the sedation is and the risk of aspiration',
         'Painless procedure: comfort the child first, then chloral hydrate by mouth. No opioid; benzodiazepines and ketamine with caution, only by an experienced senior medical officer (p742)',
         'Painful procedure: local anaesthetic first, such as EMLA for 60 minutes; then fentanyl, a benzodiazepine or ketamine (p743)',
-        ...PD_SED.map(r => 'MOH protocol. ' + pdLine(r)), ...PD_SEDP.map(r => 'PEMCalc. ' + pdLine(r)),
+        ...PD_SED.map(r => 'MOH protocol. ' + pdLine(r)), 'PEMCalc\'s doses are for ASA Class I or II children, by trained staff, with no difficult airway expected and no active cold or stridor', ...PD_SEDP.map(r => 'PEMCalc. ' + pdLine(r)),
         'Breathing slows: bag and mask while the reversal works (p743)',
-        'Home when the vital signs and SpO2 are normal and the child is rousable, talks and follows commands as before, and sits alone if old enough (p743)'],
+        'Home when the vital signs and SpO2 are normal and the child is rousable, talks and follows commands as before, and sits alone if old enough (p743); after a reversal drug, no sooner than 30 minutes after its last dose (PEMCalc)'],
       links:[['#calc-psed', 'Doses by weight']], gap:pdsrc7('p741 to p744', 1) + ' No morphine dose is given: p744 prints 200 to 500 micrograms/kg over 1 year, against 100 to 200 on the protocol\'s own p232 (hypercyanotic spell) and p747 (intubation) and on PEMCalc. It is under Still to confirm.'},
 
     finf:{end:'refer', title:'Fever in the first 60 days of life: three rules', items:[
@@ -270,7 +277,7 @@ const PD_BMS = [['Bacteria on the CSF Gram stain', 2], ['CSF neutrophils of 1,00
   });
   const src = S.notes.find(n => n.l === 'Sources'), dif = S.notes.find(n => n.l === 'Where sources differ');
   dif.notes.push({h:'Sodium', src:PD5 + ', p66 and p67; PEMCalc', items:['Low sodium: a rise of at most 12 mmol/L in 24 hours (protocol) or 8 mmol/L (PEMCalc)', 'High sodium: corrected over 48 to 72 hours (protocol), or 48 hours, and several days from 170 mmol/L (PEMCalc)', '3% saline: in status epilepticus 3 ml/kg under 125 mmol/L, with no maximum printed (protocol, p275); for acute symptoms 2 ml/kg, at most 100 ml (p67 and PEMCalc)']},
-    {h:'Sedation', src:PD5 + ', p744; PEMCalc', items:['Ketamine by vein: 0.5 to 2 mg/kg (protocol) or 1 to 1.5 mg/kg (PEMCalc)', 'Naloxone: 1 to 10 micrograms/kg every 1 to 2 minutes (protocol) or 10 micrograms/kg every 2 to 3 minutes (PEMCalc)', 'Fasting after milk: 4 hours before a major procedure, no kind named (protocol, p742); before elective sedation, 4 after breast milk and 6 after formula or cow\'s milk (PEMCalc)', 'Morphine: for sedation over 1 year, 200 to 500 micrograms/kg (protocol, p744); 100 to 200 on the protocol\'s own p232 (hypercyanotic spell) and p747 (intubation), and on PEMCalc, at most 10 mg. No dose is given in the guide']});
+    {h:'Sedation', src:PD5 + ', p744; PEMCalc', items:['Ketamine by vein: 0.5 to 2 mg/kg (protocol) or 1 to 1.5 mg/kg (PEMCalc)', 'Naloxone: 1 to 10 micrograms/kg every 1 to 2 minutes (protocol) or 10 micrograms/kg every 2 to 3 minutes, at most 400 micrograms a dose (PEMCalc)', 'Flumazenil: 0.01 to 0.02 mg/kg a dose, at most 1 mg in all (protocol, p744); 10 micrograms/kg, at most 200 micrograms a dose and 1 mg in all (PEMCalc); 0.2 mg over 30 seconds, again each minute if needed, at most 1 mg in all (ED dosing and dilution guide, 3rd edition, January 2026, p62)', 'Fasting after milk: 4 hours before a major procedure, no kind named (protocol, p742); before elective sedation, 4 after breast milk and 6 after formula or cow\'s milk (PEMCalc)', 'Morphine: for sedation over 1 year, 200 to 500 micrograms/kg (protocol, p744); 100 to 200 on the protocol\'s own p232 (hypercyanotic spell) and p747 (intubation), and on PEMCalc, at most 10 mg. No dose is given in the guide']});
   src.notes.push({h:'Rules for a young infant\'s fever, and the Bacterial Meningitis Score', src:'Abstracts, read 27 Dec 2026', refs:[
       ['Kuppermann N, Dayan PS, Levine DA, et al. A clinical prediction rule to identify febrile infants 60 days and younger at low risk for serious bacterial infections. JAMA Pediatr 2019;173:342-51.', 'https://pubmed.ncbi.nlm.nih.gov/30776077/'],
       ['Gomez B, Mintegi S, Bressan S, et al. Validation of the "Step-by-Step" approach. Pediatrics 2016;138:e20154381.', 'https://pubmed.ncbi.nlm.nih.gov/27382134/'],

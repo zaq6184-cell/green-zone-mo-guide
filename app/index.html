@@ -3232,6 +3232,7 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
 /* ================= The 27 Dec 2026 round, part 2: a child's medicines by mouth =================
    The medicine picker (chips by group, folded to the one chosen) and the dose cards: what it is for on the left, the dose in mono on
    the right, the MOH protocol's rows first and PEMCalc's under its own name. No outcome colours: a dose is not a verdict. */
+.nb{white-space:nowrap}
 .med{display:grid;gap:8px}
 .med-h{margin:4px 0 0;font:800 var(--fs-cap)/1.2 var(--body);color:var(--muted)}
 .med-g{display:flex;flex-wrap:wrap;gap:7px}
@@ -9478,6 +9479,7 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 /* The version line in the footer and Settings: change it with each round */
 const APP_VER = 'Version 8, updated 27 Dec 2026';
 const V8 = [
+  [`Children's doses, read again and corrected`, `In a severe asthma attack the score now lists the nebuliser with oxygen first, not puffs, and keeps magnesium for a score that has not come down; prednisolone from 12 years runs 5 to 7 days. The seizure and high potassium doses gained their speeds and dilutions, and the sedation doses their cautions. From 50 kg, a child's drug dose no longer grows with the weight where its source prints no maximum: the guide says so and points to the adult dose. This changes magnesium in asthma (now 2.47 g once, from the ED dosing guide), the steroids in croup, bicarbonate, and several sedation drugs and medicines by mouth. Calcium resonium stops at the 15 to 30 g the protocol prints for an adult, ondansetron at 8 mg, and flumazenil shows its limit of 1 mg in all. Under 50 kg the figures are the same, with more warnings where a dose passes another source's maximum. A baby's dose no longer shows over 15 kg unless you choose the age.`, [['#calc-pas', 'Asthma score and doses'], ['#calc-croup', 'Croup score and doses'], ['#calc-psed', 'Child\'s sedation doses'], ['#calc-phyperk', 'High potassium doses'], ['#calc-poral', 'Medicines by mouth']], ['#paeds-scores', '#paeds-oral', '#children']],
   [`A child's medicines by mouth, from the weight`, `Type a child's weight, tap the medicine, and the dose is there in mg for 21 medicines, from amoxicillin to paracetamol. The MOH Paediatric Protocols (5th edition, 2025) come first wherever they print a dose by mouth, each with its page. PEMCalc's dose, most often from Hospital Tunku Azizah's own table, stands below under its name, and where the two differ you see both. The maximum is applied for you, a dose with no printed maximum says so, and each medicine shows what the ED pharmacy stocks. Search goes straight there: "amoxicillin 12kg" opens the dose for 12 kg. It gives the dose of a medicine you have already chosen; for which antibiotic, it links to the National Antimicrobial Guideline. PEMCalc is a reference tool by Dr Kiran Nesarajah: check any dose against your own hospital's protocol before you prescribe.`, [['#calc-poral', 'Medicines by mouth'], ['#paeds-oral', 'Every dose, with its source'], ['#calc-ppcm', 'Paracetamol in ml']], ['#paeds-oral']],
   [`Six more children's tools from PEMCalc`, `Now inside the guide: low and high sodium; sedation doses for a procedure, with a check of who should not be sedated here; three rules for a young infant's fever; the Bacterial Meningitis Score; low calcium and magnesium; and the corrected age of a baby born early. Sodium and sedation follow the MOH protocol, with PEMCalc's numbers beside it, and the rules cite their own papers. Eight of PEMCalc's tools stay as links: resuscitation, newborn resuscitation, blood products, infusions, ventilator settings, growth, blood pressure centiles, and PRAM.`, [['#calc-pna', 'Child\'s sodium'], ['#calc-psed', 'Child\'s sedation doses'], ['#calc-pfinf', 'Fever in the first 60 days'], ['#calc-bms', 'Meningitis score'], ['#calc-pcamg', 'Low calcium or magnesium'], ['#calc-pcage', 'Corrected age']], ['#paeds-scores']],
   [`PEWS+ and the Malaysian Triage Scale 2022`, `The department's PEWS+ chart is in the guide, every cell as printed. Pick the age and type the numbers: the score adds up as you go, names the zone in the chart's own words, and lights the child's cells on the chart; the plus from history and symptoms stands beside it. It says what the chart leaves out: a total of 0 or over 8, and a sign that could not be measured. With it, the Malaysian Triage Scale 2022: the five levels and how soon each is seen, the first look, and a calculator that puts each vital sign on its level, for an adult or by a child's age. From 1 January 2027 a stable OSCC case under 18 with PEWS 0 to 2 goes straight to PED HTA, and the calculator says so.`, [['#calc-pews', 'PEWS+ calculator'], ['#calc-mtsv', 'MTS level from vital signs'], ['#children--pews', 'PEWS+ in Children in the ED'], ['#mts-2022', 'Malaysian Triage Scale 2022']], ['#children', '#mts-2022']],
@@ -9750,7 +9752,7 @@ const V7 = [
 ];
 const NEW7 = [['#gz-rules--oneway','One-way flow: no repeat tests'],['#gz-rules--down','Down-triage: only the EP can allow it'],['#gz-rules--ivab','IV antibiotics when no bed is free'],['#gz-rules--ep4','When the primary team is delayed'],['#gz-rules--kk','Redirect to a KK or private GP'],['#referral-rules--ortho','Orthopaedic referral: on call or clinic'],['#referral-rules--ipr','Transfer to IPR (respiratory)']];
 const CONFIRM = [
-  'From the children\'s medicines by mouth and PEMCalc\'s other tools (27 Dec 2026). PEMCalc takes most of its doses by mouth from Hospital Tunku Azizah\'s own table, so that hospital\'s pharmacy may be able to settle the first four. Still to confirm: (1) Which dose the department follows where the MOH protocol and PEMCalc differ: azithromycin for pneumonia (10 then 5 mg/kg, or 15 then 7.5); amoxicillin for pneumonia (80 to 90 mg/kg a day in 2 doses with no printed maximum, or 25 to 30 mg/kg 3 times a day, at most 1,000 mg); cephalexin; erythromycin; oseltamivir under 1 year (by weight, or a fixed dose by age); and prednisolone in asthma. (2) Cloxacillin for infected eczema: the protocol prints 15 mg/kg a day (p554), a quarter of PEMCalc\'s dose and far under its own 25 to 50 mg/kg a dose for impetigo (p558). (3) Morphine for a child\'s sedation: the protocol prints 200 to 500 micrograms/kg over 1 year (p744), but 100 to 200 for a hypercyanotic spell (p232) and for intubation (p747), as PEMCalc does (at most 10 mg): is p744 a misprint? The guide gives no dose. (4) Co-amoxiclav: whether the dose counts the amoxicillin alone in pneumonia and urinary infection, as the protocol says for impetigo. (5) Low sodium in a child: a rise of at most 12 mmol/L in 24 hours (protocol, p67) or 8 (PEMCalc). (6) Which children the ED sedates, and who may do it. (7) PEMCalc gives no permission to reuse it, so only its numbers are here, in the guide\'s own words: whether its author agrees to more.',
+  'From the children\'s medicines by mouth and PEMCalc\'s other tools (27 Dec 2026). PEMCalc takes most of its doses by mouth from Hospital Tunku Azizah\'s own table, so that hospital\'s pharmacy may be able to settle the first four. Still to confirm: (1) Which dose the department follows where the MOH protocol and PEMCalc differ: azithromycin for pneumonia (10 then 5 mg/kg, or 15 then 7.5); amoxicillin for pneumonia (80 to 90 mg/kg a day in 2 doses with no printed maximum, or 25 to 30 mg/kg 3 times a day, at most 1,000 mg); cephalexin; erythromycin; oseltamivir under 1 year (by weight, or a fixed dose by age); and prednisolone in asthma. (2) Cloxacillin for infected eczema: the protocol prints 15 mg/kg a day (p554), a quarter of PEMCalc\'s dose and far under its own 25 to 50 mg/kg a dose for impetigo (p558). (3) Morphine for a child\'s sedation: the protocol prints 200 to 500 micrograms/kg over 1 year (p744), but 100 to 200 for a hypercyanotic spell (p232) and for intubation (p747), as PEMCalc does (at most 10 mg): is p744 a misprint? The guide gives no dose. (4) Co-amoxiclav: whether the dose counts the amoxicillin alone in pneumonia and urinary infection, as the protocol says for impetigo. (5) Low sodium in a child: a rise of at most 12 mmol/L in 24 hours (protocol, p67) or 8 (PEMCalc). (6) Which children the ED sedates, and who may do it. (7) PEMCalc gives no permission to reuse it, so only its numbers are here, in the guide\'s own words: whether its author agrees to more. (8) A heavier child: from 50 kg the guide gives no by-weight figure for a drug whose source prints no maximum for a dose. That line is the guide\'s own, taken from its paracetamol calculator: is 50 kg right? And for magnesium in asthma from 50 kg, which dose: the ED dosing guide\'s 2.47 g once (p117, which the calculator now gives), the 2 g in the asthma in adults CPG (p41), or 50 mg/kg?',
   'From the PEWS+ chart, the Malaysian Triage Scale 2022 and the children\'s calculators (26 Dec 2026). Still to confirm: (1) The PEWS+ chart: who issued it and when; whether it is the chart ED HKL uses from 1 Jan 2027; which zone a total of 0, or over 8, belongs to; and what to do when a blood pressure cannot be taken. (2) The national triage course\'s own PEWS chart (version 1/2024, a draft) differs: at 5 to 11 years its normal breathing rate is 15 to 20 and heart rate 70 to 100, with no cell for 101 to 110; its zones are under 3, 4 to 5 and over 6, so 3 and 6 have none; and one of its worked cases (8 months, heart rate 170) is scored 4 where the chart gives 3. The guide follows the PEWS+ chart. (3) MTS 2022: SpO2 of 90 to 91% on air is Level 2, and under 90% Level 1 at the first look (p3), but the adult vital signs table puts everything under 92% at Level 2 (p6); it prints no level for pain 1 to 3, a GCS of 13 or 14, or a breathing rate of 41 to 44 under 3 months. (4) Paediatric Protocols, 5th edition (2025): the 5th centile systolic is 65 + 2 × age (p2) or 70 + 2 × age (p85); the Paediatric Asthma Score prints no points for a rate of exactly 40, 36, 31 or 28; the Westley bands leave out 12; rectal diazepam is not printed at 5 or 12 years; intramuscular midazolam is 0.2 mg/kg or 5 mg at 13 to 40 kg; valproate runs over 5 to 10 minutes (p276) or 1 to 5 (p277); and the paracetamol level that starts NAC after 24 hours is 10 mg/dl on the chart (p696) and 10 micrograms/ml in the text (p697, p699). (5) Which the department follows where its own notes differ from the protocol: dexamethasone in mild croup (0.15 or 0.3 to 0.6 mg/kg); prednisolone and ipratropium puffs in asthma; and NAC volumes under 20 kg (7 then 14 ml/kg, or the hospital\'s 250 then 500 ml). (6) Oral ondansetron for a child: the 2026 MPA guideline allows one dose, the protocol advises against antiemetics (p79), and it is not on the ED pharmacy list of 14 Apr 2025. (7) A child\'s head injury at HKL: who decides on a CT, and where it is done; and which team sees a child with a possible septic hip.',
   'From the teaching entry on potassium and sodium (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) High potassium: where the line is: above 5.5 mEq/L (WikEM) or above 5.2 mmol/L (LITFL); the guide\'s own figures are 5.5 (ebook, ACE inhibitor contraindication), 5.6 (CKD CPG, reduce a new ACEi or ARB) and the dialysis form\'s 6.5 (CKD/ESRF) and 6 (AKI); (2) Calcium: for any ECG change, and considered above 7 (WikEM), or only for a wide QRS, sine wave, arrhythmia or arrest (RCEM); the dilution guide names no trigger. Peaked T waves alone: which rule the department follows; (3) Calcium gluconate 10% dose: the dilution guide\'s 1 g undiluted over 5 minutes (printed p21) against 10 ml over 5 to 10 minutes (WikEM), 10 ml (LITFL), 10 to 20 ml over 5 to 10 minutes (RCEM); (4) Insulin and dextrose: the dilution guide\'s 10 units then D50% 50 ml over 5 minutes, dextrose to be considered for omission at 13.9 mmol/L or more ("Consider omitting D50%", printed p98), against RCEM\'s 50 ml of 50% over 15 to 30 minutes, LITFL\'s 10 units with 50 ml of 50%, WikEM\'s 5 units with 25 to 50 g (and >17 mmol/L to omit dextrose); (5) D50%: the dilution guide\'s insulin page prints it, but no 50% dextrose is on the ED pharmacy list or in the dilution guide\'s own drug list (Dextrose 20% only, printed p31): what the department gives; (6) Nebulised salbutamol for high potassium (10 to 20 mg RCEM, 20 mg LITFL): whether the department uses it, and at what dose (the dilution guide has the injection only, printed p188); (7) RCEM\'s salbutamol sentence says "hypokalaemia" in its hyperkalaemia section, and its ECG list prints the PR as shortening where WikEM and LITFL say prolonged: a second reader to check both on RCEM\'s page; (8) A well patient with a mildly raised, real potassium and a normal ECG: no source read gives a discharge or recheck rule; whether the FAST clinic line "Incidental electrolyte disturbance, asymptomatic and corrected" covers it; (9) Where an admitted high potassium goes (MAU, CCU, a monitored bed, nephrology) at HKL; (10) Low potassium IV: the dilution guide\'s 1 to 1.5 g over 1 hour (2.5 to 3.0) and 1 to 3 g over 1 hour (under 2.5), peripheral maximum 1 g over 1 hour (printed p167), against RCEM\'s maximum 20 mmol an hour, WikEM\'s 10 to 20 mEq an hour peripherally (up to 40 central) and LITFL\'s 10 to 20 mmol an hour; (11) Magnesium: 5 ml of 50% over 30 minutes (RCEM) or 2 g IV (WikEM); the dilution guide\'s hypomagnesaemia dose (printed pp117 to 120) was not read this round; (12) Low potassium 2.5 to 3.0 with no symptoms, ECG change or ongoing loss: WikEM\'s discharge rule stops at 3.0 and it monitors below 3.0; the dilution guide gives IV KCl for that band under "Symptomatic or severe hypokalaemia": admit, oral replacement, or home; (13) Low potassium going home: WikEM\'s discharge rule (3.0 to 3.5, no symptoms, correctable cause, oral replacement tolerated, normal ECG, recheck in 24 to 48 hours) has no Malaysian counterpart; the oral dose (WikEM\'s is in US units) and where the recheck is done; (14) Insulin in DKA: held below 3.3 (WikEM) against below 3.5 (T2DM CPG line; the dilution guide, printed p98); (15) Low sodium: below 135 (WikEM, LITFL Nickson) or below 130 (LITFL Cadogan); symptoms usually only below 125 (LITFL) or 120 (WikEM); (16) Glucose correction of sodium: three formulas (WikEM, LITFL Nickson, LITFL Cadogan): which the department uses; (17) Sodium correction limits: 10 then 8 a day (WikEM), 10 a day (LITFL Nickson), 0.5 an hour and 12 in 24 hours with no symptoms (LITFL Cadogan); (18) Severe low sodium: 3% saline 150 ml over 20 minutes (WikEM) or 100 ml every 10 minutes (LITFL); no hypertonic saline is in the dilution guide: what the department stocks and gives; (19) The FAST clinic line for low sodium (over 125, no symptoms) is from draft criteria: is it current.',
   'From the teaching entry on hives and swelling (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) Anaphylaxis criteria: RCEM\'s three together (sudden onset, skin or mucosal change, a life-threatening A, B or C problem) against the any-one-of-three criteria in LITFL and WikEM, under which hives with persisting vomiting or crampy pain after a likely allergen counts: which the department uses beside the ebook\'s pathway; (2) Steroids and antihistamines: the ebook\'s anaphylaxis pathway gives IV hydrocortisone and IV chlorpheniramine; RCEM (Resuscitation Council UK) no longer advises routine steroids in anaphylaxis and calls antihistamines third line; WikEM still lists a steroid for an allergic reaction, with a 5-day course at home (US drugs); (3) The antihistamine for hives going home, its oral dose and how long: no source read gives them; the ED pharmacy list has loratadine 10 mg and chlorpheniramine 4 mg tablets. The dilution guide\'s chlorpheniramine injection (10 to 20 mg, max 40 mg a day, printed p24) is for "Allergic conditions": does the department use it for hives alone; (4) H2 blockers: faster early relief in one trial (RCEM) against hives only, not swelling, at 2 hours (WikEM); the ebook\'s table names ranitidine, the ED pharmacy list has famotidine 20 mg tablets; (5) Observation of face or lip swelling alone: 4 to 6 hours (WikEM), 4 to 8 hours (LITFL), 24 hours after adrenaline (WikEM); (6) Adrenaline pen: every acute allergic reaction (WikEM) against a severe attack that needed adrenaline or suspected hereditary angioedema (RCEM), two if given (RCEM); availability at HKL (the ebook\'s advice says it depends on availability); (7) EM Watch: the ebook sends anaphylaxis home with TCA EM Watch in 1 to 2 days; RCEM gives hives alone no follow-up: does hives or mild angioedema alone need EM Watch; (8) An ARB after ACE inhibitor angioedema: it can recur (LITFL) against low cross-reactivity, may be tried (RCEM); (9) Icatibant: faster resolution in a trial WikEM cites (a phase 2 trial, St Emlyn\'s says) against no difference in the phase 3 trial (St Emlyn\'s); whether HKL stocks icatibant or C1 esterase inhibitor, and who treats hereditary angioedema; (10) Who admits angioedema at HKL (ORL, medical), and the route for a fibreoptic look at the larynx; (11) observation after anaphylaxis: after two adrenaline doses or a previous biphasic reaction, RCEM watches for 6 hours and the ebook for 12 (pp15 to 16); after more than two doses, severe asthma or severe breathing trouble, RCEM watches 12 hours.',
@@ -10010,8 +10012,8 @@ const REMIND = {
   'paeds-scores--fit1':[[5, 'Check again 5 minutes after the first dose']],
   'paeds-scores--fit2':[[5, 'Check again 5 minutes after the second dose']],
   'paeds-scores--pasmi':[[60, 'vital signs and PAS every 60 minutes']],
-  'paeds-scores--pasmo':[[20, 'every 20 minutes for 3 doses'], [30, 'Vital signs and PAS every 30 to 60 minutes']],
-  'paeds-scores--passe':[[20, 'every 20 minutes for 3 doses']],
+  'paeds-scores--pasmo':[[20, '3 doses 20 minutes apart'], [30, 'Vital signs and PAS every 30 to 60 minutes']],
+  'paeds-scores--passe':[[20, '3 doses, 20 minutes apart']],
   'paeds-scores--planb':[[240, 'At 4 hours assess again', 'c']],
   /* Referral clocks (13 Dec 2026): the times the department's memos set for another team, marked 'c'. They run up to 6 hours, so the
      tray shows when each is due, and two patients can each have one (a second tap adds a clock, it does not restart the first). */
@@ -14026,7 +14028,7 @@ const CALCS = {
       return [
         ['Prednisolone 1 mg/kg/day for 3 days', pred + ' mg', pred > 30 ? 'warn' : 'good', pred > 40 ? 'Over the poster\'s maximum of 30–40 mg a day: give no more than that' : pred > 30 ? 'The poster\'s maximum is 30–40 mg a day: this is inside that range' : 'Asthma, once daily'],
         ['Salbutamol MDI with spacer', u6 ? '4–6 puffs' : '8–10 puffs', 'good', 'Mild or moderate asthma. Severe: add ipratropium ' + (u6 ? '4' : '8') + ' puffs, 3 cycles in the first hour'],
-        ['Dexamethasone (croup)', r1(0.3 * w) + '–' + r1(0.6 * w) + ' mg', 'good', '0.3–0.6 mg/kg'],
+        w >= KID_KG ? ['Dexamethasone (croup)', '0.3–0.6 mg/kg', 'warn', 'No maximum is printed, so no figure from 50 kg: ask the paediatric team'] : ['Dexamethasone (croup)', r1(0.3 * w) + '–' + r1(0.6 * w) + ' mg', 0.6 * w > 16 ? 'warn' : 'good', '0.3–0.6 mg/kg' + (0.6 * w > 16 ? '. No maximum is printed; in asthma the MOH protocol\'s most is 16 mg by mouth (p187)' : '')],
         ['Nebulised adrenaline 1:1000 (croup)', r1(Math.min(0.5 * w, 5)) + ' ml', 'good', '0.5 ml/kg, max 5 ml'],
         ['ORS after each loose stool', Math.round(10 * w) + ' ml', 'good', '10 ml/kg'],
         ['ORS for moderate dehydration', Math.round(75 * w) + ' ml', 'good', 'Over 4 hours: 75 ml/kg, about ' + Math.round(75 * w / 4) + ' ml an hour']
@@ -14489,13 +14491,20 @@ const CALCS = {
       if (v.pasr < 5 || v.pasr > 120) return [['Check the breathing rate', dz(v.pasr), 'warn', 'Outside what can be measured']];
       const R = PD_PAS_RR[a], hi1 = +R[1].slice(1), hi2 = +R[2].split('–')[1], top = +R[3].slice(1), rr = v.pasr <= hi1 ? [1] : v.pasr <= hi2 ? [2] : v.pasr > top ? [3] : [2, 3];
       const base = pk.reduce((s, x) => s + +x, 0), t = rr.map(x => x + base), lo = t[0], hi = t[t.length - 1], bi = s => s <= 7 ? 0 : s <= 11 ? 1 : 2, i = bi(hi), key = ['pasmi', 'pasmo', 'passe'][i], w = v.wt, wOk = w && !badWt(w, 5, 80);
-      const per = (x, y, u, max) => { if (!wOk) return (x === y ? x : x + '–' + y) + ' ' + u + '/kg' + (max ? ', at most ' + max + ' ' + u : ''); const A = Math.min(x * w, max || 1e9), B = Math.min(y * w, max || 1e9); return dRange(A, B, u) + (max && y * w > max ? ' (the most)' : ''); };
+      const per = (x, y, u, max) => { if (!wOk) return (x === y ? x : x + '–' + y) + ' ' + u + '/kg' + (max ? ', at most ' + max + ' ' + u : ''); const A = Math.min(x * w, max || 1e9), B = Math.min(y * w, max || 1e9); return dRange(A, B, u) + (max ? y * w > max ? ' (the most)' : ' (at most ' + max + ' ' + u + ')' : ''); };
       const young = a < 2, predMax = ['20', '20', '30–40', '40–50'][a], pB = wOk ? 2 * w : 0, pM = [20, 20, 40, 50][a], pred = wOk ? dRange(Math.min(w, pM), Math.min(pB, pM), 'mg') + ' a day' : '1–2 mg/kg/day';
-      const rows = [['Salbutamol, MDI and spacer', (young ? '4 to 6 puffs' : a === 2 ? '8 to 10 puffs (4 to 6 at 6 years)' : '8 to 10 puffs') + (i ? ', every 20 minutes for 3' : ', then every 60 minutes as needed')], ['Salbutamol, nebulised', (young ? '2.5 mg' : '5 mg') + (i === 2 ? ', oxygen-driven, every 20 minutes for 3' : '')],
-        ['Prednisolone by mouth', pred + `, for 3 to 7 days; the most for this age is ${predMax} mg a day`]];
-      if (i === 2) rows.push(['Ipratropium, nebulised with it', (young ? '125 to 250 mcg' : '250 to 500 mcg') + ', every 20 minutes for 3'], ['Budesonide, nebulised', '0.5 mg a dose for 3 doses in the first hour'], ['Hydrocortisone IV, if not by mouth', per(4, 5, 'mg', 100) + ' every 6 hours'], ['Magnesium sulphate 50% IV', (wOk ? dz(0.1 * w) + ' ml (' + dz(50 * w) + ' mg)' : '0.1 ml/kg (50 mg/kg)') + ' over 20 minutes; it can lower the blood pressure']);
+      /* p186: puffs or a nebuliser in a mild or moderate attack, the nebuliser with oxygen in a severe one, and magnesium only when the score has not come down */
+      const mdi = young ? '4 to 6 puffs' : a === 2 ? '8 to 10 puffs (4 to 6 at 6 years)' : '8 to 10 puffs', neb = young ? '2.5 mg' : '5 mg', soon = ['', '. As soon as possible after the first salbutamol, within 60 minutes of triage', '. As soon as possible after the first nebuliser, within 20 minutes of triage'][i];
+      const ste = ['Prednisolone by mouth', pred + `, for ${a === 3 ? '5 to 7' : '3 to 7'} days; the most for this age is ${predMax} mg a day` + soon];
+      const rows = i < 2 ? [['Salbutamol, MDI and spacer', mdi + (i ? ' a dose: 3 doses, 20 minutes apart, the first now' : ' now, then every 60 minutes as needed')], ['Or salbutamol, nebulised', neb + (i ? ', with oxygen' : '')], ste]
+        : [['Salbutamol, nebulised with oxygen', neb + ' a dose: 3 doses, 20 minutes apart, the first now'], ['Ipratropium, nebulised with it', (young ? '125 to 250 mcg' : '250 to 500 mcg') + ' a dose: 3 doses, 20 minutes apart, in the first hour; it can be repeated in the second hour, then every 6 hours'], ['Budesonide, nebulised', '0.5 mg a dose for 3 doses in the first hour, at most 2 mg a day'], ste,
+          ['Hydrocortisone IV, if not by mouth', per(4, 5, 'mg', 100) + ' every 6 hours'],
+          ['Magnesium sulphate 50% IV, only if the score is unchanged after 3 nebulisers', (wOk && w >= KID_KG ? '2.47 g once, over 20 minutes: one 5 ml ampoule made up to 20 ml with 0.9% saline'
+            : wOk ? dz(50 * w) + ' mg, over 20 minutes: draw up only ' + dz(0.1 * w) + ' ml and dilute that with 0.9% saline' : '50 mg/kg (0.1 ml/kg), diluted, over 20 minutes') + '. Give 3 more nebulisers of salbutamol and ipratropium with it, and check the score every 20 to 30 minutes (p186). It can lower the blood pressure. High alert: double check. '
+            + (wOk && w >= KID_KG ? 'The protocol prints no maximum, so this is the ED dosing guide\'s dose (p117, p119); half of it if the creatinine clearance is under 30 ml a minute (p118)' : 'No page prints a volume for part of an ampoule')],
+          ['Or terbutaline SC, in place of magnesium', per(5, 10, 'mcg', 500)]];
       return {outs:[['Paediatric Asthma Score', lo === hi ? String(lo) : lo + ' or ' + hi, ['', 'warn', 'bad'][i], ['Mild', 'Moderate', 'Severe'][i] + (bi(lo) !== i ? ' (or ' + ['mild', 'moderate'][bi(lo)] + ')' : '') + ', out of 15', {min:4.5, max:15.5, v:hi, bands:[[4.5, 7.5, 'good'], [7.5, 11.5, 'warn'], [11.5, 15.5, 'bad']]}], ['Points', [rr.join(' or ')].concat(pk).join(' + '), '', 'Rate, oxygen, retractions, breathlessness, auscultation']],
-        verdict:pdV(key, ['next', 'refer', 'stop'][i]), lists:[{h:'Doses' + (wOk ? ' for ' + dz(w) + ' kg' : ': type the weight for mg'), rows}],
+        verdict:pdV(key, ['next', 'refer', 'stop'][i]), lists:[{h:'Doses' + (wOk ? ' for ' + dz(w) + ' kg' : w ? ': the weight must be 5 to 80 kg' : ': type the weight for mg'), rows}],
         gap:rr.length > 1 ? `A rate of exactly ${dz(v.pasr)}: the table prints ${R[2]} for 2 points and ${R[3]} for 3, so both totals are shown and the higher one leads.` : 'Paediatric Protocols 2025, p185 to p187. Lethargy, cyanosis or tiring is life-threatening whatever the score.', links:[['#paeds-scores--pasli', 'Life-threatening asthma'], ['#children--asthma', 'The department\'s poster']]};
     }},
   croup:{t:'Child: Westley croup score and doses', g:'kids', src:'Paediatric Protocols 2025, p193 and p194', path:'#paeds-scores--croup', kw:'croup westley stridor barking cough hoarse laryngotracheobronchitis dexamethasone budesonide adrenaline nebulised child baby',
@@ -14507,13 +14516,15 @@ const CALCS = {
       if (miss.length === 5) return null;
       if (miss.length) return [['Still to pick', miss.map(r => r[0].toLowerCase()).join(', '), 'warn', 'The score adds all five signs']];
       const s = pk.reduce((a, x) => a + +x, 0), i = s <= 2 ? 0 : s <= 7 ? 1 : s <= 11 ? 2 : 3, key = ['crmi', 'crmo', 'crse', 'crif'][i], w = v.wt, ok = w && !badWt(w, 2, 60);
-      const kg = (a, b, u) => ok ? dRange(a * w, b * w, u) : (a === b ? a : a + '–' + b) + ' ' + u + '/kg', adr = (ok ? dz(Math.min(0.5 * w, 5)) + ' ml' : '0.5 ml/kg, at most 5 ml') + ' of 1:1000', bud = '2 mg, then 1 mg every 12 hours';
-      const rows = i === 0 ? [['Dexamethasone, once', kg(.15, .15, 'mg') + ', by mouth or injection (preferred); may repeat at 12 and 24 hours'], ['Or prednisolone, once', kg(1, 2, 'mg') + ' by mouth'], ['Or, if vomiting, budesonide', '2 mg nebulised, once'], ['No better, or worse: adrenaline', adr + ', nebulised']]
-        : i === 1 ? [['Dexamethasone, once', kg(.3, .6, 'mg') + ', by mouth or injection'], ['And/or budesonide, nebulised', bud], ['No better, or worse: adrenaline', adr + ', nebulised']]
-        : [['Adrenaline, nebulised', adr], ['Dexamethasone, by injection', kg(.6, .6, 'mg')], ['Budesonide, nebulised', bud], ['Oxygen', i === 3 ? 'High flow, 15 L/min' : 'Yes']];
+      /* p194 prints no maximum for either steroid: from 50 kg no figure, and under it what the same protocol holds them at in asthma (p187) */
+      const big = ok && w >= KID_KG, nof = big ? '. No maximum is printed, so no figure from 50 kg: ask the paediatric team' : '', most = (b, n, s) => ok && !big && b * w > n ? '. In asthma the protocol\'s most is ' + s + ' (p187)' : nof;
+      const kg = (a, b, u) => ok && !big ? dRange(a * w, b * w, u) : (a === b ? a : a + '–' + b) + ' ' + u + '/kg', adr = (ok ? dz(Math.min(0.5 * w, 5)) + ' ml' : '0.5 ml/kg, at most 5 ml') + ' of 1:1000', bud = '2 mg, then 1 mg every 12 hours';
+      const rows = i === 0 ? [['Dexamethasone, once (preferred)', kg(.15, .15, 'mg') + ', by mouth or injection; may repeat at 12 and 24 hours' + nof], ['Or prednisolone, once', kg(1, 2, 'mg') + ' by mouth' + most(2, 20, '10 mg a day under 2 years, 20 at 2 to 5, 30 to 40 at 6 to 11 and 40 to 50 from 12')], ['Or, if vomiting, budesonide', '2 mg nebulised, once'], ['No better, or worse: nebulised adrenaline', adr]]
+        : i === 1 ? [['Dexamethasone, once', kg(.3, .6, 'mg') + ', by mouth or injection; a footnote on the page still advises 0.6 mg/kg' + most(.6, 15, '16 mg by mouth or 15 mg by IM injection')], ['And/or budesonide, nebulised', bud], ['No better, or worse: nebulised adrenaline', adr]]
+        : [['Adrenaline, nebulised', adr], ['Dexamethasone, by injection', kg(.6, .6, 'mg') + most(.6, 15, '15 mg by IM injection')], ['Budesonide, nebulised', bud], ['Oxygen', i === 3 ? 'High flow, 15 L/min' : 'Yes']];
       return {outs:[['Westley score', String(s), ['', 'warn', 'bad', 'bad'][i], s === 12 ? 'Not printed: between severe and impending respiratory failure' : ['Mild', 'Moderate', 'Severe', 'Impending respiratory failure'][i] + ', out of 17', {min:-.5, max:17.5, v:s, bands:[[-.5, 2.5, 'good'], [2.5, 7.5, 'warn'], [7.5, 17.5, 'bad']]}]],
         verdict:s === 12 ? pdV('crif', 'stop', 'The bands print 8 to 11 (severe) and over 12 (impending respiratory failure). Give the treatment below, and call the EP, paediatrician, ORL and anaesthetist now rather than wait.', '12 is not printed: act on the higher band') : pdV(key, ['next', 'refer', 'stop', 'stop'][i], i === 0 ? 'Admit instead if under 6 months, drinking poorly, looking toxic, or living far away without reliable transport (p193).' : null),
-        lists:[{h:'Treatment' + (ok ? ' for ' + dz(w) + ' kg' : ': type the weight for doses'), rows}], gap:'Paediatric Protocols 2025, p193 and p194', links:[['#children--croup', 'The department\'s notes']]};
+        lists:[{h:'Treatment' + (ok ? ' for ' + dz(w) + ' kg' : w ? ': the weight must be 2 to 60 kg' : ': type the weight for doses'), rows}], gap:'Paediatric Protocols 2025, p193 and p194', links:[['#children--croup', 'The department\'s notes']]};
     }},
   bronch:{t:'Child: bronchiolitis, home or hospital', g:'kids', src:'Paediatric Protocols 2025, p188 and p189', path:'#paeds-scores--bronch', kw:'bronchiolitis rsv infant baby wheeze recession feeding apnoea admit oxygen fast breathing',
     sub:'The protocol\'s home and hospital columns, as one list to tick.',
@@ -14555,7 +14566,7 @@ const CALCS = {
         if (k === 2 || k < 0) rows.push(['Plan C, shock: bolus', ml(10 * w) + ' of 0.9% saline or Hartmann\'s, rapidly; repeat as needed (10 ml/kg)'], ['Then the deficit at 10%', ml(100 * w) + ' over 12 to 24 hours, with maintenance ' + ml(m24) + ' a day'], ['No IV or IO access', 'ORS ' + ml(20 * w) + ' an hour for 6 hours by mouth or tube (20 ml/kg)']);
         if (k === 1 || k < 0) rows.push(['Plan B: ORS over 4 hours', ml(75 * w) + ' (75 ml/kg), about ' + ml(75 * w / 4) + ' an hour' + (b.length ? '; the weight table prints ' + b.map(r => r[2] + ' to ' + r[3].toLocaleString('en-GB') + ' ml').join(' or ') : '')], ['The same, MPA 2026', ml(50 * w) + ' to ' + ml(100 * w) + ' (50 to 100 ml/kg)'], ['By nasogastric tube instead', ml(40 * w) + ' to ' + ml(50 * w) + ' over 3 to 6 hours (40 to 50 ml/kg)']);
         if (k !== 2) rows.push(['After each loose stool: ORS', ml(10 * w) + ' (10 ml/kg)']);
-        if (k !== 2 && v.dgm === '1'){ const od = w < 8 ? null : w < 15 ? '2 mg' : w === 15 ? '2 or 4 mg (15 kg is in both rows)' : w < 30 ? '4 mg' : w === 30 ? '4 mg (over 30 kg, 6 to 8 mg)' : '6 to 8 mg'; rows.push(['Vomiting will not stop: ondansetron', dz(0.15 * w) + ' mg by mouth, once (0.15 mg/kg)' + (od ? '; the simple table gives ' + od : '; the simple table starts at 8 kg') + '. It may be considered (MPA 2026, p34)']); }
+        if (k !== 2 && v.dgm === '1'){ const od = w < 8 ? null : w < 15 ? '2 mg' : w === 15 ? '2 or 4 mg (15 kg is in both rows)' : w < 30 ? '4 mg' : w === 30 ? '4 mg (over 30 kg, 6 to 8 mg)' : '6 to 8 mg'; rows.push(['Vomiting will not stop: ondansetron', dz(Math.min(0.15 * w, 8)) + ' mg by mouth, once (0.15 mg/kg' + (0.15 * w > 8 ? ', held at the simple table\'s most, 8 mg)' : ')') + (od ? '; the simple table gives ' + od : '; the simple table starts at 8 kg') + '. It may be considered (MPA 2026, p34)']); }
       }
       return {outs, verdict:k < 0 ? null : pdV(['plana', 'planb', 'planc'][k], ['next', 'refer', 'stop'][k], k === 0 ? 'Admit whatever the signs for bilious vomiting, vomiting without diarrhoea, an infant under 6 months, failed ORS or no safe care at home (p77).' : null),
         lists:rows.length ? [{h:'Volumes for ' + dz(w) + ' kg', rows}] : null, gap:'Paediatric Protocols 2025, p72 to p77, and the MPA guideline, 2026', links:[['#calc-pfluid', 'Fluids by weight'], ['#children--dehyd', 'The department\'s SOAP check']]};
@@ -14606,13 +14617,13 @@ const CALCS = {
     run(v){
       const w = v.wt; if (!w) return null;
       const bad = badWt(w, 2, 80); if (bad) return bad;
-      const c = (k, max) => Math.min(k * w, max), capt = (k, max) => k * w > max ? ', the most' : '', band = w > 40 ? 10 : w >= 13 ? 5 : 0, mk = dz(c(.2, 10)), im = [band && String(band) !== mk ? mk + ' or ' + band + ' mg' : mk + ' mg', '0.2 mg/kg' + (band ? ', or the weight band as printed: ' + (band === 10 ? 'over 40 kg 10 mg' : '13 to 40 kg 5 mg') : '')], inf = v.fa === 'i', dmax = inf ? 5 : 10;
+      const c = (k, max) => Math.min(k * w, max), capt = (k, max) => (k * w > max ? ', held at ' : ', at most ') + max + ' mg', band = w > 40 ? 10 : w >= 13 ? 5 : 0, mk = dz(c(.2, 10)), im = [band && String(band) !== mk ? mk + ' or ' + band + ' mg' : mk + ' mg', '0.2 mg/kg, at most 10 mg' + (band ? ', or the weight band as printed: ' + (band === 10 ? 'over 40 kg 10 mg' : '13 to 40 kg 5 mg') : '')], inf = v.fa === 'i', dmax = inf ? 5 : 10;
       const rk = {i:.5, a:.5, b:.3, c:.2}[v.fa], rect = rk ? dz(c(rk, 10)) + ' mg (' + rk + ' mg/kg' + capt(rk, 10) + ')' : v.fa ? 'Not printed at ' + v.fa + ' years: ' + (v.fa === '5' ? '0.5 mg/kg is for under 5 and 0.3 for 6 to 11' : '0.3 mg/kg is for 6 to 11 and 0.2 for over 12') : 'Pick the age: 0.5 mg/kg under 5, 0.3 at 6 to 11, 0.2 over 12';
-      const g = (k, max) => dz(max ? Math.min(k * w, max) : k * w) + ' mg (' + k + ' mg/kg' + (max && k * w > max ? ', the most' : '') + ')';
-      return {outs:[['IV midazolam', dz(c(.2, 10)) + ' mg', 'bad', '0.2 mg/kg, at most 10 mg'], ['No IV: buccal midazolam', dRange(c(.2, 10), c(.5, 10), 'mg'), 'bad', '0.2 to 0.5 mg/kg, at most 10 mg'], ['No IV: IM midazolam', im[0], 'bad', im[1]]],
+      const g = (k, max) => dz(max ? Math.min(k * w, max) : k * w) + ' mg (' + k + ' mg/kg' + (!max ? '' : (k * w > max ? ', held at ' : ', at most ') + poN(max) + ' mg') + ')';
+      return {outs:[['IV midazolam', dz(c(.2, 10)) + ' mg', 'bad', '0.2 mg/kg, at most 10 mg, at 2 mg a minute (p277)'], ['No IV: buccal midazolam', dRange(c(.2, 10), c(.5, 10), 'mg'), 'bad', '0.2 to 0.5 mg/kg, at most 10 mg'], ['No IV: IM midazolam', im[0], 'bad', im[1]]],
         verdict:{cls:'stop', h:'Fitting for 5 minutes or more: treat now', p:'Airway, breathing, circulation, oxygen and a glucose. Still fitting 5 minutes after the first dose: repeat it once, then go to a second-line drug.', href:'#paeds-scores--fit1', link:'Step by step'},
-        lists:[{h:'Other first drugs', rows:[['IV diazepam', dRange(c(.15, dmax), c(.2, dmax), 'mg') + ' (0.15 to 0.2 mg/kg, at most ' + (v.fa ? dmax + ' mg' : '5 mg in an infant, 10 mg in a child') + ')'], ['Rectal diazepam', rect], ['Intranasal midazolam', dz(c(.2, 10)) + ' mg (0.2 mg/kg' + capt(.2, 10) + ')']]},
-          {h:'Still fitting after 2 doses: any one', rows:[['Levetiracetam IV', g(40) + ' over 5 to 10 minutes'], ['Phenytoin IV', g(20, 1250) + ' over 20 to 30 minutes, on a cardiac monitor'], ['Phenobarbitone IV', g(20, 1000) + ' over 20 to 30 minutes'], ['Sodium valproate IV', g(20, 1250) + ' over 5 to 10 minutes (p276) or 1 to 5 (p277)']]}],
+        lists:[{h:'Other first drugs', rows:[['IV diazepam', dRange(c(.15, dmax), c(.2, dmax), 'mg') + ' (0.15 to 0.2 mg/kg, at most ' + (v.fa ? dmax + ' mg' : '5 mg in an infant, 10 mg in a child') + '), slowly, at 2 mg a minute (p277)'], ['Rectal diazepam', rect], ['Intranasal midazolam', dz(c(.2, 10)) + ' mg (0.2 mg/kg' + capt(.2, 10) + ')']]},
+          {h:'Still fitting after 2 doses, any before hospital counted: one of these', rows:[['Levetiracetam IV', g(40) + ' over 5 to 10 minutes (p276) or 10 (p277), then 20 mg/kg every 12 hours. No maximum is printed; the ED dosing guide gives at most 4,500 mg, by pump over 15 minutes unless Neurology asks for faster, and marks it for Neuromedical and Neurosurgical only (p113)'], ['Phenytoin IV', g(20, 1250) + ' over 20 to 30 minutes in 0.9% saline, 10 mg/ml at most, on a cardiac monitor. Not if the child already takes it, unless the child\'s own plan says so'], ['Phenobarbitone IV', g(20, 1000) + ' over 20 to 30 minutes (p276), or at 25 to 50 mg a minute (p277)'], ['Sodium valproate IV', g(20, 1250) + ' over 5 to 10 minutes (p276). p277 prints 1 to 5 minutes, but also 20 to 50 mg a minute, which takes about ' + Math.round(Math.min(20 * w, 1250) / 50) + ' to ' + Math.round(Math.min(20 * w, 1250) / 20) + ' minutes for this dose: ask the paediatric team how fast. Then 1 to 5 mg/kg an hour for 6 to 12 hours (p277)'], ['Midazolam IV again, then an infusion', g(.2, 10) + ' at 2 mg a minute, then 1 to 5 micrograms/kg a minute (p276), or 3 to 5 and at most 15 (p277). The page also says to change quickly to a drug that is not a benzodiazepine']]}],
         gap:'Paediatric Protocols 2025, p276 and p277', links:[['#code-blue', 'Code Blue'], ['#calc-pfluid', 'Low sugar: dextrose by weight']]};
     }},
   pgcs:{t:'Child: Glasgow Coma Scale', g:'kids', src:'Paediatric Protocols 2025, p298', path:'#paeds-scores--pgcs', kw:'gcs glasgow coma scale paediatric pediatric modified infant baby child consciousness coma drowsy avpu',
@@ -14708,9 +14719,9 @@ const CALCS = {
       if (v.kk && (v.kk < 2 || v.kk > 12)) return [['Potassium', 'Check the number', 'warn', 'In mmol/L']];
       const outs = [], k = v.kk, t = !k ? -1 : v.ku === 'y' && k >= 5.5 || k > 7 ? 0 : k > 6 ? 1 : k >= 5.5 ? 2 : 3;
       if (k) outs.push(['Potassium ' + dz(k), ['Treat all of it now', 'Shift it', 'Consider treatment', 'Under 5.5'][t], ['bad', 'warn', 'warn', ''][t], ['Unstable, symptomatic, an abnormal ECG or over 7.0: discuss dialysis', 'Stable, normal ECG, over 6 and up to 7', 'Stable, normal ECG, 5.5 to 6.0', 'The protocol starts at 5.5 mmol/L'][t]]);
-      const d = (x, max, u) => w ? dz(Math.min(x * w, max || 1e9)) + ' ' + u + (max && x * w > max ? ' (the most)' : '') : x + ' ' + u + '/kg' + (max ? ', at most ' + max + ' ' + u : '');
-      const all = [['Calcium gluconate 10% IV', d(.5, 20, 'ml') + ' over 2 to 5 minutes if unstable, 15 to 20 if stable, on a cardiac monitor'], ['Or calcium chloride IV', d(.2, 10, 'ml')], ['Salbutamol, nebulised', '2.5 to 5 mg, repeated as needed'], ['Glucose 10% IV', d(5, 0, 'ml') + ' an hour (or 20% at ' + d(2.5, 0, 'ml') + ' an hour)'],
-        ['Then insulin', d(.05, 0, 'units') + ' an hour, once the sugar is over 10 and the potassium is not falling'], ['Sodium bicarbonate IV', (w ? dRange(w, 2 * w, 'mmol') : '1 to 2 mmol/kg') + (t === 0 ? ' over 5 minutes' : ', for acidosis, over 30 minutes')], ['Calcium resonium', (w ? dRange(.3 * w, .6 * w, 'g') : '0.3 to 0.6 g/kg') + ' every 6 hours, by mouth or rectum']];
+      const d = (x, max, u) => w ? dz(Math.min(x * w, max || 1e9)) + ' ' + u + (max ? x * w > max ? ' (the most)' : ' (at most ' + max + ' ' + u + ')' : '') : x + ' ' + u + '/kg' + (max ? ', at most ' + max + ' ' + u : '');
+      const all = [['Calcium gluconate 10% IV', d(.5, 20, 'ml') + ' over 2 to 5 minutes if unstable, 15 to 20 if stable, on a cardiac monitor'], ['Or calcium chloride IV', d(.2, 10, 'ml') + ', at the same speed and on the monitor. The page prints no strength, only that it is 0.1 mmol/kg'], ['Salbutamol, nebulised', '2.5 to 5 mg, repeated as needed'], ['Glucose 10% IV', d(5, 0, 'ml') + ' an hour (or 20% at ' + d(2.5, 0, 'ml') + ' an hour)'],
+        ['Then insulin IV', d(.05, 0, 'units') + ' an hour, once the sugar is over 10 mmol/L and the potassium is not falling, then adjusted to the sugar'], ['Sodium bicarbonate IV', w >= KID_KG ? '1 to 2 mmol/kg' + (t === 0 ? ' over 5 minutes' : ', for acidosis, over 30 minutes') + ', with no maximum printed, so no figure from 50 kg. ED dosing guide, p197: 150 mEq in 1 L of 5% dextrose over 2 to 4 hours with acidosis; 50 mEq over 5 minutes only in cardiac arrest' : (w ? dRange(w, 2 * w, 'mmol') : '1 to 2 mmol/kg') + (t === 0 ? ' over 5 minutes' : ', for acidosis, over 30 minutes') + (t === 0 && 2 * w > 50 ? '. The ED dosing guide gives 50 mEq over 5 minutes in cardiac arrest (p197)' : '')], ['Calcium resonium, optional', (w ? dRange(Math.min(.3 * w, 15), Math.min(.6 * w, 30), 'g') + (w >= KID_KG ? ' (the adult dose)' : '') : '0.3 to 0.6 g/kg, adult 15 to 30 g,') + ' every 6 hours, by mouth or rectum']];
       const rows = t === 1 ? all.slice(2) : t === 2 ? [all[2], ...all.slice(5)] : all;
       return {outs:outs.length ? outs : [['Potassium', 'Type the result', 'warn', 'All the doses are below']], verdict:t === 0 ? pdV('hyperk', 'stop', 'Stop potassium and drugs that raise it, cardiac monitor, calcium first, and discuss dialysis.', 'High potassium: an emergency') : t === 1 || t === 2 ? pdV('hyperk', 'refer', 'Stop potassium and drugs that raise it, cardiac monitor, and repeat it on a venous sample.', 'High potassium') : null,
         lists:t === 3 ? null : [{h:'Doses' + (w ? ' for ' + dz(w) + ' kg' : ': type the weight'), rows}], gap:'Paediatric Protocols 2025, p70', links:[['#electrolytes', 'High potassium in an adult']]};
@@ -14743,8 +14754,8 @@ const CALCS = {
     note:'First check that the child is fit to be sedated here and what must be ready: open the pathway. MOH Paediatric Protocols, 5th edition (2025), p741 to p744. PEMCalc is a reference tool by Dr Kiran Nesarajah (pemcalc.com), read on 27 Dec 2026, in the guide\'s own words; it has not checked this guide. Have a second person check each dose. Morphine is left out: the protocol prints 200 to 500 micrograms/kg for sedation (p744) but 100 to 200 for a hypercyanotic spell (p232) and for intubation (p747).',
     run(v){
       const w = v.wt, bad = w ? badWt(w, 3, 120) : null; if (bad) return bad; if (typeof PD_SED === 'undefined') return null;
-      const on = r => r.f.includes(v.sf), gs = [{k:'moh', rows:PD_SED.filter(on).map(r => pdRow(r, w, false))}, {k:'pem', rows:PD_SEDP.filter(on).map(r => pdRow(r, w, true)), notes:w > PEMC_KG ? ['Worked out on ' + PEMC_KG + ' kg, the most PEMCalc counts.'] : []}];
-      const tips = v.sf === 'p' ? ['Local anaesthetic first, such as EMLA for 60 minutes (p743)'] : v.sf === 'n' ? ['Comfort the child first, then chloral hydrate. No opioid; benzodiazepines and ketamine with caution, only by an experienced senior medical officer (p742)'] : ['Breathing slows: bag and mask while the reversal works (p743)'];
+      const on = r => r.f.includes(v.sf), gs = [{k:'moh', rows:PD_SED.filter(on).map(r => pdRow(r, w, false))}, {k:'pem', rows:PD_SEDP.filter(on).map(r => pdRow(r, w, true)), notes:[...(v.sf === 'r' ? [] : ['For ASA Class I or II children, by trained staff, with no difficult airway expected and no active cold or stridor.']), ...(w > PEMC_KG ? ['Worked out on ' + PEMC_KG + ' kg, the most PEMCalc counts.'] : [])]}];
+      const tips = v.sf === 'p' ? ['Local anaesthetic first, such as EMLA for 60 minutes (p743)'] : v.sf === 'n' ? ['Comfort the child first, then chloral hydrate. No opioid; benzodiazepines and ketamine with caution, only by an experienced senior medical officer (p742)'] : ['Breathing slows: bag and mask while the reversal works (p743)', 'Home no sooner than 30 minutes after the last reversal dose (PEMCalc)'];
       return {outs:w ? [] : [['Weight', 'Type it for the doses', 'warn', 'Until then they are by kg']], html:dsHTML(gs, tips), lines:dsLines(gs, tips), links:[['#paeds-scores--seddo', 'What to have ready'], ['#shoulder-dislocation--sed', 'Sedation in an adult']]};
     }},
   pfinf:{t:'Fever in the first 60 days: three rules', g:'kids', src:'PECARN 2019, Step-by-Step 2016, AAP 2021', path:'#paeds-scores--finf', kw:'febrile infant fever neonate newborn baby 60 days pecarn step-by-step aap procalcitonin crp lumbar puncture sepsis under 3 months',
@@ -14817,12 +14828,16 @@ const dRange = (a, b, u) => dz(a) === dz(b) ? dz(a) + ' ' + u : dz(a) + '–' + 
    Nothing here is green or a verdict: it is the dose of a medicine the doctor has chosen. */
 const PO_NAG = 'https://sites.google.com/moh.gov.my/nag/contents/section-b-paediatrics';
 const mgN = x => { const s = dz(x); return +s >= 1000 ? poN(s) : s; };
-/* From 50 kg, where the ebook's doses change to an adult's and the paracetamol calculator stops, a protocol dose with no printed maximum gives
-   no figure: by weight alone 120 kg would read paracetamol 1,800 mg every 6 hours. PEMCalc's own rows stop at 80 kg */
-const KID_KG = 50, NO_MAX = 'The page prints no maximum, so no figure is worked out from 50 kg: use the adult dose';
+/* From 50 kg, where the ebook's doses change to an adult's and the paracetamol calculator stops, a child's drug whose source prints no maximum for a dose gives no
+   figure, whichever the source: by weight alone 120 kg would read paracetamol 1,800 mg every 6 hours, and an 80 kg teenager magnesium 4 g. The guide's own rule (CONFIRM).
+   Fluids, infusions set by the response and NAC, which adults have by weight too, keep theirs. The test runs every children's calculator at 50 and 60 kg for a line that breaks it */
+const KID_KG = 50, noMax = pem => (pem ? 'PEMCalc prints no maximum for a dose, only a top weight of 80 kg' : 'The page prints no maximum') + ', so no figure is worked out from 50 kg: use the adult dose';
+/* A number is never parted from its unit at the end of a line: by style, not by a special space, so what a doctor copies stays plain */
+const nbu = s => esc(s).replace(/([\d.,–]*\d) (mg|ml|g|mcg|micrograms?|mmol|mEq|kg|units|puffs|L)\b/g, '<span class="nb">$1 $2</span>');
+const passes = (a, lim, s) => (a > lim + 1e-9 ? 'More than ' : 'The top of this range is more than ') + s;
 /* The figure of a row: mg a dose for this weight, or mg/kg a dose until there is one */
 function poFig(r, w, pem, d){
-  if (!pem && r.nomax && w >= KID_KG) return ['Adult dose', '', false];
+  if (r.nomax && w >= KID_KG) return ['Adult dose', '', false];
   if (!w && r.by) return ['By weight', ''];
   if (!w && !r.fix){ const f = x => dz(r.day ? x / r.n : x), a = f(r.lo), b = f(r.hi || r.lo); return [a === b ? a : a + '–' + b, r.ad ? 'mg/kg a day' : 'mg/kg a dose']; }
   const [a, b, held] = poMg(r, w || 1, pem), A = mgN(a), B = mgN(b);
@@ -14830,19 +14845,19 @@ function poFig(r, w, pem, d){
 }
 /* Dose cards for any children's calculator: groups by source, each row what it is for, its rule, its limits and the figure (dsLines is the same for Copy) */
 const DS_H = {moh:['MOH protocol', 'Paediatric Protocols, 5th edition, 2025'], pem:['PEMCalc', 'pemcalc.com, read 27 Dec 2026']};
-const dsRow = r => `<div class="ds"><div class="ds-t"><b>${esc(r.l)}</b>${r.how ? `<span>${esc(r.how)}</span>` : ''}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}${r.note ? `<small>${esc(r.note)}</small>` : ''}${r.warn ? `<small class="ds-w">${svg('info')}<span>${esc(r.warn)}</span></small>` : ''}</div><div class="ds-v"><b${/\d/.test(r.v) ? '' : ' class="w"'}>${esc(r.v)}</b>${r.u ? `<span>${esc(r.u)}</span>` : ''}${r.held ? '<i>Held at the maximum</i>' : ''}</div></div>`;
+const dsRow = r => `<div class="ds"><div class="ds-t"><b>${esc(r.l)}</b>${r.how ? `<span>${nbu(r.how)}</span>` : ''}${r.sub ? `<small>${nbu(r.sub)}</small>` : ''}${r.note ? `<small>${nbu(r.note)}</small>` : ''}${r.warn ? `<small class="ds-w">${svg('info')}<span>${nbu(r.warn)}</span></small>` : ''}</div><div class="ds-v"><b${/\d/.test(r.v) ? '' : ' class="w"'}>${esc(r.v)}</b>${r.u ? `<span>${esc(r.u)}</span>` : ''}${r.held ? '<i>Held at the maximum</i>' : ''}</div></div>`;
 const dsHTML = (gs, tips) => `<div class="dsx">${gs.filter(g => g.rows.length || g.first).map(g => `<section class="dsg"><h4><span class="ds-k ${g.k}">${DS_H[g.k][0]}</span><small>${g.s || DS_H[g.k][1]}</small></h4>${g.first ? `<p class="ds-n">${esc(g.first)}</p>` : ''}${g.rows.map(dsRow).join('')}${[...(g.notes || []), ...(g.k === 'pem' ? ['For reference only: check it against your hospital\'s own protocol before you prescribe.'] : [])].map(t => `<p class="ds-n">${esc(t)}</p>`).join('')}</section>`).join('')}${(tips || []).length ? `<ul class="ds-s">${tips.map(t => `<li>${svg('info')}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}</div>`;
-const dsLines = (gs, tips) => [...gs.filter(g => g.rows.length).flatMap(g => [DS_H[g.k][0] + ':', ...g.rows.map(r => '  ' + r.l + ': ' + r.v + (r.u ? ' ' + r.u : '') + (r.held ? ', held at the maximum' : '') + (r.how || r.sub ? ' (' + [r.how, r.sub].filter(Boolean).join('; ') + ')' : '') + (r.note ? '. ' + r.note : ''))]), ...(tips || [])];
+const dsLines = (gs, tips) => [...gs.filter(g => g.rows.length).flatMap(g => [DS_H[g.k][0] + ':', ...g.rows.map(r => '  ' + r.l + ': ' + r.v + (r.u ? ' ' + r.u : '') + (r.held ? ', held at the maximum' : '') + (r.how || r.sub ? ' (' + [r.how, r.sub].filter(Boolean).join('; ') + ')' : '') + (r.warn ? '. ' + r.warn : '') + (r.note ? '. ' + r.note : ''))]), ...(tips || [])];
 /* a row by weight (PD_SED, PD_CAMG): the dose in its unit and, where the row names a strength, in ml */
 function pdRow(r, w, pem){
-  const big = !pem && !r.max && w >= KID_KG;
+  const big = !r.max && w >= KID_KG;
   const x = pem && w ? Math.min(w, PEMC_KG) : w, f = k => Math.min(k * x, r.max || Infinity), a = f(r.lo), b = f(r.hi || r.lo), two = (p, q) => mgN(p) === mgN(q) ? mgN(p) : mgN(p) + '–' + mgN(q);
-  return {l:r.l, how:pdRule(r), sub:[pdCap(r) || 'No maximum printed', r.pg && 'p' + r.pg].filter(Boolean).join(' · '), note:r.note || '', warn:big ? NO_MAX : '', v:big ? 'Adult dose' : w ? two(a, b) : r.hi ? r.lo + '–' + r.hi : String(r.lo), u:big ? '' : w ? r.u + (r.ml ? ', or ' + two(a / r.ml, b / r.ml) + ' ml' + (r.mlt ? ' ' + r.mlt : '') : '') : r.u.replace(/^(\w+)/, '$1/kg'), held:!!w && r.max && (r.hi || r.lo) * x > r.max + 1e-9};
+  return {l:r.l, how:pdRule(r), sub:[pdCap(r) || pdNone(r), r.pg && 'p' + r.pg].filter(Boolean).join(' · '), note:r.note || '', warn:big ? r.ad || noMax(pem) : r.over && w && (r.hi || r.lo) * x > r.over[0] + 1e-9 ? passes(a, r.over[0], r.over[1]) : '', v:big ? 'Adult dose' : w ? two(a, b) : r.hi ? r.lo + '–' + r.hi : String(r.lo), u:big ? '' : w ? r.u + (r.ml ? ', or ' + two(a / r.ml, b / r.ml) + ' ml' + (r.mlt ? ' ' + r.mlt : '') : '') : r.u.replace(/^(\w+)/, '$1/kg'), held:!!w && r.max && (r.hi || r.lo) * x > r.max + 1e-9};
 }
 function poRow(r, d, w, pem){
-  const [v, u, held] = poFig(r, w, pem, d), pm = pem ? 0 : Math.max(0, ...d.p.filter(x => x.max && !/^Prevent/.test(x.l)).map(x => x.max)), big = !pem && r.nomax && w >= KID_KG, over = pm && r.nomax && w && !big && poMg(r, w)[1] > pm;
+  const [v, u, held] = poFig(r, w, pem, d), prev = x => /^Prevent/.test(x.l), pm = pem ? 0 : Math.max(0, ...d.p.filter(x => x.max && prev(x) === prev(r)).map(x => x.max)), big = r.nomax && w >= KID_KG, over = pm && r.nomax && w && !big && poMg(r, w)[1] > pm;
   const cap = poCap(r), sub = [cap && cap.charAt(0).toUpperCase() + cap.slice(1), r.pg && 'p' + r.pg].filter(Boolean).join(' · ');
-  return {l:r.l, how:poHow(r) + (r.dur ? ', for ' + r.dur : ''), sub, note:r.note || '', warn:big ? NO_MAX : over ? 'More than PEMCalc\'s maximum for a dose, ' + poN(pm) + ' mg: ask the pharmacy' : '', v, u, held};
+  return {l:r.l, how:poHow(r) + (r.dur ? ', for ' + r.dur : ''), sub, note:r.note || '', warn:big ? noMax(pem) : over ? passes(poMg(r, w)[0], pm, 'PEMCalc\'s maximum for a dose, ' + poN(pm) + ' mg: ask the pharmacy') : '', v, u, held};
 }
 const poStock = d => {
   const l = typeof EDRX === 'undefined' ? [] : EDRX.items.filter(i => d.rx.includes(i[0])).map(i => i[1]);
@@ -15107,10 +15122,12 @@ const CALC_FACTS = [
     '40 to 50 ml/kg over 3 to 6 hours', '0.15 mg/kg; or 2 mg at 8 to 15 kg, 4 mg at 15 to 30 kg, 6 to 8 mg over 30 kg', 'Shock: 10 ml/kg of 0.9% saline', 'ORS 20 ml/kg an hour for 6 hours', 'weight in kg × % dehydrated × 10 ml, as an isotonic fluid over 12 to 24 hours', '100 ml/kg a day for the first 10 kg, 50 ml/kg for the second 10 kg, 20 ml/kg for every kg after that. A child of 29 kg needs 1,680 ml a day, 70 ml an hour',
     'at most 2.5 L a day for a male and 2 L for a female', 'consider 50 to 80% of maintenance', '10 to 20 ml/kg over 10 to 20 minutes', '5 ml/kg in some, such as heart disease', '2 to 3 ml/kg of 10% dextrose', 'Inotropes if shock persists after 40 ml/kg', 'Over 15 minutes, focal, repeated in the illness', 'under 15% with no risk factor, over 30% with 2 or more, over 60% with 3 or more',
     'midazolam 0.2 mg/kg, at most 10 mg; or diazepam 0.15 to 0.2 mg/kg, at most 5 mg in an infant and 10 mg in a child', 'rectal diazepam 0.5 mg/kg under 5 years, 0.3 mg/kg at 6 to 11 years, 0.2 mg/kg over 12 years, at most 10 mg', 'buccal 0.2 to 0.5 mg/kg, intranasal 0.2 mg/kg, or intramuscular 0.2 mg/kg (5 mg at 13 to 40 kg, 10 mg over 40 kg)',
-    'levetiracetam 40 mg/kg over 5 to 10 minutes; phenytoin 20 mg/kg over 20 to 30 minutes on a cardiac monitor, at most 1.25 g; phenobarbitone 20 mg/kg over 20 to 30 minutes, at most 1 g; sodium valproate 20 mg/kg over 5 to 10 minutes, at most 1.25 g', 'A GCS under 8', 'Fever for 5 days or more with at least 4 of the 5 signs', 'under 0.2% with none, 3.0% with one', '40.0% with two, 93.1% with three, 99.6% with four', 'a CRP over 20 mg/L',
+    'levetiracetam 40 mg/kg over 5 to 10 minutes, no maximum printed; phenytoin 20 mg/kg over 20 to 30 minutes on a cardiac monitor, at most 1.25 g; phenobarbitone 20 mg/kg over 20 to 30 minutes, at most 1 g; sodium valproate 20 mg/kg over 5 to 10 minutes, at most 1.25 g', 'A GCS under 8', 'Fever for 5 days or more with at least 4 of the 5 signs', 'under 0.2% with none, 3.0% with one', '40.0% with two, 93.1% with three, 99.6% with four', 'a CRP over 20 mg/L',
     'Adrenaline IM 10 micrograms/kg: 0.01 ml/kg of 1:1000 in an older child, or 0.1 ml/kg of 1:10,000', 'up to 6 years 150 micrograms (0.15 ml of 1:1000), 6 to 12 years 300 micrograms (0.3 ml), over 12 years 500 micrograms (0.5 ml)', 'under 6 months 25 mg, 6 months to 6 years 50 mg, 6 to 12 years 100 mg, over 12 years 200 mg', 'Crystalloid 20 ml/kg', 'glucagon 20 to 30 micrograms/kg, at most 1 mg', 'start at 0.1 microgram/kg/min',
     'A single dose over 150 mg/kg can be toxic', '200 mg/kg over 4 hours, then 100 mg/kg over 16 hours or more', '40 kg and over, 500 ml then 1,000 ml; 20 to under 40 kg, 250 ml then 500 ml; under 20 kg, 7 ml/kg then 14 ml/kg', 'calcium gluconate 10% 0.5 ml/kg, at most 20 ml, or calcium chloride 0.2 ml/kg, at most 10 ml; over 2 to 5 minutes if unstable, 15 to 20 minutes if stable', 'Glucose 10% at 5 ml/kg an hour, or 20% at 2.5 ml/kg an hour', 'insulin 0.05 units/kg an hour',
-    'Sodium bicarbonate 1 to 2 mmol/kg', '0.3 to 0.6 g/kg every 6 hours', 'over 6 and up to 7', '5.5 to 6.0',
+    'Sodium bicarbonate 1 to 2 mmol/kg', '0.3 to 0.6 g/kg (adult 15 to 30 g) every 6 hours', 'over 6 and up to 7', '5.5 to 6.0',
+    /* 27 Dec 2026, the correction for heavier children: each source's own most */
+    '2.47 g over 20 minutes once', 'at most 4,500 mg in one dose', 'each at 2 mg a minute (p277)', '10 mg/ml at most (p277)', '150 mEq in 1 L of 5% dextrose over 2 to 4 hours with metabolic acidosis, and 50 mEq (50 ml of 8.4%) over 5 minutes in cardiac arrest', 'dexamethasone 16 mg by mouth or 15 mg by IM injection, and prednisolone 10 to 50 mg a day by age (p187)', '0.2 mg over 30 seconds, again each minute if needed, at most 1 mg in all',
     /* 27 Dec 2026, part 2: sodium, the infant fever rules, calcium and magnesium, corrected age */
     'consider 3% saline 2 ml/kg, at most 100 ml, over 10 to 15 minutes', 'a sodium under 125 mmol/L with 3 ml/kg of 3% saline', 'a rise of no more than 12 mmol/L in 24 hours (p67). PEMCalc allows no more than 8 mmol/L', '(135 − sodium) × 0.6 × weight; 3% saline holds 513 mmol/L and 0.9% saline 154 mmol/L', '150 to 160 mmol/L is moderate, over 160 severe', 'at most 0.5 mmol/L an hour, and less than 10 to 12 mmol/L a day', '0.6 × weight × (sodium ÷ 145 − 1)',
     'the neutrophils are 4.09 ×10⁹/L or less and the procalcitonin is 1.71 ng/mL or less', '21 days old or under, white cells in the urine, or procalcitonin 0.5 ng/mL or more is high risk; CRP over 20 mg/L or neutrophils over 10 ×10⁹/L is intermediate', 'above 38.5°C, procalcitonin 0.5 ng/mL, CRP 20 mg/L or neutrophils 4.0 ×10⁹/L', 'Not under 7 days old',
@@ -15260,7 +15277,7 @@ function calcOut(){
   box.innerHTML = r.outs.map(([l, val, cls, em, sc]) => `<div class="out ${cls}"><span>${esc(l)}</span><b${/\d/.test(val) ? '' : ` class="w${val.length > 22 ? ' long' : ''}"`}>${esc(val)}</b>${em ? `<em>${esc(em)}</em>` : ''}${scaleOf(sc)}</div>`).join('')
     + (vd ? `<div class="verdict ${vd.cls}"><span>${esc(vd.h)}</span>${vd.p ? `<p>${esc(vd.p)}</p>` : ''}${vd.href ? `<a class="pill" href="${vd.href}">${esc(vd.link || 'Open the pathway step')}${svg('chev')}</a>` : ''}</div>` : '')
     + (r.html || '') + (r.fig ? `<div class="cx-fig">${r.fig}</div>` : '')
-    + (r.lists ? r.lists.map(L => `<div class="cx-list${L.two ? ' two' : ''}"><h4>${esc(L.h)}</h4><dl>${L.rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>`).join('') : '')
+    + (r.lists ? r.lists.map(L => `<div class="cx-list${L.two ? ' two' : ''}"><h4>${esc(L.h)}</h4><dl>${L.rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${nbu(b)}</dd></div>`).join('')}</dl></div>`).join('') : '')
     + (r.gap ? gapHTML(r.gap) : '')
     + (r.links ? `<div class="cx-links">${r.links.map(([h, t, ext]) => ext ? `<a class="pill ext" href="${h}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>` : `<a class="pill" href="${h}">${esc(t)}${svg('chev')}</a>`).join('')}</div>` : '');
   cxBarDraw();
@@ -26315,6 +26332,7 @@ eduSteps('abscess');
    The PD_ constants are the printed tables the calculators read (CALCS in engine.js, with CALC_FACTS). */
 const PD5 = 'MOH, Paediatric Protocols for Malaysian Hospitals, 5th edition (2025)';
 const pdsrc = (pp, more) => 'Source: ' + PD5 + ', ' + pp + (more ? '; ' + more : '') + '. In the guide\'s own words, read 26 Dec 2026.';
+const EDDG_T = 'ED dosing and dilution guide, 3rd edition (January 2026)';
 const PD_MPA = 'Malaysian Paediatric Association, Guidelines on the Management of Acute Diarrhoea in Children, 2nd edition (2026)';
 /* Normal values, p2: [age, guide weight, breathing rate and heart rate from the 5th to the 95th centile] */
 const PD_VITALS = [['Birth', 3.5, '25–50', '120–170'], ['1 month', 4, '25–50', '120–170'], ['3 months', 5, '25–45', '115–160'], ['6 months', 8, '20–40', '110–160'], ['12 months', 10, '20–40', '110–160'],
@@ -26422,7 +26440,7 @@ P['paeds-scores'] = {
         'Admit instead (p184): no answer to standard home treatment or to nebulised salbutamol, or a relapse within 4 hours of it'],
       links:[['#calc-pas', 'PAS with doses'], ['#children--asthma', 'The department\'s asthma poster'], ['#asthma-zone', 'Asthma Zone flow']], gap:pdsrc('p184 to p187')},
     pasmo:{end:'observe', title:'Moderate asthma attack (PAS 8 to 11)', items:[
-        'Salbutamol by MDI and spacer now and every 20 minutes for 3 doses, or oxygen-driven nebulised salbutamol',
+        'Salbutamol by MDI and spacer, 3 doses 20 minutes apart, the first now; or oxygen-driven nebulised salbutamol',
         'Oxygen to keep SpO2 at 94 to 98%',
         'Oral steroid as soon as possible after the first salbutamol, within 60 minutes of triage',
         'Vital signs and PAS every 30 to 60 minutes',
@@ -26432,7 +26450,7 @@ P['paeds-scores'] = {
       links:[['#calc-pas', 'PAS with doses'], ['#children--asthma', 'The department\'s asthma poster']], gap:pdsrc('p184, p186 and p187')},
     passe:{end:'admit', title:'Severe asthma attack (PAS 12 to 15)', items:[
         'Oxygen to keep SpO2 at 94 to 98%',
-        'Oxygen-driven nebulised salbutamol, ipratropium and steroid now and every 20 minutes for 3 doses',
+        'Oxygen-driven nebulised salbutamol, ipratropium and steroid: 3 doses, 20 minutes apart, the first now',
         'Oral or IV steroid as soon as possible after the first dose, within 20 minutes of triage; consider IV access or a blood gas',
         'Vital signs and PAS every 20 to 30 minutes',
         'PAS the same: nebulised salbutamol and ipratropium every 20 minutes for 3 more, and IV magnesium sulphate or SC terbutaline',
@@ -26441,23 +26459,23 @@ P['paeds-scores'] = {
       links:[['#calc-pas', 'PAS with doses'], ['#gz-rules--uphow', 'Uptriage: who to tell']], gap:pdsrc('p184, p186 and p187')},
     pasli:{end:'admit', title:'Life-threatening asthma: respiratory failure', items:[
         'See the child at once: 100% oxygen, support the ventilation without over-ventilating, continuous cardiopulmonary monitoring',
-        'Oxygen-driven nebulised salbutamol, ipratropium and steroid every 20 minutes for 3 doses, back to back or continuous',
+        'Oxygen-driven nebulised salbutamol (consider it neat, p187), ipratropium and steroid: 3 doses, 20 minutes apart, back to back or continuous',
         'Systemic steroid as soon as possible after the first nebuliser, within 20 minutes of triage',
-        'IV magnesium sulphate (it can lower the blood pressure) or SC terbutaline; IV access and a blood gas',
-        'No better: add IV salbutamol on continuous ECG monitoring, IV fluid, a chest X-ray, and PICU or PHDU'],
-      links:[['#calc-pas', 'PAS with doses'], ['#gz-rules--uphow', 'Uptriage: who to tell']], gap:pdsrc('p186')},
+        'IV magnesium sulphate (it can lower the blood pressure) or SC terbutaline 5 to 10 micrograms/kg, at most 0.5 mg (p187); IV access and a blood gas',
+        'No better: add IV salbutamol, one bolus of 5 to 15 micrograms/kg over 10 minutes, then 1 to 5 micrograms/kg a minute (p187), on continuous ECG monitoring; IV fluid, a chest X-ray, and PICU or PHDU'],
+      links:[['#calc-pas', 'PAS with doses'], ['#gz-rules--uphow', 'Uptriage: who to tell']], gap:pdsrc('p186 and p187')},
 
     /* ---- Croup: Westley ---- */
     croup:{calc:'croup', q:'Westley croup score: which band?', hint:'Five signs, 0 to 17 points (p193). The calculator adds them. Keep the child calm: a blood gas does not help and may distress the child.', info:PD_CROUP.map(([h, o]) => h + ': ' + o.map(([n, t]) => t.replace(/^[A-Z]/, m => m.toLowerCase()) + ' ' + n).join(', ')),
       opts:[['2 or less: mild', 'crmi'], ['3 to 7: moderate', 'crmo'], ['8 to 11: severe', 'crse'], ['Over 12: impending respiratory failure', 'crif']]},
     crmi:{end:'discharge', title:'Mild croup (2 or less): treat as an outpatient', items:[
-        'Dexamethasone 0.15 mg/kg once, by mouth or injection (preferred); it may be repeated at 12 and 24 hours',
+        'Dexamethasone 0.15 mg/kg once, by mouth or injection: the preferred drug. It may be repeated at 12 and 24 hours',
         'Or oral prednisolone 1 to 2 mg/kg once; or, if vomiting, nebulised budesonide 2 mg once',
-        'Better: home. No better, or worse: nebulised adrenaline 1:1000, 0.5 ml/kg, at most 5 ml, and treat as moderate',
+        'Better: home. No better, or worse: nebulised adrenaline 1:1000, 0.5 ml/kg, at most 5 ml, which the chart places under moderate croup, an admission',
         'Admit instead if under 6 months, drinking poorly, looking toxic or sick, or living far away without reliable transport (p193)'],
       links:[['#calc-croup', 'Westley score with doses'], ['#children--croup', 'The department\'s croup notes']], gap:pdsrc('p193 and p194')},
     crmo:{end:'admit', title:'Moderate croup (3 to 7): admit', items:[
-        'Dexamethasone 0.3 to 0.6 mg/kg once, by mouth or injection, and/or nebulised budesonide 2 mg, then 1 mg every 12 hours',
+        'Dexamethasone 0.3 to 0.6 mg/kg once, by mouth or injection (a footnote still advises 0.6 mg/kg), and/or nebulised budesonide 2 mg, then 1 mg every 12 hours',
         'No better, or worse: nebulised adrenaline 1:1000, 0.5 ml/kg, at most 5 ml',
         'Antibiotics only if a bacterial infection on top is strongly suspected or the child is very ill; IV fluids only if the child cannot drink (p193)'],
       links:[['#calc-croup', 'Westley score with doses'], ['#children--pat', 'Where to send a child']], gap:pdsrc('p193 and p194')},
@@ -26578,20 +26596,23 @@ P['paeds-scores'] = {
     fit1:{calc:'pfit', step:'Fitting for 5 minutes: the first drug', items:[
         'Airway, breathing, circulation, high-flow oxygen; IV access and bloods, above all glucose and electrolytes',
         'The child\'s own emergency plan comes first, and doses given before hospital count',
-        'With IV access: midazolam 0.2 mg/kg, at most 10 mg; or diazepam 0.15 to 0.2 mg/kg, at most 5 mg in an infant and 10 mg in a child',
+        'With IV access: midazolam 0.2 mg/kg, at most 10 mg; or diazepam 0.15 to 0.2 mg/kg, at most 5 mg in an infant and 10 mg in a child; each at 2 mg a minute (p277)',
         'No IV access: rectal diazepam 0.5 mg/kg under 5 years, 0.3 mg/kg at 6 to 11 years, 0.2 mg/kg over 12 years, at most 10 mg',
         'Or midazolam, at most 10 mg: buccal 0.2 to 0.5 mg/kg, intranasal 0.2 mg/kg, or intramuscular 0.2 mg/kg (5 mg at 13 to 40 kg, 10 mg over 40 kg)',
-        'Check again 5 minutes after the first dose: still fitting, go on', pdsrc('p276')], next:'fit2'},
+        'Check again 5 minutes after the first dose: still fitting, go on', pdsrc('p276 and p277')], next:'fit2'},
     fit2:{step:'Still fitting 5 minutes after the first dose', items:[
         'Check airway, breathing and circulation, then give a second benzodiazepine dose: 2 doses at most, counting any before hospital',
         'Get the second-line drug ready now', 'Check again 5 minutes after the second dose: still fitting, go on', pdsrc('p276')], next:'fit3'},
     fit3:{calc:'pfit', step:'Still fitting 5 minutes after the second dose (10 to 30 minutes)', items:[
-        'Any one of: levetiracetam 40 mg/kg over 5 to 10 minutes; phenytoin 20 mg/kg over 20 to 30 minutes on a cardiac monitor, at most 1.25 g; phenobarbitone 20 mg/kg over 20 to 30 minutes, at most 1 g; sodium valproate 20 mg/kg over 5 to 10 minutes, at most 1.25 g; or midazolam 0.2 mg/kg then an infusion',
+        'Any one of: levetiracetam 40 mg/kg over 5 to 10 minutes, no maximum printed; phenytoin 20 mg/kg over 20 to 30 minutes on a cardiac monitor, at most 1.25 g; phenobarbitone 20 mg/kg over 20 to 30 minutes, at most 1 g; sodium valproate 20 mg/kg over 5 to 10 minutes, at most 1.25 g; or midazolam 0.2 mg/kg, at most 10 mg, at 2 mg a minute, then an infusion of 1 to 5 micrograms/kg a minute (p276), or 3 to 5 and at most 15 (p277)',
+        'After 2 doses of a benzodiazepine, change quickly to a drug that is not one (p276)',
+        'The two pages differ on speed. Levetiracetam: over 5 to 10 minutes, or 10. Phenobarbitone: over 20 to 30 minutes, or at 25 to 50 mg a minute. Valproate: over 5 to 10 minutes (p276), or 1 to 5 minutes at 20 to 50 mg a minute (p277), a rate that takes much longer than that in all but a small child: ask the paediatric team how fast',
+        'Phenytoin goes in 0.9% saline, 10 mg/ml at most (p277)',
         'Already on phenytoin: use another one, unless the child\'s plan says otherwise',
         'Prepare for intubation: past 30 minutes it is likely', pdsrc('p276 and p277')], next:'fit4'},
     fit4:{end:'admit', title:'Still fitting at 30 minutes: refractory status epilepticus', items:[
         'Another second-line drug, then a coma induced with an anaesthetic infusion; in children, midazolam', 'Critical care with EEG monitoring', 'Consult the paediatric neurologist and tell PICU'],
-      links:[['#calc-pfit', 'Seizure drug doses'], ['#code-blue', 'Code Blue']], gap:pdsrc('p276 and p277') + ' The two pages differ: valproate over 5 to 10 or 1 to 5 minutes; the midazolam infusion 1 to 5, or 3 to 5 and up to 15 mcg/kg/min.'},
+      links:[['#calc-pfit', 'Seizure drug doses'], ['#code-blue', 'Code Blue']], gap:pdsrc('p276 and p277') + ' The two pages differ on speeds and on the midazolam infusion: the step before this lists them.'},
 
     /* ---- Child GCS ---- */
     pgcs:{end:'neutral', title:'Glasgow Coma Scale for infants and children', items:[
@@ -26718,21 +26739,21 @@ P['paeds-scores'] = {
         'Stable with a normal ECG, 5.5 to 6.0: consider salbutamol, bicarbonate for acidosis, and resonium',
         'Calcium 0.1 mmol/kg: calcium gluconate 10% 0.5 ml/kg, at most 20 ml, or calcium chloride 0.2 ml/kg, at most 10 ml; over 2 to 5 minutes if unstable, 15 to 20 minutes if stable, on a cardiac monitor',
         'Salbutamol 2.5 to 5 mg nebulised, repeated as needed',
-        'Glucose 10% at 5 ml/kg an hour, or 20% at 2.5 ml/kg an hour; once the sugar is over 10 mmol/L and the potassium is not falling, add insulin 0.05 units/kg an hour',
-        'Sodium bicarbonate 1 to 2 mmol/kg, over 5 minutes if severe, 30 minutes if mild to moderate; calcium resonium 0.3 to 0.6 g/kg every 6 hours by mouth or rectum'],
+        'Glucose 10% at 5 ml/kg an hour, or 20% at 2.5 ml/kg an hour; once the sugar is over 10 mmol/L and the potassium is not falling, add IV insulin 0.05 units/kg an hour, adjusted to the glucose',
+        'Sodium bicarbonate 1 to 2 mmol/kg, over 5 minutes if severe, 30 minutes if mild to moderate; calcium resonium 0.3 to 0.6 g/kg (adult 15 to 30 g) every 6 hours by mouth or rectum'],
       links:[['#calc-phyperk', 'Doses by weight'], ['#electrolytes', 'High potassium in an adult']], gap:pdsrc('p70')}
   },
   tables:[
     {title:'Normal values (p2)', head:['Age', 'Guide weight (kg)', 'Breathing rate (/min)', 'Heart rate (/min)'], rows:PD_VITALS.map(r => r.map(String))},
     {title:'Asthma drug doses (p187)', head:['Drug', 'Route', 'Dose'], rows:[
-      ['Salbutamol', 'MDI and spacer', '6 years and under 4 to 6 puffs; over 6 years 8 to 10 puffs; may be given every 20 minutes for 3'],
+      ['Salbutamol', 'MDI and spacer', '6 years and under 4 to 6 puffs; over 6 years 8 to 10 puffs; may be given every 20 minutes for 3 doses'],
       ['Salbutamol', 'Nebulised', '0.15 mg/kg; 5 years and under 2.5 mg; over 5 years 5 mg'],
       ['Salbutamol', 'IV', 'One bolus of 5 to 15 mcg/kg over 10 minutes, then 1 to 5 mcg/kg/min'],
       ['Terbutaline', 'Nebulised', '0.2 to 0.3 mg/kg a dose; or under 20 kg 2.5 mg, 20 kg and over 5 mg'],
       ['Terbutaline', 'SC', '5 to 10 mcg/kg a dose, at most 0.5 mg'],
-      ['Ipratropium', 'Nebulised, with salbutamol', 'Under 6 years 125 to 250 mcg; 6 years and over 250 to 500 mcg; every 20 minutes for 3 in the first hour, can repeat in the second hour, then 6-hourly'],
-      ['Ipratropium', 'MDI and spacer (20 mcg a puff)', 'Under 6 years 2 puffs, 6 to 12 years 4 to 8 puffs, 12 years and over 8 puffs, every 20 minutes for 3'],
-      ['Magnesium sulphate 50%', 'IV', '0.1 ml/kg (50 mg/kg) over 20 minutes'],
+      ['Ipratropium', 'Nebulised, with salbutamol', 'Under 6 years 125 to 250 mcg; 6 years and over 250 to 500 mcg; every 20 minutes for 3 doses in the first hour, can repeat in the second hour, then 6-hourly'],
+      ['Ipratropium', 'MDI and spacer (20 mcg a puff)', 'Under 6 years 2 puffs, 6 to 12 years 4 to 8 puffs, 12 years and over 8 puffs, every 20 minutes for 3 doses'],
+      ['Magnesium sulphate 50%', 'IV', '0.1 ml/kg (50 mg/kg) over 20 minutes; no maximum printed'],
       ['Prednisolone', 'Oral', '1 to 2 mg/kg/day for 3 to 7 days; most in a day: under 2 years 10 mg, 2 to 5 years 20 mg, 6 to 11 years 30 to 40 mg, 12 years and over 40 to 50 mg for 5 to 7 days'],
       ['Hydrocortisone', 'IV', '4 to 5 mg/kg a dose every 6 hours, at most 100 mg'],
       ['Methylprednisolone', 'IV', '1 mg/kg every 6 hours on day 1, every 12 hours on day 2, then every 24 hours'],
@@ -26742,10 +26763,13 @@ P['paeds-scores'] = {
   ],
   notes:[
     {l:'Where sources differ', notes:[
-      {h:'Croup steroid', src:PD5 + ', p194; Paediatrics 101 notes', items:['Mild croup: the protocol gives dexamethasone 0.15 mg/kg; the department\'s teaching notes give 0.3 to 0.6 mg/kg and name no severity']},
+      {h:'Croup steroid', src:PD5 + ', p187 and p194; Paediatrics 101 notes', items:['For croup the protocol prints no maximum for dexamethasone or prednisolone (p194). In asthma its most is dexamethasone 16 mg by mouth or 15 mg by IM injection, and prednisolone 10 to 50 mg a day by age (p187)', 'Mild croup: the protocol gives dexamethasone 0.15 mg/kg; the department\'s teaching notes give 0.3 to 0.6 mg/kg and name no severity']},
       {h:'Asthma', src:PD5 + ', p187; the department\'s paediatric asthma posters', items:[
-        'Prednisolone: 1 to 2 mg/kg/day for 3 to 7 days with a most by age (protocol); 1 mg/kg/day for 3 days, at most 30 to 40 mg (poster)',
-        'Ipratropium by MDI in a severe attack: 2 puffs under 6 years and 4 to 8 puffs from 6 (protocol); 4 puffs under 6 and 8 puffs over 6 (poster)']},
+        'Prednisolone: 1 to 2 mg/kg/day for 3 to 7 days, or 5 to 7 from 12 years, with a most by age (protocol); 1 mg/kg/day for 3 days, at most 30 to 40 mg (poster)',
+        'Ipratropium by MDI in a severe attack: 2 puffs under 6 years, 4 to 8 at 6 to 12 and 8 from 12 (protocol); 4 puffs under 6 and 8 puffs over 6 (poster)',
+        'Magnesium by vein: 50 mg/kg over 20 minutes, no maximum printed (protocol, p187); 2.47 g over 20 minutes once, one ampoule made up to 20 ml with 0.9% saline (' + EDDG_T + ', p117 and p119); in adults, a single 2 g over 20 minutes (asthma in adults CPG, p41)']},
+      {h:'Levetiracetam in status epilepticus', src:PD5 + ', p276 and p277; ' + EDDG_T + ', p113', items:['40 mg/kg over 5 to 10 minutes, no maximum printed (protocol); 1,000 to 3,000 mg, or 40 to 60 mg/kg with at most 4,500 mg in one dose, by pump over 15 minutes unless Neurology asks for faster; marked for Neuromedical and Neurosurgical only (ED dosing guide, p113)']},
+      {h:'Bicarbonate for a high potassium', src:PD5 + ', p70; ' + EDDG_T + ', p197', items:['1 to 2 mmol/kg over 5 minutes if severe, 30 minutes if mild to moderate, no maximum printed (protocol); 150 mEq in 1 L of 5% dextrose over 2 to 4 hours with metabolic acidosis, and 50 mEq (50 ml of 8.4%) over 5 minutes in cardiac arrest (ED dosing guide, p197)']},
       {h:'Diarrhoea and vomiting', src:PD5 + ', p74; ' + PD_MPA + ', p27 and p34', items:[
         'ORS for moderate dehydration: 75 ml/kg (protocol) or 50 to 100 ml/kg (2026 guideline), both over 4 hours',
         'One oral dose of ondansetron may be considered (2026 guideline, p34); the protocol advises against antiemetics, as possibly harmful (p79)']},
@@ -26780,8 +26804,10 @@ P['paeds-scores'] = {
    PO is the one table that the calculator (CALCS.poral), the steps, the table and the drug finder card all read. In the second part.
    A row: l what it is for; lo, hi mg/kg (a dose, or a day when day is set); n times a day; t those times in words, when n is not enough;
    max the most in a dose and dmax in a day, in mg; nomax when the source prints none; fix, fixhi a dose that does not go by weight;
-   pd a dose whose times a day are not printed; ad an amount for a day whose doses are not; by a dose by weight band, its first end not counted when it is marked 1; from, to the weights a row is for; a the ages it is for; dur how long; pg the protocol's page; note. */
+   pd a dose whose times a day are not printed; ad an amount for a day whose doses are not; by a dose by weight band, its first end not counted when it is marked 1; from, to the weights a row is for; a the ages it is for; inf a baby's row, left out over INF_KG until an age is chosen; dur how long; pg the protocol's page; note. */
 const PEMC_KG = 80; /* PEMCalc works doses out on no more than 80 kg */
+const INF_KG = 15; /* the end of the protocol's first oseltamivir band from 1 year (p197): over it, with no age chosen, a baby's row would only mislead ("under 9 months: 147 mg" at 49 kg) */
+const PEM_NONE = 'no maximum for a dose, only a top weight of ' + PEMC_KG + ' kg'; /* said of PEMCalc's rows (they carry no page) */
 const PO_G = [['abx', 'Antibiotics'], ['av', 'Antivirals'], ['ot', 'Fever, stomach, steroid and sedation']];
 const PO_AGE = {osel:[['a', 'Under 3 months'], ['b', '3 to 5 months'], ['c', '6 to 8 months'], ['d', '9 to 11 months'], ['e', '1 to 12 years'], ['f', 'Over 12 years']],
   pred:[['a', 'Under 2 years'], ['b', '2 to 5 years'], ['c', '6 to 11 years'], ['d', '12 years and over']]};
@@ -26802,7 +26828,7 @@ const PO = [
   {k:'azith', n:'Azithromycin', g:'abx', rx:[22],
     m:[{l:'Pneumonia, 5 days: day 1', lo:10, n:1, dmax:500, pg:199}, {l:'Then days 2 to 5', lo:5, n:1, dmax:250, pg:199}, {l:'Or pneumonia, 3 days', lo:10, n:1, dur:'3 days', pg:199, nomax:1, note:'The 5-day course holds the same dose at 500 mg a day'}],
     p:[{l:'Atypical infection: day 1', lo:15, n:1, max:500}, {l:'Then days 2 to 5', lo:7.5, n:1, max:250}, {l:'Or one dose throughout', lo:15, n:1, max:500, dur:'3 to 7 days'},
-      {l:'Whooping cough, under 5 months', lo:10, n:1, dur:'5 to 7 days', nomax:1}, {l:'Whooping cough, over 6 months: day 1', lo:10, n:1, max:500}, {l:'Then days 2 to 5 (whooping cough)', lo:5, n:1, max:250}],
+      {l:'Whooping cough, under 5 months', lo:10, n:1, dur:'5 to 7 days', nomax:1, inf:1}, {l:'Whooping cough, over 6 months: day 1', lo:10, n:1, max:500}, {l:'Then days 2 to 5 (whooping cough)', lo:5, n:1, max:250}],
     say:['For whooping cough PEMCalc gives no dose from 5 to 6 months']},
   {k:'cefur', n:'Cefuroxime', g:'abx', rx:[36], m:[{...PO_PNEU, lo:30}, {...PO_IMP, lo:15, n:2}], p:[{l:'Usual dose', lo:15, n:2, max:500}], say:[PO_ODD]},
   {k:'ceph', n:'Cephalexin', g:'abx', rx:[38],
@@ -26829,9 +26855,9 @@ const PO = [
     p:[{l:'Chickenpox', lo:20, n:4, max:800}, {l:'Herpes simplex', lo:40, hi:80, day:1, n:4, dmax:1000, note:'In 3 or 4 doses: worked out here for 4'}, {l:'Shingles, over 12 years', fix:800, n:5}],
     say:['The protocol names acyclovir by mouth (p356, p436) but prints no dose']},
   {k:'osel', n:'Oseltamivir', b:'Tamiflu', g:'av', rx:[112],
-    m:[{l:'Influenza, under 9 months', lo:3, n:2, dur:'5 days', pg:197, nomax:1, a:'abc'}, {l:'Influenza, 9 to 11 months', lo:3.5, n:2, dur:'5 days', pg:197, nomax:1, a:'d'},
+    m:[{l:'Influenza, under 9 months', lo:3, n:2, dur:'5 days', pg:197, nomax:1, a:'abc', inf:1}, {l:'Influenza, 9 to 11 months', lo:3.5, n:2, dur:'5 days', pg:197, nomax:1, a:'d', inf:1},
       {l:'Influenza, 1 to 12 years', by:[[15, 30], [23, 45], [40, 60], [0, 75]], shared:1, n:2, dur:'5 days', pg:197, a:'e'}],
-    p:[{l:'Influenza, under 3 months', fix:12, n:2, dur:'5 days', a:'a'}, {l:'Influenza, 3 to 5 months', fix:20, n:2, dur:'5 days', a:'b'}, {l:'Influenza, 6 to 11 months', fix:25, n:2, dur:'5 days', a:'cd'},
+    p:[{l:'Influenza, under 3 months', fix:12, n:2, dur:'5 days', a:'a', inf:1}, {l:'Influenza, 3 to 5 months', fix:20, n:2, dur:'5 days', a:'b', inf:1}, {l:'Influenza, 6 to 11 months', fix:25, n:2, dur:'5 days', a:'cd', inf:1},
       {l:'Influenza, 1 year and over', by:[[15, 30, 1], [23, 45], [40, 60], [0, 75]], n:2, dur:'5 days', a:'ef'}],
     say:['To prevent influenza PEMCalc says once a day, and gives no amounts']},
   {k:'pcm', n:'Paracetamol', b:'Panadol', g:'ot', rx:[115, 114, 116],
@@ -26858,7 +26884,7 @@ const poBands = by => by.map(([k, mg, lt], i) => (!k ? 'over ' + by[i - 1][0] : 
 const poHow = r => r.by ? poBands(r.by) + '; each ' + PO_T[r.n]
   : r.fix ? (r.fixhi ? r.fix + ' to ' + r.fixhi : poN(r.fix)) + ' mg, ' + (r.t || PO_T[r.n])
   : (r.hi ? r.lo + ' to ' + r.hi : r.lo) + ' mg/kg' + (r.pd ? ' a dose' : r.ad ? ' a day' : r.day ? ' a day' + (r.n > 1 ? ' in ' + r.n + ' doses' : ', ' + (r.t || PO_T[r.n])) : ', ' + (r.t || PO_T[r.n]));
-const poCap = r => r.max ? 'at most ' + poN(r.max) + ' mg a dose' : r.dmax ? 'at most ' + (r.cap || poN(r.dmax)) + ' mg a day' : r.nomax ? 'no maximum printed' : '';
+const poCap = r => r.max ? 'at most ' + poN(r.max) + ' mg a dose' : r.dmax ? 'at most ' + (r.cap || poN(r.dmax)) + ' mg a day' : r.nomax ? (r.pg ? 'no maximum printed' : PEM_NONE) : '';
 const poLine = r => r.l + ': ' + [poHow(r), poCap(r), r.dur ? 'for ' + r.dur : ''].filter(Boolean).join(', ') + (r.pg ? ' (p' + r.pg + ')' : '') + (r.note ? '. ' + r.note : '');
 /* The dose in mg for a weight: [least, most, held at the maximum]. Two bands that share an end (23 kg) give both of their doses */
 function poMg(r, w, pem){
@@ -26870,7 +26896,7 @@ function poMg(r, w, pem){
   return [a, b, b < raw - 1e-9];
 }
 /* The rows that fit a weight and an age: a row for another weight or age is left out once they are known */
-const poFits = (r, w, a) => (!w || ((!r.from || w >= r.from) && (!r.to || w < r.to))) && (!a || !r.a || r.a.includes(a));
+const poFits = (r, w, a) => (!w || ((!r.from || w >= r.from) && (!r.to || w < r.to))) && (a ? !r.a || r.a.includes(a) : !(r.inf && w > INF_KG));
 
 const poPages = d => [...new Set([...d.m.map(r => r.pg), ...[...(d.say || []), ...d.m.map(r => r.note || '')].flatMap(s => (s.match(/\bp\d{2,3}\b/g) || []).map(x => +x.slice(1)))])].sort((x, y) => x - y).map(x => 'p' + x).join(', ');
 const PEM_ORAL = 'https://pemcalc.com/oral.html';
@@ -26927,24 +26953,28 @@ P['paeds-oral'] = {
 const PEMC_SRC = 'PEMCalc (Dr Kiran Nesarajah, pemcalc.com), read 27 Dec 2026';
 const pdsrc7 = (pp, pem) => 'Source: ' + PD5 + ', ' + pp + (pem ? '; PEMCalc (Dr Kiran Nesarajah, pemcalc.com)' : '') + '. In the guide\'s own words, read 27 Dec 2026.';
 const pemsrc = more => 'Source: ' + (more ? more + '; ' : '') + PEMC_SRC + '. In the guide\'s own words.';
-/* A drug row: l its name and route; lo, hi by kg; u the unit; max the most in a dose; t how often; pg the protocol's page; f painful p, painless n, reversal r */
+/* A drug row: l its name and route; lo, hi by kg; u the unit; max the most in a dose, tot a limit printed for all the doses together; t how often; pg the protocol's page;
+   f painful p, painless n, reversal r; over what another source gives as one dose, said when this one passes it; ad what to use from 50 kg, where no maximum for a dose is printed (p744, read again on its page image on 27 Dec 2026) */
 const PD_SED = [
-  {l:'Chloral hydrate, by mouth', lo:25, hi:50, u:'mg', max:2000, pg:744, f:'n', note:'Works in 15 to 30 minutes, lasts 2 to 3 hours'},
+  {l:'Chloral hydrate, by mouth', lo:25, hi:50, u:'mg', max:2000, pg:744, f:'n', note:'Works in 15 to 30 minutes, lasts 2 to 3 hours. Above 50 mg/kg, ask a paediatrician or anaesthetist'},
   {l:'Fentanyl, IV', lo:1, hi:2, u:'micrograms', pg:744, f:'p', note:'Works in 2 to 3 minutes, lasts 20 to 60 minutes'},
-  {l:'Midazolam, IV', lo:.05, hi:.1, u:'mg', max:5, pg:744, f:'pn', note:'May be repeated, at most 0.4 mg/kg (10 mg) in all. Works in 1 to 2 minutes, lasts 30 to 60'},
+  {l:'Midazolam, IV', lo:.05, hi:.1, u:'mg', max:5, pg:744, f:'pn', note:'May be repeated: in all at most 0.4 mg/kg, and never more than 10 mg. Works in 1 to 2 minutes, lasts 30 to 60'},
   {l:'Diazepam, IV', lo:.1, hi:.2, u:'mg', pg:744, f:'p', note:'Works in 2 to 3 minutes, lasts 30 to 90 minutes'},
   {l:'Ketamine, IV', lo:.5, hi:2, u:'mg', pg:744, f:'pn', note:'By a senior doctor, better with an anaesthetist there (p743). Works in 1 to 2 minutes, lasts 15 to 60'},
-  {l:'Naloxone, IV (reverses an opioid given for sedation, when breathing slows)', lo:1, hi:10, u:'micrograms', t:'every 1 to 2 minutes', pg:744, f:'r', note:'For after sedation only: for an opioid overdose the protocol starts higher (p721)'},
-  {l:'Flumazenil, IV (reverses a benzodiazepine, when breathing slows)', lo:.01, hi:.02, u:'mg', t:'every 1 to 2 minutes', pg:744, f:'r', note:'At most 1 mg in all'}
+  {l:'Naloxone, IV (reverses an opioid given for sedation, when breathing slows)', lo:1, hi:10, u:'micrograms', t:'every 1 to 2 minutes', pg:744, f:'r', over:[400, 'PEMCalc\'s maximum for a dose, 400 micrograms'],
+    ad:'The page prints no maximum, so no figure is worked out from 50 kg. The ED dosing guide gives 0.1 mg up to 0.4 mg every 1 to 2 minutes, until the patient wakes or breathes faster than 10 a minute (p135)', note:'Repeat small doses. To dilute: one 0.4 mg ampoule made up to 4 ml with 0.9% saline is 100 micrograms/ml (ED dosing guide, p135). For after sedation only: for an opioid overdose the protocol starts higher (p721)'},
+  {l:'Flumazenil, IV (reverses a benzodiazepine, when breathing slows)', lo:.01, hi:.02, u:'mg', t:'every 1 to 2 minutes', pg:744, f:'r', tot:'At most 1 mg in all', over:[.2, '0.2 mg (200 micrograms), PEMCalc\'s maximum for a dose and the ED dosing guide\'s dose (p62)'],
+    ad:'The page\'s maximum, 1 mg, is for all the doses together, so no figure for one dose is worked out from 50 kg. The ED dosing guide gives 0.2 mg over 30 seconds, again each minute if needed, at most 1 mg in all (p62)', note:'Over 30 seconds, undiluted (ED dosing guide, p62). Sedation can come back: keep watching'}
 ];
 const PD_SEDP = [
   {l:'Ketamine, IV', lo:1, hi:1.5, u:'mg', f:'p', note:'Slowly, over 30 to 60 seconds; then 0.5 to 1 mg/kg every 5 to 10 minutes if needed. Never under 3 months'},
   {l:'Ketamine, IM', lo:4, u:'mg', f:'p', note:'2 to 4 mg/kg more after 10 minutes if it is not enough. Never under 3 months'},
-  {l:'Fentanyl, into the nose', lo:1.5, u:'micrograms', max:100, f:'p', note:'0.5 to 1 microgram/kg more after 10 minutes if needed, at most 3 micrograms/kg in all'},
-  {l:'Midazolam, into the nose', lo:.3, u:'mg', max:10, f:'pn', note:'It stings. Works in 5 to 10 minutes'},
-  {l:'Midazolam, by mouth', lo:.5, u:'mg', max:20, f:'pn', note:'20 to 30 minutes before'},
-  {l:'Dexmedetomidine, into the nose', lo:2, hi:3, u:'micrograms', max:200, f:'n', note:'No pain relief. Works in 25 to 40 minutes; watch for a slow heart and a low blood pressure'},
+  {l:'Fentanyl, into the nose', lo:1.5, u:'micrograms', max:100, f:'p', note:'50 micrograms/ml, by atomiser, half in each nostril. 0.5 to 1 microgram/kg more after 10 minutes if needed, at most 3 micrograms/kg in all'},
+  {l:'Midazolam, into the nose', lo:.3, u:'mg', max:10, f:'pn', note:'For anxiety, not pain. 5 mg/ml undiluted, split between the nostrils. It stings. Works in 5 to 10 minutes'},
+  {l:'Midazolam, by mouth', lo:.5, u:'mg', max:20, f:'pn', note:'For anxiety, not pain. 20 to 30 minutes before'},
+  {l:'Dexmedetomidine, into the nose', lo:2, hi:3, u:'micrograms', max:200, f:'n', note:'100 micrograms/ml undiluted. No pain relief. Works in 25 to 40 minutes; watch for a slow heart and a low blood pressure'},
   {l:'Naloxone, IV (reverses an opioid given for sedation, when breathing slows)', lo:10, u:'micrograms', max:400, t:'every 2 to 3 minutes', f:'r'},
+  {l:'Naloxone, IV, full reversal in an arrest', lo:.1, u:'mg', max:2, f:'r', note:'0.1 mg/kg is 100 micrograms/kg'},
   {l:'Flumazenil, IV (reverses a benzodiazepine, when breathing slows)', lo:10, u:'micrograms', max:200, t:'every minute', f:'r', note:'At most 1 mg in all. Avoid it in a seizure disorder'}
 ];
 const PD_CAMG = [
@@ -26953,8 +26983,9 @@ const PD_CAMG = [
   {l:'Magnesium sulphate, IV', lo:.1, hi:.2, u:'mmol', max:8, ml:2, mlt:'of 50%, diluted', note:'With specialist advice, for symptoms or under 0.5 mmol/L. Over 2 to 4 hours, or 10 to 20 minutes for torsades or a fit; up to 0.4 mmol/kg, less in kidney disease; watch the blood pressure, reflexes and breathing'},
   {l:'Magnesium by mouth', lo:.1, hi:.2, u:'mmol', t:'3 times a day', note:'For a mildly low level with no symptoms'}
 ];
-const pdRule = r => (r.hi ? r.lo + ' to ' + r.hi : r.lo) + ' ' + r.u.replace(/^(\w+)/, '$1/kg') + (r.t ? ' ' + r.t : ''), pdCap = r => r.max ? 'At most ' + poN(r.max) + ' ' + r.u + ' a dose' : '';
-const pdHow = r => pdRule(r) + (r.max ? ', ' + pdCap(r).toLowerCase() : '');
+const pdRule = r => (r.hi ? r.lo + ' to ' + r.hi : r.lo) + ' ' + r.u.replace(/^(\w+)/, '$1/kg') + (r.t ? ' ' + r.t : ''), pdCap = r => r.max ? 'At most ' + poN(r.max) + ' ' + r.u + ' a dose' : r.tot || '';
+const pdNone = r => r.pg ? 'No maximum printed' : PEM_NONE.replace(/^./, c => c.toUpperCase());
+const pdHow = r => pdRule(r) + ', ' + (pdCap(r) || pdNone(r)).replace(/^./, c => c.toLowerCase());
 const pdLine = r => r.l + ': ' + pdHow(r) + (r.pg ? ' (p' + r.pg + ')' : '') + (r.note ? '. ' + r.note : '');
 const PD_BMS = [['Bacteria on the CSF Gram stain', 2], ['CSF neutrophils of 1,000 cells/µL or more', 1], ['CSF protein of 0.8 g/L (80 mg/dL) or more', 1], ['Blood neutrophils of 10 ×10⁹/L (10,000/µL) or more', 1], ['A seizure at or before arrival', 1]];
 (function(){
@@ -26995,12 +27026,12 @@ const PD_BMS = [['Bacteria on the CSF Gram stain', 2], ['CSF neutrophils of 1,00
     seddo:{end:'neutral', title:'Sedation for a child\'s procedure: what to have ready, and the doses', items:[
         'Staff: a senior medical officer or above, ideally with PLS or APLS training, and a nurse who can monitor and resuscitate. Take consent (p741)',
         'Ready: oxygen, suction, resuscitation equipment, a defibrillator, and pulse oximeter, ECG and blood pressure monitors (p742)',
-        'Fasting for a major procedure: 6 hours for solids and 4 for milk; an infant may have clear fluids until 2 hours before (p742). PEMCalc\'s usual minimum before elective sedation is 6 hours after formula or cow\'s milk and 4 after breast milk, and it does not hold up an urgent procedure for fasting alone',
+        'Fasting for a major procedure: 6 hours for solids and 4 for milk; an infant may have clear fluids until 2 hours before (p742). PEMCalc\'s usual minimum before elective sedation is 6 hours after formula or cow\'s milk and 4 after breast milk, and it does not hold up an urgent procedure for fasting alone: weigh the urgency, how deep the sedation is and the risk of aspiration',
         'Painless procedure: comfort the child first, then chloral hydrate by mouth. No opioid; benzodiazepines and ketamine with caution, only by an experienced senior medical officer (p742)',
         'Painful procedure: local anaesthetic first, such as EMLA for 60 minutes; then fentanyl, a benzodiazepine or ketamine (p743)',
-        ...PD_SED.map(r => 'MOH protocol. ' + pdLine(r)), ...PD_SEDP.map(r => 'PEMCalc. ' + pdLine(r)),
+        ...PD_SED.map(r => 'MOH protocol. ' + pdLine(r)), 'PEMCalc\'s doses are for ASA Class I or II children, by trained staff, with no difficult airway expected and no active cold or stridor', ...PD_SEDP.map(r => 'PEMCalc. ' + pdLine(r)),
         'Breathing slows: bag and mask while the reversal works (p743)',
-        'Home when the vital signs and SpO2 are normal and the child is rousable, talks and follows commands as before, and sits alone if old enough (p743)'],
+        'Home when the vital signs and SpO2 are normal and the child is rousable, talks and follows commands as before, and sits alone if old enough (p743); after a reversal drug, no sooner than 30 minutes after its last dose (PEMCalc)'],
       links:[['#calc-psed', 'Doses by weight']], gap:pdsrc7('p741 to p744', 1) + ' No morphine dose is given: p744 prints 200 to 500 micrograms/kg over 1 year, against 100 to 200 on the protocol\'s own p232 (hypercyanotic spell) and p747 (intubation) and on PEMCalc. It is under Still to confirm.'},
 
     finf:{end:'refer', title:'Fever in the first 60 days of life: three rules', items:[
@@ -27038,7 +27069,7 @@ const PD_BMS = [['Bacteria on the CSF Gram stain', 2], ['CSF neutrophils of 1,00
   });
   const src = S.notes.find(n => n.l === 'Sources'), dif = S.notes.find(n => n.l === 'Where sources differ');
   dif.notes.push({h:'Sodium', src:PD5 + ', p66 and p67; PEMCalc', items:['Low sodium: a rise of at most 12 mmol/L in 24 hours (protocol) or 8 mmol/L (PEMCalc)', 'High sodium: corrected over 48 to 72 hours (protocol), or 48 hours, and several days from 170 mmol/L (PEMCalc)', '3% saline: in status epilepticus 3 ml/kg under 125 mmol/L, with no maximum printed (protocol, p275); for acute symptoms 2 ml/kg, at most 100 ml (p67 and PEMCalc)']},
-    {h:'Sedation', src:PD5 + ', p744; PEMCalc', items:['Ketamine by vein: 0.5 to 2 mg/kg (protocol) or 1 to 1.5 mg/kg (PEMCalc)', 'Naloxone: 1 to 10 micrograms/kg every 1 to 2 minutes (protocol) or 10 micrograms/kg every 2 to 3 minutes (PEMCalc)', 'Fasting after milk: 4 hours before a major procedure, no kind named (protocol, p742); before elective sedation, 4 after breast milk and 6 after formula or cow\'s milk (PEMCalc)', 'Morphine: for sedation over 1 year, 200 to 500 micrograms/kg (protocol, p744); 100 to 200 on the protocol\'s own p232 (hypercyanotic spell) and p747 (intubation), and on PEMCalc, at most 10 mg. No dose is given in the guide']});
+    {h:'Sedation', src:PD5 + ', p744; PEMCalc', items:['Ketamine by vein: 0.5 to 2 mg/kg (protocol) or 1 to 1.5 mg/kg (PEMCalc)', 'Naloxone: 1 to 10 micrograms/kg every 1 to 2 minutes (protocol) or 10 micrograms/kg every 2 to 3 minutes, at most 400 micrograms a dose (PEMCalc)', 'Flumazenil: 0.01 to 0.02 mg/kg a dose, at most 1 mg in all (protocol, p744); 10 micrograms/kg, at most 200 micrograms a dose and 1 mg in all (PEMCalc); 0.2 mg over 30 seconds, again each minute if needed, at most 1 mg in all (ED dosing and dilution guide, 3rd edition, January 2026, p62)', 'Fasting after milk: 4 hours before a major procedure, no kind named (protocol, p742); before elective sedation, 4 after breast milk and 6 after formula or cow\'s milk (PEMCalc)', 'Morphine: for sedation over 1 year, 200 to 500 micrograms/kg (protocol, p744); 100 to 200 on the protocol\'s own p232 (hypercyanotic spell) and p747 (intubation), and on PEMCalc, at most 10 mg. No dose is given in the guide']});
   src.notes.push({h:'Rules for a young infant\'s fever, and the Bacterial Meningitis Score', src:'Abstracts, read 27 Dec 2026', refs:[
       ['Kuppermann N, Dayan PS, Levine DA, et al. A clinical prediction rule to identify febrile infants 60 days and younger at low risk for serious bacterial infections. JAMA Pediatr 2019;173:342-51.', 'https://pubmed.ncbi.nlm.nih.gov/30776077/'],
       ['Gomez B, Mintegi S, Bressan S, et al. Validation of the "Step-by-Step" approach. Pediatrics 2016;138:e20154381.', 'https://pubmed.ncbi.nlm.nih.gov/27382134/'],
@@ -27070,7 +27101,7 @@ gzMore();
    - When the connection drops, says whether the saved guide still works.
    - When a newer version of the guide has been saved while an older page is open, offers Reload. */
 (() => {
-  const PAGE = '236077a40dde'; /* this page's id, which build.js also writes into sw.js */
+  const PAGE = '3cfaa94bd3a5'; /* this page's id, which build.js also writes into sw.js */
 
   document.documentElement.classList.add('gz-app'); /* the web app's body takes the top bar's ground, which Safari 26 tints its bars from (25 Nov 2026) */
   const tints = [...document.querySelectorAll('meta[name="theme-color"]')];
