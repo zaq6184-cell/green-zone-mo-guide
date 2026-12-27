@@ -8,6 +8,24 @@
    answered when the drug finder card shows. */
 module.exports = {
 own:[
+  /* 27 Dec 2026, part 2: a child's medicines by mouth and PEMCalc's other tools (two of them, sirap antibiotik and febrile infant, needed words of their own) */
+  ["amoxicillin child",["calc-poral"]],
+  ["augmentin child dose",["calc-poral","paeds-oral"]],
+  ["child antibiotic dose",["paeds-oral","calc-poral"]],
+  ["tamiflu",["calc-poral","paeds-oral"]],
+  ["bactrim child",["calc-poral"]],
+  ["sirap antibiotik",["paeds-oral","calc-poral"]],
+  ["child sedation",["paeds-scores","calc-psed"]],
+  ["ketamine child",["calc-psed","paeds-scores"]],
+  ["low sodium child",["calc-pna","paeds-scores"]],
+  ["febrile infant",["calc-pfinf","paeds-scores--finf"]],
+  ["newborn fever",["calc-pfinf","paeds-scores--finf"]],
+  ["meningitis score",["calc-bms","paeds-scores"]],
+  ["corrected age",["calc-pcage","paeds-scores"]],
+  ["premature baby",["calc-pcage","paeds-scores"]],
+  ["low calcium",["paeds-scores","calc-pcamg"]],
+  ["low magnesium",["paeds-scores","calc-pcamg"]],
+  ["chloral hydrate",["calc-poral","calc-psed","paeds-scores","paeds-oral"]],
   ["high potassium",["electrolytes"]],
   ["potassium 6.5",["electrolytes"]],
   ["low sodium",["electrolytes"]],
@@ -493,5 +511,5 @@ dec27:[
 /* on 27 Dec 2026 (the children's round: readings, numbers, danger phrases, teaching cases later), live build of 24 Dec first, then this one: own (now
    220) 199 and 214, now 208 and 216; heldout 39 and 42, now 41 and 42; fresh 32 and 38, now 35 and 40; dec7 27 and 33, now 39 and 42;
    dec26 10 and 11, now 58 and 60; dec27 30 and 42, now 46 and 50. Every list has been looked at by now, so none is untuned */
-floor:{own:[208, 216], heldout:[41, 42], fresh:[35, 40], dec7:[39, 42], dec26:[58, 60], dec27:[46, 50]}
+floor:{own:[224, 233], heldout:[41, 42], fresh:[35, 40], dec7:[39, 42], dec26:[58, 60], dec27:[46, 50]}
 };

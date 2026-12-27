@@ -1,4 +1,5 @@
 <title>Green Zone MO Guide</title>
+<meta name="claude:search" content="A phone-first reference for doctors on shift in the Green Zone of the Emergency and Trauma Department, Hospital Kuala Lumpur. Search a symptom, a medicine, a score or a phone number, follow a pathway one question at a time, or work out a dose or a score in a calculator. Dark green and pearl, with glass pictures on its tiles, by day or by night. Also known as the Green Zone MO Guide: an emergency department handbook, clinical pathway app and medical calculator.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3227,6 +3228,48 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
 .palf::-webkit-scrollbar{display:none}
 .palf button{flex:none;min-height:38px;padding:7px 13px;border:0;border-radius:var(--r-pill);background:var(--key);box-shadow:var(--rim);color:var(--ink-2);font:750 var(--fs-sm)/1.2 var(--body);white-space:nowrap}
 .palf button[aria-pressed="true"]{background:linear-gradient(150deg,var(--emerald-1),var(--emerald-2));color:#fff;box-shadow:var(--jewel-rim)}
+/* ================= The 27 Dec 2026 round, part 2: a child's medicines by mouth =================
+   The medicine picker (chips by group, folded to the one chosen) and the dose cards: what it is for on the left, the dose in mono on
+   the right, the MOH protocol's rows first and PEMCalc's under its own name. No outcome colours: a dose is not a verdict. */
+.med{display:grid;gap:8px}
+.med-h{margin:4px 0 0;font:800 var(--fs-cap)/1.2 var(--body);color:var(--muted)}
+.med-g{display:flex;flex-wrap:wrap;gap:7px}
+.med-g button{min-height:44px;padding:7px 13px;border:0;border-radius:var(--r-sm);background:var(--key);box-shadow:var(--rim);color:var(--ink);font:700 var(--fs-sec)/1.2 var(--body);text-align:left}
+.med-g button small{display:block;margin-top:2px;font:600 var(--fs-meta)/1.2 var(--body);color:var(--muted)}
+.med-g button:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.med-g button[aria-checked="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.med-on{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:58px;padding:8px 10px;border-radius:var(--r-md);background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.med-on b{font:850 var(--fs-title)/1.2 var(--display);letter-spacing:-.01em}
+.med-on small{display:block;margin-top:2px;font:600 var(--fs-cap)/1.3 var(--body);letter-spacing:0;color:var(--ink-2)}
+.dsx{display:grid;gap:12px}
+.dsg{border-radius:var(--r-md);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;color:var(--ink)} /* its own ink: an outcome card around it writes in white */
+.dsg h4{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;padding:12px 14px 10px}
+.dsg h4 small{font:600 var(--fs-cap)/1.3 var(--body);color:var(--muted)}
+.ds-k{padding:5px 10px;border-radius:var(--r-sm);color:#fff;font:800 var(--fs-cap)/1.1 var(--body)}
+.ds-k.moh{background:linear-gradient(150deg,var(--emerald-1),var(--emerald-2))}
+.ds-k.pem{background:linear-gradient(150deg,var(--indigo-1),var(--indigo-2))}
+.ds{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 14px;padding:11px 14px;border-top:1px solid var(--line)}
+.ds-t{display:grid;gap:3px;min-width:0}
+.ds-t b{font:800 var(--fs-ctl)/1.25 var(--body)}
+.ds-t span{font-size:var(--fs-sm);line-height:1.4;color:var(--ink-2)}
+.ds-t small{font-size:var(--fs-cap);line-height:1.4;color:var(--muted)}
+.ds-t .ds-w{display:flex;gap:6px;color:var(--ink);font-weight:700}
+.ds-t .ds-w span{font-size:inherit;color:inherit}
+.ds-w svg{flex:none;width:15px;height:15px;margin-top:2px}
+.ds-v{display:grid;justify-items:end;gap:1px;max-width:11.5em;text-align:right}
+.ds-v b{font:700 var(--fs-head)/1.15 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ds-v b.w{font:800 var(--fs-ctl)/1.25 var(--body);letter-spacing:0}
+.ds-v span{font:600 var(--fs-cap)/1.3 var(--body);color:var(--muted)}
+.ds-v i{margin-top:3px;font:800 var(--fs-meta)/1.2 var(--body);color:var(--ink-2)}
+.ds-n{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-2)}
+.ds-s{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.ds-s li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:var(--fs-sm);line-height:1.45;color:var(--ink-2)}
+.ds-s svg{width:16px;height:16px;margin-top:3px;color:var(--muted)}
+.res .ds-s li,.res .ds-s svg{color:inherit}
+.res-b > .dsx{margin-bottom:14px}
+/* a date box is wider than half a phone: it takes the whole row */
+.fields .field:has(input[type="date"]){grid-column:1/-1}
+@media (max-width:420px){.ds{gap:4px 10px;padding-inline:12px}.dsg h4,.ds-n{padding-inline:12px}.ds-v{max-width:9em}.ds-v b{font-size:var(--fs-fig)}}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
@@ -3541,6 +3584,7 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
           <p>Voice search uses your browser's own speech service, and Ask in your own words (in the claude.ai copy) sends your question to Claude under your own account: say or type a topic, never a patient's name or details. A patient's QR code holds only the address of the advice, and the patient's page keeps nothing about them. A report from Something wrong on this step? goes only where you send it.</p>
           <p>Smart search runs on your own phone: what you type is never sent anywhere. It uses Model2Vec potion-retrieval-32M by Minish Lab (Stephan Tulkens and Thomas van Dongen), cut to its first 128 dimensions, under the MIT licence (<a href="ai/LICENSE.txt" target="_blank" rel="noopener noreferrer">licence</a>), and, for searches in Malay, Model2Vec potion-multilingual-128M by the same authors (distilled from BAAI bge-m3), cut to 65,989 word pieces and 128 dimensions, also MIT (<a href="ai/LICENSE-ms.txt" target="_blank" rel="noopener noreferrer">licence</a>). It only finds and orders the guide's own pages; it writes nothing. On Android Chrome the phone's own language detector may also tell a Malay search apart; it runs on the phone and sends nothing.</p>
           <p>The bones in the 3D figures of Reading X-rays are BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution 4.0 International</a>, cut and rendered in Blender for this guide.</p>
+          <p>Some children's doses and tools use numbers from <a href="https://pemcalc.com/" target="_blank" rel="noopener noreferrer">PEMCalc</a>, a reference tool by Dr Kiran Nesarajah, read on 27 Dec 2026 and written here in the guide's own words. Each one carries PEMCalc's name, beside the Ministry of Health's own dose where there is one. PEMCalc has not checked or endorsed this guide. Check any dose against your hospital's own protocol before you prescribe.</p>
           <p>Illustrations and clips are generated artwork and show no real staff or patients. Department documents are cited by title and date; personal phone numbers, registration numbers and patient details in them are left out.</p></div>
       </div></section>
 

@@ -20,7 +20,7 @@ const EL_RK = 'RCEMLearning, Disorders of Potassium Balance (A Parfitt, E Townse
 const EL_DG = 'ED dosing and dilution guide, 3rd edition, January 2026 (Pharmacy Department HKL), quoted as printed';
 
 P['electrolytes'] = {
-  isnew:true, title:'High or low potassium, low sodium', grp:'cpg', own:true,
+  title:'High or low potassium, low sodium', grp:'cpg', own:true,
   src:'WikEM, RCEMLearning and LITFL, in the guide\'s own words; the department\'s dosing and dilution guide (2026)',
   lead:'What to do with a high potassium, a low potassium or a low sodium on a routine result: is it real, the ECG, treatment, and who can go home. From open educational sources read on 22 Dec 2026. No Malaysian guideline read covers these in the ED; the department\'s dosing and dilution guide leads on its own drug pages, and its dialysis form and clinic criteria on where the patient goes.',
   kw:'potassium hyperkalaemia hyperkalemia high potassium hypokalaemia hypokalemia low potassium k+ kalium kalium tinggi kalium rendah sodium hyponatraemia hyponatremia low sodium natrium natrium rendah electrolyte electrolytes elektrolit haemolysed hemolysed pseudohyperkalaemia peaked t lytic cocktail u wave',
@@ -219,7 +219,7 @@ const UR_SICA = 'St Emlyn\'s, Icatibant for ACE inhibitor induced angio-oedema (
 const UR_DG = 'ED dosing and dilution guide, 3rd edition, January 2026 (Pharmacy Department HKL), quoted as printed';
 
 P['urticaria'] = {
-  isnew:true, title:'Urticaria and angioedema short of anaphylaxis', grp:'cpg', own:true,
+  title:'Urticaria and angioedema short of anaphylaxis', grp:'cpg', own:true,
   src:'WikEM, RCEMLearning, LITFL and St Emlyn\'s, in the guide\'s own words; the ebook\'s anaphylaxis pathway leads',
   lead:'Hives and facial swelling that are not anaphylaxis: how to tell, what to give, ACE inhibitor and hereditary angioedema, and who can go home. From open educational sources read on 22 Dec 2026. No Malaysian guideline read covers urticaria or angioedema; the ebook\'s anaphylaxis pathway (pp15 to 16) stays the department\'s route, and its "not anaphylaxis" branch prints no steps.',
   kw:'urticaria angioedema hives wheals itchy rash gatal ruam ruam gatal biduran bengkak bibir bengkak muka angio-oedema hereditary hae c1 esterase icatibant chronic urticaria',
@@ -353,7 +353,7 @@ const EP_SEPI = 'St Emlyn\'s, Problems in Early Pregnancy (N May, 2015, modified
 const EP_KPKSRC = 'Source: ' + EP_KPK + ', quoted as printed, as the guide\'s Abdominal pain department notes carry it.';
 
 P['early-pregnancy'] = {
-  isnew:true, title:'Early pregnancy: ectopic, miscarriage and hyperemesis', grp:'cpg', own:true,
+  title:'Early pregnancy: ectopic, miscarriage and hyperemesis', grp:'cpg', own:true,
   src:'WikEM, RCEMLearning, LITFL and St Emlyn\'s, in the guide\'s own words; the KPK circular Bil. 9/2024 leads',
   lead:'Bleeding or pain in early pregnancy, with the ectopic pregnancy not to miss, miscarriage, anti-D and hyperemesis, from open educational sources read on 22 Dec 2026. The KPK circular Bil. 9/2024 leads: a positive UPT without a scan-confirmed intrauterine pregnancy goes to O&G at once.',
   kw:'ectopic pregnancy ectopic miscarriage keguguran gugur hamil mengandung kehamilan upt hcg threatened anti-d rhesus rhogam hyperemesis gravidarum nvp',
@@ -604,7 +604,7 @@ const UTI_NAG_AP4 = ['https://sites.google.com/moh.gov.my/nag/appendices/appendi
 const UTI_NAGNOTE = ' Antibiotics: the National Antimicrobial Guideline by section name and link only; no regimen is copied.';
 
 P['uti'] = {
-  isnew:true, title:'Urinary tract infection and pyelonephritis', grp:'cpg', own:true,
+  title:'Urinary tract infection and pyelonephritis', grp:'cpg', own:true,
   src:'WikEM, RCEMLearning and LITFL, in the guide\'s own words; the National Antimicrobial Guideline by link',
   lead:'Cystitis, pyelonephritis and urosepsis in adults, in pregnancy, in men and in the elderly or catheterised, and how far to trust the dipstick, from open educational sources read on 22 Dec 2026. No Malaysian guideline read covers diagnosis or disposition; the National Antimicrobial Guideline leads on antibiotics, by link only.',
   kw:'uti cystitis pyelonephritis pyelo urosepsis prostatitis cauti bacteriuria nitrite leucocyte dipstick ufeme',
@@ -783,7 +783,7 @@ const NS_GL = 'Hospital note: HKL, Sharps injury: guideline for post exposure (u
 const NS_HKL = NS_FC + ' ' + NS_GL;
 const NS_NOTREAD = 'The national MOH guideline on occupational exposures to HIV, HBV and HCV was not read: these lines rest on US (WikEM), Australasian (LITFL) and UK (St Emlyn\'s) practice, which differ.';
 P['needlestick'] = {
-  isnew:true, title:'Needlestick and body-fluid exposure (staff)', grp:'cpg', own:true,
+  title:'Needlestick and body-fluid exposure (staff)', grp:'cpg', own:true,
   src:'HKL\'s needle stick flow chart (15 Mar 2018) and sharps injury guideline (undated), as hospital notes; WikEM, LITFL and St Emlyn\'s, in the guide\'s own words',
   lead:'A colleague with a needlestick, a sharps injury or a blood splash: first aid, the HKL route to report and who to call, the risk, the bloods, the HIV PEP clock, hepatitis B and C, and follow-up. HKL\'s two documents lead; they print nothing on PEP, and their route ends with the physician. Nothing here asks for or keeps anyone\'s details: write them only on the hospital\'s own forms.',
   kw:'needlestick needle stick needle prick needle-stick sharps injury sharp injury body fluid splash blood splash occupational exposure pep hiv pep hepatitis b hepatitis c hbsag anti-hbs hbig wehu ohu-sis osh unit tercucuk jarum jarum cucuk',
@@ -938,7 +938,7 @@ const HZ_NAG_A5 = [HZ_NAGB + 'a5-infections-in-immunocompromised-patients', 'NAG
 const HZ_NAG_A2 = [HZ_NAGB + 'a2-central-nervous-infections', 'NAG 2024, A2: central nervous system infections (1.7 viral encephalitis)'];
 const HZ_AV = 'The antiviral and its dose: the NAG by section and link only; oral aciclovir by kidney function is in the CKD CPG\'s Doses tab, IV aciclovir in the ED antimicrobial guides';
 P['zoster'] = {
-  isnew:true, title:'Shingles, zoster near the eye and Ramsay Hunt', grp:'cpg', own:true,
+  title:'Shingles, zoster near the eye and Ramsay Hunt', grp:'cpg', own:true,
   src:'WikEM, LITFL and RCEMLearning, in the guide\'s own words; antivirals by the National Antimicrobial Guideline (links only)',
   lead:'Shingles (herpes zoster) in adults: is it zoster, the antiviral window, zoster near the eye and Hutchinson\'s sign, Ramsay Hunt syndrome, the immunocompromised and widespread rash, postherpetic neuralgia and who can catch it. From open educational sources read on 22 Dec 2026; no Malaysian guideline read covers zoster. The antiviral and its dose are the NAG\'s, by link.',
   kw:'shingles zoster herpes zoster hzo zoster ophthalmicus hutchinson hutchinson\'s sign ramsay hunt zoster oticus postherpetic neuralgia phn kayap kayap mata dermatome dermatomal aciclovir acyclovir antiviral disseminated zoster',
@@ -1141,7 +1141,7 @@ const SH_REF = [['#referral-rules--orthoc','Refer to the orthopaedic team on cal
 const SH_XR = [['#xray-guide--sh','Shoulder films: two views'],['#xray-guide--sh2','Where is the humeral head? (the shoulder in 3D)'],['#xray-guide--sh3','Do not miss a posterior dislocation']];
 
 P['shoulder-dislocation'] = {
-  isnew:true, title:'Shoulder dislocation: teaching notes', grp:'cpg', own:true,
+  title:'Shoulder dislocation: teaching notes', grp:'cpg', own:true,
   src:'WikEM, RCEMLearning, LITFL and St Emlyn\'s, in the guide\'s own words; the department\'s referral rules lead',
   lead:'Recognising an anterior dislocation and the posterior one that is missed, the nerve and vessel check, the films before and after, and what the sources say on pain relief, sedation and the reduction techniques, read on 22 Dec 2026. The department\'s route leads: every shoulder dislocation goes to the orthopaedic MO on call, before or after reduction. The techniques here are teaching background, not the department\'s procedure.',
   kw:'shoulder dislocation dislocated shoulder shoulder reduction reduction bahu terkehel terkehel luxatio erecta glenohumeral anterior posterior relocation relocate fares cunningham davos snowbird spaso kocher milch stimson countertraction hill-sachs bankart axillary nerve military patch intra-articular entonox penthrox sling immobiliser',
@@ -1332,7 +1332,7 @@ const AB_NAG_A14 = ['https://sites.google.com/moh.gov.my/nag/contents/section-a-
 const AB_SITES = 'Which HKL team takes each site, and whether the Green Zone drains simple abscesses, is under Still to confirm.';
 
 P['abscess'] = {
-  isnew:true, title:'Skin abscess: drainage and when to refer', grp:'cpg', own:true,
+  title:'Skin abscess: drainage and when to refer', grp:'cpg', own:true,
   src:'WikEM, RCEMLearning, LITFL and St Emlyn\'s, in the guide\'s own words; the National Antimicrobial Guideline by link only',
   lead:'Whether there is a collection to drain, who can be drained here and who goes to a specialist, the steps of incision and drainage, packing or a loop, when antibiotics are and are not needed, and the abscess near the anus, in the breast and in the finger, from open educational sources read on 22 Dec 2026. No department document read says which team drains which abscess at HKL: it is under Still to confirm.',
   kw:'abscess abses bisul nanah incision and drainage drainage i&d furuncle carbuncle sebaceous cyst punctum fluctuant fluctuance loculated packing loop drainage perianal anorectal perirectal pilonidal breast abscess paronychia felon tenosynovitis kanavel swirl cobblestoning',

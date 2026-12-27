@@ -150,10 +150,22 @@ Krishna: "https://pemcalc.com/ extract the calculator into the app". The site st
 | Kawasaki; Kocher | `kawa`; `kocher` | p247 to p249; Kocher 1999 and 2004, Caird 2006, abstracts |
 | Anaphylaxis; Hyperkalaemia | `panaph`; `phyperk` | p738, p739; p70 |
 | Centor; Parkland | already in the guide: `mcisaac`, `burns` | |
-| Resuscitation, sedation, blood pressure centiles, febrile infant, meningitis score, sodium, calcium and magnesium, corrected age, growth, newborn resuscitation, blood products, vasoactive infusions, ventilation | links only (all answered on 26 Dec 2026) | |
+| Oral medication (since 27 Dec 2026) | `poral` and `paeds-oral`, 21 medicines | Protocols p187 to p744, and PEMCalc |
+| Sodium; Sedation (since 27 Dec 2026) | `pna`; `psed` | p66, p67; p741 to p744; PEMCalc beside them |
+| Febrile infant; Meningitis score (since 27 Dec 2026) | `pfinf`; `bms` | the papers' abstracts, and PEMCalc for the steps they leave out |
+| Calcium and magnesium; Corrected age (since 27 Dec 2026) | `pcamg`; `pcage` | PEMCalc |
+| Resuscitation, blood pressure centiles, growth, newborn resuscitation, blood products, vasoactive infusions, ventilation | links only: tools of the Resus zone, the ward and the clinic. Krishna's call | |
 | IV medication, PICU, safety net advice, jokes | left out: the ED dosing guide covers IV drugs, and the guide has its own advice | |
 
 Also built, not on PEMCalc: `pews` (the PEWS+ chart), `psepsis` (p80), `pfeb` and `pfit` (febrile seizure p278, p279; seizure drugs p276, p277) and `alder` (Alder Hey, p740). 21 new calculators, 81 in all; 15 outside links (14 PEMCalc, MDCalc's QTc).
 
 Where a source stops, the calculator says so instead of choosing (OPEN-ITEMS.md lists each). 36 worked examples, each added up by hand from its source, are in `src/test.js`.
 
+
+## PEMCalc as a source (27 Dec 2026)
+
+Krishna: "please copy from PEMCalc it is from credible sourse. just put disclamer", "especially the Paediatric Oral Drug Dosage Calculator". Its About page was read again: it calls itself open access and gives a disclaimer, sources and a contact, but no permission to copy. Open access to read is not a licence to republish, and a disclaimer in this guide would not change that. So its numbers are used as facts, in the guide's own words, code and layout, credited and linked; nothing else is taken.
+
+Its References page says its doses by mouth come from Hospital Tunku Azizah's paediatric oral drug dosing table ("local reference"), with the BNF for Children for some maximums, the European Medicines Agency for domperidone and Drugs.com for chloral hydrate. Its oral page's code marks its own doubts about that table: which part of Augmentin the mg/kg counts, whether "max 500 mg BD" is for a dose or a day (cefuroxime, ciprofloxacin, clarithromycin, erythromycin), and that no numbers were given for preventing influenza. Its About page names the BNF for Children, the Australian Medicines Handbook and the Malaysian National Formulary as its drug sources. The guide repeats each doubt beside the dose.
+
+88 calculators; 9 outside links (8 PEMCalc, MDCalc's QTc).

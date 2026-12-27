@@ -11,7 +11,7 @@ const PORT = Number(process.env.PORT) || 8793, URL = `http://localhost:${PORT}/`
 fs.mkdirSync(OUT, {recursive: true});
 const VIEWS = ['#home', '#pathways', '#rules', '#tools', '#calc', '#calc-news2', '#calc-dengue', '#calc-vitals', '#numbers', '#links', '#pharmacy', '#dilution',
   '#renal-colic', '#dengue-cpg', '#asthma--m1', '#xray-guide--wrj', '#abdo-handbook', '#code-blue', '#guidelines', '#new', '#about', '#tour', '#quiz', '#journey', '#intro', '#poster', '#install', '#share', '#search', '#pt-dengue-cpg',
-  '#wounds--db', '#eye-red--chem', '#xray-guide--ank', '#xray-guide--kn', '#xray-guide--wr', '#calc-ottawa', '#nosebleed-ent--nbfa', '#red-flags', '#calc-burns', '#calc-lamax', '#calc-tetanus', '#where', '#calc-tca', '#gz-rules--ivab', '#gz-rules--ivtent', '#gz-rules--ivcca', '#calc-pews', '#calc-mtsv', '#calc-pfit', '#children--pews', '#mts-2022', '#paeds-scores'];
+  '#wounds--db', '#eye-red--chem', '#xray-guide--ank', '#xray-guide--kn', '#xray-guide--wr', '#calc-ottawa', '#nosebleed-ent--nbfa', '#red-flags', '#calc-burns', '#calc-lamax', '#calc-tetanus', '#where', '#calc-tca', '#gz-rules--ivab', '#gz-rules--ivtent', '#gz-rules--ivcca', '#calc-poral', '#calc-psed', '#paeds-oral', '#calc-pews', '#calc-mtsv', '#calc-pfit', '#children--pews', '#mts-2022', '#paeds-scores'];
 const PASSES = [['iPhone 13', 'light'], ['iPhone 13', 'dark'], ['iPhone SE', 'light']], PASS = process.env.PASS;
 /* The three passes at the same time in one WebKit (one-browser.js says why one), each in a process and on a port of its own (27 Dec 2026), printed in order */
 if (!PASS) {

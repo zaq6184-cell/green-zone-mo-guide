@@ -159,3 +159,7 @@ A word said twice, as Malay does ("muntah-muntah"), is read once.
 
 Still weak: "sepsis" and "seizure" (no adult page of their own), "which tube for crp" and "blood tube colour" (the guide prints no test for each tube), "bilik rawatan".
 
+
+## 27 Dec 2026, part 2: a child's medicines
+
+Search words only (rule 8). Malay: "sirap antibiotik" (a child's medicines by mouth), "ubat antibiotik" and "antibiotik" (antibiotic). English: "antibiotic syrup", "syrup antibiotic", "febrile infant", "febrile neonate". Each medicine is found by its name and by the brand PEMCalc or the ward uses: Augmentin, Unasyn, Bactrim, EES, Tamiflu, Panadol, Motilium.

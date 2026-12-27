@@ -4,6 +4,17 @@ Moved from `CLAUDE.md` on 10 Nov 2026. The questions still to confirm with the d
 
 Still to confirm with the department (the app lists them under Still to confirm on its What's new page, from `CONFIRM` in `engine.js`):
 
+**A child's medicines by mouth and PEMCalc's other tools (27 Dec 2026; `data45.js`; PEMCalc's saved pages, notes and the second reader's check in `sources/pemcalc/`, git-ignored)** (also in the app):
+
+- PEMCalc takes most of its doses by mouth from Hospital Tunku Azizah's own dosing table (its References page), so that hospital's pharmacy may be able to settle the first four points; the table itself, if Krishna can get it, would go in ahead of PEMCalc (rule 6).
+- Which dose the department follows where the MOH protocol (5th edition, 2025) and PEMCalc differ: azithromycin for pneumonia (10 then 5 mg/kg, or 15 then 7.5); amoxicillin for pneumonia (80 to 90 mg/kg a day in 2 with no printed maximum, or 25 to 30 mg/kg 3 times a day, at most 1,000 mg); cephalexin for a urinary infection and to prevent one; erythromycin; oseltamivir under 1 year (3 or 3.5 mg/kg, or a fixed 12, 20 or 25 mg by age); prednisolone in asthma (1 to 2 mg/kg a day with a most by age, or 1 mg/kg, at most 50 mg).
+- Cloxacillin for infected eczema: 15 mg/kg a day as printed (p554), a quarter of PEMCalc's 15 mg/kg a dose and far under the protocol's own 25 to 50 mg/kg a dose for impetigo (p558). A misprint for "a dose"?
+- Morphine for a child's sedation: 200 to 500 micrograms/kg over 1 year (p744), but 100 to 200 on the protocol's own p232 and p747, as on PEMCalc (at most 10 mg). Is p744 a misprint? The guide gives no dose.
+- Co-amoxiclav: whether the dose counts the amoxicillin alone in pneumonia (p199) and urinary infection (p382), as the protocol says for impetigo (p558); and how many times a day for impetigo.
+- Low sodium in a child: a rise of at most 12 mmol/L in 24 hours (p67) or 8 (PEMCalc). High sodium: over 48 to 72 hours (p66) or 48 (PEMCalc). 3% saline: 2 ml/kg for acute symptoms (p67), but 3 ml/kg under 125 mmol/L in the seizure chapter (p275).
+- Which children the ED sedates, and who may do it.
+- For Krishna: whether to ask PEMCalc's author for more than its numbers (his message to send, rule 1); and whether the eight tools left as links should come in too: resuscitation, newborn resuscitation, blood products, vasoactive infusions, ventilator settings, growth, blood pressure centiles (the protocol prints its own tables, p3 to p6) and PRAM (its author's permission first).
+
 **PEWS+, the Malaysian Triage Scale 2022 and the children's calculators (26 Dec 2026; `data43.js`, `data44.js`; sources in `sources/pews/`, git-ignored)** (also in the app):
 
 - The PEWS+ chart (a photo Krishna gave): who issued it and when; whether it is the chart ED HKL uses from 1 Jan 2027; which zone a total of 0, or over 8, belongs to (its zones are 1 to 3, 4 to 5 and 6 to 8); and what to do when a blood pressure cannot be taken.

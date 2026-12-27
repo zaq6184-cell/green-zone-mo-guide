@@ -77,6 +77,8 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 /* The version line in the footer and Settings: change it with each round */
 const APP_VER = 'Version 8, updated 27 Dec 2026';
 const V8 = [
+  [`A child's medicines by mouth, from the weight`, `Type a child's weight, tap the medicine, and the dose is there in mg for 21 medicines, from amoxicillin to paracetamol. The MOH Paediatric Protocols (5th edition, 2025) come first wherever they print a dose by mouth, each with its page. PEMCalc's dose, most often from Hospital Tunku Azizah's own table, stands below under its name, and where the two differ you see both. The maximum is applied for you, a dose with no printed maximum says so, and each medicine shows what the ED pharmacy stocks. Search goes straight there: "amoxicillin 12kg" opens the dose for 12 kg. It gives the dose of a medicine you have already chosen; for which antibiotic, it links to the National Antimicrobial Guideline. PEMCalc is a reference tool by Dr Kiran Nesarajah: check any dose against your own hospital's protocol before you prescribe.`, [['#calc-poral', 'Medicines by mouth'], ['#paeds-oral', 'Every dose, with its source'], ['#calc-ppcm', 'Paracetamol in ml']], ['#paeds-oral']],
+  [`Six more children's tools from PEMCalc`, `Now inside the guide: low and high sodium; sedation doses for a procedure, with a check of who should not be sedated here; three rules for a young infant's fever; the Bacterial Meningitis Score; low calcium and magnesium; and the corrected age of a baby born early. Sodium and sedation follow the MOH protocol, with PEMCalc's numbers beside it, and the rules cite their own papers. Eight of PEMCalc's tools stay as links: resuscitation, newborn resuscitation, blood products, infusions, ventilator settings, growth, blood pressure centiles, and PRAM.`, [['#calc-pna', 'Child\'s sodium'], ['#calc-psed', 'Child\'s sedation doses'], ['#calc-pfinf', 'Fever in the first 60 days'], ['#calc-bms', 'Meningitis score'], ['#calc-pcamg', 'Low calcium or magnesium'], ['#calc-pcage', 'Corrected age']], ['#paeds-scores']],
   [`PEWS+ and the Malaysian Triage Scale 2022`, `The department's PEWS+ chart is in the guide, every cell as printed. Pick the age and type the numbers: the score adds up as you go, names the zone in the chart's own words, and lights the child's cells on the chart; the plus from history and symptoms stands beside it. It says what the chart leaves out: a total of 0 or over 8, and a sign that could not be measured. With it, the Malaysian Triage Scale 2022: the five levels and how soon each is seen, the first look, and a calculator that puts each vital sign on its level, for an adult or by a child's age. From 1 January 2027 a stable OSCC case under 18 with PEWS 0 to 2 goes straight to PED HTA, and the calculator says so.`, [['#calc-pews', 'PEWS+ calculator'], ['#calc-mtsv', 'MTS level from vital signs'], ['#children--pews', 'PEWS+ in Children in the ED'], ['#mts-2022', 'Malaysian Triage Scale 2022']], ['#children', '#mts-2022']],
   [`Nineteen children's calculators, from their own sources`, `The children's tools that sent you to PEMCalc, and more, now work inside the guide, each rebuilt from its own source and not copied from that site. From the MOH Paediatric Protocols, 5th edition (2025): normal values by age, paracetamol in mg and in ml of the ED's syrup, the Paediatric Asthma Score and the Westley croup score with their doses, bronchiolitis, pneumonia, dehydration with Plans A, B and C, fluids, febrile seizure, seizure drug doses, a child's GCS, sepsis, Kawasaki disease, the Alder Hey pain score, anaphylaxis, paracetamol overdose with NAC, and high potassium. From their own papers: the PECARN head injury rule and the Kocher criteria for a limp. A new page, Children: scores, signs and doses, holds the steps behind them, each with its page. PRAM still opens on PEMCalc, since it needs its author's permission, with thirteen other tools as links.`, [['#paeds-scores', 'Children: scores, signs and doses'], ['#calc-pas', 'Child\'s asthma score'], ['#calc-croup', 'Westley croup score'], ['#calc-ppcm', 'Paracetamol by weight'], ['#calc-pfit', 'Seizure drug doses'], ['#calc-pdehy', 'Dehydration'], ['#calc-pecarn', 'PECARN rule']], ['#paeds-scores']],
   [`Easier to find: new groups and a sharper search`, `The calculators are grouped by the patient in front of you: triage, children, dengue and infection, breathing, heart and clots, head and neck, injuries, abdomen and kidneys, doses, poisoning and bites, and pain. One that belongs in two places stands in both, and on a phone the groups fold. The pathway library gains Children and Poisoning, bites and stings, and a topic now also shows the department protocols that belong to it. Search has filters (Pathways, Calculators, Children, Drugs) and reads more of what you type. A reading opens the page whose own limit it crosses ("hr 180", "sugar 1.8", "k 6.5"), and a child's goes to PEWS+. A weight goes into the calculator you open ("panadol 12kg"), an age means a child ("2yo fever"), and asking for a number opens the number ("pharmacy number"). Danger said in plain words opens its pathway ("wants to kill himself"), and the find boxes on both pages read Malay, everyday words and misspellings as the main search does.`, [['#calc', 'Calculators'], ['#pathways', 'Pathways'], ['#search', 'Search']]],
@@ -200,7 +202,7 @@ const ART = {
 const POPULAR = [['#renal-colic','Renal colic'],['#dengue-cpg','Dengue'],['#asthma-zone','Asthma Zone'],['#mau-admission','MAU criteria'],['#pneumonia','CURB-65'],['#mild-tbi','Head injury'],['#gz-rules--ivab','IV antibiotics, no bed'],['#referral-rules--ortho','Ortho referral']];
 
 /* The calculators on the home tile */
-const HOME_CALCS = [['pews', 'PEWS+ (child)'], ['mtsv', 'MTS 2022 level'], ['dassess', 'Dengue assessment'], ['curb', 'CURB-65'], ['ppcm', 'Child\'s paracetamol'], ['crcl', 'Kidney function']];
+const HOME_CALCS = [['pews', 'PEWS+ (child)'], ['mtsv', 'MTS 2022 level'], ['dassess', 'Dengue assessment'], ['curb', 'CURB-65'], ['poral', 'Child\'s medicines'], ['crcl', 'Kidney function']];
 
 const NUMS = [
   {g:'Emergencies', hot:true, lbl:'Code Blue, outside the ED', val:'ext 5333', copy:'03-2615 5333', note:'ED Call Centre, for an emergency or arrest anywhere in the hospital grounds; the team arrives within 10 minutes. SCACC in office hours: Anaesthesia ext 1133 / 1134 with 5333. Call Centre 2: ext 6700. Forensic: ext 6695.', href:'#code-blue', link:'Code Blue', src:'Code Blue Manual 2022/2024'},
@@ -347,6 +349,7 @@ const V7 = [
 ];
 const NEW7 = [['#gz-rules--oneway','One-way flow: no repeat tests'],['#gz-rules--down','Down-triage: only the EP can allow it'],['#gz-rules--ivab','IV antibiotics when no bed is free'],['#gz-rules--ep4','When the primary team is delayed'],['#gz-rules--kk','Redirect to a KK or private GP'],['#referral-rules--ortho','Orthopaedic referral: on call or clinic'],['#referral-rules--ipr','Transfer to IPR (respiratory)']];
 const CONFIRM = [
+  'From the children\'s medicines by mouth and PEMCalc\'s other tools (27 Dec 2026). PEMCalc takes most of its doses by mouth from Hospital Tunku Azizah\'s own table, so that hospital\'s pharmacy may be able to settle the first four. Still to confirm: (1) Which dose the department follows where the MOH protocol and PEMCalc differ: azithromycin for pneumonia (10 then 5 mg/kg, or 15 then 7.5); amoxicillin for pneumonia (80 to 90 mg/kg a day in 2 doses with no printed maximum, or 25 to 30 mg/kg 3 times a day, at most 1,000 mg); cephalexin; erythromycin; oseltamivir under 1 year (by weight, or a fixed dose by age); and prednisolone in asthma. (2) Cloxacillin for infected eczema: the protocol prints 15 mg/kg a day (p554), a quarter of PEMCalc\'s dose and far under its own 25 to 50 mg/kg a dose for impetigo (p558). (3) Morphine for a child\'s sedation: the protocol prints 200 to 500 micrograms/kg over 1 year (p744), but 100 to 200 for a hypercyanotic spell (p232) and for intubation (p747), as PEMCalc does (at most 10 mg): is p744 a misprint? The guide gives no dose. (4) Co-amoxiclav: whether the dose counts the amoxicillin alone in pneumonia and urinary infection, as the protocol says for impetigo. (5) Low sodium in a child: a rise of at most 12 mmol/L in 24 hours (protocol, p67) or 8 (PEMCalc). (6) Which children the ED sedates, and who may do it. (7) PEMCalc gives no permission to reuse it, so only its numbers are here, in the guide\'s own words: whether its author agrees to more.',
   'From the PEWS+ chart, the Malaysian Triage Scale 2022 and the children\'s calculators (26 Dec 2026). Still to confirm: (1) The PEWS+ chart: who issued it and when; whether it is the chart ED HKL uses from 1 Jan 2027; which zone a total of 0, or over 8, belongs to; and what to do when a blood pressure cannot be taken. (2) The national triage course\'s own PEWS chart (version 1/2024, a draft) differs: at 5 to 11 years its normal breathing rate is 15 to 20 and heart rate 70 to 100, with no cell for 101 to 110; its zones are under 3, 4 to 5 and over 6, so 3 and 6 have none; and one of its worked cases (8 months, heart rate 170) is scored 4 where the chart gives 3. The guide follows the PEWS+ chart. (3) MTS 2022: SpO2 of 90 to 91% on air is Level 2, and under 90% Level 1 at the first look (p3), but the adult vital signs table puts everything under 92% at Level 2 (p6); it prints no level for pain 1 to 3, a GCS of 13 or 14, or a breathing rate of 41 to 44 under 3 months. (4) Paediatric Protocols, 5th edition (2025): the 5th centile systolic is 65 + 2 × age (p2) or 70 + 2 × age (p85); the Paediatric Asthma Score prints no points for a rate of exactly 40, 36, 31 or 28; the Westley bands leave out 12; rectal diazepam is not printed at 5 or 12 years; intramuscular midazolam is 0.2 mg/kg or 5 mg at 13 to 40 kg; valproate runs over 5 to 10 minutes (p276) or 1 to 5 (p277); and the paracetamol level that starts NAC after 24 hours is 10 mg/dl on the chart (p696) and 10 micrograms/ml in the text (p697, p699). (5) Which the department follows where its own notes differ from the protocol: dexamethasone in mild croup (0.15 or 0.3 to 0.6 mg/kg); prednisolone and ipratropium puffs in asthma; and NAC volumes under 20 kg (7 then 14 ml/kg, or the hospital\'s 250 then 500 ml). (6) Oral ondansetron for a child: the 2026 MPA guideline allows one dose, the protocol advises against antiemetics (p79), and it is not on the ED pharmacy list of 14 Apr 2025. (7) A child\'s head injury at HKL: who decides on a CT, and where it is done; and which team sees a child with a possible septic hip.',
   'From the teaching entry on potassium and sodium (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) High potassium: where the line is: above 5.5 mEq/L (WikEM) or above 5.2 mmol/L (LITFL); the guide\'s own figures are 5.5 (ebook, ACE inhibitor contraindication), 5.6 (CKD CPG, reduce a new ACEi or ARB) and the dialysis form\'s 6.5 (CKD/ESRF) and 6 (AKI); (2) Calcium: for any ECG change, and considered above 7 (WikEM), or only for a wide QRS, sine wave, arrhythmia or arrest (RCEM); the dilution guide names no trigger. Peaked T waves alone: which rule the department follows; (3) Calcium gluconate 10% dose: the dilution guide\'s 1 g undiluted over 5 minutes (printed p21) against 10 ml over 5 to 10 minutes (WikEM), 10 ml (LITFL), 10 to 20 ml over 5 to 10 minutes (RCEM); (4) Insulin and dextrose: the dilution guide\'s 10 units then D50% 50 ml over 5 minutes, dextrose to be considered for omission at 13.9 mmol/L or more ("Consider omitting D50%", printed p98), against RCEM\'s 50 ml of 50% over 15 to 30 minutes, LITFL\'s 10 units with 50 ml of 50%, WikEM\'s 5 units with 25 to 50 g (and >17 mmol/L to omit dextrose); (5) D50%: the dilution guide\'s insulin page prints it, but no 50% dextrose is on the ED pharmacy list or in the dilution guide\'s own drug list (Dextrose 20% only, printed p31): what the department gives; (6) Nebulised salbutamol for high potassium (10 to 20 mg RCEM, 20 mg LITFL): whether the department uses it, and at what dose (the dilution guide has the injection only, printed p188); (7) RCEM\'s salbutamol sentence says "hypokalaemia" in its hyperkalaemia section, and its ECG list prints the PR as shortening where WikEM and LITFL say prolonged: a second reader to check both on RCEM\'s page; (8) A well patient with a mildly raised, real potassium and a normal ECG: no source read gives a discharge or recheck rule; whether the FAST clinic line "Incidental electrolyte disturbance, asymptomatic and corrected" covers it; (9) Where an admitted high potassium goes (MAU, CCU, a monitored bed, nephrology) at HKL; (10) Low potassium IV: the dilution guide\'s 1 to 1.5 g over 1 hour (2.5 to 3.0) and 1 to 3 g over 1 hour (under 2.5), peripheral maximum 1 g over 1 hour (printed p167), against RCEM\'s maximum 20 mmol an hour, WikEM\'s 10 to 20 mEq an hour peripherally (up to 40 central) and LITFL\'s 10 to 20 mmol an hour; (11) Magnesium: 5 ml of 50% over 30 minutes (RCEM) or 2 g IV (WikEM); the dilution guide\'s hypomagnesaemia dose (printed pp117 to 120) was not read this round; (12) Low potassium 2.5 to 3.0 with no symptoms, ECG change or ongoing loss: WikEM\'s discharge rule stops at 3.0 and it monitors below 3.0; the dilution guide gives IV KCl for that band under "Symptomatic or severe hypokalaemia": admit, oral replacement, or home; (13) Low potassium going home: WikEM\'s discharge rule (3.0 to 3.5, no symptoms, correctable cause, oral replacement tolerated, normal ECG, recheck in 24 to 48 hours) has no Malaysian counterpart; the oral dose (WikEM\'s is in US units) and where the recheck is done; (14) Insulin in DKA: held below 3.3 (WikEM) against below 3.5 (T2DM CPG line; the dilution guide, printed p98); (15) Low sodium: below 135 (WikEM, LITFL Nickson) or below 130 (LITFL Cadogan); symptoms usually only below 125 (LITFL) or 120 (WikEM); (16) Glucose correction of sodium: three formulas (WikEM, LITFL Nickson, LITFL Cadogan): which the department uses; (17) Sodium correction limits: 10 then 8 a day (WikEM), 10 a day (LITFL Nickson), 0.5 an hour and 12 in 24 hours with no symptoms (LITFL Cadogan); (18) Severe low sodium: 3% saline 150 ml over 20 minutes (WikEM) or 100 ml every 10 minutes (LITFL); no hypertonic saline is in the dilution guide: what the department stocks and gives; (19) The FAST clinic line for low sodium (over 125, no symptoms) is from draft criteria: is it current.',
   'From the teaching entry on hives and swelling (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) Anaphylaxis criteria: RCEM\'s three together (sudden onset, skin or mucosal change, a life-threatening A, B or C problem) against the any-one-of-three criteria in LITFL and WikEM, under which hives with persisting vomiting or crampy pain after a likely allergen counts: which the department uses beside the ebook\'s pathway; (2) Steroids and antihistamines: the ebook\'s anaphylaxis pathway gives IV hydrocortisone and IV chlorpheniramine; RCEM (Resuscitation Council UK) no longer advises routine steroids in anaphylaxis and calls antihistamines third line; WikEM still lists a steroid for an allergic reaction, with a 5-day course at home (US drugs); (3) The antihistamine for hives going home, its oral dose and how long: no source read gives them; the ED pharmacy list has loratadine 10 mg and chlorpheniramine 4 mg tablets. The dilution guide\'s chlorpheniramine injection (10 to 20 mg, max 40 mg a day, printed p24) is for "Allergic conditions": does the department use it for hives alone; (4) H2 blockers: faster early relief in one trial (RCEM) against hives only, not swelling, at 2 hours (WikEM); the ebook\'s table names ranitidine, the ED pharmacy list has famotidine 20 mg tablets; (5) Observation of face or lip swelling alone: 4 to 6 hours (WikEM), 4 to 8 hours (LITFL), 24 hours after adrenaline (WikEM); (6) Adrenaline pen: every acute allergic reaction (WikEM) against a severe attack that needed adrenaline or suspected hereditary angioedema (RCEM), two if given (RCEM); availability at HKL (the ebook\'s advice says it depends on availability); (7) EM Watch: the ebook sends anaphylaxis home with TCA EM Watch in 1 to 2 days; RCEM gives hives alone no follow-up: does hives or mild angioedema alone need EM Watch; (8) An ARB after ACE inhibitor angioedema: it can recur (LITFL) against low cross-reactivity, may be tried (RCEM); (9) Icatibant: faster resolution in a trial WikEM cites (a phase 2 trial, St Emlyn\'s says) against no difference in the phase 3 trial (St Emlyn\'s); whether HKL stocks icatibant or C1 esterase inhibitor, and who treats hereditary angioedema; (10) Who admits angioedema at HKL (ORL, medical), and the route for a fibreoptic look at the larynx; (11) observation after anaphylaxis: after two adrenaline doses or a previous biphasic reaction, RCEM watches for 6 hours and the ebook for 12 (pp15 to 16); after more than two doses, severe asthma or severe breathing trouble, RCEM watches 12 hours.',
@@ -1448,7 +1451,7 @@ const CATS = [
   {k:'tox', t:'Poisoning, bites and stings', s:'Poisoning, bites', ic:'flask', c:'c-prot', j:'t-obsidian', ids:['paracetamol-overdose','snakebite-moh'], also:['animal-bites','needlestick','anaphylaxis']},
   {k:'injury', t:'Injuries, teeth and pain', s:'Injuries and pain', ic:'bone', c:'c-injury', j:'t-slate', ids:['wounds','xray-guide','shoulder-dislocation','hip-fracture-cpg','avulsed-tooth-cpg','perio-cpg','pain','cancer-pain-cpg'], also:['trauma-walkins','missed-fractures','mild-tbi','head-injury-cpg']},
   {k:'eent', t:'Eye, ear, nose and throat', s:'Eye and ENT', ic:'eye', c:'c-breath', j:'t-teal', ids:['eye-red','nosebleed-ent','sinusitis-cpg','sore-throat-cpg'], also:['zoster']},
-  {k:'kids', t:'Children', s:'Children', ic:'kid', c:'c-infect', j:'t-champagne', ids:['paeds-scores','children','fb-children-cpg'], also:['oscc','testicular-torsion','avulsed-tooth-cpg']},
+  {k:'kids', t:'Children', s:'Children', ic:'kid', c:'c-infect', j:'t-champagne', ids:['paeds-scores','paeds-oral','children','fb-children-cpg'], also:['oscc','testicular-torsion','avulsed-tooth-cpg']},
   {k:'scores', t:'Scores and triage', s:'Scores and triage', ic:'scale', c:'c-flow', j:'t-sapphire', ids:['ed-scores'], also:['mts-2022','paeds-scores']},
   {k:'flow', t:'Green Zone flow and referrals', s:'Flow and referrals', ic:'route', c:'c-flow', j:'t-emerald', ids:FLOW_IDS, also:['mts-2022']},
   {k:'prot', t:'Department protocols', s:'Protocols', ic:'prot', c:'c-prot', j:'t-obsidian', ids:PROT_IDS.filter(id => id !== 'children'), also:['children']}
@@ -1540,7 +1543,7 @@ const IDX = [];
 function entItems(id){
   const p = P[id], c = catOf(id), out = [{href:'#' + id, title:p.title, kind:kindOf(p), meta:metaOf(p), body:pathWords(p).join(' · '), kw:p.kw || '', ic:c.ic, c:c.c, j:c.j}];
   const m = p.nodes[p.start];
-  if ((p.grp === 'rules' || p.grp === 'cpg') && m.opts && m.opts.length > 2) m.opts.forEach(([label, to]) => {
+  if ((p.grp === 'rules' || p.grp === 'cpg') && m.opts && m.opts.length > 2 && id !== 'paeds-oral') m.opts.forEach(([label, to]) => {
     out.push({href:`#${id}--${to}`, title:label, kind:kindOf(p), meta:p.title, body:nodeWords(p.nodes[to]).join(' · '), ic:c.ic, c:c.c, j:c.j});
   });
   return out;
@@ -1574,15 +1577,24 @@ const termRe = (w, loose) => new RegExp((loose ? '()' : '(^|[^a-z0-9])') + reEsc
 const STOPW = new Set(('a an and dan the of for with which what very my is ' +
   /* 7 Dec 2026: more joining words ("boil on buttock" kept "on" and found the hip fracture CPG) */
   'on at after when from by his her he she it its was were has had i am are be been this that how lot now').split(' '));
-function terms(q){ const t = q.toLowerCase().split(/\s+/).filter(Boolean), k = t.filter(w => !STOPW.has(w)); return k.length ? k : t; }
+/* How long it has lasted is not what it is (27 Dec 2026: "child fever 3 days rash" opened the pages that count in days): left out while two
+   words remain. Weeks stay, because a cough of 2 weeks is a sign of its own */
+const DUR_T = /(^|\s)\d+\s?(?:days?|hari)(?=\s|$)/gi;
+const noDur = q => { const d = q.replace(DUR_T, ' '); return d.toLowerCase().split(/\s+/).filter(w => w && !STOPW.has(w)).length > 1 ? d : q; };
+function terms(q){ const t = noDur(q.toLowerCase()).split(/\s+/).filter(Boolean), k = t.filter(w => !STOPW.has(w)); return k.length ? k : t; }
+/* A child's medicine (e.po, 27 Dec 2026) is found by its own name only, never by meaning ("midazolam" listed a child's co-trimoxazole); with no
+   child, age or weight in the search it stands with the drug lists, after the guide's own pages, as every drug row does */
+const kidOf = q => KID_Q.test(q) || KID_AGE.test(q) || !!palWt;
+const poNamed = (e, ts) => ts.some(w => w.length > 2 && termRe(w).test(e.pn));
 function search(q, loose){
-  const ts = terms(q);
+  const ts = terms(q), kidq = kidOf(q);
   if (!ts.length) return [];
   const res = ts.map(w => termRe(w, loose));
   /* the words as typed, together, in a title or an entry's own search words count for more (7 Dec 2026: "blood in urine") */
   /* \s, not s (15 Dec 2026, from the audit: the backslashes had been lost, so the bonus never applied) */
   const full = q.toLowerCase().trim().replace(/\s+/g, ' '), ph = full.includes(' ') ? full : null, late = lateFor(q);
   return (SIX || IDX).map(e => {
+    if (e.po && !poNamed(e, ts)) return null;
     /* A calculator's own search words (ckw) lift it only in a search of the calculators: in the whole guide they put it above the ebook's
        pathway (26 Dec 2026: "chest pain" opened the Obsess check first) */
     let s = 0; const ek = e.kw || (SIX && e.ckw);
@@ -1606,7 +1618,7 @@ function search(q, loose){
     if (e.ext && !SIX) s = Math.max(.95, s - 4);
     /* An ED pharmacy drug comes after the pathways, rules and guidelines that mention it (the list keeps its own order) */
     /* 0.95, below a step found only in its text (1), which a tie used to put after the drug row (15 Dec 2026) */
-    if (e.kind === 'Drug' || e.kind === 'Dilution' || e.kind === 'Antimicrobial' || e.kind === 'Antidote') s = Math.min(s, .95);
+    if (e.kind === 'Drug' || e.kind === 'Dilution' || e.kind === 'Antimicrobial' || e.kind === 'Antidote' || e.po && !kidq) s = Math.min(s, .95);
     /* The CPG shelf and the ED links page are outside the guide: after its own pages and the drug lists, as smart search
        already orders them (30 Nov 2026: "stroke" opened the stroke registry's link first, the ebook's CVA and TIA eighth) */
     if (e.kind === 'National CPG' || e.kind === 'Link') s = Math.min(s, .9);
@@ -1622,7 +1634,7 @@ function search(q, loose){
    took "took 30 paracetamol tablets" and a misspelt pneumonia from the ebook). Children in the ED and the swallowed foreign body CPG,
    pages of their own before that day, keep their places */
 const KID_Q = /(^|[^a-z])(child|children|childs|kids?|bab(y|ies)|infants?|toddlers?|neonates?|newborns?|paed\w*|pediatr\w*|boys?|girls?|sons?|daughters?|budak|bayi|anak|kanak|pews|croup|westley|bronchiolitis|kawasaki|strawberry|febrile (seizure|fit|convulsion)s?|sawan demam|pecarn|kocher|limp(s|ing)?|holliday|segar|alder|syrup|sirap|rectal diazepam|barking cough|batuk menyalak)([^a-z]|$)/i;
-const kidPg = e => /^#(paeds-scores|children)(--|$)/.test(e.href) || (e.kind === 'Calculator' && !!CALCS[e.href.slice(6)] && CALCS[e.href.slice(6)].g === 'kids' && !/^(kids|soap|wtage|vitals)$/.test(e.href.slice(6)));
+const kidPg = e => /^#(paeds-scores|paeds-oral|children)(--|$)/.test(e.href) || (e.kind === 'Calculator' && !!CALCS[e.href.slice(6)] && CALCS[e.href.slice(6)].g === 'kids' && !/^(kids|soap|wtage|vitals)$/.test(e.href.slice(6)));
 /* The triage course's case discussions are for teaching: after the working pages, unless a case is asked for (27 Dec 2026: "diabetic foot
    ulcer" opened one before the guideline) */
 const CASE_Q = /(^|[^a-z])(cases?|cbd|kes)([^a-z]|$)/i, casePg = e => e.href.startsWith('#cbd-2');
@@ -1685,7 +1697,9 @@ ALIASES.push(...[['sawan demam', 'febrile seizure'], ['febrile fit', 'febrile se
   ['jatuh motor', 'motorbike accident'], ['luka', 'wound'], ['terkehel', 'dislocation'], ['popped out', 'dislocation'], ['bitten', 'bite'], ['scratched', 'scratch'], ['positive upt', 'early pregnancy'], ['upt positive', 'early pregnancy'],
   ['burn percentage', 'burn'], ['tbsa', 'burn'], ['paed triage', 'pews'], ['child triage', 'pews'], ['paediatric triage', 'pews'],
   ['sengat lebah', 'bee sting'], ['lebah', 'bee'], ['tebuan', 'wasp'], ['dada sakit', 'chest pain'], ['scalded', 'burn'], ['scald', 'burn'], ['sakit kepala teruk', 'severe headache'],
-  ['aggressive patient', 'behavioural disturbance'], ['violent patient', 'behavioural disturbance'], ['mengamuk', 'behavioural disturbance'], ['cederakan diri', 'self harm'], ['kalium tinggi', 'high potassium'], ['skor', 'score'], ['jatuh', 'fall'], ['drip rate', 'maintenance fluids']]
+  ['aggressive patient', 'behavioural disturbance'], ['violent patient', 'behavioural disturbance'], ['mengamuk', 'behavioural disturbance'], ['cederakan diri', 'self harm'], ['kalium tinggi', 'high potassium'], ['skor', 'score'], ['jatuh', 'fall'], ['drip rate', 'maintenance fluids'],
+  /* 27 Dec 2026, part 2: a child's medicines, and the infant fever rules */
+  ['sirap antibiotik', 'child medicines by mouth'], ['antibiotic syrup', 'child medicines by mouth'], ['syrup antibiotic', 'child medicines by mouth'], ['ubat antibiotik', 'antibiotic'], ['antibiotik', 'antibiotic'], ['febrile infant', 'fever first 60 days'], ['febrile neonate', 'fever first 60 days']]
   .map(([a, to]) => ({a, to, caps:false, re:new RegExp('(^|\\s)' + reEsc(a) + '(?=\\s|$)', 'i')})));
 const KID_AGE = /(^|\s)(?:(?:[1-9]|1[0-2])\s?(?:y\/?o|yrs?|years?|tahun)|\d{1,2}\s?(?:m\/o|mths?|months?|bulan))(?:[\s-]old)?(?=\s|$)/i;
 ALIASES.push({a:'2 years old', to:'child', caps:false, re:KID_AGE});
@@ -2063,13 +2077,13 @@ const wholeIn = (w, t) => !!t && new RegExp('(^|[^a-z0-9])' + reEsc(w) + '($|[^a
 function smartFind(q, kw){
   /* a number or a reading is left out of the meaning (7 Dec 2026: "took 20 panadol" turned smart search off); a search that is only
      numbers (an extension), or a score's name with its number (NEWS2, CURB-65), stays with words */
-  const q0 = q; q = q.split(/\s+/).filter(w => !NUM_T.test(w)).join(' ');
+  const q0 = q; q = noDur(q).split(/\s+/).filter(w => !NUM_T.test(w)).join(' ');
   if (prefs.ai === 'off' || /\d/.test(q) || q.replace(/[^a-z]/gi, '').length < 3) return null;
   /* a Malay search goes to the Malay model once it is ready; until then, and for everything else, the English one */
   const M = msQuery(q) && AIMS.state === 'ready' ? AIMS : AI, MIN = M === AIMS ? AIMS_MIN : AI_MIN, WEAK = M === AIMS ? AIMS_WEAK : AI_WEAK;
   if (M.state !== 'ready') return null;
   /* drug lists, the CPG shelf's links and outside links stay after the guide's own pages, as in keyword search */
-  const side = i => /^(Drug|Dilution|Antimicrobial|Antidote|National CPG|Link)$/.test(IDX[i].kind);
+  const kidq = kidOf(q0), side = i => /^(Drug|Dilution|Antimicrobial|Antidote|National CPG|Link)$/.test(IDX[i].kind) || !!IDX[i].po && !kidq;
   const pick = s => { const sc = aiScores(M, s); if (!sc) return null; let m = 0; for (let i = 0; i < IDX.length; i++) if (sc.best[i] > m && !side(i)) m = sc.best[i]; return {sc, m}; };
   /* A word the guide does not know was corrected by spelling: meaning decides whether the correction or the word as typed
      is closer ("asthama" is asthma; "sprain" is not "strain") */
@@ -2078,7 +2092,7 @@ function smartFind(q, kw){
   if (!A) return null;
   const {best, at} = A.sc, ts = terms(fixUsed || kw.stem ? kw.fixed : q0).filter(w => !NUM_T.test(w)), pos = new Map(IDX.map((e, i) => [e, i]));
   const inX = SIX && new Set(SIX), late = lateFor(q0), kd = i => late(IDX[i]);
-  const near = [...best.keys()].filter(i => best[i] >= MIN && (!inX || inX.has(IDX[i]))).sort((a, b) => (best[b] - (side(b) ? .3 : 0) - kd(b)) - (best[a] - (side(a) ? .3 : 0) - kd(a))).slice(0, 14);
+  const near = [...best.keys()].filter(i => best[i] >= MIN && (!inX || inX.has(IDX[i])) && (!IDX[i].po || poNamed(IDX[i], ts))).sort((a, b) => (best[b] - (side(b) ? .3 : 0) - kd(b)) - (best[a] - (side(a) ? .3 : 0) - kd(a))).slice(0, 14);
   const own = near.filter(i => !side(i)), closest = own.length ? best[own[0]] : 0;
   /* Words that are sure keep their order (every typed word in the top result's title, or a Malay or everyday word the
      guide knows); meaning then only adds what they missed, after them */
@@ -2092,7 +2106,10 @@ function smartFind(q, kw){
     near.forEach(i => { if (!pts.has(i)) pts.set(i, best[i]); });
     pts.forEach((v, i) => { if (late(IDX[i])) pts.set(i, v - late(IDX[i])); });
     /* the guide's own pages first, then the drug lists, shelf and links, each by score */
-    order = [...pts.entries()].sort((a, b) => (side(a[0]) - side(b[0])) || (b[1] - a[1])).slice(0, inX ? 40 : 14).map(([i]) => i);
+    order = [...pts.entries()].sort((a, b) => (side(a[0]) - side(b[0])) || (b[1] - a[1])).map(([i]) => i);
+    /* the last places are kept for a drug list's own row of the drug that was typed (27 Dec 2026: pages near in meaning pushed Celecoxib's off the end) */
+    const max = inX ? 40 : 14, name = e => e.pn || e.rx || e.dg || e.ab || e.ax || '', top = new Set(order.slice(0, max)), lost = inX ? [] : IDX.map((e, i) => i).filter(i => side(i) && name(IDX[i]) && !top.has(i) && ts.some(w => w.length > 3 && termRe(w).test(name(IDX[i])))).slice(0, 3);
+    order = [...order.slice(0, max - lost.length), ...lost];
   }
   const pm = order.findIndex(i => IDX[i].href === '#paeds-scores'), pt = pm < 0 ? -1 : order.findIndex((i, k) => k > pm && k < pm + 4 && IDX[i].href !== '#paeds-scores' && !/^#children/.test(IDX[i].href) && kidPg(IDX[i]));
   if (pt > 0) order.splice(pt, 0, ...order.splice(pm, 1));
@@ -2481,7 +2498,7 @@ const ent = id => { const c = catOf(id); return {href:'#' + id, title:P[id].titl
 const KIND_J = {Journey:'t-emerald', Number:'t-garnet', Tool:'t-teal', Video:'t-obsidian', Quiz:'t-plum', Update:'t-sapphire', Poster:'t-obsidian', About:'t-obsidian'};
 const jewelOf = e => e.j || (e.ic === 'calc' ? 't-bronze' : KIND_J[e.kind] || 't-obsidian');
 function palEntry(e, ts, loose, snip){
-  return `<li role="none"><a href="${e.href}"${e.rx ? ` data-rx="${esc(e.rx)}"` : ''}${e.dg ? ` data-dg="${esc(e.dg)}"` : ''}${e.ab ? ` data-ab="${esc(e.ab)}"` : ''}${e.ax ? ` data-ax="${esc(e.ax)}"` : ''}${e.ext ? ` data-extq="${esc(e.ext)}"` : ''}${e.cg ? ` data-cgo="${esc(e.cg)}"` : ''} role="option" aria-selected="false"><span class="ic j ${jewelOf(e)}">${svg(e.ic)}</span><span class="rx"><span class="rt"><span>${ts ? highlight(e.title, ts, loose) : esc(e.title)}</span><span class="rk">${esc(e.kind)} · ${esc(e.meta)}</span></span>${ts ? `<span class="rs">${snippetOf(e, ts, loose, snip)}</span>` : ''}</span></a></li>`;
+  return `<li role="none"><a href="${e.href}"${e.rx ? ` data-rx="${esc(e.rx)}"` : ''}${e.dg ? ` data-dg="${esc(e.dg)}"` : ''}${e.ab ? ` data-ab="${esc(e.ab)}"` : ''}${e.ax ? ` data-ax="${esc(e.ax)}"` : ''}${e.ext ? ` data-extq="${esc(e.ext)}"` : ''}${e.cg ? ` data-cgo="${esc(e.cg)}"` : ''}${e.po ? ` data-po="${esc(e.po)}"` : ''} role="option" aria-selected="false"><span class="ic j ${jewelOf(e)}">${svg(e.ic)}</span><span class="rx"><span class="rt"><span>${ts ? highlight(e.title, ts, loose) : esc(e.title)}</span><span class="rk">${esc(e.kind)} · ${esc(e.meta)}</span></span>${ts ? `<span class="rs">${snippetOf(e, ts, loose, snip)}</span>` : ''}</span></a></li>`;
 }
 /* ================= Antidotes (21 Nov 2026) =================
    The MOH Antidotes Quick Guide (Adult Dose), First Edition, January 2022 (Pharmaceutical Services Programme), 38 antidotes,
@@ -2597,7 +2614,7 @@ function renderToolsKb(){
    Children: the children's pages and calculators. The choice lasts while the palette is open. */
 let palF = 'all', palWt = '';
 let kidH_ = null; /* built at the first search: the calculators are defined further down */
-const kidH = () => kidH_ || (kidH_ = new Set(['#paeds-scores', '#children', '#fb-children-cpg', '#oscc--child', ...cxIds(CALC_G.kids).map(k => '#calc-' + k)]));
+const kidH = () => kidH_ || (kidH_ = new Set(['#paeds-scores', '#paeds-oral', '#children', '#fb-children-cpg', '#oscc--child', ...cxIds(CALC_G.kids).map(k => '#calc-' + k)]));
 const PAL_F = [['all', 'All'], ['guide', 'Pathways', e => /^(Pathway|Guideline|Handbook|Protocol|Rule|Step)$/.test(e.kind) || !!P[e.href.slice(1).split('--')[0]]], ['calc', 'Calculators', e => e.kind === 'Calculator'],
   ['kids', 'Children', e => kidH().has(e.href) || kidH().has(e.href.split('--')[0])], ['drug', 'Drugs', e => palGrp(e) === 'drug']];
 const palFilt = () => `<div class="palf" role="group" aria-label="Search in">${PAL_F.map(([k, t]) => `<button type="button" data-pf="${k}" aria-pressed="${palF === k}">${t}</button>`).join('')}</div>`;
@@ -2610,7 +2627,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').
 /* What the box can read, one tap each (27 Dec 2026): a reading, a weight, a number, a child, Malay */
 const PAL_TRY = ['hr 180', 'panadol 12kg', 'pharmacy number', '2yo fever', 'sesak nafas'];
 $('#palbody').addEventListener('click', e => { const b = e.target.closest('[data-try]'); if (!b) return; const g = $('#gq'); g.value = b.dataset.try; renderPal(); g.focus({preventScroll:true}); });
-function palWtGo(a){ const h = a && a.getAttribute('href'); if (palWt && h && h.startsWith('#calc-') && hasWt(h.slice(6))) calcMem.wt = palWt; }
+function palWtGo(a){ const h = a && a.getAttribute('href'); if (palWt && h && h.startsWith('#calc-') && hasWt(h.slice(6))){ calcMem.wt = palWt; if (h.slice(6) === calcTab) renderCalc(); } }
 function renderPal(){
   const q0 = $('#gq').value.trim(), wm = q0.match(WT_T), q1 = wm ? q0.replace(WT_T, '$1').replace(/\s+/g, ' ').trim() : q0, q = q1 || q0, body = $('#palbody');
   palWt = wm && q1 && +wm[2] >= 1 && +wm[2] <= 200 ? wm[2] : '';
@@ -2659,7 +2676,7 @@ function renderPal(){
    the guide's own pages by design (13 Nov 2026), and the calculators get a head of their own only when the search put them
    together; otherwise they stay among the guide's pages under its head. One listbox, so the arrows and Enter walk it as before. */
 const PAL_G = {guide:'In the guide', calc:'Calculators', drug:'Drug lists', out:'Outside the guide'};
-const palGrp = e => /^(Drug|Dilution|Antimicrobial|Antidote)$/.test(e.kind) ? 'drug' : /^(National CPG|Link)$/.test(e.kind) ? 'out' : e.kind === 'Calculator' ? 'calc' : 'guide';
+const palGrp = e => /^(Drug|Dilution|Antimicrobial|Antidote)$/.test(e.kind) || e.po && !kidOf($('#gq').value) ? 'drug' : /^(National CPG|Link)$/.test(e.kind) ? 'out' : e.kind === 'Calculator' ? 'calc' : 'guide';
 const palRuns = ks => ks.reduce((a, k, i) => { if (!a.length || a[a.length - 1].k !== k) a.push({k, s:i, n:0}); a[a.length - 1].n++; return a; }, []);
 function palGrouped(r, draw){
   let ks = r.map(palGrp), runs = palRuns(ks);
@@ -2703,11 +2720,12 @@ const DRUG_SALT = /^(hcl|hydrochloride|sulphate|sulfate|phosphate|citrate|maleat
 const drugName = g => { const w = g.trim().split(/\s+/); if (!DRUG_TWO.test(w[0].toLowerCase())) while (w.length > 1 && DRUG_SALT.test(w[w.length - 1])) w.pop(); return w.join(' '); };
 function drugIndex(){
   if (DRUGS) return DRUGS;
-  const M = new Map(), add = (g0, kind, i) => { const g = drugName(g0), k = g.toLowerCase(); if (!M.has(k)) M.set(k, {g, k, rx:[], dg:[], ab:[], ax:[]}); M.get(k)[kind].push(i); };
+  const M = new Map(), add = (g0, kind, i) => { const g = drugName(g0), k = g.toLowerCase(); if (!M.has(k)) M.set(k, {g, k, rx:[], dg:[], ab:[], ax:[], po:[]}); if (!M.get(k)[kind].includes(i)) M.get(k)[kind].push(i); };
   if (typeof EDRX !== 'undefined') EDRX.items.forEach(i => add(rxGeneric(i[1]), 'rx', i));
   if (typeof EDDG !== 'undefined') EDDG.items.forEach(i => add(dgGeneric(i[1]), 'dg', i));
   if (typeof AXIDX !== 'undefined') AXIDX.forEach(([i, n, f, g]) => add(g, 'ax', {n, f, g}));
   if (typeof ABX !== 'undefined'){ ABX.dose.renal.rows.forEach(r => add(r[6], 'ab', {n:r[0], g:r[6]})); ABX.dose.none.forEach(r => add(r[3], 'ab', {n:r[0], g:r[3]})); ABX.dil.rows.forEach(r => add(r[4], 'ab', {n:r[1], g:r[4]})); }
+  if (typeof PO !== 'undefined') PO.forEach(d => { const own = typeof EDRX === 'undefined' ? [] : EDRX.items.filter(i => d.rx.includes(i[0])).map(i => rxGeneric(i[1])); (own.length ? own : [d.n]).forEach(g => add(g, 'po', d)); });
   DRUGS = [...M.values()].map(d => {
     const w = d.k.split(/[\s/]+/), f = w[0].length < 4 ? d.k : DRUG_TWO.test(w[0]) && w[1] ? w[0] + ' ' + w[1] : w[0];
     return {...d, f, g:d.rx.length ? drugName(rxGeneric(d.rx[0][1])) : d.g.charAt(0).toUpperCase() + d.g.slice(1).toLowerCase()};
@@ -2748,8 +2766,10 @@ function drugCard(d){
   const st = drugSteps(d), n = st.reduce((a, e) => a + e.ns.length, 0), withSteps = st.filter(e => e.ns.length).length, refOnly = st.length - withSteps, hi = d.dg.some(i => i[6]);
   const pages = i => 'p' + i[4] + (i[5] !== i[4] ? '–' + i[5] : '');
   const HI = '<span class="tag hi" title="On the hospital\'s 2026 high-alert list">High alert</span>';
-  const rows = d.rx.slice(0, 3).map(i => `<a class="dc-r" href="#pharmacy" data-rx="${esc(rxGeneric(i[1]))}"><span class="k">ED pharmacy</span><span class="v">${esc(i[1])}</span><span class="tag">${esc(i[2] || 'Not in the formulary')}</span></a>`).join('')
-    + (d.rx.length > 3 ? `<a class="dc-r more" href="#pharmacy" data-rx="${esc(rxGeneric(d.rx[0][1]))}"><span class="v">${d.rx.length - 3} more on the pharmacy list</span></a>` : '')
+  /* a child's dose by mouth: the first row when the search has a weight or a child in it, else after the pharmacy's */
+  const kid = !!palWt || KID_Q.test($('#gq').value), po = d.po.map(m => `<a class="dc-r" href="#calc-poral" data-po="${m.k}"><span class="k">Child's dose</span><span class="v">${esc(m.n)} by mouth, from the weight${palWt ? ': ' + esc(palWt) + ' kg' : ''}</span></a>`).join('');
+  const rows = (kid ? po : '') + d.rx.slice(0, 3).map(i => `<a class="dc-r" href="#pharmacy" data-rx="${esc(rxGeneric(i[1]))}"><span class="k">ED pharmacy</span><span class="v">${esc(i[1])}</span><span class="tag">${esc(i[2] || 'Not in the formulary')}</span></a>`).join('')
+    + (d.rx.length > 3 ? `<a class="dc-r more" href="#pharmacy" data-rx="${esc(rxGeneric(d.rx[0][1]))}"><span class="v">${d.rx.length - 3} more on the pharmacy list</span></a>` : '') + (kid ? '' : po)
     + d.dg.map(i => `<a class="dc-r" href="#dilution" data-dg="${esc(dgGeneric(i[1]))}"><span class="k">Dilution guide</span><span class="v">${esc(i[1])}, ${pages(i)}</span>${i[6] ? HI : ''}</a>`).join('')
     + (d.ab || []).slice(0, 2).map(i => `<a class="dc-r" href="#antibiotics" data-ab="${esc(i.g)}"><span class="k">Antimicrobial guide</span><span class="v">${esc(i.n)}</span></a>`).join('')
     + (d.ax || []).slice(0, 2).map(i => `<a class="dc-r" href="#antidotes" data-ax="${esc(i.g)}"><span class="k">Antidote guide</span><span class="v">${esc(i.n)}</span></a>`).join('');
@@ -3308,7 +3328,7 @@ function draw(focus){
 
 function card(n, p){
   /* a step whose answer is a sum opens its calculator (26 Dec 2026) */
-  const ck = n.calc && CALCS[n.calc] ? `<a class="pill calcgo" href="#calc-${n.calc}">${svg('calc')}<span>${n.step ? 'Doses in the calculator' : 'Add it up in the calculator'}</span>${svg('chev')}</a>` : '';
+  const ck = n.calc && CALCS[n.calc] ? `<a class="pill calcgo" href="#calc-${n.calc}"${n.po ? ` data-po="${n.po}"` : ''}>${svg('calc')}<span>${n.calcT || (n.po ? 'Work it out from the weight' : '') || (n.step ? 'Doses in the calculator' : 'Add it up in the calculator')}</span>${svg('chev')}</a>` : '';
   const list = (items, cls) => items && items.length ? `<ul${cls ? ` class="${cls}"` : ''}>` + items.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : '';
   /* The outcome's items are boxes for the MO to tick as each is done: on screen only, nothing is kept */
   /* each step's heading has its own id: a comment placed on it stays with that step */
@@ -3318,7 +3338,7 @@ function card(n, p){
     const ic = n.end === 'neutral' && p.grp === 'rules' ? 'rule' : OUT_IC[n.end], adv = (p.advice || p.leaflet) && n.end === 'discharge';
     return `<article class="res ${n.end}${land ? ' land' : ''}"><div class="res-h"><span class="ic">${svg(ic)}</span><div><h2 id="${sq}">${esc(n.title)}</h2><div class="res-k">${kindLabel(p, n.end)}</div>${metaOf(p) ? `<div class="res-s">${esc(metaOf(p))}</div>` : ''}</div></div>
       ${(n.items && n.items.length) || n.links || n.gap || n.pn ? `<div class="res-b">${n.figOnly ? '' : tickList(n.items)}
-        ${n.fig ? figHTML(n.fig) : ''}${n.links ? `<div class="links">${n.links.map(([href, t]) => /^https:/.test(href) ? `<a class="pill ext" href="${href}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>` : `<a class="pill" href="${href}">${esc(t)}${svg('chev')}</a>`).join('')}</div>` : ''}
+        ${n.po ? ck : ''}${n.fig ? figHTML(n.fig) : ''}${n.links ? `<div class="links">${n.links.map(([href, t]) => /^https:/.test(href) ? `<a class="pill ext" href="${href}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>` : `<a class="pill" href="${href}">${esc(t)}${svg('chev')}</a>`).join('')}</div>` : ''}
         ${n.gap || n.pn ? `<div class="gap">${svg('info')}<span>${esc([n.gap, n.pn].filter(Boolean).join(' '))}</span></div>` : ''}</div>` : ''}
       ${nextSteps(state.id, n)}
       <div class="res-f">${state.trail.some(t => !t.auto) ? `<button type="button" data-copyroute>${svg('route')}<span class="bl">Copy route</span></button>` : ''}<button type="button" data-copyout>${svg('copy')}<span class="bl">Copy outcome</span></button>${adv ? ptqBtn(state.id, '') : ''}<button type="button" class="res-again" data-restart>${svg('restart')}Start again</button>${adv ? `<button type="button" class="primary" data-showadvice>${p.leaflet ? 'Home care advice' : 'Discharge advice'}</button>` : ''}</div></article>`;
@@ -3719,7 +3739,7 @@ function renderDcheck(){
    9 Nov 2026 four dengue calculators from the CPG Management of Dengue in Adults, 4th edition, which Krishna admitted as a source.
    Where a source stops (exactly 50 kg, exactly 30, no basal-bolus split, no band named "moderate"), the calculator says so
    instead of choosing. The weight and the child's age band are shared between calculators in memory only and are never
-   stored (rule 4). Children's tools are built in from the MOH Paediatric Protocols (26 Dec 2026); the rest open on PEMCalc, an
+   stored (rule 4). Children's tools are built in from the MOH Paediatric Protocols (26 Dec 2026) and, credited, from PEMCalc (27 Dec 2026); the rest open on PEMCalc, an
    outside site, labelled as such.
    Checklists and tables come straight from the pathway data, so a calculator cannot drift from its pathway. */
 /* The groups by the patient in front of the doctor (26 Dec 2026, Krishna: "improvent thecategorization ans search capabilities";
@@ -3728,39 +3748,39 @@ function renderDcheck(){
 const CALC_GROUPS = [
   {k:'triage', t:'Triage and follow-up', pic:'flow', j:'t-emerald', ic:'route', ids:['pews', 'mtsv', 'news2', 'qsofa', 'gcs', 'pgcs', 'tca']},
   {k:'kids', t:'Children', j:'t-champagne', ic:'kid', subs:[
-    ['Triage and normal values', ['pews', 'mtsv', 'pvit', 'vitals', 'wtage']],
-    ['Fever and infection', ['ppcm', 'psepsis', 'kawa', 'mcisaac']],
+    ['Medicines by weight', ['poral', 'ppcm', 'psed']],
+    ['Triage and normal values', ['pews', 'mtsv', 'pvit', 'vitals', 'wtage', 'pcage']],
+    ['Fever and infection', ['psepsis', 'pfinf', 'bms', 'kawa', 'mcisaac']],
     ['Breathing', ['pas', 'croup', 'bronch', 'ppneu']],
-    ['Tummy and fluids', ['pdehy', 'soap', 'pfluid', 'phyperk']],
+    ['Tummy, fluids and salts', ['pdehy', 'soap', 'pfluid', 'pna', 'phyperk', 'pcamg']],
     ['Fits and head injury', ['pfit', 'pfeb', 'pecarn', 'pgcs']],
     ['Limp and pain', ['kocher', 'alder', 'pain']],
     ['Allergy and overdose', ['panaph', 'ppod']],
     ['The department\'s posters', ['kids']]]},
-  {k:'dengue', t:'Dengue and infection', j:'t-bronze', ic:'droplet', ids:['dassess', 'dvitals', 'dfluid', 'drdt', 'duo', 'dengue', 'weight', 'qsofa', 'mcisaac', 'curb', 'rabies', 'psepsis', 'kawa']},
+  {k:'dengue', t:'Dengue and infection', j:'t-bronze', ic:'droplet', ids:['dassess', 'dvitals', 'dfluid', 'drdt', 'duo', 'dengue', 'weight', 'qsofa', 'mcisaac', 'curb', 'rabies', 'psepsis', 'pfinf', 'bms', 'kawa']},
   {k:'breath', t:'Breathing', j:'t-sapphire', ic:'lungs', ids:['curb', 'apred', 'apef', 'wellspe', 'perc', 'pas', 'croup', 'bronch', 'ppneu']},
   {k:'cardio', t:'Heart and clots', j:'t-teal', ic:'heart', ids:['obsess', 'timi', 'heart', 'syncope', 'sfsr', 'csrs', 'svt', 'htn', 'wells', 'wellspe', 'perc', 'ddimer', 'anticoag', 'chads', 'hasbled']},
-  {k:'head', t:'Head and neck', j:'t-garnet', ic:'brain', ids:['head', 'gcs', 'cthr', 'cspine', 'nexus', 'abcd2', 'sah', 'pecarn', 'pgcs', 'pfit', 'pfeb']},
+  {k:'head', t:'Head and neck', j:'t-garnet', ic:'brain', ids:['head', 'gcs', 'cthr', 'cspine', 'nexus', 'abcd2', 'sah', 'pecarn', 'pgcs', 'pfit', 'pfeb', 'bms']},
   {k:'injury', t:'Injuries and wounds', j:'t-slate', ic:'bone', ids:['ottawa', 'burns', 'tetanus', 'lamax', 'mews', 'cspine', 'nexus', 'kocher']},
-  {k:'abdo', t:'Abdomen and kidneys', j:'t-teal', ic:'abdomen', ids:['alvarado', 'twist', 'mews', 'crcl', 'pdehy', 'soap', 'phyperk']},
-  {k:'doses', t:'Doses and fluids', j:'t-indigo', ic:'syringe', ids:['analgesia', 'insulin', 'crcl', 'anticoag', 'apred', 'lamax', 'copioid', 'rabies', 'nac', 'dfluid', 'ppcm', 'kids', 'pfluid', 'pfit', 'panaph']},
+  {k:'abdo', t:'Abdomen and kidneys', j:'t-teal', ic:'abdomen', ids:['alvarado', 'twist', 'mews', 'crcl', 'pdehy', 'soap', 'pna', 'phyperk', 'pcamg']},
+  {k:'doses', t:'Doses and fluids', j:'t-indigo', ic:'syringe', ids:['analgesia', 'insulin', 'crcl', 'anticoag', 'apred', 'lamax', 'copioid', 'rabies', 'nac', 'dfluid', 'poral', 'ppcm', 'psed', 'kids', 'pfluid', 'pna', 'pfit', 'panaph']},
   {k:'tox', t:'Poisoning, bites and allergy', j:'t-obsidian', ic:'flask', ids:['paraod', 'nac', 'anaph', 'snake20', 'snakeav', 'rabies', 'ppod', 'panaph']},
-  {k:'calm', t:'Pain and agitation', j:'t-plum', ic:'feather', ids:['pain', 'analgesia', 'copioid', 'calm', 'ciwa', 'alder']}
+  {k:'calm', t:'Pain and agitation', j:'t-plum', ic:'feather', ids:['pain', 'analgesia', 'copioid', 'calm', 'ciwa', 'alder', 'psed']}
 ];
 const cxIds = g => g.ids || g.subs.flatMap(s => s[1]);
 const CALC_G = Object.fromEntries(CALC_GROUPS.map(g => [g.k, g]));
 /* Appendix 3 rows kept in the CKD CPG entry's Doses tab: name, usual dose, the three GFR columns and the note */
 const ckdRows = () => P['ckd-cpg'].notes.find(t => t.l === 'Doses').notes.filter(n => n.table).flatMap(n => n.table.rows.map(r => ({grp:n.h, name:r[0] + (r[0] === 'Acyclovir' ? ' (' + (/zoster/.test(r[1]) ? 'herpes zoster' : 'herpes simplex') + ')' : ''), dose:r[1], mild:r[2], mod:r[3], sev:r[4], note:r[5] || ''})));
 /* Outside tools, as links only: nothing from either site is copied into the guide.
-   PEMCalc (pemcalc.com, Dr Kiran Nesarajah): on 26 Dec 2026 its tools that the Green Zone needs were built in, each from its own source
-   (data44.js); these are the rest (CALC-RESEARCH.md says why each is a link). PRAM needs its author's permission.
+   PEMCalc (pemcalc.com, Dr Kiran Nesarajah): on 26 and 27 Dec 2026 its tools that the Green Zone needs were built in (data44.js, data45.js);
+   these are the rest (CALC-RESEARCH.md says why each is a link). PRAM needs its author's permission.
    MDCalc (mdcalc.com): the QTc only. Since 16 Nov 2026 the other scores are built in from their own sources (data24.js,
    CALC-RESEARCH.md): MDCalc's terms forbid copying its tools or text, even with credit.
    Every address was checked to open, PEMCalc's on 26 Dec 2026 and MDCalc's on 9 Nov 2026; watch.js checks them each week. */
 const PEM = 'https://pemcalc.com/', MDC = 'https://www.mdcalc.com/calc/';
 const CALC_LINKS = [
-  ...[['resuscitation', 'Resuscitation doses', 'WETFLAG and the drug doses of a child\'s cardiac arrest'], ['sedation', 'Procedural sedation', 'Ketamine, fentanyl, midazolam and dexmedetomidine for a child'], ['asthma', 'PRAM asthma score', 'Another severity score for a child\'s asthma'],
-    ['bppercentiles', 'Blood pressure centiles', 'By age, sex and height, 1 to 17 years'], ['febrile-infant', 'Febrile infant rules', 'For a well infant of 8 to 60 days with a fever'], ['meningitis-score', 'Bacterial meningitis score', 'For a child with cells in the CSF'],
-    ['sodium', 'Low and high sodium', 'Deficit, safe rates and 3% saline in a child'], ['calcium-magnesium', 'Low calcium and magnesium', 'Replacement by weight in a child'], ['correctedage', 'Corrected age', 'For a baby born preterm'], ['growth', 'Growth centiles', 'Weight, height and BMI'],
+  ...[['resuscitation', 'Resuscitation doses', 'WETFLAG and the drug doses of a child\'s cardiac arrest'], ['asthma', 'PRAM asthma score', 'Another severity score for a child\'s asthma'],
+    ['bppercentiles', 'Blood pressure centiles', 'By age, sex and height, 1 to 17 years'], ['growth', 'Growth centiles', 'Weight, height and BMI'],
     ['nls', 'Newborn resuscitation', 'Tubes, lines and drugs at birth'], ['blood', 'Blood products', 'Volumes by weight and massive transfusion in a child'], ['vasoactive', 'Vasoactive infusions', 'Inotropes and vasopressors in a child'], ['ventilation', 'Ventilator settings', 'Starting settings for a child']]
     .map(([f, t, d]) => ({g:'kids', site:'PEMCalc', href:PEM + f + '.html', t, d})),
   {g:'cardio', site:'MDCalc', href:MDC + '48/corrected-qt-interval-qtc', t:'Corrected QT interval (QTc)', d:'The QT interval corrected for the heart rate'}
@@ -5044,6 +5064,17 @@ const CALCS = {
         verdict:d ? {cls:'stop', h:'Possible dengue: paracetamol only', p:'No aspirin, mefenamic acid, ibuprofen or other NSAID, and no steroid (p536).', href:'#dengue-cpg', link:'Dengue in adults: the CPG'} : null,
         gap:'The most to give in one dose or one day: these pages print none. The ebook\'s limit under 50 kg is 60 mg/kg a day.', links:[['#paeds-scores--pcmf', 'The step'], ['#calc-ppod', 'Overdose']]};
     }},
+  /* 27 Dec 2026, at Krishna's "especially the Paediatric Oral Drug Dosage Calculator": PO in data45.js is the table, and poCards draws it */
+  poral:{t:'Child: medicines by mouth', g:'kids', src:'MOH protocol 2025 and PEMCalc', path:'#paeds-oral', kw:'oral drug dose dosage calculator child children baby paediatric medicine medicines syrup by mouth antibiotic antibiotics suspension mg kg ubat budak',
+    sub:'A child\'s dose in mg from the weight, for 21 medicines: the MOH protocol\'s first, PEMCalc\'s beside it.',
+    fields:v => [['wt', 'Weight', 'kg'], {k:'md', type:'med', label:'Medicine', re:true}, ...(typeof PO_AGE !== 'undefined' && PO_AGE[v.md] ? [['md_' + v.md, 'Age', '', [['', 'Choose the age'], ...PO_AGE[v.md]]]] : [])],
+    note:'For a medicine you have already chosen: this does not choose one. The MOH protocol is the Paediatric Protocols for Malaysian Hospitals, 5th edition (2025), each dose with its page. PEMCalc is a reference tool by Dr Kiran Nesarajah (pemcalc.com), which takes most of these doses from Hospital Tunku Azizah\'s own table; read on 27 Dec 2026 and written here in the guide\'s own words; it has not checked this guide. Check the drug, the dose, the maximum, and the child\'s kidneys and liver against your hospital\'s own protocol and the pharmacy before you prescribe.',
+    run(v){
+      const d = typeof PO === 'undefined' ? null : PO_BY[v.md]; if (!d) return null;
+      const w = v.wt, bad = w ? badWt(w, 2, 120) : null, a = v['md_' + v.md] || ''; if (bad) return bad;
+      return {outs:w ? [] : [['Weight', 'Type it for the dose in mg', 'warn', 'Until then the doses below are in mg/kg']], html:poCards(d, w, a), lines:poText(d, w, a),
+        links:[...(d.see || []), ...(d.g === 'ot' ? [] : [[PO_NAG, 'Which one to choose: the National Antimicrobial Guideline, children', 1]]), [PEM_ORAL, 'This tool on PEMCalc', 1]]};
+    }},
   pas:{t:'Child: asthma score (PAS) and doses', g:'kids', src:'Paediatric Protocols 2025, p184 to p187', path:'#paeds-scores--pas', kw:'asthma wheeze wheezing paediatric asthma score pas pram severity salbutamol ipratropium prednisolone magnesium nebuliser mdi spacer child',
     sub:'The Paediatric Asthma Score for 2 to 18 years, the pathway it opens, and the doses by weight and age.',
     fields:() => [{k:'pag', type:'seg', nodef:true, label:'Age', opts:PD_PAS_RR.map((r, i) => [String(i), ['2–3 y', '4–5 y', '6–12 y', 'Over 12'][i]])}, ['pasr', 'Breathing rate', '/min'], ['wt', 'Weight', 'kg'],
@@ -5282,6 +5313,93 @@ const CALCS = {
       const rows = t === 1 ? all.slice(2) : t === 2 ? [all[2], ...all.slice(5)] : all;
       return {outs:outs.length ? outs : [['Potassium', 'Type the result', 'warn', 'All the doses are below']], verdict:t === 0 ? pdV('hyperk', 'stop', 'Stop potassium and drugs that raise it, cardiac monitor, calcium first, and discuss dialysis.', 'High potassium: an emergency') : t === 1 || t === 2 ? pdV('hyperk', 'refer', 'Stop potassium and drugs that raise it, cardiac monitor, and repeat it on a venous sample.', 'High potassium') : null,
         lists:t === 3 ? null : [{h:'Doses' + (w ? ' for ' + dz(w) + ' kg' : ': type the weight'), rows}], gap:'Paediatric Protocols 2025, p70', links:[['#electrolytes', 'High potassium in an adult']]};
+    }},
+  /* ---- 27 Dec 2026: PEMCalc's other tools for the Green Zone (PD_ tables in data45.js) ---- */
+  pna:{t:'Child: low or high sodium', g:'kids', src:'MOH protocol 2025 and PEMCalc', path:'#paeds-scores--na', kw:'sodium hyponatraemia hyponatremia hypernatraemia hypernatremia low high sodium 3% saline hypertonic free water deficit child baby natrium',
+    sub:'The 3% saline for acute symptoms, how far the sodium may move in a day, and the water deficit.',
+    fields:[['wt', 'Weight', 'kg'], ['na', 'Sodium', 'mmol/L'], {k:'ns', type:'seg', nodef:true, label:'Acute symptoms: headache, vomiting, confusion, drowsiness, a fit, apnoea?', opts:[['n', 'No'], ['y', 'Yes']]}],
+    note:'MOH Paediatric Protocols, 5th edition (2025), p66, p67 and p275; the 8 mmol/L limit, the water deficit and its rate are PEMCalc\'s (pemcalc.com, read 27 Dec 2026), for reference: check them against your own protocol. With a sugar over 10 mmol/L PEMCalc corrects the sodium first: add (sugar − 5) ÷ 3.',
+    run(v){
+      const na = v.na, w = v.wt, bad = w ? badWt(w, 2, 80) : null; if (bad) return bad; if (!na) return null;
+      if (na < 95 || na > 200) return [['Sodium', 'Check the number', 'warn', 'In mmol/L']];
+      const links = [['#calc-pfluid', 'Maintenance and deficit'], ['#electrolytes--na1', 'Low sodium in an adult']];
+      if (na < 135){
+        const y = v.ns === 'y', need = (135 - na) * .6 * w, top = n => Math.min(135, na + n);
+        return {outs:[['Sodium ' + dz(na), 'Low', y ? 'bad' : 'warn', 'Under 135 mmol/L'], ...(y ? [['Consider 3% saline, over 10 to 15 minutes', w ? dz(Math.min(2 * w, 100)) + ' ml' : '2 ml/kg', 'bad', 'With expert advice, after checking the fluid status. At most 100 ml; the same again if symptoms are still there, then check the sodium and consider a third (p67)' + (na < 125 ? '. The status epilepticus chapter prints 3 ml/kg under 125 mmol/L, with no maximum or time (p275): ask the paediatric team' : '')]] : []),
+            ['24 hours from now, no higher than', dz(top(12)) + ' mmol/L', 'warn', 'The protocol: a rise of at most 12 once symptoms settle (p67). PEMCalc: at most 8, so ' + dz(top(8)) + ' mmol/L'],
+            ...(w ? [['Sodium needed to reach 135', dz(need) + ' mmol', '', dz(need / .513) + ' ml of 3% saline or ' + dz(need / .154) + ' ml of 0.9% saline holds it: an estimate, not a rate']] : [])],
+          verdict:y ? pdV('nalo', 'stop', 'Expert help now, such as the paediatric intensive care team. Check the sodium at least every hour.', 'Acute low sodium with symptoms: an emergency') : v.ns === 'n' ? pdV('nalo', 'refer', 'If dehydrated, fluids by mouth or 0.9% saline by vein. If not, half to two thirds of maintenance.', 'No symptoms: no 3% saline') : null, links};
+      }
+      if (na <= 150) return {outs:[['Sodium ' + dz(na), na <= 145 ? 'Normal' : 'Above normal', na <= 145 ? '' : 'warn', na <= 145 ? 'Normal is 135 to 145 mmol/L (p66)' : 'The protocol counts hypernatraemia as over 150 mmol/L (p66), and gives no treatment for 146 to 150']], links};
+      const hs = w ? (w <= 10 ? 100 * w : w <= 20 ? 1000 + 50 * (w - 10) : Math.min(1500 + 20 * (w - 20), 2400)) : 0, fwd = .6 * w * (na / 145 - 1) * 1000;
+      return {outs:[['Sodium ' + dz(na), na > 160 ? 'Severe' : 'Moderate', na > 160 ? 'bad' : 'warn', na > 160 ? 'Over 160 mmol/L (p66)' : '150 to 160 mmol/L (p66)'], ['24 hours from now, no lower than', dz(na - 10) + ' mmol/L', 'warn', 'A fall of less than 10 to 12 mmol/L a day and 0.5 an hour (p66)'],
+          ...(w ? [['Water deficit (PEMCalc)', dz(fwd) + ' ml', '', '0.6 × weight × (sodium ÷ 145 − 1). Over 48 hours with maintenance, about ' + dz((fwd + 2 * hs) / 48) + ' ml an hour to start; the protocol takes 48 to 72 hours']] : [])],
+        verdict:pdV('nahi', na > 160 ? 'stop' : 'refer', 'In shock, 0.9% saline boluses first. Then correct it slowly, with the sodium every 4 to 6 hours.', 'High sodium: correct it slowly'), links};
+    }},
+  psed:{t:'Child: sedation doses', g:'kids', src:'MOH protocol 2025 and PEMCalc', path:'#paeds-scores--sed', kw:'sedation procedural sedation analgesia ketamine fentanyl intranasal midazolam dexmedetomidine chloral hydrate naloxone flumazenil reversal child toilet and suture reduction',
+    sub:'Doses by weight for a painful or a painless procedure, and the drugs that reverse them.',
+    fields:[['wt', 'Weight', 'kg'], {k:'sf', type:'seg', label:'For', opts:[['p', 'Painful'], ['n', 'Painless'], ['r', 'Reversal']]}],
+    note:'First check that the child is fit to be sedated here and what must be ready: open the pathway. MOH Paediatric Protocols, 5th edition (2025), p741 to p744. PEMCalc is a reference tool by Dr Kiran Nesarajah (pemcalc.com), read on 27 Dec 2026, in the guide\'s own words; it has not checked this guide. Have a second person check each dose. Morphine is left out: the protocol prints 200 to 500 micrograms/kg for sedation (p744) but 100 to 200 for a hypercyanotic spell (p232) and for intubation (p747).',
+    run(v){
+      const w = v.wt, bad = w ? badWt(w, 3, 120) : null; if (bad) return bad; if (typeof PD_SED === 'undefined') return null;
+      const on = r => r.f.includes(v.sf), gs = [{k:'moh', rows:PD_SED.filter(on).map(r => pdRow(r, w, false))}, {k:'pem', rows:PD_SEDP.filter(on).map(r => pdRow(r, w, true)), notes:w > PEMC_KG ? ['Worked out on ' + PEMC_KG + ' kg, the most PEMCalc counts.'] : []}];
+      const tips = v.sf === 'p' ? ['Local anaesthetic first, such as EMLA for 60 minutes (p743)'] : v.sf === 'n' ? ['Comfort the child first, then chloral hydrate. No opioid; benzodiazepines and ketamine with caution, only by an experienced senior medical officer (p742)'] : ['Breathing slows: bag and mask while the reversal works (p743)'];
+      return {outs:w ? [] : [['Weight', 'Type it for the doses', 'warn', 'Until then they are by kg']], html:dsHTML(gs, tips), lines:dsLines(gs, tips), links:[['#paeds-scores--seddo', 'What to have ready'], ['#shoulder-dislocation--sed', 'Sedation in an adult']]};
+    }},
+  pfinf:{t:'Fever in the first 60 days: three rules', g:'kids', src:'PECARN 2019, Step-by-Step 2016, AAP 2021', path:'#paeds-scores--finf', kw:'febrile infant fever neonate newborn baby 60 days pecarn step-by-step aap procalcitonin crp lumbar puncture sepsis under 3 months',
+    sub:'For a well-looking baby: three published rules side by side, to show the paediatric team, who decide.',
+    fields:[['fd', 'Age', 'days'], ['ft', 'Highest temperature', '°C'], {k:'fi', type:'seg', nodef:true, label:'Does the baby look ill?', opts:[['n', 'No'], ['y', 'Yes']]}, {k:'fu', type:'seg', nodef:true, label:'Urine test', opts:[['n', 'Negative'], ['p', 'Positive'], ['x', 'Not done']]}, ['fa', 'Neutrophils (×10⁹/L)', ''], ['fp', 'Procalcitonin (ng/mL)', ''], ['fc', 'CRP', 'mg/L']],
+    note:'For infants born at term, with a fever of 38.0°C or more. Not under 7 days old, within 48 hours of a vaccine, with a focal infection or bronchiolitis, or with an underlying condition (PEMCalc). The PECARN rule is from its abstract (Kuppermann 2019); the steps of Step-by-Step (Gomez 2016) and of the American guideline (Pantell 2021) are as PEMCalc gives them (pemcalc.com, read 27 Dec 2026), in the guide\'s own words. The MOH protocol prints no rule for this: the paediatric team decides.',
+    run(v){
+      if (!v.fd_in) return null; const d = v.fd, ill = v.fi === 'y', ua = v.fu, A = v.fa_in, Q = v.fp_in, C = v.fc_in;
+      if (d < 7) return {outs:[['Under 7 days old', 'These rules do not apply', 'warn', 'PEMCalc leaves out the first week of life']], verdict:pdV('finf', 'stop', 'The rules leave out the first week of life, so there is no low-risk result to look for: the paediatric team decides.', 'Under 7 days old: straight to the paediatric team')};
+      if (d > 90) return [['Over 90 days', 'These rules stop here', 'warn', 'Use the sepsis check']];
+      if (!v.fi) return [['Does the baby look ill?', 'Answer this first', 'warn', 'All three rules are for a baby who looks well']];
+      const why = l => l.filter(Boolean).join(', '), pe = d > 60 ? ['Stops at 60 days', '', ''] : ill ? ['For a well baby only', '', ''] : !/[np]/.test(ua) || !A || !Q ? ['Needs more results', '', 'The urine test, neutrophils and procalcitonin'] : ua === 'n' && v.fa <= 4.09 && v.fp <= 1.71 ? ['Low risk', '', 'Negative urine, neutrophils 4.09 or less, procalcitonin 1.71 or less'] : ['Not low risk', 'bad', why([ua === 'p' && 'positive urine test', v.fa > 4.09 && 'neutrophils over 4.09', v.fp > 1.71 && 'procalcitonin over 1.71']).replace(/^./, c => c.toUpperCase())];
+      const st = ill ? ['High risk', 'bad', 'Looks ill'] : d <= 21 ? ['High risk', 'bad', '21 days old or under'] : ua === 'p' ? ['High risk', 'bad', 'White cells in the urine'] : ua !== 'n' || !Q ? ['Needs more results', '', 'The urine test and procalcitonin come next'] : v.fp >= .5 ? ['High risk', 'bad', 'Procalcitonin 0.5 or more'] : !C || !A ? ['Needs more results', '', 'CRP and neutrophils come next'] : v.fc > 20 || v.fa > 10 ? ['Intermediate risk', 'warn', why([v.fc > 20 && 'CRP over 20', v.fa > 10 && 'neutrophils over 10']).replace(/^./, c => c.toUpperCase())] : ['Low risk', '', 'Every step clear'];
+      const ab = v.ft > 38.5 || Q && v.fp > .5 || C && v.fc > 20 || A && v.fa > 4, kn = Q || C && A;
+      const aa = ill || d < 8 || d > 60 ? ['For a well baby of 8 to 60 days', '', ''] : d <= 21 ? ['Lumbar puncture, admit, treat', 'bad', 'At 8 to 21 days, with urine, blood culture and blood markers'] : !kn && !ab ? ['Needs the blood markers', '', 'Procalcitonin, or CRP with neutrophils'] : d <= 28 ? (ab ? ['Lumbar puncture, admit, treat', 'bad', 'At 22 to 28 days with an abnormal marker'] : ['Lumbar puncture by shared decision', 'warn', ua === 'n' ? 'At 22 to 28 days with normal markers. If the CSF is normal or not done, watched in hospital, or at home with close follow-up' : 'At 22 to 28 days with normal markers. The urine test decides the rest'])
+        : ab ? ['Lumbar puncture may be done', 'warn', 'At 29 to 60 days with an abnormal marker: if not done or normal, an antibiotic and a check again in 24 to 36 hours'] : ua === 'p' ? ['Treat the urine infection', 'warn', 'At 29 to 60 days with normal markers, no lumbar puncture is needed'] : ua === 'n' ? ['No lumbar puncture or antibiotic', '', 'At 29 to 60 days with normal markers and urine: check again in 24 to 36 hours'] : ['Needs the urine test', '', 'At 29 to 60 days with normal markers'];
+      return {outs:[['PECARN, 60 days and under', pe[0], pe[1], pe[2]], ['Step-by-Step, 90 days and under', st[0], st[1], st[2]], ['American guideline, 8 to 60 days', aa[0], aa[1], aa[2]]],
+        verdict:ill ? pdV('finf', 'stop', 'Blood, urine and CSF cultures, IV antibiotics and admission, whatever the rules say.', 'Looks ill: treat as sepsis') : pdV('finf', 'refer', 'Show the paediatric team these results. A rule supports their decision and never replaces it, even where it allows care at home.', 'Every one of these babies: paediatric review'), links:[['#calc-psepsis', 'Sepsis check'], ['#children--pat', 'Where to send a child']]};
+    }},
+  bms:{t:'Bacterial Meningitis Score', g:'kids', src:'Nigrovic 2002, 2007 and 2012', path:'#paeds-scores--bms', kw:'meningitis csf lumbar puncture pleocytosis nigrovic gram stain neutrophils protein child bacterial viral aseptic',
+    sub:'For a child of 2 months or more with white cells in the CSF: who is at very low risk of bacterial meningitis.',
+    fields:[{k:'bm', type:'check', pts:true, none:true, stop:true, label:'Tick what is present', items:() => typeof PD_BMS === 'undefined' ? [] : PD_BMS}],
+    note:'Nigrovic LE et al., Pediatrics 2002, JAMA 2007 and Arch Dis Child 2012 (abstracts). For 10 white cells/µL or more in the CSF at 2 months to 18 years old, given no antibiotic for 48 hours beforehand. Not if critically ill, with purpura, a shunt, recent brain surgery or a weak immune system (PEMCalc, read 27 Dec 2026).',
+    run(v){
+      const n = v.bm_sum; if (!v.bm_n && !v.bm_none) return null;
+      return {outs:[['Score', String(n), n ? 'bad' : '', n >= 2 ? '2 or more is high risk' : n ? '1 or more is not low risk' : 'None of the five', {min:-.5, max:6.5, v:n, bands:[[-.5, .5, 'good'], [.5, 1.5, 'warn'], [1.5, 6.5, 'bad']]}]],
+        verdict:n ? pdV('bms1', 'stop', 'IV antibiotics and admission.', 'Treat as possible bacterial meningitis') : pdV('bms0', 'refer', 'Two of the 1,714 children who scored 0 had it, both under 2 months old. The paediatric team decides.', 'Very low risk, not no risk')};
+    }},
+  pcamg:{t:'Child: low calcium or magnesium', g:'kids', src:'PEMCalc, read 27 Dec 2026', path:'#paeds-scores--camg', kw:'hypocalcaemia hypocalcemia hypomagnesaemia hypomagnesemia low calcium low magnesium corrected calcium albumin tetany calcium gluconate magnesium sulphate child kalsium',
+    sub:'The corrected calcium, when to treat by vein, and the doses by weight.',
+    fields:[['wt', 'Weight', 'kg'], {k:'ca12', type:'seg', label:'Age', opts:[['u', 'Under 12 years'], ['o', '12 and over']]}, ['cca', 'Total calcium', 'mmol/L'], ['calb', 'Albumin', 'g/L'], ['cmg', 'Magnesium', 'mmol/L'], {k:'cs', type:'seg', nodef:true, label:'Tetany, a fit, laryngospasm, long QT or an arrhythmia?', opts:[['n', 'No'], ['y', 'Yes']]}],
+    note:'From PEMCalc (Dr Kiran Nesarajah, pemcalc.com), in the guide\'s own words, for reference: it has not checked this guide, and the MOH protocol prints no general dose for either. Check each dose against your hospital\'s own protocol. Not for a newborn under 1 month.',
+    run(v){
+      const w = v.wt, bad = w ? badWt(w, 3, 120) : null; if (bad) return bad; if (typeof PD_CAMG === 'undefined' || !w && !v.cca && !v.cmg) return null;
+      if (v.cca && (v.cca < .5 || v.cca > 4)) return [['Calcium', 'Check the number', 'warn', 'In mmol/L']]; if (v.cmg && (v.cmg < .1 || v.cmg > 4)) return [['Magnesium', 'Check the number', 'warn', 'In mmol/L']]; if (v.calb && (v.calb < 5 || v.calb > 70)) return [['Albumin', 'Check the number', 'warn', 'In g/L']];
+      const c = v.cca ? v.cca + (v.calb ? .02 * (40 - v.calb) : 0) : 0, sy = v.cs === 'y', iv = sy || c && c < 1.8 || v.cmg && v.cmg < .5, outs = [];
+      if (c) outs.push([v.calb ? 'Corrected calcium' : 'Calcium, not corrected', c.toFixed(2) + ' mmol/L', c < 1.8 ? 'bad' : c < 2.2 ? 'warn' : '', c < 1.8 ? 'Under 1.8: symptoms usually start here' : c < 2.2 ? 'Low: under 2.2' : 'Not low: 2.2 or more']);
+      if (v.cmg) outs.push(['Magnesium', v.cmg.toFixed(2) + ' mmol/L', v.cmg < .5 ? 'bad' : v.cmg < .7 ? 'warn' : '', v.cmg < .5 ? 'Under 0.5: treat by vein' : v.cmg < .7 ? 'Low: under 0.7' : 'Not low: 0.7 or more']);
+      const rows = PD_CAMG.filter(r => !r.a || r.a === v.ca12).map(r => pdRow(r, w, true)); if (v.ca12 === 'o') rows.splice(1, 0, {l:'Calcium by mouth, 12 years and over', how:'1 to 2 g of elemental calcium a day, in 3 or 4 doses', v:'1–2', u:'g of elemental calcium a day'});
+      const gs = [{k:'pem', rows, notes:w > PEMC_KG ? ['Worked out on ' + PEMC_KG + ' kg, the most PEMCalc counts.'] : []}];
+      return {outs, verdict:iv ? pdV('camg', 'stop', 'On an ECG monitor, with senior help.', 'Treat by vein') : c && c < 2.2 || v.cmg && v.cmg < .7 ? pdV('camg', 'refer', v.cs ? 'Check both: a low magnesium makes a low calcium resist treatment.' : 'Look for tetany, a fit, laryngospasm, a long QT or an arrhythmia first: any of them needs treatment by vein.', 'Low: find the cause and replace it') : null, html:dsHTML(gs), lines:dsLines(gs), links:[['#calc-phyperk', 'High potassium doses']]};
+    }},
+  pcage:{t:'Corrected age (born early)', g:'kids', src:'PEMCalc, read 27 Dec 2026', path:'#paeds-scores--cage', kw:'corrected age adjusted age premature preterm prem baby gestation postmenstrual age pma weeks',
+    sub:'The age a baby would be if born at 40 weeks, today or on any date.',
+    fields:[{k:'cb', type:'date', label:'Date of birth'}, ['cw', 'Weeks at birth', 'weeks'], ['cd', 'And days', 'days'], {k:'ct', type:'date', label:'On this date (empty: today)'}],
+    note:'Counted to 40 weeks, as PEMCalc does (pemcalc.com, read 27 Dec 2026). Vaccines go by the age from birth, not the corrected age, except hepatitis B (Paediatric Protocols 2025, p104). The dates stay on this screen and are not saved.',
+    run(v){
+      const now = new Date(Date.now() + 8 * 3600e3), at = s => Date.parse(s + 'T00:00:00Z'), b = v.cb ? at(v.cb) : NaN, t = v.ct ? at(v.ct) : Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+      if (!isFinite(b) || !v.cw) return null; if (!isFinite(t)) return null;
+      if (v.cw < 22 || v.cw > 43 || v.cd > 6) return [['Weeks at birth', 'Check the numbers', 'warn', '22 to 43 weeks, and 0 to 6 days']];
+      const D = 864e5, age = Math.round((t - b) / D); if (age < 0) return [['Dates', 'Check them', 'warn', 'The baby is not born yet on that date']]; if (age > 365 * 6) return [['Over 6 years', 'No longer used', 'warn', 'Corrected age is used until about 2 years']];
+      const early = 280 - (Math.floor(v.cw) * 7 + v.cd), cor = age - early, wd = n => { const w = Math.floor(n / 7), d = n % 7; return w + ' week' + (w === 1 ? '' : 's') + (d ? ' ' + d + ' day' + (d === 1 ? '' : 's') : ''); };
+      const ym = (a, z) => { const x = new Date(a), y = new Date(z); let m = (y.getUTCFullYear() - x.getUTCFullYear()) * 12 + y.getUTCMonth() - x.getUTCMonth(), d = y.getUTCDate() - x.getUTCDate(); if (d < 0){ m--; d += new Date(Date.UTC(y.getUTCFullYear(), y.getUTCMonth(), 0)).getUTCDate(); } return [m >= 24 ? Math.floor(m / 12) + ' years ' + m % 12 + ' months' : m ? m + ' month' + (m === 1 ? '' : 's') : '', d ? d + ' day' + (d === 1 ? '' : 's') : ''].filter(Boolean).join(' ') || '0 days'; };
+      if (early <= 0) return {outs:[['Age from birth', ym(b, t), '', wd(age)], ['Born at 40 weeks or later', 'No correction', '', 'Nothing to take off']]};
+      return {outs:cor < 0 ? [['Not yet at term', wd(280 + cor), 'warn', 'Weeks at birth plus the age from birth. Use this until 40 weeks'], ['Age from birth', ym(b, t), '', wd(age)]]
+        : [['Corrected age', ym(b + early * D, t), '', wd(cor) + ', counted from ' + new Date(b + early * D).getUTCDate() + ' ' + MON[new Date(b + early * D).getUTCMonth()] + ' ' + new Date(b + early * D).getUTCFullYear()], ['Age from birth', ym(b, t), '', wd(age) + '. Vaccines go by this one, except hepatitis B'], ['Born early by', wd(early), '', '']]};
     }}
 };
 /* ---- 26 Dec 2026: helpers for triage and the children's calculators ---- */
@@ -5291,6 +5409,50 @@ const pdV = (k, cls, p, h) => { const n = pdn(k); return {cls, h:h || n.title ||
 /* A dose rounded by its size (0.12 ml, 1.8 mg, 18 mg, 180 mg), and a range that closes up when both ends round the same */
 const dz = x => String(x >= 100 ? Math.round(x) : x >= 10 ? Math.round(x * 10) / 10 : Math.round(x * 100) / 100);
 const dRange = (a, b, u) => dz(a) === dz(b) ? dz(a) + ' ' + u : dz(a) + '–' + dz(b) + ' ' + u;
+/* ================= A child's medicines by mouth (27 Dec 2026) =================
+   PO (data45.js, the page's second part) holds every row; these draw it: the same cards in the calculator, with mg once there is a
+   weight, and in the steps of #paeds-oral, in mg/kg. The MOH protocol's rows come first, PEMCalc's under their own name with their
+   disclaimer. A row the source gives no maximum is marked, and says so when the dose passes PEMCalc's own maximum for that medicine.
+   Nothing here is green or a verdict: it is the dose of a medicine the doctor has chosen. */
+const PO_NAG = 'https://sites.google.com/moh.gov.my/nag/contents/section-b-paediatrics';
+const mgN = x => { const s = dz(x); return +s >= 1000 ? poN(s) : s; };
+/* From 50 kg, where the ebook's doses change to an adult's and the paracetamol calculator stops, a protocol dose with no printed maximum gives
+   no figure: by weight alone 120 kg would read paracetamol 1,800 mg every 6 hours. PEMCalc's own rows stop at 80 kg */
+const KID_KG = 50, NO_MAX = 'The page prints no maximum, so no figure is worked out from 50 kg: use the adult dose';
+/* The figure of a row: mg a dose for this weight, or mg/kg a dose until there is one */
+function poFig(r, w, pem, d){
+  if (!pem && r.nomax && w >= KID_KG) return ['Adult dose', '', false];
+  if (!w && r.by) return ['By weight', ''];
+  if (!w && !r.fix){ const f = x => dz(r.day ? x / r.n : x), a = f(r.lo), b = f(r.hi || r.lo); return [a === b ? a : a + '–' + b, r.ad ? 'mg/kg a day' : 'mg/kg a dose']; }
+  const [a, b, held] = poMg(r, w || 1, pem), A = mgN(a), B = mgN(b);
+  return [A === B ? A : A + (r.by ? ' or ' : '–') + B, (d.u || 'mg') + (r.pd ? ' a dose' : r.ad ? ' a day' : ', ' + (r.t || PO_T[r.n])), held]; /* the figure and its times read as one prescription */
+}
+/* Dose cards for any children's calculator: groups by source, each row what it is for, its rule, its limits and the figure (dsLines is the same for Copy) */
+const DS_H = {moh:['MOH protocol', 'Paediatric Protocols, 5th edition, 2025'], pem:['PEMCalc', 'pemcalc.com, read 27 Dec 2026']};
+const dsRow = r => `<div class="ds"><div class="ds-t"><b>${esc(r.l)}</b>${r.how ? `<span>${esc(r.how)}</span>` : ''}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}${r.note ? `<small>${esc(r.note)}</small>` : ''}${r.warn ? `<small class="ds-w">${svg('info')}<span>${esc(r.warn)}</span></small>` : ''}</div><div class="ds-v"><b${/\d/.test(r.v) ? '' : ' class="w"'}>${esc(r.v)}</b>${r.u ? `<span>${esc(r.u)}</span>` : ''}${r.held ? '<i>Held at the maximum</i>' : ''}</div></div>`;
+const dsHTML = (gs, tips) => `<div class="dsx">${gs.filter(g => g.rows.length || g.first).map(g => `<section class="dsg"><h4><span class="ds-k ${g.k}">${DS_H[g.k][0]}</span><small>${g.s || DS_H[g.k][1]}</small></h4>${g.first ? `<p class="ds-n">${esc(g.first)}</p>` : ''}${g.rows.map(dsRow).join('')}${[...(g.notes || []), ...(g.k === 'pem' ? ['For reference only: check it against your hospital\'s own protocol before you prescribe.'] : [])].map(t => `<p class="ds-n">${esc(t)}</p>`).join('')}</section>`).join('')}${(tips || []).length ? `<ul class="ds-s">${tips.map(t => `<li>${svg('info')}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}</div>`;
+const dsLines = (gs, tips) => [...gs.filter(g => g.rows.length).flatMap(g => [DS_H[g.k][0] + ':', ...g.rows.map(r => '  ' + r.l + ': ' + r.v + (r.u ? ' ' + r.u : '') + (r.held ? ', held at the maximum' : '') + (r.how || r.sub ? ' (' + [r.how, r.sub].filter(Boolean).join('; ') + ')' : '') + (r.note ? '. ' + r.note : ''))]), ...(tips || [])];
+/* a row by weight (PD_SED, PD_CAMG): the dose in its unit and, where the row names a strength, in ml */
+function pdRow(r, w, pem){
+  const big = !pem && !r.max && w >= KID_KG;
+  const x = pem && w ? Math.min(w, PEMC_KG) : w, f = k => Math.min(k * x, r.max || Infinity), a = f(r.lo), b = f(r.hi || r.lo), two = (p, q) => mgN(p) === mgN(q) ? mgN(p) : mgN(p) + '–' + mgN(q);
+  return {l:r.l, how:pdRule(r), sub:[pdCap(r) || 'No maximum printed', r.pg && 'p' + r.pg].filter(Boolean).join(' · '), note:r.note || '', warn:big ? NO_MAX : '', v:big ? 'Adult dose' : w ? two(a, b) : r.hi ? r.lo + '–' + r.hi : String(r.lo), u:big ? '' : w ? r.u + (r.ml ? ', or ' + two(a / r.ml, b / r.ml) + ' ml' + (r.mlt ? ' ' + r.mlt : '') : '') : r.u.replace(/^(\w+)/, '$1/kg'), held:!!w && r.max && (r.hi || r.lo) * x > r.max + 1e-9};
+}
+function poRow(r, d, w, pem){
+  const [v, u, held] = poFig(r, w, pem, d), pm = pem ? 0 : Math.max(0, ...d.p.filter(x => x.max && !/^Prevent/.test(x.l)).map(x => x.max)), big = !pem && r.nomax && w >= KID_KG, over = pm && r.nomax && w && !big && poMg(r, w)[1] > pm;
+  const cap = poCap(r), sub = [cap && cap.charAt(0).toUpperCase() + cap.slice(1), r.pg && 'p' + r.pg].filter(Boolean).join(' · ');
+  return {l:r.l, how:poHow(r) + (r.dur ? ', for ' + r.dur : ''), sub, note:r.note || '', warn:big ? NO_MAX : over ? 'More than PEMCalc\'s maximum for a dose, ' + poN(pm) + ' mg: ask the pharmacy' : '', v, u, held};
+}
+const poStock = d => {
+  const l = typeof EDRX === 'undefined' ? [] : EDRX.items.filter(i => d.rx.includes(i[0])).map(i => i[1]);
+  return l.length ? 'ED pharmacy list, 14 Apr 2025: ' + l.join('; ') + (l.some(t => /syrup|suspension|solution|mixture/i.test(t)) ? '' : '. No liquid form') : 'Not on the ED pharmacy list of 14 Apr 2025';
+};
+const poGroups = (d, w, a) => { const fit = (l, pem) => l.filter(r => poFits(r, w, a)).map(r => poRow(r, d, w, pem)), M = fit(d.m, false);
+  return [...(d.m.length ? [{k:'moh', rows:M, first:M.length ? '' : 'The protocol prints no band for this age.'}] : []), {k:'pem', s:/^(domp|chlo)$/.test(d.k) ? '' : 'using Hospital Tunku Azizah\'s dosing table', rows:fit(d.p, true), first:d.m.length ? '' : 'PEMCalc only: the guide has no MOH protocol dose for this medicine.', notes:w > PEMC_KG ? ['Worked out on ' + PEMC_KG + ' kg, the most PEMCalc counts.'] : []}]; };
+const poCards = (d, w, a) => dsHTML(poGroups(d, w, a), [...(d.say || []), poStock(d)]);
+const poText = (d, w, a) => [d.n + (d.b ? ' (' + d.b + ')' : '') + ' by mouth', ...dsLines(poGroups(d, w, a), [...(d.say || []), poStock(d)])];
+const poFigs = () => { if (typeof PO !== 'undefined') PO.forEach(d => { FIGS['po-' + d.k] = () => poCards(d, 0, ''); }); };
+poFigs(); MORE_DO.push(poFigs);
 /* Holliday-Segar, ml a day: 100, 50 and 20 ml/kg (Paediatric Protocols 2025, p63) */
 const holli = w => 100 * Math.min(w, 10) + 50 * Math.max(0, Math.min(w, 20) - 10) + 20 * Math.max(0, w - 20);
 /* The PEWS+ chart (data43.js): which of the seven printed columns a number falls in, the outer cell first (a heart rate of 195 is
@@ -5547,7 +5709,11 @@ const CALC_FACTS = [
     'levetiracetam 40 mg/kg over 5 to 10 minutes; phenytoin 20 mg/kg over 20 to 30 minutes on a cardiac monitor, at most 1.25 g; phenobarbitone 20 mg/kg over 20 to 30 minutes, at most 1 g; sodium valproate 20 mg/kg over 5 to 10 minutes, at most 1.25 g', 'A GCS under 8', 'Fever for 5 days or more with at least 4 of the 5 signs', 'under 0.2% with none, 3.0% with one', '40.0% with two, 93.1% with three, 99.6% with four', 'a CRP over 20 mg/L',
     'Adrenaline IM 10 micrograms/kg: 0.01 ml/kg of 1:1000 in an older child, or 0.1 ml/kg of 1:10,000', 'up to 6 years 150 micrograms (0.15 ml of 1:1000), 6 to 12 years 300 micrograms (0.3 ml), over 12 years 500 micrograms (0.5 ml)', 'under 6 months 25 mg, 6 months to 6 years 50 mg, 6 to 12 years 100 mg, over 12 years 200 mg', 'Crystalloid 20 ml/kg', 'glucagon 20 to 30 micrograms/kg, at most 1 mg', 'start at 0.1 microgram/kg/min',
     'A single dose over 150 mg/kg can be toxic', '200 mg/kg over 4 hours, then 100 mg/kg over 16 hours or more', '40 kg and over, 500 ml then 1,000 ml; 20 to under 40 kg, 250 ml then 500 ml; under 20 kg, 7 ml/kg then 14 ml/kg', 'calcium gluconate 10% 0.5 ml/kg, at most 20 ml, or calcium chloride 0.2 ml/kg, at most 10 ml; over 2 to 5 minutes if unstable, 15 to 20 minutes if stable', 'Glucose 10% at 5 ml/kg an hour, or 20% at 2.5 ml/kg an hour', 'insulin 0.05 units/kg an hour',
-    'Sodium bicarbonate 1 to 2 mmol/kg', '0.3 to 0.6 g/kg every 6 hours', 'over 6 and up to 7', '5.5 to 6.0'].map(x => ['paeds-scores', x])
+    'Sodium bicarbonate 1 to 2 mmol/kg', '0.3 to 0.6 g/kg every 6 hours', 'over 6 and up to 7', '5.5 to 6.0',
+    /* 27 Dec 2026, part 2: sodium, the infant fever rules, calcium and magnesium, corrected age */
+    'consider 3% saline 2 ml/kg, at most 100 ml, over 10 to 15 minutes', 'a sodium under 125 mmol/L with 3 ml/kg of 3% saline', 'a rise of no more than 12 mmol/L in 24 hours (p67). PEMCalc allows no more than 8 mmol/L', '(135 − sodium) × 0.6 × weight; 3% saline holds 513 mmol/L and 0.9% saline 154 mmol/L', '150 to 160 mmol/L is moderate, over 160 severe', 'at most 0.5 mmol/L an hour, and less than 10 to 12 mmol/L a day', '0.6 × weight × (sodium ÷ 145 − 1)',
+    'the neutrophils are 4.09 ×10⁹/L or less and the procalcitonin is 1.71 ng/mL or less', '21 days old or under, white cells in the urine, or procalcitonin 0.5 ng/mL or more is high risk; CRP over 20 mg/L or neutrophils over 10 ×10⁹/L is intermediate', 'above 38.5°C, procalcitonin 0.5 ng/mL, CRP 20 mg/L or neutrophils 4.0 ×10⁹/L', 'Not under 7 days old',
+    'total under 2.2 mmol/L', 'Symptoms usually start under 1.8 mmol/L', '0.02 × (40 − albumin in g/L)', 'under 0.7 mmol/L; IV under 0.5 mmol/L', '1 to 2 g of elemental calcium a day, in 3 or 4 doses', 'counted to 40 weeks'].map(x => ['paeds-scores', x])
 ];
 const calcFactsMissing = () => CALC_FACTS.filter(([id, s]) => !JSON.stringify(P[id]).includes(s));
 const CALC_SEE = {'scrotal-pain':[['#calc-twist', 'TWIST score']], 'testicular-torsion':[['#calc-twist', 'TWIST calculator']], emacc:[['#calc-tca', 'Work out the date']], 'em-watch':[['#calc-tca', 'Work out the date']], 'ckd-cpg':[['#calc-crcl', 'Kidney function and drug doses']], 'cancer-pain-cpg':[['#calc-copioid', 'Rescue dose and titration'], ['#calc-pain', 'Pain scales'], ['#calc-analgesia', 'Analgesia by weight']], 'sore-throat-cpg':[['#calc-mcisaac', 'McIsaac score'], ['#calc-kids', 'Child doses'], ['#calc-analgesia', 'Analgesia by weight']],
@@ -5556,7 +5722,7 @@ const CALC_SEE = {'scrotal-pain':[['#calc-twist', 'TWIST score']], 'testicular-t
   'asthma-cpg':[['#calc-apred', 'Prednisolone by weight'], ['#calc-apef', 'Action plan PEF zones']], 'head-injury-cpg':[['#calc-gcs', 'Glasgow Coma Scale calculator']], 'acs-cpg':[['#calc-obsess', 'Obsess protocol check']], pneumonia:[['#calc-curb', 'CURB-65 calculator']], dvt:[['#calc-wells', 'Wells score calculator'], ['#calc-anticoag', 'Anticoagulant doses']],
   pain:[['#calc-pain', 'Pain scales calculator'], ['#calc-analgesia', 'Analgesia by weight']], hyperglycaemia:[['#calc-insulin', 'Insulin dose calculator']],
   'mild-tbi':[['#calc-head', 'Head injury check'], ['#calc-gcs', 'Glasgow Coma Scale']], 'behavioural-disturbance':[['#calc-calm', 'BARS and RASS']],
-  dengue:[['#calc-dengue', 'Shock index'], ['#calc-weight', 'Adjusted weight']], children:[['#calc-pews', 'PEWS+ score'], ['#calc-mtsv', 'MTS 2022 level'], ['#calc-pvit', 'Normal values by age'], ['#calc-kids', 'Child doses'], ['#calc-soap', 'Dehydration check']],
+  dengue:[['#calc-dengue', 'Shock index'], ['#calc-weight', 'Adjusted weight']], children:[['#calc-pews', 'PEWS+ score'], ['#calc-mtsv', 'MTS 2022 level'], ['#calc-poral', 'Medicines by mouth'], ['#calc-pvit', 'Normal values by age'], ['#calc-kids', 'Child doses'], ['#calc-soap', 'Dehydration check']],
   acs:[['#calc-obsess', 'Obsess protocol check']], syncope:[['#calc-syncope', 'Syncope risk check']], svt:[['#calc-svt', 'SVT drugs by weight']], 'hypertensive-urgency':[['#calc-htn', 'Hypertensive urgency calculator']],
   'paracetamol-overdose':[['#calc-paraod', 'Time since ingestion'], ['#calc-ppod', 'A child\'s overdose']], anaphylaxis:[['#calc-anaph', 'Anaphylaxis drugs and fluids'], ['#calc-panaph', 'A child\'s doses']],
   'dengue-cpg':[['#calc-dassess', 'One-screen assessment'], ['#calc-dvitals', 'Triage vital signs'], ['#calc-dfluid', 'Fluids by weight'], ['#calc-drdt', 'Test result'], ['#calc-duo', 'Urine output'], ['#calc-weight', 'Adjusted weight']]};
@@ -5569,11 +5735,22 @@ Object.entries({'acs-cpg':[['#calc-timi', 'TIMI risk score'], ['#calc-heart', 'H
 const calcSee = () => { for (const [id, l] of Object.entries(CALC_SEE)) if (P[id]){ const have = new Set((P[id].see || []).map(s => s[0])); P[id].see = [...(P[id].see || []), ...l.filter(([h]) => !have.has(h))]; } };
 calcSee(); MORE_DO.push(calcSee);
 for (const [id, c] of Object.entries(CALCS)) IDX.push({href:'#calc-' + id, title:c.t, kind:'Calculator', meta:c.src, body:[c.sub, c.note, c.kw].join(' · '), ckw:c.kw, ic:'calc', c:'c-breath', j:CALC_G[c.g].j});
+const poIdx = () => {
+  if (typeof PO === 'undefined' || IDX.some(e => e.po)) return;
+  const at = IDX.findIndex(e => e.href === '#calc-poral'), low = t => t.charAt(0).toLowerCase() + t.slice(1);
+  IDX.splice(at + 1, 0, ...PO.filter(d => d.k !== 'pcm').map(d => ({href:'#calc-poral', po:d.k, pn:d.n + ' ' + (d.b || ''), title:`Child's ${low(d.n)} by mouth` + (d.b ? ` (${d.b.split(',')[0]})` : ''), kind:'Calculator', meta:d.m.length ? 'MOH protocol 2025 and PEMCalc' : 'PEMCalc', body:['Child: medicines by mouth', d.n, d.b || '', ...d.m.map(poLine), ...d.p.map(poLine)].filter(Boolean).join(' · '), ckw:[d.n, d.b || '', 'child dose syrup oral'].join(' '), ic:'pill', c:'c-breath', j:CALC_G.kids.j})));
+};
 CALC_LINKS.forEach(l => IDX.push({href:'#calc', cg:l.g, title:l.t + ' (' + l.site + ', outside site)', kind:'Link', meta:l.href.split('/')[2], body:l.d + ' · ' + l.site + (l.g === 'kids' ? ' · child children paediatric' : ''), ic:'ext', c:'c-breath', j:CALC_G[l.g].j}));
 const SHELF_IX = [];
 CPG_SHELF.filter(shelfOut).forEach(c => { const it = {href:'#guidelines', title:c.t + ' (' + c.y + ')', kind:'National CPG', meta:'Academy of Medicine, outside site', body:[c.s, c.kw, 'clinical practice guideline cpg'].join(' · '), ic:'ext', c:'c-prot'}; SHELF_IX.push([c, it]); IDX.push(it); });
 /* A shelf CPG whose entry has now arrived is the guide's own page, not an outside link */
 MORE_DO.push(() => SHELF_IX.forEach(([c, it]) => { const i = IDX.indexOf(it); if (!shelfOut(c) && i >= 0) IDX.splice(i, 1); }));
+
+poIdx(); MORE_DO.push(poIdx, () => { DRUGS = null; DSTEPS.clear(); }); /* the drug finder card gains the child's doses when they arrive */
+/* A link that names a medicine opens the calculator on it, with the weight typed in the search if there was one */
+const poFrom = a => { if (!a || !a.dataset.po) return; if (!$('#pal').hidden) palWtGo(a); cPut('poral', 'md', a.dataset.po); cPut('poral', 'md_open', false); if (calcTab === 'poral') renderCalc(); };
+document.addEventListener('click', e => { if (e.target.closest) poFrom(e.target.closest('a[data-po]')); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) poFrom(palLinks()[palSel]); }, true);
 
 /* The open calculator. Entries live in memory only: the weight and age band are shared, the rest is per calculator */
 let calcTab = 'dengue', cxOpen = false, cxGroup = 'all', cxQ = '';
@@ -5619,6 +5796,9 @@ function fieldHTML(id, f){
     return `<fieldset class="cf-full"><legend>${esc(f.label)}</legend><ul class="dc-list${f.stop ? ' stop' : ''}">${itemsOf(f).map((row, i) => `<li><label><input type="checkbox" data-k="${f.k}" data-i="${i}"${a[i] ? ' checked' : ''}><span>${esc(row[0])}</span>${f.pts ? `<b class="pts">${(row[1] != null ? row[1] : 1) > 0 ? '+' : ''}${String(row[1] != null ? row[1] : 1).replace('-', '−')}</b>` : ''}</label></li>`).join('')}${f.none ? `<li class="none"><label><input type="checkbox" data-none="${f.k}"${cGet(id, f.k + '_none') && !a.some(Boolean) ? ' checked' : ''}><span>None of these</span></label></li>` : ''}</ul></fieldset>`; }
   if (f.type === 'rate'){ const a = x || [];
     return `<fieldset class="cf-full"><legend>${esc(f.label)}</legend>${f.rows.map((row, r) => `<div class="rate"><span class="rn" id="rn-${r}">${esc(row[0])}</span><div class="ro" role="radiogroup" aria-labelledby="rn-${r}">${[1, 2, 3].map(s => `<button type="button" role="radio" data-k="${f.k}" data-r="${r}" data-s="${s - 1}" aria-checked="${a[r] === s - 1}"><b>${s - 1}</b><span>${esc(row[s] || '')}</span></button>`).join('')}</div></div>`).join('')}</fieldset>`; }
+  if (f.type === 'med'){ const L = typeof PO === 'undefined' ? [] : PO, d = L.find(m => m.k === x), open = !d || cGet(id, 'md_open'), sm = m => m.b ? `<small>${esc(m.b.split(',')[0])}</small>` : '';
+    return `<fieldset class="cf-full med"><legend>${esc(f.label)}</legend>${open ? (L.length ? PO_G : []).map(([g, t]) => `<p class="med-h" id="md-${g}">${esc(t)}</p><div class="med-g" role="radiogroup" aria-labelledby="md-${g}">${L.filter(m => m.g === g).map(m => `<button type="button" role="radio" data-k="${f.k}" data-pv="${m.k}" aria-checked="${x === m.k}"><span>${esc(m.n)}${sm(m)}</span></button>`).join('')}</div>`).join('')
+      : `<div class="med-on"><span class="ic j t-teal">${svg('pill')}</span><b>${esc(d.n)}${sm(d)}</b><button type="button" class="sm" data-medopen>Change<span class="vh"> the medicine</span></button></div>`}</fieldset>`; }
   if (f.type === 'pick'){
     return `<fieldset class="cf-full"><legend>${esc(f.label)}</legend><div class="pick" role="radiogroup">${optsOf(f).map(([val, t, d, badge]) => `<button type="button" role="radio" data-k="${f.k}" data-pv="${esc(val)}" aria-checked="${x === val}"><b>${esc(badge != null ? badge : val)}</b><span>${esc(t)}${d ? `<small>${esc(d)}</small>` : ''}</span></button>`).join('')}</div></fieldset>`; }
   return '';
@@ -5678,7 +5858,7 @@ function calcOut(){
   /* A figure is set in mono; an answer in words (Indicated, Not covered, a BARS level) is set in the display face */
   box.innerHTML = r.outs.map(([l, val, cls, em, sc]) => `<div class="out ${cls}"><span>${esc(l)}</span><b${/\d/.test(val) ? '' : ` class="w${val.length > 22 ? ' long' : ''}"`}>${esc(val)}</b>${em ? `<em>${esc(em)}</em>` : ''}${scaleOf(sc)}</div>`).join('')
     + (vd ? `<div class="verdict ${vd.cls}"><span>${esc(vd.h)}</span>${vd.p ? `<p>${esc(vd.p)}</p>` : ''}${vd.href ? `<a class="pill" href="${vd.href}">${esc(vd.link || 'Open the pathway step')}${svg('chev')}</a>` : ''}</div>` : '')
-    + (r.fig ? `<div class="cx-fig">${r.fig}</div>` : '')
+    + (r.html || '') + (r.fig ? `<div class="cx-fig">${r.fig}</div>` : '')
     + (r.lists ? r.lists.map(L => `<div class="cx-list${L.two ? ' two' : ''}"><h4>${esc(L.h)}</h4><dl>${L.rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>`).join('') : '')
     + (r.gap ? gapHTML(r.gap) : '')
     + (r.links ? `<div class="cx-links">${r.links.map(([h, t, ext]) => ext ? `<a class="pill ext" href="${h}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>` : `<a class="pill" href="${h}">${esc(t)}${svg('chev')}</a>`).join('')}</div>` : '');
@@ -5708,7 +5888,7 @@ function calcText(){
   const ins = list.filter(f => Array.isArray(f) && v[f[0]]).map(f => `${f[1]}: ${f[3] ? (f[3].find(o => o[0] === v[f[0]]) || [, v[f[0]]])[1] : v[f[0]] + (f[2] ? ' ' + f[2] : '')}`);
   list.filter(f => !Array.isArray(f) && (f.type === 'seg' || f.type === 'pick') && v[f.k]).forEach(f => { const o = optsOf(f).find(x => x[0] === v[f.k]); if (o) ins.push(`${f.label}: ${f.type === 'pick' ? (f.copyVal ? o[0] : o[0] + ' ' + o[1]) : o[1]}`); });
   const lines = [c.t, ...ins];
-  if (r){ r.outs.forEach(([l, val, , em]) => lines.push(`${l}: ${val}${em ? ' (' + em + ')' : ''}`)); if (r.verdict) lines.push(r.verdict.h + (r.verdict.p ? ' ' + r.verdict.p : '')); if (r.lists) r.lists.forEach(L => { lines.push(L.h + ':'); L.rows.forEach(([a, b]) => lines.push('  ' + a + ': ' + b)); }); if (r.gap) lines.push((gapCite(r.gap) ? 'Source: ' : 'Not in the source: ') + r.gap); }
+  if (r){ r.outs.forEach(([l, val, , em]) => lines.push(`${l}: ${val}${em ? ' (' + em + ')' : ''}`)); if (r.verdict) lines.push(r.verdict.h + (r.verdict.p ? ' ' + r.verdict.p : '')); if (r.lines) lines.push(...r.lines); if (r.lists) r.lists.forEach(L => { lines.push(L.h + ':'); L.rows.forEach(([a, b]) => lines.push('  ' + a + ': ' + b)); }); if (r.gap) lines.push((gapCite(r.gap) ? 'Source: ' : 'Not in the source: ') + r.gap); }
   lines.push('Source: ' + c.src + ' (Green Zone MO Guide). Check against the patient and local protocols.');
   return lines.join('\n');
 }
@@ -5728,12 +5908,13 @@ $('#calcbox').addEventListener('click', e => {
   if (b.id === 'cxcopy') return copyText(calcText(), {btn:b, el:$('#couts')});
   if (b.id === 'cxsticky' || b.id === 'cxbar') return cxGo();
   if (b.id === 'cxclear'){ cxUsed = null; delete cState[calcTab]; calcMem.wt = ''; calcMem.age = 'u6'; renderCalc(); return calcRefocus('#cxclear'); }
+  if (b.dataset.medopen != null){ cPut(calcTab, 'md_open', true); renderCalc(); return calcRefocus('.med-g [aria-checked="true"]'); }
   const k = b.dataset.k; if (!k) return;
   cxUsed = calcTab;
   const f = fieldOf(k);
   if (b.dataset.sv != null){ cPut(calcTab, k, b.dataset.sv); if (f && f.re){ renderCalc(); return calcRefocus(`[data-k="${k}"][data-sv="${b.dataset.sv}"]`); } b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); calcOut(); }
   else if (b.dataset.r != null){ const a = (cGet(calcTab, k) || []).slice(); a[+b.dataset.r] = +b.dataset.s; cPut(calcTab, k, a); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); calcOut(); }
-  else if (b.dataset.pv != null){ cPut(calcTab, k, b.dataset.pv); if (f && f.re){ renderCalc(); return calcRefocus(`[data-k="${k}"][data-pv="${b.dataset.pv}"]`); } b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); calcOut(); }
+  else if (b.dataset.pv != null){ cPut(calcTab, k, b.dataset.pv); if (f && f.type === 'med'){ cPut(calcTab, 'md_open', false); renderCalc(); return calcRefocus(calcMem.wt ? '[data-medopen]' : '#cf-wt'); } if (f && f.re){ renderCalc(); return calcRefocus(`[data-k="${k}"][data-pv="${b.dataset.pv}"]`); } b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); calcOut(); }
 });
 
 /* The hub: a find box, the group tiles and the groups. Since 26 Dec 2026 a calculator stands in every group a doctor would look in
@@ -5752,7 +5933,7 @@ function renderCalcHub(){
 function applyCxFilter(){
   const q = cxQ.trim(), ng = cxGroup === 'all' ? null : CALC_G[cxGroup]; let h = '', any = true;
   if (q){
-    const kw = inIndex(IDX.filter(e => e.kind === 'Calculator'), () => findMore(q)), ids = kw.r.map(e => e.href.slice(6)).filter(id => !ng || cxIds(ng).includes(id));
+    const kw = inIndex(IDX.filter(e => e.kind === 'Calculator'), () => findMore(q)), ids = [...new Set(kw.r.map(e => e.href.slice(6)))].filter(id => !ng || cxIds(ng).includes(id));
     const ts = terms(kw.fixed || q), ls = CALC_LINKS.filter(l => (!ng || l.g === ng.k) && ts.every(w => termRe(w).test(l.t + ' ' + l.d + ' ' + l.site))), note = findNote(q, kw);
     any = ids.length + ls.length > 0;
     if (any) h = `<section class="libsec cxsec t-obsidian" data-g="find" aria-label="Calculators found"><h2 class="lh">${svg('search')}<span>${ids.length} calculator${ids.length === 1 ? '' : 's'}${ng ? ' in ' + esc(ng.t) : ''}</span></h2>${note && ids.length ? `<p class="cx-note">${note}</p>` : ''}${ids.length ? `<div class="grid">${ids.map(cxRow).join('')}</div>` : ''}${cxLinks(ls)}</section>`;
