@@ -22,13 +22,13 @@ const HKKV2 = 'Minutes of the HKKV2 primary care coordination meeting (Minit Mes
   const i = C.pat.items.indexOf('An OSCC case, a trauma case or an asthma case');
   C.pat.items.splice(i, 1, 'A trauma case or an asthma case',
     'An OSCC case under 18: until 31 Dec 2026, every one; from 1 Jan 2027, only one that is not stable or that involves an adult victim (HKKV2 minutes, 7.3 ii)');
-  C.pat.hint = 'A stable infant under 1 year can be redirected to PED HTA, never to a KK or UCC (HKKV2 minutes, 7.3 i; the guide owner, 15 Dec 2026). Triage is moving to the PEWS score with a new form; until it comes, these are the 2019 PAT form\'s reasons.';
+  C.pat.hint = 'A stable infant under 1 year can be redirected to PED HTA, never to a KK or UCC (HKKV2 minutes, 7.3 i; the guide owner, 15 Dec 2026). Triage is moving to the PEWS score: the PEWS+ chart is the next choice on this menu. Until the department\'s new form comes, these are the 2019 PAT form\'s reasons.';
   C.ped.title = 'Triage to PED HTA';
   C.ped.items[0] = 'PED HTA, the Paediatric Emergency Department of Hospital Tunku Azizah (the PEDWCH of the 2019 triage form), when the primary team is likely to review the child there';
   C.ped.items.push(
     'Infants under 1 year: a stable infant can be redirected to PED HTA, and may not be redirected to a KK or UCC (HKKV2 minutes, 27 Nov 2026, 7.3 i; the guide owner, 15 Dec 2026)',
     'From 1 Jan 2027, OSCC under 18: "kes OSCC di bawah 18 tahun yang stabil (skor PEWS 0–2) akan dialihkan terus ke PED HTA. Kes tidak stabil atau kes melibatkan mangsa dewasa kekal dirawat di ED HKL" (a stable OSCC case under 18, PEWS 0 to 2, goes straight to PED HTA; one that is not stable, or that involves an adult victim, stays at ED HKL) (HKKV2 minutes, 7.3 ii)',
-    'Children\'s triage will be based on the PEWS score, and the 2019 PAT form will be modified and replaced with a new one (the guide owner, 15 Dec 2026). The new form and its PEWS score are not in the guide yet');
+    'Children\'s triage will be based on the PEWS score, and the 2019 PAT form will be modified and replaced with a new one (the guide owner, 15 Dec 2026). The PEWS+ chart is in the guide since 26 Dec 2026; the new form is still to come');
   C.ped.gap = 'Sources: Paediatric Assessment Triangle triage form, ETD HKL, version 9 Sep 2019; ' + HKKV2 + ', minute 7.3; the guide owner, 15 Dec 2026: "Yes PED HTA is similar to PED wch. But use PED HTA the formal one. If infant is stable can be redirected to ped HTA. It will be based on the pews score going forward. The form will be edited modified and replaced with new one".';
 
   /* 1. The OSCC step for a child (7.3 ii) */

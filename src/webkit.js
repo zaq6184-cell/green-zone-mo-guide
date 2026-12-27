@@ -11,17 +11,29 @@ const PORT = Number(process.env.PORT) || 8793, URL = `http://localhost:${PORT}/`
 fs.mkdirSync(OUT, {recursive: true});
 const VIEWS = ['#home', '#pathways', '#rules', '#tools', '#calc', '#calc-news2', '#calc-dengue', '#calc-vitals', '#numbers', '#links', '#pharmacy', '#dilution',
   '#renal-colic', '#dengue-cpg', '#asthma--m1', '#xray-guide--wrj', '#abdo-handbook', '#code-blue', '#guidelines', '#new', '#about', '#tour', '#quiz', '#journey', '#intro', '#poster', '#install', '#share', '#search', '#pt-dengue-cpg',
-  '#wounds--db', '#eye-red--chem', '#xray-guide--ank', '#xray-guide--kn', '#xray-guide--wr', '#calc-ottawa', '#nosebleed-ent--nbfa', '#red-flags', '#calc-burns', '#calc-lamax', '#calc-tetanus', '#where', '#calc-tca', '#gz-rules--ivab', '#gz-rules--ivtent', '#gz-rules--ivcca'];
+  '#wounds--db', '#eye-red--chem', '#xray-guide--ank', '#xray-guide--kn', '#xray-guide--wr', '#calc-ottawa', '#nosebleed-ent--nbfa', '#red-flags', '#calc-burns', '#calc-lamax', '#calc-tetanus', '#where', '#calc-tca', '#gz-rules--ivab', '#gz-rules--ivtent', '#gz-rules--ivcca', '#calc-pews', '#calc-mtsv', '#calc-pfit', '#children--pews', '#mts-2022', '#paeds-scores'];
+const PASSES = [['iPhone 13', 'light'], ['iPhone 13', 'dark'], ['iPhone SE', 'light']], PASS = process.env.PASS;
+/* The three passes at the same time in one WebKit (one-browser.js says why one), each in a process and on a port of its own (27 Dec 2026), printed in order */
+if (!PASS) {
+  require('./one-browser.js').oneBrowser('webkit').then(async srv => {
+    const out = await Promise.all([0, 1, 2].map(i => new Promise(res => { let o = ''; const c = spawn(process.execPath, [__filename], {env:{...process.env, PASS:String(i + 1), PORT:String(PORT + i), WS:srv.wsEndpoint()}}); c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); c.on('close', code => res({o, code})); })));
+    await srv.close().catch(() => {});
+    out.forEach(x => console.log(x.o.replace(/^(Safari's engine: no problems|\d+ problem\(s\)|screenshots: .*)\r?\n?/gm, '').trimEnd()));
+    const bad = out.filter(x => x.code || !/Safari's engine: no problems/.test(x.o)).length;
+    console.log(bad ? bad + ' pass(es) with problems' : 'Safari\'s engine: no problems'); console.log('screenshots: ' + OUT); process.exit(bad ? 1 : 0);
+  }).catch(e => { console.error(e); process.exit(1); });
+  return;
+}
 (async () => {
   const srv = spawn(process.execPath, [path.join(__dirname, 'serve.js')], {env: {...process.env, PORT: String(PORT)}, stdio: 'ignore'});
   await new Promise(r => setTimeout(r, 800));
   let problems = 0;
   let b = null;
   try {
-    for (const [dev, scheme] of [['iPhone 13', 'light'], ['iPhone 13', 'dark'], ['iPhone SE', 'light']]) {
+    for (const [dev, scheme] of [PASSES[+PASS - 1]]) {
       /* a fresh WebKit for each pass (18 Nov 2026): one pass's unfinished loads cannot hold the next pass's connections */
       if (b) await b.close();
-      b = await pw.webkit.launch();
+      b = await require('./one-browser.js').browser('webkit');
       const ctx = await b.newContext({...pw.devices[dev], colorScheme: scheme, serviceWorkers: 'block'});
       const p = await ctx.newPage(), errs = [], bad = [], shots = dev === 'iPhone 13';
       const pend = new Map(); p.on('request', r => pend.set(r, Date.now())); p.on('requestfinished', r => pend.delete(r)); p.on('requestfailed', r => pend.delete(r));

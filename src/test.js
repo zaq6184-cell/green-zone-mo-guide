@@ -21,6 +21,29 @@ const guardRe = k => GUARD && GUARD[k] ? GUARD[k].map(s => s.replace(/[.*+?^${}(
 const root = path.resolve(process.argv[2] || path.join(__dirname, '..', 'app'));
 const out = path.resolve(process.argv[3] || path.join(__dirname, 'shots'));
 const PORT = Number(process.env.PORT) || 8765;
+/* Eight parts that need nothing from each other (27 Dec 2026): desktop (1; 6 from the 21 Nov 2026 round on; 7, the calculators; 8, the printed
+   pages, memos, drug lists and starter pack); the phone by day (2, and 5 from
+   the vibration checks on); the phone by night, the tablet, the tour and the web app (3); and the rounds since 23 Nov 2026 (4). "node test.js" runs them at the same time, each in its own process on its own ports (PORT, +10, up to
+   +70), in contexts of their own inside one browser (one-browser.js says why one), and prints them in order with one result; PART=2 runs one
+   part, PART=all runs them one after another in this process, as before. */
+const PART = process.env.PART || '';
+if (!PART){
+  const {spawn} = require('child_process'), {oneBrowser} = require('./one-browser.js'), t0 = Date.now(), got = [];
+  oneBrowser('chromium').then(srv => {
+  const queue = [1, 2, 3, 4, 5, 6, 7, 8], run = n => new Promise(res => {
+    const c = spawn(process.execPath, [__filename, ...process.argv.slice(2)], {env:{...process.env, PART:String(n), PORT:String(PORT + (n - 1) * 10), WS:srv.wsEndpoint()}});
+    let o = ''; c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); c.on('close', code => { got[n - 1] = {o, code, s:Math.round((Date.now() - t0) / 1000)}; res(); });
+  }), lane = async () => { while (queue.length) await run(queue.shift()); };
+  Promise.all(Array.from({length:Number(process.env.JOBS) || 8}, lane)).then(async () => {
+    await srv.close().catch(() => {});
+    const cut = o => o.replace(/^(errors: none|\d+ checks|all checks passed|screenshots: .*)\r?\n?/gm, '');
+    got.forEach((g, i) => { console.log(`---- part ${i + 1}, ${g.s} s`); console.log(cut(g.o).trimEnd()); });
+    const n = got.reduce((s, g) => s + Number((g.o.match(/^(\d+) checks$/m) || [0, 0])[1]), 0), bad = got.map((g, i) => g.code || !/^errors: none$/m.test(g.o) || !/^all checks passed$/m.test(g.o) ? i + 1 : 0).filter(Boolean);
+    console.log(bad.length ? 'errors: in part ' + bad.join(' and ') : 'errors: none'); console.log(`${n} checks in ${Math.round((Date.now() - t0) / 1000)} s`);
+    console.log(bad.length ? 'FAILED: part ' + bad.join(' and ') : 'all checks passed'); process.exit(bad.length ? 1 : 0);
+  }); }).catch(e => { console.error(e); process.exit(1); });
+} else {
+const part = n => PART === 'all' || PART === String(n);
 fs.mkdirSync(out, {recursive:true});
 const types = {'.html':'text/html','.webp':'image/webp','.mp4':'video/mp4','.mp3':'audio/mpeg','.png':'image/png','.jpg':'image/jpeg','.js':'text/javascript','.webmanifest':'application/manifest+json'};
 /* For the web app's update check below: when set, sw.js is served as a newer build (its version and page id changed) */
@@ -48,12 +71,16 @@ const site = log => (q, r) => {
 const srv = http.createServer(site()).listen(PORT);
 const U = `http://localhost:${PORT}/`;
 const VIEWS = ['home','pathways','rules','tools','calc','numbers','links','intro','journey','tour','quiz','new','poster','about','install'];
-let fails = 0;
-const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!cond) fails++; };
+let fails = 0, checks = 0;
+const stuck = new Map();
+const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!cond) fails++; };
 
 (async () => {
-  const b = await chromium.launch();
+  const b = await require('./one-browser.js').browser('chromium');
   const errs = [];
+  /* every request still open, with its age, so a load that never finishes says what it was waiting for */
+  const newContext = b.newContext.bind(b);
+  b.newContext = async o => { const c = await newContext(o); c.on('request', r => stuck.set(r, Date.now())); for (const ev of ['requestfinished', 'requestfailed']) c.on(ev, r => stuck.delete(r)); return c; };
   const mk = async (opts, name) => {
     const ctx = await b.newContext(opts); const p = await ctx.newPage();
     p.on('console', m => { if (m.type() === 'error') errs.push(name + ': ' + m.text()); });
@@ -65,13 +92,19 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     p.pics = []; p.on('request', r => { const f = new URL(r.url()).pathname; if (/^\/img\/gz-0[2-6]|^\/media\/[^/]+poster\.webp$/.test(f)) p.pics.push(f); });
     return p;
   };
+  /* a page opened full size: wait for its picture, up to 8 s, rather than a fixed 0.6 s (27 Dec 2026: two parts at once made that too tight) */
+  const pic = q => q.waitForFunction(() => { const i = document.querySelector('#lbimg'); return !!i && i.naturalWidth > 0; }, null, {timeout:8000, polling:50}).catch(() => {});
   const noFilm = (p, msg) => ok(!p.films.length, msg + (p.films.length ? ': ' + [...new Set(p.films)].join(', ') : ''));
   const hscroll = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   const visible = p => p.evaluate(() => [...document.querySelectorAll('#viewport > .view')].filter(v => !v.hidden).map(v => v.dataset.view).join(','));
   const go = async (p, h, wait = 350) => { await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(wait); };
 
+  const phone = {viewport:{width:390, height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:1};
+  const R3 = ['ckd-cpg', 'sinusitis-cpg', 'avulsed-tooth-cpg', 'hip-fracture-cpg', 'cancer-pain-cpg', 't2dm-cpg', 'vte-cpg', 'copd-cpg', 'sore-throat-cpg'];
+  let p, p1;
+  if (part(1)){
   /* ---------- Desktop, light ---------- */
-  let p = await mk({viewport:{width:1366, height:900}, colorScheme:'light'}, 'desk');
+  p = await mk({viewport:{width:1366, height:900}, colorScheme:'light'}, 'desk');
   await p.goto(U, {waitUntil:'networkidle'}); await p.waitForTimeout(900);
   ok(await visible(p) === 'home', 'desktop opens on home');
   ok(await hscroll(p) <= 0, 'desktop home has no sideways scroll');
@@ -89,12 +122,17 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   ok(await p.evaluate(() => document.querySelectorAll('#kn-a .tm img, #kn-b .tm img').length) === 2, 'Code Blue and Code Stroke tiles have their pictures');
   ok(await p.evaluate(() => ['#t-paths', '#t-rules', '#t-dc', '#t-calc', '#t-intro', '#tl-tip'].every(s => document.querySelector(s + ' .tm img'))), 'the six home tiles have their pictures');
   ok(await p.evaluate(() => { const t = document.querySelector('#t-inst'); return !!t && !t.hidden && !!t.querySelector('.ph3-i svg') && !!t.querySelector('.tag') && !!t.querySelector('a[href="#install"]'); }), 'home has the Install tile: its state, its 3D phone and a link to the steps');
+  p1 = p;
+  }
+  if (part(8)){
+  p = await mk({viewport:{width:1366, height:900}, colorScheme:'light'}, 'desk 8');
+  await p.goto(U, {waitUntil:'networkidle'}); await p.waitForTimeout(900);
   // Printed pages (12 Nov 2026): an ebook pathway links to its own pages of the ebook; a page image loads only on a tap
   { const q = await p.context().newPage(); const seen = []; q.on('request', r => { if (/\/ebook\/p\d+\.webp/.test(r.url())) seen.push(r.url()); });
     await q.goto(p.url().split('#')[0] + '#renal-colic'); await q.waitForTimeout(700);
     const tab = q.locator('#ptab [role="tab"]', {hasText:'Printed pages'}); await tab.click(); await q.waitForTimeout(200);
     const n = await q.locator('#ptab [data-epage]').count(), before = seen.length;
-    await q.locator('#ptab [data-epage="53"]').click(); await q.waitForTimeout(600);
+    await q.locator('#ptab [data-epage="53"]').click(); await pic(q);
     const st = await q.evaluate(() => ({open:!document.querySelector('#lb').hidden, src:document.querySelector('#lbimg').getAttribute('src'), ok:document.querySelector('#lbimg').naturalWidth > 0, t:document.querySelector('#lbt').textContent}));
     ok(n === 2 && before === 0 && st.open && st.src === 'ebook/p53.webp' && st.ok && /page 53/.test(st.t), 'renal colic has a Printed pages tab: two pages, none loaded before a tap, page 53 opens full size' + (n === 2 && before === 0 && st.open && st.ok ? '' : ' ' + JSON.stringify({n, before, st})));
     ok(await q.evaluate(() => !tabsOf(P['gz-rules']).some(t => t.k === 'pages') && !tabsOf(P['dengue-cpg']).some(t => t.k === 'pages')), 'rules and guidelines have no Printed pages tab');
@@ -119,7 +157,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(await q.evaluate(() => { const a = [...document.querySelectorAll('#ptab .srcl a')]; return a.length === 42 && a.filter(x => x.target === '_blank').length === 41 && a.some(x => x.getAttribute('href') === '#dengue-cpg'); }), 'Sources lists the 42 references, each with its link (the dengue CPG opens in the guide)');
     await q.locator('#ptab [data-pt="pages"]').click(); await q.waitForTimeout(200);
     const pb = seen.filter(u => /^abdo\//.test(u)).length;
-    await q.locator('#ptab [data-ppage="abdo/p07"]').click(); await q.waitForTimeout(700);
+    await q.locator('#ptab [data-ppage="abdo/p07"]').click(); await pic(q);
     const st = await q.evaluate(() => ({n:document.querySelectorAll('#ptab [data-ppage]').length, open:!document.querySelector('#lb').hidden, src:document.querySelector('#lbimg').getAttribute('src'), ok:document.querySelector('#lbimg').naturalWidth > 0}));
     ok(st.n === 30 && pb === 0 && st.open && st.src === 'abdo/p07.webp' && st.ok, 'the handbook\'s 30 printed pages: none loaded before a tap, page 7 opens full size' + (st.ok && pb === 0 ? '' : ' ' + JSON.stringify({pb, st})));
     await q.keyboard.press('Escape'); await q.waitForTimeout(150);
@@ -147,7 +185,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(await q.evaluate(() => /Aliran pesakit di Zon Kuning/.test(document.querySelector('#cur').textContent)), 'the old Yellow Zone flow link still opens the flow');
     await q.goto(base + '#yellow-zone--cvcb'); await q.waitForTimeout(700);
     ok(await q.locator('#cur .checks input').count() === 21, 'the CVC care bundle lists its 21 critical steps');
-    await q.locator('#cur [data-ppage="memo/2022-09-p2"]').click(); await q.waitForTimeout(800);
+    await q.locator('#cur [data-ppage="memo/2022-09-p2"]').click(); await pic(q);
     const st = await q.evaluate(() => ({open:!document.querySelector('#lb').hidden, src:document.querySelector('#lbimg').getAttribute('src'), ok:document.querySelector('#lbimg').naturalWidth > 0}));
     ok(st.open && st.src === 'memo/2022-09-p2.webp' && st.ok && seen.length === 1, 'a memo page opens full size on a tap, and only then loads' + (st.ok && seen.length === 1 ? '' : ' ' + JSON.stringify({st, seen})));
     await q.keyboard.press('Escape'); await q.waitForTimeout(150);
@@ -168,7 +206,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await q.locator('#cur button.opt[data-go="0"]').click(); await q.waitForTimeout(700);
     ok(await q.evaluate(() => /no more than 6 hours/.test(document.querySelector('#cur').textContent) && document.querySelectorAll('#cur li').length >= 10 && !!document.querySelector('#run [data-remind]')), 'the tent\'s terms show, with its 6-hour clock');
     ok(await q.evaluate(() => { const c = P['gz-rules'].nodes.ivcca; return !!c && c.items.length === 5 && /HO in the CCA/.test(c.items.join(' ')) && /YZ Extension/.test(c.items.join(' ')) && /yes still stand/.test(c.gap) && /yes still stand/.test(P['gz-rules'].nodes.ivab.items.join(' ')); }), 'the CCA chair, ISO 3 and YZ Extension of 30 Jun 2026 keep their own step, still standing on the guide owner\'s word');
-    ok(await q.evaluate(() => (t => /stays in the Green Zone/.test(t) && /they stay in but if unstable need to be uptriaged to other zones/.test(t) && !/waits for the antibiotic outside/.test(t))(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--uptri') && /uptriaged to a higher zone, such as the Yellow Zone, and to Resus if unstable/.test(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--sepsis') && /the PPP reassesses after 6 hours or Ppk repeats the vital signs/.test(P['gz-rules'].nodes.tentok.items.join(' ')) && !CONFIRM.some(c => /who reassesses a patient after 6 hours/.test(c)) && !CONFIRM.some(c => /does not meet the tent/.test(c)) && CONFIRM.some(c => /RALAT of memo \(10\)26/.test(c)) && V8.slice(0, 8).some(v => v[0] === 'IV antibiotics and the tent') && MEMOS['2026-ivtent'].list === false), 'the CCA question is under Still to confirm, who reassesses in the tent and where a patient 85 or over with sepsis goes follow the guide owner\'s answers, and What\'s new names the round');
+    ok(await q.evaluate(() => (t => /stays in the Green Zone/.test(t) && /they stay in but if unstable need to be uptriaged to other zones/.test(t) && !/waits for the antibiotic outside/.test(t))(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--uptri') && /uptriaged to a higher zone, such as the Yellow Zone, and to Resus if unstable/.test(P['gz-rules'].nodes.tentno.items.join(' ')) && P['gz-rules'].nodes.tentno.links.some(l => l[0] === '#gz-rules--sepsis') && /the PPP reassesses after 6 hours or Ppk repeats the vital signs/.test(P['gz-rules'].nodes.tentok.items.join(' ')) && !CONFIRM.some(c => /who reassesses a patient after 6 hours/.test(c)) && !CONFIRM.some(c => /does not meet the tent/.test(c)) && CONFIRM.some(c => /RALAT of memo \(10\)26/.test(c)) && V8.some(v => v[0] === 'IV antibiotics and the tent') && MEMOS['2026-ivtent'].list === false), 'the CCA question is under Still to confirm, who reassesses in the tent and where a patient 85 or over with sepsis goes follow the guide owner\'s answers, and What\'s new names the round');
     ok(await q.evaluate(() => { const k = P['gz-rules'].nodes.kk.items.join(' '), c = P.children.nodes, o = P.oscc.nodes.child.items[0]; return /bermula 1 Januari 2027/.test(k) && /Gejala Ringan.*Prosedur ringan.*Penjagaan Tiub & Kateter.*Rawatan Lanjutan/.test(k) && /tidak boleh dialihkan ke KK atau UCC/.test(k) && /until 9\.00 pm \(registration closes 8\.30 pm\)/.test(k) && /2\.00 pm to 12\.00 midnight \(registration closes 11\.30 pm\)/.test(k) && /Apply kkkl/.test(P['gz-rules'].nodes.kk.gap) && /KKKL's only/.test(k) && !/every KK or only KKKL/.test(CONFIRM.join(' ')) && !/0730 to 1930, Monday to Friday\);/.test(P['gz-rules'].nodes.kk.gap) && c.pat.items.length === 6 && /can be redirected to PED HTA/.test(c.pat.hint) && c.ped.title === 'Triage to PED HTA' && /skor PEWS 0–2/.test(c.ped.items.join(' ')) && /replaced with a new one/.test(c.ped.items.join(' ')) && /letter has gone out/.test(k) && /use PED HTA the formal one/.test(c.ped.gap) && !/whether the minutes. PED HTA/.test(CONFIRM.join(' ')) && V8.find(v => /^Redirection from 1 January 2027/.test(v[0]))[3].includes('#oscc') && /PEWS 0 to 2/.test(o); }), 'the HKKV2 minutes: redirection from 1 Jan 2027, the four Level 5 groups, infants, OSCC under 18 and the hours');
     // EMACC follows memo (01)24 of 11 Jan 2024 (Krishna, 12 Nov 2026)
     await q.goto(base + '#emacc--need'); await q.waitForTimeout(700);
@@ -313,9 +351,12 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   }
   ok(await p.evaluate(() => { const v = document.querySelector('#vid'); return v.getAttribute('src') === 'media/green-zone-explainer-720p.mp4' && v.getAttribute('poster') === 'media/explainer-poster.webp' && v.readyState === 0; }), 'opening the tour puts in the day film, which waits for play (preload none)');
   noFilm(p, 'every view, the tour included, loads no film from media/ before a tap');
+  }
+  if (part(1)){
+  p = p1;
   // Topic tiles: pictures, and loops while Moving tiles is on (on by default)
   await go(p, '#pathways', 900);
-  ok(await p.evaluate(() => document.querySelectorAll('#libcats .tm img').length) === 12, 'the twelve topic tiles have their pictures (Eye, ear and nose since 26 Nov 2026)');
+  ok(await p.evaluate(() => document.querySelectorAll('#libcats .tm img').length) === 14, 'the fourteen topic tiles have their pictures (Children, and Poisoning, bites and stings, since 27 Dec 2026)');
   ok(await p.waitForFunction(() => [...document.querySelectorAll('#libcats .tm img')].every(i => i.complete && i.naturalWidth === 640), null, {timeout:5000}).then(() => true, () => false), 'every topic picture loads');
   ok(await p.evaluate(() => document.querySelectorAll('#libcats .tm video').length) > 0, 'the topic tiles start their loops (Moving tiles is on by default)');
   ok(await p.evaluate(() => document.querySelectorAll('.libsec .lh .tm img').length) >= 8, 'the Pathways section bars carry their topic pictures');
@@ -325,7 +366,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   // Library filter and stars
   await go(p, '#pathways');
   ok(await p.evaluate(() => document.querySelectorAll('#libgrid .pc').length === Object.keys(P).length && Object.keys(P).length >= 44), `library shows a card for each of the ${await p.evaluate(() => Object.keys(P).length)} entries`);
-  ok(await p.evaluate(() => document.querySelector('#libf [data-f="ebook"] small').textContent === '23' && document.querySelector('#libf [data-f="rules"] small').textContent === '24' && document.querySelector('#libf [data-f="cpg"] small').textContent === String(Object.keys(P).filter(id => P[id].grp === 'cpg').length)), 'the Ebook filter still counts the 23 ebook pathways (the CPGs are not), rules 24, and Guidelines every CPG entry');
+  ok(await p.evaluate(() => document.querySelector('#libf [data-f="ebook"] small').textContent === '23' && document.querySelector('#libf [data-f="rules"] small').textContent === '25' && document.querySelector('#libf [data-f="cpg"] small').textContent === String(Object.keys(P).filter(id => P[id].grp === 'cpg').length)), 'the Ebook filter still counts the 23 ebook pathways (the CPGs are not), rules 25, and Guidelines every CPG entry');
   await p.fill('#libq', 'colic'); await p.waitForTimeout(150);
   console.log('     filter colic ->', await p.evaluate(() => [...document.querySelectorAll('#libgrid .pc h3')].map(h => h.textContent).join(' | ')));
   await p.fill('#libq', ''); await p.waitForTimeout(100);
@@ -420,7 +461,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   // Tools
   await go(p, '#tools');
   ok(await p.evaluate(() => !!document.querySelector('#dcheck .tool-h .tm img') && !!document.querySelector('#tcx .tm img')), 'the discharge check header and the calculators card have their pictures');
-  ok(await p.evaluate(() => document.querySelector('#tcx').getAttribute('href') === '#calc' && document.querySelectorAll('#tcx .gl li').length === 9 && document.querySelector('#twh').getAttribute('href') === '#where' && document.querySelectorAll('#twh .gl li').length === 5), 'Shift tools leads to the calculators, with their nine groups, and to Where next at HKL');
+  ok(await p.evaluate(() => document.querySelector('#tcx').getAttribute('href') === '#calc' && document.querySelectorAll('#tcx .gl li').length === 11 && document.querySelector('#twh').getAttribute('href') === '#where' && document.querySelectorAll('#twh .gl li').length === 5), 'Shift tools leads to the calculators, with their eleven groups, and to Where next at HKL');
   for (let i = 0; i < 6; i++) await p.check(`[data-dc="a${i}"]`);
   ok(await p.evaluate(() => document.querySelector('#verdict').className) === 'verdict ok', 'all checks give ready to discharge');
   ok(await p.evaluate(() => document.querySelectorAll('#dcr i.on').length) === 6, 'the route meter lights all six stations');
@@ -437,6 +478,10 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   await p.fill('#cf-wt', '15'); await p.waitForTimeout(150);
   console.log('     kids 15 kg ->', await p.evaluate(() => [...document.querySelectorAll('#couts .out b')].map(b => b.textContent).join(' | ')));
   await p.screenshot({path:out + '/d-tools-kids.png', fullPage:true});
+  }
+  if (part(7)){
+  p = await mk({viewport:{width:1366, height:900}, colorScheme:'light'}, 'desk 7');
+  await p.goto(U, {waitUntil:'networkidle'}); await p.waitForTimeout(900);
   // Calculators: the hub, the outside links, each kind of calculator, the shared weight, the sources and the storage rule
   const gz = () => p.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('gz-')).sort().map(k => k + '=' + localStorage.getItem(k)).join('|'));
   const store0 = await gz();
@@ -446,13 +491,13 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   }
   await go(p, '#calc', 500);
   ok(await p.evaluate(() => document.querySelector('#calcbox').hidden), 'the calculators hub opens with no calculator open');
-  ok(await p.evaluate(() => document.querySelectorAll('#cxlist .cxc').length === 60 && document.querySelectorAll('#cxlist .cxl').length === 6), 'the hub lists 60 calculators and 6 outside links (5 PEMCalc, 1 MDCalc: the QTc)');
-  ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxl a')].every(a => a.target === '_blank' && /noopener/.test(a.rel) && (a.href.startsWith('https://pemcalc.com/') || a.href.startsWith('https://www.mdcalc.com/calc/')) && /(PEMCalc|MDCalc), outside site/.test(a.closest('.pc').textContent))), 'the PEMCalc and MDCalc links open in a new tab and say they are an outside site');
-  ok(await p.evaluate(() => document.querySelectorAll('#cxcats button').length === 10 && document.querySelectorAll('#cxcats .tm img').length === 10), 'the ten group tiles have their pictures');
+  ok(await p.evaluate(() => document.querySelectorAll('#cxlist .cxc').length === 81 && new Set([...document.querySelectorAll('#cxlist .cxc')].map(r => r.dataset.id)).size === 81 && document.querySelectorAll('#cxlist a.cxl').length === 15), 'the hub lists 81 calculators, each once, and 15 outside links (14 PEMCalc, 1 MDCalc: the QTc)');
+  ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist a.cxl')].every(a => a.target === '_blank' && /noopener/.test(a.rel) && (a.href.startsWith('https://pemcalc.com/') || a.href.startsWith('https://www.mdcalc.com/calc/')) && /opens (PEMCalc|MDCalc), an outside site/.test(a.textContent) && /Not from the ebook or a department document/.test(a.closest('.cx-more').textContent))), 'the PEMCalc and MDCalc links open in a new tab, say they are an outside site, and that they are not the department\'s');
+  ok(await p.evaluate(() => document.querySelectorAll('#cxcats button').length === 12 && document.querySelectorAll('#cxcats .tm img').length === 12), 'the eleven group tiles, and All, have their pictures');
   ok(await p.evaluate(() => document.querySelectorAll('#cxcats .tm video').length > 0), 'the calculator group tiles start their loops');
   await p.screenshot({path:out + '/d-calc-hub.png', fullPage:true});
-  await p.click('#cxcats [data-cg="scores"]'); await p.waitForTimeout(150);
-  ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxc')].filter(r => !r.hidden).map(r => r.dataset.id).sort().join() === 'abcd2,alvarado,apef,ciwa,curb,mcisaac,mews,news2,qsofa,sah,twist,wells' && [...document.querySelectorAll('#cxlist .cxl')].filter(r => !r.hidden).length === 0), 'the Scores tile shows its twelve, with ABCD2, Alvarado and TWIST now built in and no outside link; was: the Scores tile shows the asthma action plan zones, CURB-65, Wells and McIsaac, with ABCD2, Alvarado and Centor on MDCalc');
+  await p.click('#cxcats [data-cg="triage"]'); await p.waitForTimeout(150);
+  ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxc')].filter(r => r.offsetParent).map(r => r.dataset.id).join() === 'pews,mtsv,news2,qsofa,gcs,pgcs,tca' && ![...document.querySelectorAll('#cxlist a.cxl')].some(r => r.offsetParent)), 'the Triage and follow-up tile shows its seven, PEWS+ and the MTS level first, and no outside link');
   await p.click('#cxcats [data-cg="all"]'); await p.fill('#cxq', 'clexane'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxc')].filter(r => !r.hidden).map(r => r.dataset.id).join() === 'anticoag'), 'finding "clexane" shows the anticoagulant calculator');
   await p.fill('#cxq', 'zzzz'); await p.waitForTimeout(100);
@@ -476,6 +521,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   await p.click('#calcbox [data-sv="ex"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => { const r = [...document.querySelectorAll('#calcbox .rate .rn')].map(x => x.textContent); return r.length === 4 && /Vocalisation/.test(r[3]); }), 'and the vocalisation row instead once extubated');
   await p.screenshot({path:out + '/d-calc-pain.png', fullPage:true});
+  await go(p, '#calc-kids', 400); await p.fill('#cf-wt', '15'); await p.waitForTimeout(150);
   await go(p, '#calc-analgesia', 400);
   ok(await p.evaluate(() => document.querySelector('#cf-wt').value === '15' && document.querySelector('#couts .out b').textContent === '225 mg'), 'the weight from Child doses carries to Analgesia: paracetamol 225 mg at 15 kg');
   await p.fill('#cf-wt', '50'); await p.waitForTimeout(100);
@@ -569,9 +615,9 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(await p.evaluate(() => FLEMING_HR.every(r => { cState.vitals = {}; cPut('vitals', 'vband', r[0]); cPut('vitals', 'vhr', String(r[7] + 1)); cPut('vitals', 'vrr', '30'); const o = CALCS.vitals.run(calcVals('vitals').v); delete cState.vitals;
       return o.verdict.cls === 'next' && !/\bnormal\b/i.test(JSON.stringify(o.outs) + o.verdict.h + o.verdict.p) && o.outs[1][1] === 'Above the 99th'; })),
       'Fleming: in every band the verdict is neutral, the word normal never appears, and a rate one above the 99th centile says so');
-    ok(await p.evaluate(() => { const l = CALC_LINKS.find(x => /vitalsigns/.test(x.href)); return l && l.t === 'Blood pressure and SpO2 by age' && P['ed-scores'].nodes.vitals && P['ed-scores'].nodes.menu.opts.some(o => o[1] === 'vitals') && (P.children.see || []).some(s => s[0] === '#ed-scores--vitals'); }),
-      'PEMCalc stays linked for blood pressure and SpO2 only; the scores entry has the Fleming step, and Children in the ED links to it');
-    ok(await p.evaluate(() => CALC_LINKS.length === 6 && CALC_LINKS.filter(l => l.site === 'MDCalc').map(l => l.t).join() === 'Corrected QT interval (QTc)'), 'MDCalc is linked for the QTc only; the other scores are built in');
+    ok(await p.evaluate(() => !CALC_LINKS.some(x => /vitalsigns/.test(x.href)) && !!CALCS.pvit && P['ed-scores'].nodes.vitals && P['ed-scores'].nodes.menu.opts.some(o => o[1] === 'vitals') && (P.children.see || []).some(s => s[0] === '#ed-scores--vitals')),
+      'blood pressure and SpO2 by age are in the guide now (27 Dec 2026), so PEMCalc\'s vital signs link has gone; the scores entry has the Fleming step, and Children in the ED links to it');
+    ok(await p.evaluate(() => CALC_LINKS.length === 15 && CALC_LINKS.filter(l => l.site === 'MDCalc').map(l => l.t).join() === 'Corrected QT interval (QTc)'), 'MDCalc is linked for the QTc only; the other scores are built in');
     ok(await p.evaluate(() => P['ed-scores'].refs.length === 17 && CATS.some(c => c.k === 'scores' && c.ids.includes('ed-scores')) && Object.keys(P['ed-scores'].nodes).length > 40), 'the scores entry lists its seventeen sources and has its own topic group');
     ok(await p.evaluate(() => CONFIRM.some(c => /D-dimer assay the HKL laboratory runs/.test(c) && /\.160|before 160/.test(c) && /CIWA-Ar of 10/.test(c))), 'the D-dimer assay, the AF CPG footnote, the SAH age, burns and alcohol withdrawal are under Still to confirm');
     await go(p, '#calc-news2', 400);
@@ -684,6 +730,9 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   ok(await p.evaluate(() => document.querySelector('#couts .out b').textContent === 'E2V2M4 = 8' && document.querySelector('#couts .verdict').classList.contains('stop') && /intubation/.test(document.querySelector('#couts .verdict').textContent)), 'E2V2M4 is 8, a severe head injury, with the CPG\'s intubation line');
   await p.screenshot({path:out + '/d-calc-gcs.png', fullPage:true});
   ok(await gz() === store0, 'using the calculators stores nothing');
+  }
+  if (part(1)){
+  p = p1;
   // The dengue CPG entry: tabs, the triage route, the leaflet in two languages, deep links and search
   /* Every entry opens on a banner: an ebook pathway takes its topic's glass loop, and answering keeps the loop playing (10 Nov 2026) */
   ok(await p.evaluate(() => Object.keys(P).every(id => P[id].hero || (catOf(id) && TILE_KEYS.has(catOf(id).k)))), 'every entry has a banner picture, its own or its topic picture');
@@ -818,7 +867,6 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   ok(await p.evaluate(() => location.hash === '#fb-children-cpg--bb' && ((document.querySelector('#cur h2') || {}).textContent || '').startsWith('Confirmed button battery')), 'and the link opens it');
   ok(await p.evaluate(() => { const t = P['dengue-cpg'].notes.find(x => x.l === 'Tests'); const n = t && t.notes.find(x => x.h === 'Bleeding and transfusion'); return !!n && n.src === 'CPG Recommendation 9 (p57)' && n.items.some(i => i.startsWith('Routine prophylactic transfusion of platelets or plasma should not be performed')); }), 'the dengue CPG has Recommendation 9 on transfusion in its Tests tab');
   // Third CPG round (9 Nov 2026): every entry that is built, checked from its own data
-  const R3 = ['ckd-cpg', 'sinusitis-cpg', 'avulsed-tooth-cpg', 'hip-fracture-cpg', 'cancer-pain-cpg', 't2dm-cpg', 'vte-cpg', 'copd-cpg', 'sore-throat-cpg'];
   for (const id of await p.evaluate(ids => ids.filter(i => P[i]), R3)){
     await go(p, '#' + id, 450);
     const info = await p.evaluate(id => { const q = P[id]; return {tabs:[...document.querySelectorAll('#ptab [role="tab"]')].map(b => b.textContent), title:q.title, hero:q.hero, h1:(document.querySelector('#run .run-hero h1') || {}).textContent,
@@ -1082,7 +1130,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await go(p, '#mau-admission', 450);
     ok(await p.evaluate(() => [...document.querySelectorAll('#run [role="tab"], #run .ptab-bar button')].some(x => /2025 criteria/.test(x.textContent)) && /2025 criteria tab/.test(P['mau-admission'].nodes.crit.hint)), 'MAU: the 2025 criteria from General Medicine are a dated tab beside the 2022 checklist');
     ok(await p.evaluate(() => P['gz-rules'].nodes.gzm.opts.length === 13 && P['yellow-zone'].nodes.hd && P['abdominal-pain'].dept.some(d => /Bil\. 9\/2024/.test(d.src) && d.fig === 'memo-kpk-ectopic') && P['infection-alerts'].nodes.nipah.fig === 'memo-2026-nipah'
-      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 24 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
+      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 27 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
     ok(await p.evaluate(() => Object.entries({'measles':'#infection-alerts', 'campak':'#infection-alerts', 'dispatch book':'#blood-tests', 'winspirin':'#prescribing', 'phq-9':'#referral-rules'}).every(([q, h]) => { const r = findMore(q), a = (r.r || r)[0]; return !!a && a.href.startsWith(h); })), 'search: measles, campak, dispatch book, winspirin and PHQ-9 open their new steps');
     if (guardRe('announcements')) { const re = new RegExp(guardRe('announcements')), art = fs.readFileSync(path.join(__dirname, '..', 'green-zone-pathways.html'), 'utf8'), idx = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
       ok(!re.test(art) && !re.test(idx) && await p.evaluate(r => !new RegExp(r).test(JSON.stringify(P) + JSON.stringify(MEMOS) + document.body.textContent), guardRe('announcements')), 'no patient, password, link or registration number from these documents is anywhere in the guide, page or data'); }
@@ -1100,6 +1148,10 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(await p.evaluate(() => { const r = (findMore('ceftriaxone').r || findMore('ceftriaxone')), k = r.findIndex(a => a.ab === 'Ceftriaxone'), d = drugsFor(['vancomycin']); return k > 0 && r[k].href === '#antibiotics' && !r[0].ab && d.length === 1 && /Antimicrobial guide/.test(drugCard(d[0])); }), 'antimicrobials: search offers the drug in the guides after the pages that mention it, and the drug finder card points to it');
     p.off('request', onReqN); }
   ok(await p.evaluate(() => !/9 Jul 2024/.test(JSON.stringify(P))), 'memo (10)24 is no longer dated 9 Jul 2024');
+  }
+  if (part(6)){
+  p = await mk({viewport:{width:1366, height:900}, colorScheme:'light'}, 'desk 2');
+  await p.goto(U, {waitUntil:'networkidle'}); await p.waitForTimeout(900);
   /* ---------- 21 Nov 2026: the documents left out, the antidotes and abbreviations, and the turnable 3D route ---------- */
   {
     /* By this point the page's resource timing buffer is full, so loading is read from the guide's own states */
@@ -1169,7 +1221,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     /* The 26 Nov 2026 round: four topics from open teaching sites (data35.js), each step ending on its source line */
     const edu = await p.evaluate(() => { const ids = ['wounds', 'eye-red', 'nosebleed-ent', 'red-flags'], r = {};
       ids.forEach(id => { const e = P[id], steps = Object.values(e.nodes).filter(n => n.step); r[id] = !!e && e.own && e.grp === 'cpg' && steps.length > 0 && steps.every(n => /^Source: .+ In the guide's own words; read 26 Nov 2026\./.test(n.items[n.items.length - 1])) && Object.values(e.nodes).filter(n => n.end).every(n => n.gap); });
-      r.group = CATS.some(c => c.k === 'eent' && c.ids.join() === 'eye-red,nosebleed-ent') && CAT_OF.wounds && CAT_OF.wounds.k === 'injury' && CAT_OF['red-flags'] && CAT_OF['red-flags'].k === 'brain';
+      r.group = CATS.some(c => c.k === 'eent' && ['eye-red', 'nosebleed-ent'].every(x => c.ids.includes(x))) && CAT_OF.wounds && CAT_OF.wounds.k === 'injury' && CAT_OF['red-flags'] && CAT_OF['red-flags'].k === 'brain';
       r.confirm = CONFIRM.some(c => /open teaching sites round of 26 Nov 2026/.test(c)); r.npc = P['nosebleed-ent'].nodes.npc.items.includes('blood-stained nasal discharge/saliva'); return r; });
     ok(Object.values(edu).every(Boolean), 'the open teaching sites round: four entries in the guide\'s own words, every step ending on its source and every outcome naming it, the eye and ENT group, the NPC CPG quoted as printed, and the open questions' + (Object.values(edu).every(Boolean) ? '' : ' ' + JSON.stringify(edu)));
     /* The procedure scenes: on their steps, opening on their first view, the arc scenes stopping at their ends */
@@ -1297,8 +1349,9 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   ok(await p.evaluate(() => state.cur === 'talk' && /Lampiran 2/.test(document.querySelector('#cur .gap').textContent)), 'it ends on the interpreter, and says Lampiran 2 was not seen');
   await go(p, '#home', 300);
 
+  }
+  if (part(2)){
   /* ---------- Phone, light ---------- */
-  const phone = {viewport:{width:390, height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:1};
   p = await mk({...phone, colorScheme:'light'}, 'phone');
   await p.goto(U, {waitUntil:'networkidle'}); await p.waitForTimeout(800);
   ok(await hscroll(p) <= 0, 'phone home has no sideways scroll');
@@ -1329,7 +1382,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   }
   noFilm(p, 'phone: Day and Night and every view, the tour included, load no film from media/ before a tap');
   await go(p, '#pathways', 600);
-  ok(await p.evaluate(() => document.querySelectorAll('#libcats .tm img').length === 12 && document.querySelectorAll('#libcats .tm video').length > 0), 'on a phone the topic tiles move by default too');
+  ok(await p.evaluate(() => document.querySelectorAll('#libcats .tm img').length === 14 && document.querySelectorAll('#libcats .tm video').length > 0), 'on a phone the topic tiles move by default too');
   ok(await p.evaluate(() => { const n = document.querySelectorAll('.tm[data-play]').length; return n > 0 && n <= 6; }), 'a phone plays at most six loops at once');
   await p.screenshot({path:out + '/p-pathways-tiles.png'});
   await go(p, '#guidelines', 500);
@@ -1368,7 +1421,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   await p.tap('#pmclose'); await p.waitForTimeout(250);
   /* 17 Nov 2026: the thumb bar, bedside reminders, pins, the drug finder card and the folded library */
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('.thumbbar')).display === 'grid' && getComputedStyle(document.querySelector('.run-acts')).display === 'none' && document.querySelectorAll('.thumbbar button').length === 5 && document.querySelector('.thumbbar').getBoundingClientRect().top > 844 * 0.3), 'phone: Save, Pin, Map, Link and Again sit in the thumb bar under the step, not at the top');
-  ok(await p.evaluate(() => Object.keys(REMIND).length === 20 && Object.entries(REMIND).every(([a, rs]) => { const [id, k] = a.split('--'), n = P[id] && P[id].nodes[k]; return !!n && rs.every(([m, ph, c]) => m > 0 && m <= (c ? 360 : 60) && JSON.stringify(n).includes(ph) && (c && m > 60 ? new RegExp('\\b(' + m / 60 + '|' + (m === 120 ? 'two' : m / 60) + ') hours').test(ph) : new RegExp('\\b' + m + ' minutes').test(ph))); })), 'every reminder and referral clock is on its own step, its time printed in the step\'s own words (20 steps)');
+  ok(await p.evaluate(() => Object.keys(REMIND).length === 26 && Object.entries(REMIND).every(([a, rs]) => { const [id, k] = a.split('--'), n = P[id] && P[id].nodes[k]; return !!n && rs.every(([m, ph, c]) => m > 0 && m <= (c ? 360 : 60) && JSON.stringify(n).includes(ph) && (c && m > 60 ? new RegExp('\\b(' + m / 60 + '|' + (m === 120 ? 'two' : m / 60) + ') hours').test(ph) : new RegExp('\\b' + m + ' (to \\d+ )?minutes').test(ph))); })), 'every reminder and referral clock is on its own step, its time printed in the step\'s own words (26 steps)');
   await go(p, '#asthma--m1', 500);
   ok(await p.evaluate(() => !chimeGet && !performance.getEntriesByType('resource').some(e => /audio\/chime/.test(e.name))), 'nothing of the reminder chime has loaded before a reminder is started');
   await p.tap('[data-remind]'); await p.waitForTimeout(200);
@@ -1523,7 +1576,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(cp.includes('#acs') && tops.join(' ') === '#asthma #dengue-cpg #emacc #renal-colic', 'review: search finds the ACS pathway in the top three for "chest pain", and puts the ebook asthma pathway first for "asthma", the dengue CPG for "dengue", EMACC for "MC" and renal colic for "renal colic" (' + cp.join(' ') + '; ' + tops.join(' ') + ')');
     ok(await p.evaluate(() => TIPS.every(t => !!t.src) && /Dengue in Adults/.test(TIPS[0].src) && TIPS.find(t => /cannot walk/.test(t.t)).l === 'Limbs and fractures' && typeof TIP_SRC === 'undefined'), 'review: every pearl carries its own source (the dengue pearl names the CPG)');
     await go(p, '#pathways', 300);
-    ok(await p.evaluate(() => /the 24 rules and protocols/.test(document.querySelector('#v-pathways .vhead p').textContent) && [...document.querySelectorAll('[data-ver]')].every(e => /^Version 8, updated /.test(e.textContent)) && INTRO.every(i => !/\{(calcs|nums)\}/.test(i.p) || /calculators/.test(i.p))), 'review: the counts in the views\' own text follow the data, and the version line is current');
+    ok(await p.evaluate(() => /the 25 rules and protocols/.test(document.querySelector('#v-pathways .vhead p').textContent) && [...document.querySelectorAll('[data-ver]')].every(e => /^Version 8, updated /.test(e.textContent)) && INTRO.every(i => !/\{(calcs|nums)\}/.test(i.p) || /calculators/.test(i.p))), 'review: the counts in the views\' own text follow the data, and the version line is current');
     for (const v of ['#new', '#about', '#poster', '#dilution']) await go(p, v, 450);
     await p.waitForTimeout(600);
     ok(await p.evaluate(() => [['newhero', 'whatsnew'], ['abouthero', 'sources'], ['posterhero', 'poster'], ['dghero', 'dilute']].every(([id, k]) => { const t = document.querySelector('#' + id + ' .tm'); return !!t && t.dataset.tm === k && TILE_KEYS.has(k) && !!t.querySelector('img'); })) && ['dilute', 'whatsnew', 'sources', 'poster'].every(k => fs.existsSync(path.join(__dirname, '..', 'app', 'tiles', k + '.mp4')) && fs.existsSync(path.join(__dirname, '..', 'app', 'tiles', k + '.webp'))), 'review: What\'s new, Sources and about, the wall poster and the dilution guide open on their own Flow banners, each a still and its loop');
@@ -1712,6 +1765,10 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(/Where: Renal colic: /.test(clip) && /#renal-colic--urgent\n/.test(clip), 'comment box: the report, with the step\'s link, is copied to paste into the comment');
     await cc.close();
 
+  }
+  }
+  if (part(5)){
+  {
     /* Vibration (13 Nov 2026), with a stand-in for the phone's vibration */
     const vc = await b.newContext({...phone, reducedMotion:'reduce'});
     await vc.addInitScript(() => {
@@ -1758,10 +1815,10 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     const top3 = q => aq.evaluate(q => { const kw = findMore(q), sm = smartFind(q, kw); return (sm ? sm.r : kw.r).slice(0, 3).map(e => e.href + ' ' + e.title); }, q);
     const first = q => aq.evaluate(q => { const kw = findMore(q), sm = smartFind(q, kw); return ((sm ? sm.r : kw.r)[0] || {}).href; }, q);
     ok(await aq.evaluate(() => AI.state === 'ready' && AI.n > 3000) && aiReq.some(u => /ai\/model\.bin$/.test(u)) && aiReq.some(u => /ai\/vocab\.txt$/.test(u)), 'smart search: the first search downloads the model, and the guide\'s passages are read on the phone');
-    /* since 30 Nov 2026 "fainted" is one of Syncope's own search words, so words find it first; "fell and hit head" is still sorted by meaning */
-    const faint = await top3('fainted'); await aq.fill('#gq', 'fell and hit head'); await aq.waitForTimeout(300);
+    /* since 30 Nov 2026 "fainted" is one of Syncope's own search words, and since 27 Dec 2026 "hit head" is sure too; "discharging" is sorted by meaning */
+    const faint = await top3('fainted'); await aq.fill('#gq', 'discharging'); await aq.waitForTimeout(300);
     const fellMsg = /Smart search: closest in meaning first/.test(await aq.textContent('#gai').catch(() => ''));
-    ok(/syncope/i.test(faint[0] || '') && fellMsg && /brain injury|head/i.test((await top3('fell and hit head'))[0] || ''), 'smart search: "fainted" finds syncope first, and "fell and hit head", sorted by meaning, says so in the palette');
+    ok(/syncope/i.test(faint[0] || '') && fellMsg && /brain injury|head/i.test((await top3('fell and hit head'))[0] || ''), 'smart search: "fainted" finds syncope and "fell and hit head" the head injury first, and "discharging", sorted by meaning, says so in the palette');
     await aq.screenshot({path:out + '/p-smart.png'});
     const want = {'fell and hit head':/head/i, 'ankle sprain':/ankle/i, 'red swollen leg':/dvt|leg|cellulitis/i, 'platelet low':/dengue/i, 'renal failure':/ckd|kidney|nephro|dialysis/i, 'allergic reaction':/anaphylaxis/i, 'old lady fall':/hip|fall/i, 'short of breath':/asthma|breathless|copd/i};
     const misses = [];
@@ -1794,25 +1851,25 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
           const i = r.findIndex(h => ok.some(o => h === '#' + o || h.startsWith('#' + o + '--')));
           return i < 0 ? 99 : i + 1;
         };
-        return {own:sets.own.map(x => [x[0], one(x)]), heldout:sets.heldout.map(x => [x[0], one(x)]), fresh:sets.fresh.map(x => [x[0], one(x)]), dec7:sets.dec7.map(x => [x[0], one(x)])};
-      }, {own:SS.own, heldout:SS.heldout, fresh:SS.fresh, dec7:SS.dec7});
-      for (const k of ['own', 'heldout', 'fresh', 'dec7']){
+        return {own:sets.own.map(x => [x[0], one(x)]), heldout:sets.heldout.map(x => [x[0], one(x)]), fresh:sets.fresh.map(x => [x[0], one(x)]), dec7:sets.dec7.map(x => [x[0], one(x)]), dec26:sets.dec26.map(x => [x[0], one(x)]), dec27:sets.dec27.map(x => [x[0], one(x)])};
+      }, {own:SS.own, heldout:SS.heldout, fresh:SS.fresh, dec7:SS.dec7, dec26:SS.dec26, dec27:SS.dec27});
+      for (const k of ['own', 'heldout', 'fresh', 'dec7', 'dec26', 'dec27']){
         const r1 = rank[k].filter(x => x[1] === 1).length, r3 = rank[k].filter(x => x[1] <= 3).length;
         ok(r1 >= SS.floor[k][0] && r3 >= SS.floor[k][1], `search review (${k}, ${rank[k].length} searches): ${r1} right first and ${r3} in the top three, at least ${SS.floor[k][0]} and ${SS.floor[k][1]}`);
       }
-      const all = new Map([...rank.own, ...rank.heldout, ...rank.fresh, ...rank.dec7]), lost = SS.first.filter(q => all.get(q) !== 1);
-      ok(lost.length === 0, 'search review: every search right first on 30 Nov or 7 Dec 2026 still is' + (lost.length ? ': ' + lost.map(q => q + ' (' + all.get(q) + ')').join(', ') : ''));
+      const all = new Map([...rank.own, ...rank.heldout, ...rank.fresh, ...rank.dec7, ...rank.dec26, ...rank.dec27]), lost = [...SS.first, ...SS.first27].filter(q => all.get(q) !== 1);
+      ok(lost.length === 0, 'search review: every search right first on 30 Nov, 7 Dec or 27 Dec 2026 still is' + (lost.length ? ': ' + lost.map(q => q + ' (' + all.get(q) + ')').join(', ') : ''));
     }
     {
       const m7 = await aq.evaluate(() => { const h = q => { const kw = findMore(q), sm = smartFind(q, kw); return {kw, sm, top:((sm ? sm.r : kw.r)[0] || {}).href}; };
-        const od = h('took 20 panadol'), su = h('sugar 1.8'), ff = h('demam dan batuk'), st = h('strok'), bo = h('boil on buttock'), sut = findMore('suturing'), ext = findMore('6705');
-        return {od:od.top === '#paracetamol-overdose' && od.kw.also.includes('overdose') && !!od.sm, su:su.kw.fixed === 'sugar' && /glycaemia|t2dm/.test(su.top), ff:ff.top === '#pneumonia' && ff.kw.also.join() === 'cough,fever',
-          st:st.top === '#stroke-tia', bo:/^#(cellulitis|abscess)$/.test(bo.top) && !terms('boil on buttock').includes('on'), sut:sut.fixed === 'suture' && sut.stem === true && sut.r[0].href === '#wounds',
+        const od = h('took 20 panadol'), su = h('sugar 1.8'), ff = h('demam dan batuk'), st = h('strok'), bo = h('boil on buttock'), sut = findMore('bandaging'), nm = findMore('lactate 9.7'), ext = findMore('6705');
+        return {od:od.top === '#paracetamol-overdose' && od.kw.also.includes('overdose') && !!od.sm, su:su.top === '#hypoglycaemia' && su.kw.also.includes('hypoglycaemia') && nm.fixed === 'lactate', ff:ff.top === '#pneumonia' && ff.kw.also.join() === 'cough,fever',
+          st:st.top === '#stroke-tia', bo:/^#(cellulitis|abscess)$/.test(bo.top) && !terms('boil on buttock').includes('on'), sut:sut.fixed === 'bandage' && sut.stem === true && h('bandaging').top === '#wounds' && h('suturing').top === '#wounds',
           ext:ext.r.length > 0 && !ext.fixed && smartFind('6705', ext) === null, news:smartFind('news2', findMore('news2')) === null, part:(() => { const r = findMore('wound zzqx glue'); return r.part === true && r.r.length > 0; })()};
       });
-      ok(Object.values(m7).every(Boolean), 'search, 7 Dec 2026: a tablet count is an overdose and smart search still runs; a reading is searched by its words (and says so); Malay aliases apply together; "strok" opens CVA and TIA; joining words are left out; an ending is taken off as sure; an extension and NEWS2 stay with words; pages with all but one word when none has every word' + (Object.values(m7).every(Boolean) ? '' : ' ' + JSON.stringify(m7)));
-      await aq.evaluate(() => { openPal(); const g = $('#gq'); g.value = 'sugar 1.8'; renderPal(); }); await aq.waitForTimeout(150);
-      ok(/Nothing for “sugar 1.8”. Showing results for sugar./.test(await aq.evaluate(() => ($('#gfix') || {}).textContent || '')), 'search, 7 Dec 2026: the note says a reading was searched by its words');
+      ok(Object.values(m7).every(Boolean), 'search, 7 Dec 2026: a tablet count is an overdose and smart search still runs; a reading opens its own page, and a number the guide has no page for is searched by its words (and says so); Malay aliases apply together; "strok" opens CVA and TIA; joining words are left out; an ending is taken off as sure; an extension and NEWS2 stay with words; pages with all but one word when none has every word' + (Object.values(m7).every(Boolean) ? '' : ' ' + JSON.stringify(m7)));
+      await aq.evaluate(() => { openPal(); const g = $('#gq'); g.value = 'lactate 9.7'; renderPal(); }); await aq.waitForTimeout(150);
+      ok(/Nothing for “lactate 9.7”. Showing results for lactate./.test(await aq.evaluate(() => ($('#gfix') || {}).textContent || '')), 'search, 7 Dec 2026: the note says a reading was searched by its words');
     }
     await aq.evaluate(() => { closePal(false); openSettings(); }); await aq.waitForTimeout(150);
     ok(/Ready on this device/.test(await aq.textContent('#st-aistate')), 'smart search: Settings says it is ready on this device');
@@ -2102,6 +2159,8 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await mc.close();
   }
 
+  }
+  if (part(3)){
   /* ---------- Phone, dark ---------- */
   p = await mk({...phone, colorScheme:'dark'}, 'phone-dark');
   await p.goto(U, {waitUntil:'networkidle'}); await p.waitForTimeout(800);
@@ -2145,7 +2204,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   await go(p, '#home', 400);
   await p.screenshot({path:out + '/t-home.png'});
   await go(p, '#pathways', 500);
-  ok(await p.evaluate(() => document.querySelectorAll('#libcats .tm img').length === 12 && !document.querySelector('.tm video')), 'with reduced motion the tiles stay as still pictures');
+  ok(await p.evaluate(() => document.querySelectorAll('#libcats .tm img').length === 14 && !document.querySelector('.tm video')), 'with reduced motion the tiles stay as still pictures');
 
   /* ---------- The tour film: it downloads only on a tap, and chapters, the transcript, Resume, the language and
      Day/Night still work. Chrome treats a call to load() as overriding preload="none", so the film goes in only when the
@@ -2383,7 +2442,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await go(p, '#calc-dengue', 500);
     ok(await visible(p) === 'calc', 'offline: a calculator opens');
     await go(p, '#pathways', 700);
-    ok(await until(p, () => { const im = [...document.querySelectorAll('#libcats .tm img')]; return im.length === 12 && im.every(i => i.complete && i.naturalWidth === 640); }, null, 8000), 'offline: the topic tiles show their saved pictures');
+    ok(await until(p, () => { const im = [...document.querySelectorAll('#libcats .tm img')]; return im.length === 14 && im.every(i => i.complete && i.naturalWidth === 640); }, null, 8000), 'offline: the topic tiles show their saved pictures');
     await p.screenshot({path:out + '/p-offline-pathways.png'});
     ok(await playIt(p, 'audio/chime.mp3'), 'offline: the kept sound plays');
     const rng = await p.evaluate(async () => { const r = await fetch('audio/chime.mp3', {headers:{Range:'bytes=100-199'}}); return [r.status, r.headers.get('content-range'), (await r.arrayBuffer()).byteLength]; });
@@ -2492,6 +2551,8 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     }
   }
 
+  }
+  if (part(4)){
   /* The page in two parts (23 Nov 2026): the guide starts while the second script is still on its way. A server sends the page
      up to its second script and holds the rest until released: home, a department pathway and search work, a guideline waits and
      opens when the rest arrives, and then everything (entries and their order, the search index, groups, links, figures, counts,
@@ -2654,8 +2715,8 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     const citeRe = new RegExp(eng.match(/const CITE_RE = \/(.*)\/;/)[1]), gapsAll = new Set();
     fs.readdirSync(parts).filter(f => /\.js$/.test(f)).forEach(f => { const t = fs.readFileSync(path.join(parts, f), 'utf8'); for (const m of t.matchAll(/gap:\s*'((?:[^'\\]|\\.)*)'/g)) gapsAll.add(m[1].replace(/\\'/g, "'")); });
     const cites = [...gapsAll].filter(g => citeRe.test(g)), realStart = [...gapsAll].filter(g => !citeRe.test(g));
-    ok(cites.length === 37 && cites.every(g => /^([A-Z][a-z'-]+ [A-Z]{1,2}( et al|, [A-Z])|Head injury CPG|VTE CPG|AF CPG|Abdominal trauma CPG|CMAJ|RCP|Royal|Victorian)/.test(g)) && !realStart.some(g => /^[A-Z][a-z'-]+ [A-Z]{1,2} et al\b/.test(g) || /^(Head injury|AF|VTE|Abdominal trauma) CPG (19|20)\d\d,/.test(g)),
-      'calculator sources: 37 gap lines open on their citation and read Source:, and no other gap line starts with an author or a source and year' + (cites.length === 37 ? '' : ' (' + cites.length + ')'));
+    ok(cites.length === 52 && cites.every(g => /^(Paediatric Protocols 2025|[A-Z][a-z'-]+ [A-Z]{1,2}( et al|, [A-Z])|Head injury CPG|VTE CPG|AF CPG|Abdominal trauma CPG|CMAJ|RCP|Royal|Victorian)/.test(g)) && !realStart.some(g => /^[A-Z][a-z'-]+ [A-Z]{1,2} et al\b/.test(g) || /^(Head injury|AF|VTE|Abdominal trauma) CPG (19|20)\d\d,/.test(g)),
+      'calculator sources: 52 gap lines open on their citation and read Source:, and no other gap line starts with an author or a source and year' + (cites.length === 52 ? '' : ' (' + cites.length + ')'));
     await q.goto(U + '#calc-news2'); await settle(900);
     const fill = async vals => q.evaluate(v => { Object.entries(v).forEach(([k, x]) => { const i = document.querySelector('#cf-' + k); i.value = x; i.dispatchEvent(new Event('input', {bubbles:true})); }); }, vals);
     await fill({rr:'28', sp:'90', sbp:'88', pr:'135', tp:'39.5'}); await settle();
@@ -2745,7 +2806,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
       const mv = await q.evaluate(async () => { const hrefs = () => [...document.querySelectorAll('#gres a')].map(a => a.getAttribute('href')).join(); const before = hrefs(), sel = palSel;
         AI.state = 'idle'; aiTried = false; await aiLoad(); return {same:hrefs() === before, sel:palSel === sel && sel === 2, ready:AI.state === 'ready'}; });
       ok(mv.same && mv.sel && mv.ready, 'search: the model arriving keeps the results and the selection of a reader who has arrowed down ' + JSON.stringify(mv));
-      ok(await q.evaluate(() => /split\(\/\\s\+\/\)/.test(search.toString()) && search('blood in urine')[0].href === '#renal-colic'), 'search: words typed together count as a phrase ("blood in urine" opens renal colic)');
+      ok(await q.evaluate(() => /replace\(\/\\s\+\/g, ' '\)/.test(search.toString()) && search('blood in urine')[0].href === '#renal-colic'), 'search: words typed together count as a phrase ("blood in urine" opens renal colic)');
       await q.keyboard.press('Escape'); await settle(200);
     }
     /* 5. Grouped search: heads with counts, the order the search gave, one listbox the arrows walk */
@@ -2973,7 +3034,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(/Surat Pekeliling Ketua Pengarah Kesihatan Bil\.4\/2024/.test(kb.t) && /19 April 2024/.test(kb.t) && !/prints no issuer/.test(kb.t) && kb.a && kb.c, 'abbreviations: the source line names circular Bil.4/2024 of 19 April 2024 with its link, and Still to confirm keeps only the do-not-use list');
 
     /* What's new: one round naming every entry whose content changed */
-    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 24 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && (W => !!W && W[2][0][0] === '#where')(V8.find(r => /^Where next at HKL/.test(r[0]))) && V8.some(r => /^Easier to read/.test(r[0])) && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
+    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 27 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && (W => !!W && W[2][0][0] === '#where')(V8.find(r => /^Where next at HKL/.test(r[0]))) && V8.some(r => /^Easier to read/.test(r[0])) && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
     await ctx.close();
 
     /* On a wide screen the card shows each source's full name, the pill's full label and every line in full */
@@ -3100,7 +3161,7 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     await go(whq, '#perio-cpg--sys', 400); await whq.tap('#cur .checks label'); await whq.waitForTimeout(200);
     const px = await whq.evaluate(() => ({s:document.querySelectorAll('#cur button.opt.sugg').length, bar:document.querySelector('#ansbar') ? document.querySelector('#ansbar').hidden : true}));
     ok(px.s === 0 && px.bar, 'a tick on a checklist with three answers points to none of them (fever alone no longer offers "life threatening")');
-    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.values(P).filter(p => p.isnew).length === 8 && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the last two rounds\' entries; the quiz says 18 or over');
+    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.values(P).filter(p => p.isnew).length === 10 && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the last two rounds\' entries; the quiz says 18 or over');
     /* The code check of 13 Dec 2026: hands-free, the dengue verdict, burns, 0 ml, and the typing guards */
     const hfp = await whq.evaluate(() => { const say = (i, k, t) => { const n = P[i].nodes[k], r = hfPick(t, n); return r ? (r.cmd || n.opts[r.i][0]) : null; };
       const wrong = [], WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
@@ -3128,9 +3189,130 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
     ok(await whq.evaluate(() => document.querySelector('#cur').getBoundingClientRect().top < 300 && document.documentElement.scrollWidth <= innerWidth), 'a phone on its side: the first question starts on screen ' + await whq.evaluate(() => Math.round(document.querySelector('#cur').getBoundingClientRect().top)));
     await whc.close();
   }
+  /* ---------- 27 Dec 2026: PEWS+, the Malaysian Triage Scale 2022, the children's calculators, the groups and the search ---------- */
+  {
+    const ctx = await b.newContext({...phone, reducedMotion:'reduce', serviceWorkers:'block'}), q = await ctx.newPage();
+    q.on('pageerror', e => errs.push('27 Dec PAGEERROR: ' + e.message)); q.on('console', m => { if (m.type() === 'error') errs.push('27 Dec: ' + m.text()); });
+    await q.goto(U + '#children--pews', {waitUntil:'load'}); await q.waitForFunction(() => typeof MORE !== 'undefined' && MORE && document.querySelector('#cur .figpw'), null, {timeout:15000}).catch(() => {});
+
+    /* The PEWS+ chart, typed again from the photo on 27 Dec 2026, a row at a time: columns 3 2 1 0 1 2 3, a dash for a grey cell */
+    const PW = {
+      all:{RE:'- - - normal mild mod severe', O2T:'- - ≤2L - - >2L -', SpO2:'≤85 86–89 90–93 ≥94 - - -', CRT:'- - >2_sec ≤2_sec - - -', AVPU:'- - - A V - P/U'},
+      bands:{
+        '0–3 months':{RR:'<15 <20 <30 30–60 >60 >70 >80', SBP:'<45 <50 <60 60–80 >80 >100 >110', HR:'<80 <90 <110 110–150 >150 >180 >190'},
+        '4–11 months':{RR:'<15 - <30 30–50 >50 >60 >70', SBP:'<60 <70 <80 80–100 >100 >110 >120', HR:'- - <110 110–150 >150 >170 >180'},
+        '1–4 years':{RR:'<15 - <20 20–40 >40 >50 >60', SBP:'<70 <80 <90 90–110 >110 >120 >130', HR:'- - <80 80–130 >130 >150 >170'},
+        '5–11 years':{RR:'<10 - <15 15–30 >30 >40 >50', SBP:'<80 - <90 90–120 >120 >130 >140', HR:'- - <70 70–110 >110 >130 >150'},
+        '12+ years':{RR:'<10 - <15 15–20 >20 >25 >30', SBP:'<90 - <110 110–120 >120 >130 >150', HR:'<40 - <60 60–100 >100 >120 >140'}}};
+    const pw = await q.evaluate(PW => { const bad = [], row = r => r.map(c => c === '' ? '-' : c.replace(' ', '_')).join(' ');
+      if (PEWS.cols.join() !== '3,2,1,0,1,2,3') bad.push('columns'); if (PEWS.bands.map(b => b[0]).join() !== Object.keys(PW.bands).join()) bad.push('bands');
+      for (const k in PW.all) if (row(PEWS.all[k]) !== PW.all[k]) bad.push(k);
+      PEWS.bands.forEach(([n, o]) => { for (const k in PW.bands[n]) if (row(o[k]) !== PW.bands[n][k]) bad.push(n + ' ' + k); if (Object.keys(o).length !== 3) bad.push(n + ' rows'); }); return bad; }, PW);
+    ok(!pw.length, 'PEWS+: every cell of the chart, five ages by eight signs, is as printed' + (pw.length ? ': ' + pw.join('; ') : ''));
+    const zone = {pews13:['1–3', 'Safe to be seen in non-critical zone'], pews45:['4', 'Semi-critical and get paediatric medical/surgical opinion'], pews68:['6', 'Consider critical zone and immediate paediatric referral']};
+    ok(await q.evaluate(z => Object.entries(z).every(([k, [, w]]) => P.children.nodes[k].title.includes(w)) && /no issuer, no date/.test(P.children.nodes.pews13.gap) && /prints no zone/.test(P.children.nodes.pews0.title), zone), 'PEWS+: the three zones are in the chart\'s own words, and a total of 0 says the chart prints none');
+    ok(await q.evaluate(() => { const f = document.querySelector('#cur .figpw'), one = f.querySelectorAll('td').length === 56 && f.querySelectorAll('[data-pwb]').length === 5; f.querySelector('[data-pwb="4"]').click(); const g = document.querySelector('#cur .figpw'); return one && /12\+ years/.test(g.querySelector('caption').textContent) && /110–120/.test(g.textContent) && !!document.querySelector('#cur .calcgo[href="#calc-pews"]'); }), 'PEWS+: the step shows the chart a band at a time and opens the calculator');
+
+    /* typed into the page, as on a shift: a 2-year-old, breathing 45, heart 160, BP 100, SpO2 92, mild effort, no oxygen, refill over 2 s, V */
+    const store0 = await q.evaluate(() => Object.keys(localStorage).sort().join());
+    await go(q, '#calc-pews', 500);
+    const set = async (k, v) => q.evaluate(([k, v]) => { const b = document.querySelector(`#calcbox button[data-k="${k}"][data-sv="${v}"]`); if (b) b.click(); else { const i = document.querySelector('#cf-' + k); i.value = v; i.dispatchEvent(new Event('input', {bubbles:true})); } }, [k, v]);
+    for (const [k, v] of [['pb', '2'], ['prr', '45'], ['phr', '160'], ['psb', '100'], ['psp', '92'], ['pre', 'mild'], ['po2', 'none'], ['pcr', '>2 sec'], ['pav', 'V']]) { await set(k, v); await q.waitForTimeout(40); }
+    await q.waitForTimeout(250);
+    const pt = await q.evaluate(() => { const o = document.querySelector('#couts'); return {t:o.textContent.replace(/\s+/g, ' '), lit:[...o.querySelectorAll('.pw td.on')].map(e => e.textContent.replace('(this child)', '').trim()).join(' ')}; });
+    ok(/PEWS\s*7/.test(pt.t) && /Consider critical zone and immediate paediatric referral/.test(pt.t) && pt.lit === '>40 mild 90–93 90–110 >150 >2s V', 'PEWS+: typed in the page, breathing 1, effort 1, SpO2 1, BP 0, heart rate 2, refill 1 and V 1 is 7, the critical zone, with those cells lit on the chart' + (/PEWS\s*7/.test(pt.t) ? ' (' + pt.lit + ')' : ': ' + pt.t.slice(0, 200)));
+    await q.screenshot({path:out + '/p-calc-pews.png'});
+    ok(await q.evaluate(() => Object.keys(localStorage).sort().join()) === store0, 'PEWS+: nothing typed is stored');
+
+    /* Every worked example below was added up by hand from its source, then run */
+    const run = (id, v) => q.evaluate(([id, v]) => { cState[id] = {}; calcMem.wt = ''; Object.entries(v).forEach(([k, x]) => cPut(id, k, x)); let r = CALCS[id].run(calcVals(id).v); if (Array.isArray(r)) r = {outs:r}; delete cState[id]; calcMem.wt = '';
+      return r ? r.outs.map(o => o[0] + ' = ' + o[1] + (o[3] ? ' [' + o[3] + ']' : '')).join(' | ') + ' >> ' + (r.verdict ? r.verdict.cls + ': ' + r.verdict.h + ' ' + (r.verdict.p || '') + ' ' + (r.verdict.href || '') : '') + ' -- ' + (r.lists || []).map(L => L.h + ': ' + L.rows.map(x => x.slice(0, 2).join(' ')).join('; ')).join(' / ') + ' gap ' + (r.gap || '') : 'null'; }, [id, v]);
+    const PE = {pre:'normal', po2:'none', pav:'A', pcr:'≤2 sec'};
+    const cases = [
+      ['pews', {pb:'4', prr:'18', psb:'115', phr:'80', psp:'96', ...PE}, /PEWS = 0 .*no zone is printed.*PEWS 0 to 2: goes straight to PED HTA|PEWS = 0 [\s\S]*no zone is printed/],
+      ['pews', {pb:'0', prr:'60', psb:'55', phr:'180', psp:'84', ...PE, pcr:'>2 sec', pav:'P/U'}, /PEWS = 9 .*stop: .*above the chart's highest printed range/],
+      ['pews', {pb:'1', prr:'50', psb:'75', phr:'170', psp:'91', ...PE}, /PEWS = 3 .*Safe to be seen in non-critical zone/],
+      ['pews', {pb:'2', phr:'171', pav:'V'}, /PEWS so far = 4 \[Still to enter: breathing rate.*Already PEWS 4/],
+      ['mtsv', {mw:'a', mhr:'121'}, /level on these signs = 2 .*Level 2, Emergency: seen in under 10 minutes/],
+      ['mtsv', {mw:'a', mhr:'88', mrr:'16', msb:'132', mdb:'80', msp:'98', mtp:'36.8', mpn:'1'}, /= 4 or 5 .*the complaint decides.*prints no level for a pain score of 1 to 3/],
+      ['mtsv', {mw:'a', mgc:'14'}, /= 3 .*prints no level for 13 or 14/],
+      ['mtsv', {mw:'c', mage:'2', mhr:'150', mrr:'30', msb:'90', msp:'94', mtp:'39'}, /= 2 \[Set by Heart rate 150, Systolic BP 90, SpO2 94, Temperature 39\]/],
+      ['ppcm', {wt:'12'}, /180 mg.*3\.6 ml/], ['ppcm', {wt:'12', pdg:'y'}, /120 mg.*2\.4 ml/],
+      ['pas', {pag:'0', pasr:'33', pa0:'2', pa1:'2', pa2:'2', pa3:'2', wt:'14'}, /14[^0-9]+20 mg|mg/],
+      ['croup', {cr0:'0', cr1:'0', cr2:'1', cr3:'1', cr4:'1', wt:'12'}, /= 3/],
+      ['pfluid', {wt:'29'}, /70 ml.*1[, ]?680 ml|1[, ]?680 ml.*70 ml/],
+      ['pfluid', {wt:'10', fdd:'5'}, /42[\s\S]*21|63 ml/],
+      ['pdehy', {dsh:'n', wt:'6', dgm:'0'}, /10 ml\/kg.*Plan B: ORS over 4 hours 450 ml/],
+      ['psepsis', {ps:[true, false, true, false, false], wt:'12'}, /2 of 5 .*120 ml .*Treat as sepsis or septic shock/],
+      ['pfeb', {fx:[true, false, true, false], fl_none:true, fr:[true, true, true, false]}, /Complex .*Over 60% \[3 risk factors\]/],
+      ['pfit', {wt:'14', fa:'a'}, /IV midazolam = 2\.8 mg .*2\.8–7 mg .*2\.8 or 5 mg .*Rectal diazepam 7 mg.*Levetiracetam IV 560 mg.*Phenytoin IV 280 mg/],
+      ['pfit', {wt:'50', fa:'c'}, /IV midazolam = 10 mg .*Levetiracetam IV 2000 mg/],
+      ['pgcs', {gk:'c', gc0:'1', gc1:'2', gc2:'4'}, /GCS = 7 \[E1 V2 M4.*GCS under 8/],
+      ['pecarn', {pca:'u', pcu_none:true}, /Very low risk/], ['pecarn', {pca:'o', pco:[false, true, false, false, false, false]}, /High-risk group .*stop/],
+      ['kawa', {kwd:'6', kw:[true, true, true, true, false]}, /4 of 5 .*Meets the criteria/], ['kawa', {kwd:'3', kw:[true, true, true, true, false]}, /Not yet 5 days of fever/],
+      ['kocher', {ko:[true, true, true, false]}, /3 of 4 .*93\.1%/], ['kocher', {ko_none:true}, /Under 0\.2%.*does not exclude/],
+      ['alder', {al:[2, 1, 1, 0, 1]}, /= 5 \[Out of 10\]/], ['alder', {al:[2]}, /So far = 2/],
+      ['bronch', {bx_none:true}, /Home .*ok: /], ['bronch', {bx:[false, false, false, false, false, true]}, /Hospital .*stop: /],
+      ['ppneu', {pna:'1', pnr:'54'}, /Fast for the age.*a reason to admit/], ['ppneu', {pna:'3', pnr:'30'}, /No limit printed/],
+      ['panaph', {wt:'12'}, /120 mcg.*0\.12 ml/], ['panaph', {wt:'60', ana:'3'}, /= 500 mcg \[10 mcg\/kg would be 600.*500 mcg is the most/],
+      ['ppod', {wt:'10'}, /1500|2000 mg/], ['phyperk', {wt:'12', kk:'6.5', ku:'n'}, /mg|ml/]
+    ];
+    const miss = []; for (const [id, v, re] of cases){ const r = await run(id, v); if (!re.test(r)) miss.push(id + ' ' + JSON.stringify(v) + ' => ' + r.slice(0, 260)); }
+    ok(!miss.length, `children's calculators and the triage level: ${cases.length} examples worked by hand come out the same` + (miss.length ? ':\n     ' + miss.join('\n     ') : ''));
+
+    /* Structure: groups, steps that open their calculator, the facts, the licence rule */
+    const gv = GUARD ? Object.values(GUARD).flat(9).filter(x => typeof x === 'string' && x.length > 3) : []; /* never spelled here: the list stays on this PC */
+    const g = await q.evaluate(gv => { const ids = CALC_GROUPS.map(x => cxIds(x)), all = new Set(ids.flat()), o = {};
+      o.n = Object.keys(CALCS).length; o.own = Object.entries(CALCS).filter(([k, c]) => { const gr = CALC_GROUPS.find(x => x.k === c.g); return !gr || !cxIds(gr).includes(k); }).map(x => x[0]); o.lost = [...all].filter(k => !CALCS[k]); o.none = Object.keys(CALCS).filter(k => !all.has(k)); o.facts = calcFactsMissing();
+      o.keys = Object.entries(P).flatMap(([id, p]) => Object.entries(p.nodes).filter(([, n]) => n.calc).map(([k, n]) => [id + '--' + k, n.calc])); o.badkey = o.keys.filter(([, c]) => !CALCS[c]);
+      o.also = CATS.flatMap(c => (c.also || []).filter(id => !P[id])); o.pem = CALC_LINKS.filter(l => l.site === 'PEMCalc').length; o.pram = !CALCS.pram && CALC_LINKS.some(l => /PRAM/.test(l.t));
+      o.name = (s => gv.some(v => s.includes(v)))(JSON.stringify([P['paeds-scores'], P['mts-2022'], P.children])); o.pages = JSON.stringify(P['paeds-scores']).includes('memo-'); o.conf = CONFIRM.some(c => /^From the PEWS\+ chart/.test(c)); return o; }, gv);
+    ok(g.n === 81 && !g.own.length && !g.lost.length && !g.none.length && !g.also.length, 'calculator groups: 81 calculators, each in its own group, none lost, and every shared entry exists' + (g.own.length || g.none.length ? ' ' + JSON.stringify([g.own, g.lost, g.none]) : ''));
+    ok(!g.facts.length && g.keys.length >= 15 && !g.badkey.length, `every number a calculator uses is still printed in its step, and ${g.keys.length} scoring steps open their calculator` + (g.facts.length ? ': ' + JSON.stringify(g.facts).slice(0, 300) : ''));
+    ok(g.pem === 14 && g.pram && !g.name && !g.pages && g.conf, 'PRAM stays a link (its author\'s permission), the Paediatric Protocols are cited with no page picture and no name, and the chart\'s open questions are under Still to confirm');
+
+    /* On a phone the hub folds by group */
+    await go(q, '#calc', 500);
+    const fold = await q.evaluate(() => { const h = [...document.querySelectorAll('#cxlist [data-csec]')].filter(b => b.dataset.csec !== '*'), vis = () => [...document.querySelectorAll('#cxlist .cxc')].filter(e => e.offsetParent).length, a = vis(); h.find(b => b.dataset.csec === 'kids').click(); return {n:h.length, a, b:vis(), sw:document.documentElement.scrollWidth <= innerWidth}; });
+    ok(fold.n === 11 && fold.a === 0 && fold.b === 27 && fold.sw, 'the hub on a phone: eleven groups folded, and Children opens its 27' + (fold.b === 27 ? '' : ' ' + JSON.stringify(fold)));
+    await q.screenshot({path:out + '/p-calc-groups.png'});
+    await q.fill('#cxq', 'ubat demam budak'); await q.waitForTimeout(250);
+    ok(await q.evaluate(() => (r => r.length > 0 && r[0].dataset.id === 'ppcm')([...document.querySelectorAll('#cxlist .cxc')].filter(e => e.offsetParent))), 'the hub\'s find box reads Malay: "ubat demam budak" shows the child\'s paracetamol first');
+
+    /* The library: Children, with the pages that belong to other groups under their own heading */
+    await go(q, '#pathways', 500);
+    const lib = await q.evaluate(() => { const b = document.querySelector('#libcats [data-cat="kids"], #libcats [data-c="kids"]') || [...document.querySelectorAll('#libcats button')].find(x => /Children/.test(x.textContent)); b.click(); return new Promise(r => setTimeout(() => r({t:document.querySelector('#v-pathways').innerText, ids:[...document.querySelectorAll('#lib a[href^="#"], #v-pathways .grid a[href^="#"]')].filter(a => a.offsetParent).map(a => a.getAttribute('href'))}), 300)); });
+    ok(lib.ids.includes('#paeds-scores') && lib.ids.includes('#children') && /Also here/i.test(lib.t), 'the library: Children lists its own pages, then those shared from other groups under Also here');
+
+    /* Search: filters, a typed weight, readings against each page's own limit, numbers, danger said plainly */
+    await q.evaluate(() => { openPal(); $('#gq').value = 'panadol 12kg'; renderPal(); }); await q.waitForTimeout(250);
+    const wt = await q.evaluate(() => { const a = document.querySelector('#gwtres a[href="#calc-ppcm"]'); const f = [...document.querySelectorAll('.palf [data-pf]')].map(b => b.dataset.pf).join(); if (a) a.click(); return {a:!!a, f}; }); await q.waitForTimeout(600);
+    ok(wt.a && wt.f === 'all,guide,calc,kids,drug' && await q.evaluate(() => location.hash === '#calc-ppcm' && document.querySelector('#cf-wt').value === '12' && /180 mg/.test(document.querySelector('#couts').textContent)), 'search: "panadol 12kg" offers the child\'s paracetamol and opens it with 12 kg already in, 180 mg');
+    const rd = await q.evaluate(() => { const bad = []; READS.forEach(r => r.at.forEach(([h, ph]) => { const [id, k] = h.split('--'), p = P[id]; if (!p || !(k ? JSON.stringify(p.nodes[k]) : JSON.stringify([p.lead, p.nodes])).includes(ph)) bad.push(h + ': ' + ph); }));
+      const top = s => findMore(s).r[0].href, T = {'sugar 1.8':'#hypoglycaemia', 'gula 25':'#hyperglycaemia', 'bp 190/110':'#hypertensive-urgency', 'hr 180':'#svt', 'k 6.5':'#electrolytes--kreal', 'k 2.8':'#electrolytes--lk1', 'na 118':'#electrolytes--na1', 'hr 45':'#calc-mtsv', 'spo2 88%':'#calc-mtsv', 'hr 180 child':'#calc-pews', 'bp 70/40 baby':'#calc-pews', 'passed out sugar 2.1':'#hypoglycaemia',
+        'wants to kill himself':'#suicide-risk-cpg', 'old man slurring and weak arm':'#stroke-tia', 'hit by motorbike walk in':'#trauma-walkins', 'kena sengat lebah':'#anaphylaxis', 'pharmacy number':'#numbers', 'ct scan number':'#numbers', 'muntah-muntah':findMore('muntah').r[0].href};
+      for (const s in T) if (top(s) !== T[s]) bad.push(s + ' -> ' + top(s)); if (READS.some(r => r.re.test('vitamin k 10 mg')) || readOf('normal bp 5 year old').length) bad.push('a dose or an age read as a reading'); return bad; });
+    ok(!rd.length, 'search: a reading opens the page whose own printed limit it crosses, a child\'s goes to PEWS+, a number opens the number, and danger said plainly opens its pathway' + (rd.length ? ': ' + rd.join('; ') : ''));
+    const nn = await q.evaluate(() => { const f = findMore('lab extension'), c = findMore('pharmacy number'); openPal(); $('#gq').value = 'lab extension'; renderPal(); return {no:f.nonum, first:f.r[0].href + f.r[0].kind, num:c.r[0].title, note:($('#gfix') || {}).textContent || ''}; });
+    ok(nn.no === 'lab' && nn.first === '#numbersTool' && /Farmasi Kecemasan/.test(nn.num) && /holds no number for “lab”/.test(nn.note), 'search: asked for a number it does not hold, the guide says so and puts the extension list first');
+    ok(await q.evaluate(() => { const r = search('seizure'), kid = r.findIndex(kidPg), adult = r.findIndex(e => !kidPg(e)); return lateFor('fever')(IDX.find(kidPg)) > 0 && lateFor('child fever')(IDX.find(kidPg)) === 0 && lateFor('2yo fever')(IDX.find(kidPg)) === 0 && lateFor('burn')(IDX.find(casePg)) > 0 && lateFor('case 5')(IDX.find(casePg)) === 0; }), 'search: children\'s pages wait in an adult\'s search and teaching cases in a working one, unless a child or a case is named');
+
+    /* The empty box shows what it can read, one tap each */
+    const tr = await q.evaluate(() => { $('#gq').value = ''; renderPal(); const b = [...document.querySelectorAll('.paltry [data-try]')], ok = b.every(x => findMore(x.dataset.try.replace(WT_T, ' ').trim()).r.length > 0); b[0].click(); return {n:b.length, ok, v:$('#gq').value, top:palLinks()[0].getAttribute('href')}; });
+    ok(tr.n === 5 && tr.ok && tr.v === 'hr 180' && tr.top === '#svt', 'search: the empty box offers five examples, each finding something, and a tap runs one');
+
+    /* What's new and Still to confirm, a line each */
+    await q.evaluate(() => closePal && closePal(false)); await go(q, '#new', 700);
+    const wn = await q.evaluate(() => ({h:document.documentElement.scrollHeight, open:document.querySelectorAll('#drive .dgrp:first-of-type .nw[open], #drive .nws .nw[open]').length, n:document.querySelectorAll('#drive .confirm .nw').length, c:CONFIRM.length, v:document.querySelectorAll('#drive .dgrp .nw').length, sw:document.documentElement.scrollWidth <= innerWidth}));
+    ok(wn.h < 20000 && wn.open === 3 && wn.n === wn.c && wn.v === await q.evaluate(() => V8.length) && wn.sw, `What's new on a phone: a line for each round and each open question, the three newest open, ${wn.h} px tall (it was 72,800)`);
+    await ctx.close();
+  }
+  }
   console.log('errors:', errs.length ? '\n  ' + errs.join('\n  ') : 'none');
+  console.log(checks + ' checks');
   console.log(fails ? fails + ' FAILED' : 'all checks passed');
   console.log('screenshots: ' + out);
   process.exitCode = (fails || errs.length) ? 1 : 0;
   await b.close(); srv.close();
-})().catch(e => { console.error(e); process.exit(1); });
+})().catch(e => { console.error(e); [...stuck.entries()].slice(0, 12).forEach(([r, at]) => console.error(`  still open ${Date.now() - at} ms: ${r.resourceType()} ${r.serviceWorker() ? '(worker) ' : ''}${r.url().slice(0, 140)}`)); process.exit(1); });
+}

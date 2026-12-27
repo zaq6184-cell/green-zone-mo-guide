@@ -131,3 +131,29 @@ Krishna answered "Yes, download it" to downloading Fleming's web appendix.
 - **What the paper says about use** (read in the manuscript's full text): it does not say which centile makes a rate abnormal; it gives several centiles so that guidelines and early warning scores can choose cut-offs for their setting, weighing the illness to be detected against misclassifying healthy and unwell children, and says the values are part of the whole assessment. Heart rate may be higher with fever or anxiety, and a manual count may underestimate it; most measurements were in awake children (asleep children's heart rates tended to be lower, P = 0.06). So the calculator names the centile a typed rate sits at, never says normal or green, and its verdict is neutral.
 - **Where the source stops:** the age bands share their ends (0 to 3 months, 3 to 6 months), so the doctor picks the band; birth has a heart rate row only, and the calculator says Web Table 4 has none; the paper gives no blood pressure or SpO2, so PEMCalc's vital signs link stays, relabelled for those two.
 - **Built:** the step `ed-scores--vitals` ("Fleming centiles"), the calculator `#calc-vitals` (Kids group; 56 calculators), a see-also from Children in the ED, and an item under Still to confirm (which ranges or centile the department and its paediatric triage use).
+
+## PEMCalc's tools, one by one (26 Dec 2026)
+
+Krishna: "https://pemcalc.com/ extract the calculator into the app". The site still states no licence: its pages read (c) 2026 Dr Kiran Nesarajah, and its references page credits each score to its own authors. So the rule of 9 and 16 Nov 2026 was kept: nothing copied from it, each tool rebuilt from its own source in the guide's own words, every number read on the page image or abstract its step names. Read on 26 Dec 2026. The first source is the MOH Paediatric Protocols for Malaysian Hospitals, 5th edition (2025): cited only (rule 3), no page or picture.
+
+| PEMCalc tool | In the guide | Source |
+|---|---|---|
+| Vital signs | `pvit` (normal values by age), and `mtsv` (the triage level) | Protocols p2, p7, p85; MTS 2022 p6, p13 |
+| Paracetamol; Oral medication | `ppcm` (fever, in mg and in ml of the ED's syrup); `ppod` (overdose, NAC) | p278, p536; p696 to p700. Its other oral drugs are not rebuilt |
+| Asthma | `pas` (Paediatric Asthma Score and doses). PRAM stays a link | p184 to p187 |
+| Croup | `croup` (Westley and doses) | p193, p194 |
+| Bronchiolitis; Pneumonia | `bronch`; `ppneu` | p188, p189; p195 to p197 |
+| Dehydration; ORS | `pdehy` (WHO signs, Plans A, B and C). The Gorelick and Friedman scales are not used | p72 to p77; MPA 2026 (facts only) |
+| Fluids; Hypoglycaemia | `pfluid` (maintenance, deficit, bolus, 10% dextrose) | p62 to p65 |
+| Paediatric GCS | `pgcs` | p298 |
+| PECARN | `pecarn` | Kuppermann 2009, abstract; Lorton 2016, CC BY |
+| Kawasaki; Kocher | `kawa`; `kocher` | p247 to p249; Kocher 1999 and 2004, Caird 2006, abstracts |
+| Anaphylaxis; Hyperkalaemia | `panaph`; `phyperk` | p738, p739; p70 |
+| Centor; Parkland | already in the guide: `mcisaac`, `burns` | |
+| Resuscitation, sedation, blood pressure centiles, febrile infant, meningitis score, sodium, calcium and magnesium, corrected age, growth, newborn resuscitation, blood products, vasoactive infusions, ventilation | links only (all answered on 26 Dec 2026) | |
+| IV medication, PICU, safety net advice, jokes | left out: the ED dosing guide covers IV drugs, and the guide has its own advice | |
+
+Also built, not on PEMCalc: `pews` (the PEWS+ chart), `psepsis` (p80), `pfeb` and `pfit` (febrile seizure p278, p279; seizure drugs p276, p277) and `alder` (Alder Hey, p740). 21 new calculators, 81 in all; 15 outside links (14 PEMCalc, MDCalc's QTc).
+
+Where a source stops, the calculator says so instead of choosing (OPEN-ITEMS.md lists each). 36 worked examples, each added up by hand from its source, are in `src/test.js`.
+

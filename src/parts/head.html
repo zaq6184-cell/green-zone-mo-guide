@@ -25,7 +25,7 @@
   --champ-1:#f2e2bb; --champ-2:#e3ca90; --champ-3:#c9a563;
   --indigo-1:#3d4597; --indigo-2:#2a3072; --indigo-3:#191d4a;
   --slate-1:#46586b; --slate-2:#2f3e4f; --slate-3:#1c2733;
-  --b-admit:#c42a20; --b-observe:#f0ae1c; --on-observe:#241900; --b-discharge:#13834c; --b-refer:#5a44c4; --b-neutral:#41544b; --b-advice:#1b5daf;
+  --b-admit:#c42a20; --b-observe:#f0ae1c; --on-observe:#241900; --c2-m:35%; --on-c2:#241900; --b-discharge:#13834c; --b-refer:#5a44c4; --b-neutral:#41544b; --b-advice:#1b5daf;
   --admit:#ae2219; --admit-soft:#fcebe9; --observe:#7d5300; --observe-soft:#fdf2d5; --discharge:#0d6f40; --discharge-soft:#e1f3e8;
   --refer:#4733ae; --refer-soft:#ece9fb; --neutral:#3a4c43; --neutral-soft:#e7eee9; --advice:#1b5daf; --advice-soft:#e6effb; --concern:#a2305a; --concern-soft:#fbe8ef;
   --skin-1:#f3d7c4; --skin-2:#e8b9a0; --skin-3:#f5e6c4;
@@ -72,7 +72,7 @@
   --paper:#e8e3d4; --paper-ink:#1f2622; --paper-line:#b9b29e;
   --mark:#5d4b0c; --scrim:rgba(0,0,0,.68); --edge:rgba(255,255,255,.1);
   --amb-1:rgba(34,170,110,.17); --amb-2:rgba(52,92,170,.13); --amb-3:#0a120e; --pearl-1:#18241d; --pearl-2:#111a15; --key-2:#131d18; --rim-hi:rgba(255,255,255,.08); --rim-lo:rgba(0,0,0,.35); --press:rgba(0,0,0,.6);
-  --sh-1:0 0 0 1px rgba(255,255,255,.02); --sh-2:0 1px 1px rgba(0,0,0,.5),0 18px 36px -18px rgba(0,0,0,.8); --sh-3:0 30px 64px -22px rgba(0,0,0,.9); --dept:#dcaee6; --dept-soft:#2b1730; --focus:var(--mint); --pic-dim:.78; --shade-k:100%; --b-admit:#9c392e; --b-observe:#b88c3b; --b-discharge:#2f6e48; --b-refer:#4d4397; --b-neutral:#3a4741; color-scheme:dark}}
+  --sh-1:0 0 0 1px rgba(255,255,255,.02); --sh-2:0 1px 1px rgba(0,0,0,.5),0 18px 36px -18px rgba(0,0,0,.8); --sh-3:0 30px 64px -22px rgba(0,0,0,.9); --dept:#dcaee6; --dept-soft:#2b1730; --c2-m:55%; --on-c2:#fff; --focus:var(--mint); --pic-dim:.78; --shade-k:100%; --b-admit:#9c392e; --b-observe:#b88c3b; --b-discharge:#2f6e48; --b-refer:#4d4397; --b-neutral:#3a4741; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#080d0b; --bg-2:#0c1310; --surface:#111a15; --surface-2:#15201a; --surface-3:#1b2821;
   --ink:#e7f0eb; --ink-2:#c8d6cf; --muted:#94a79d; --faint:#6b7e74; --line:#1f2c26; --line-2:#2c3c34;
@@ -84,7 +84,7 @@
   --paper:#e8e3d4; --paper-ink:#1f2622; --paper-line:#b9b29e;
   --mark:#5d4b0c; --scrim:rgba(0,0,0,.68); --edge:rgba(255,255,255,.1);
   --amb-1:rgba(34,170,110,.17); --amb-2:rgba(52,92,170,.13); --amb-3:#0a120e; --pearl-1:#18241d; --pearl-2:#111a15; --key-2:#131d18; --rim-hi:rgba(255,255,255,.08); --rim-lo:rgba(0,0,0,.35); --press:rgba(0,0,0,.6);
-  --sh-1:0 0 0 1px rgba(255,255,255,.02); --sh-2:0 1px 1px rgba(0,0,0,.5),0 18px 36px -18px rgba(0,0,0,.8); --sh-3:0 30px 64px -22px rgba(0,0,0,.9); --dept:#dcaee6; --dept-soft:#2b1730; --focus:var(--mint); --pic-dim:.78; --shade-k:100%; --b-admit:#9c392e; --b-observe:#b88c3b; --b-discharge:#2f6e48; --b-refer:#4d4397; --b-neutral:#3a4741; color-scheme:dark}
+  --sh-1:0 0 0 1px rgba(255,255,255,.02); --sh-2:0 1px 1px rgba(0,0,0,.5),0 18px 36px -18px rgba(0,0,0,.8); --sh-3:0 30px 64px -22px rgba(0,0,0,.9); --dept:#dcaee6; --dept-soft:#2b1730; --c2-m:55%; --on-c2:#fff; --focus:var(--mint); --pic-dim:.78; --shade-k:100%; --b-admit:#9c392e; --b-observe:#b88c3b; --b-discharge:#2f6e48; --b-refer:#4d4397; --b-neutral:#3a4741; color-scheme:dark}
 :root{font-size:calc(100% * var(--ts, 1))}
 /* Settings, Large on top of the phone's own text size (11 Dec 2026): --ts is set by applyPrefs from textScale() */
 :root[data-size="large"]{font-size:calc(112.5% * var(--ts, 1))}
@@ -3111,6 +3111,122 @@ html.tx-big .pc .ld,html.tx-big .gl span,html.tx-big #t-paths .gl span,html.tx-b
   #topbar{animation:gzLift linear both;animation-timeline:scroll(root);animation-range:0 96px}
   @keyframes gzLift{from{box-shadow:0 0 0 0 transparent}to{box-shadow:0 12px 26px -16px rgba(0,0,0,.42)}}
 }}
+/* ===== The 26 Dec 2026 round: PEWS+, the triage ladder and the calculator groups =====
+   The PEWS+ chart (.pw) is the printed chart for one age band: seven columns under their scores, tinted like the calculators' scales,
+   with the child's own cells lit in the flat outcome fills (score 2 is the one mix, between the yellow and the red). The triage
+   ladder (.mts) is the five MTS levels in the scale's own order and colours, each sign standing on its rung. Both are figures: they
+   repeat what the result above them says in words. */
+.cx-fig{min-width:0}
+/* the orange between yellow and red: dark ink on it by day, white on a deeper one at night, each at 4.5:1 or more */
+.pw,.mts{--c2:color-mix(in srgb,var(--b-admit) var(--c2-m),var(--b-observe))}
+.pw{padding:12px;border-radius:var(--r-md);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto;overscroll-behavior-x:contain}
+.pw table{width:100%;min-width:286px;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.pw caption{padding:0 3px 8px;text-align:left;font:800 var(--fs-cap)/1.3 var(--body);color:var(--muted)}
+.pw th,.pw td{height:30px;padding:0;border:0;border-radius:8px;text-align:center;vertical-align:middle;font:700 .68rem/1.1 var(--mono);letter-spacing:-.04em;color:var(--ink);background:none}
+.pw thead th{height:22px;font-size:var(--fs-cap);color:var(--ink-2)}
+.pw thead th:first-child,.pw tbody th{width:38px}
+.pw thead th:nth-child(5){width:21%}
+.pw tbody th{text-align:left;font:800 var(--fs-cap)/1 var(--body);letter-spacing:0;color:var(--ink-2)}
+.pw abbr{text-decoration:none}
+.pw td.s0{background:var(--discharge-soft)}
+.pw td.s1{background:var(--observe-soft)}
+.pw td.s2{background:color-mix(in srgb,var(--observe-soft) 45%,var(--admit-soft))}
+.pw td.s3{background:var(--admit-soft)}
+.pw td.w{font:750 var(--fs-meta)/1 var(--body);letter-spacing:-.01em}
+.pw td.e{background:var(--surface-3);opacity:.45}
+.pw td.on:not(.w){font-size:.74rem}
+.pw td.on{box-shadow:0 0 0 2px var(--surface-2),0 0 0 3.5px var(--ink)}
+.pw td.s0.on{background:var(--b-discharge);color:#fff}
+.pw td.s1.on{background:var(--b-observe);color:var(--on-observe)}
+.pw td.s2.on{background:var(--c2);color:var(--on-c2)}
+.pw td.s3.on{background:var(--b-admit);color:#fff}
+.figpw{display:grid;gap:10px;margin:14px 0}
+.figpw .seg{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}
+.figpw .seg button{min-height:44px;padding-inline:4px;white-space:nowrap}
+.mts{display:grid;gap:5px;margin:0;padding:12px;list-style:none;border-radius:var(--r-md);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.mts li{display:grid;grid-template-columns:34px minmax(0,8.4em) minmax(0,1fr);align-items:center;gap:10px;min-height:44px;margin:0;padding:5px 10px 5px 5px;border-radius:var(--r-sm);background:var(--surface)}
+.mts li > b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font:700 var(--fs-title)/1 var(--mono);color:#fff}
+.mts .l1 > b{background:var(--b-admit)}
+.mts .l2 > b{background:var(--c2);color:var(--on-c2)}
+.mts .l3 > b{background:var(--b-observe);color:var(--on-observe)}
+.mts .l4 > b{background:var(--b-discharge)}
+.mts .l5 > b{background:var(--b-neutral)}
+.mts .mt-n{display:grid;gap:2px;min-width:0}
+.mts strong{font:850 var(--fs-sm)/1.15 var(--display);letter-spacing:-.01em}
+.mts small{font:600 var(--fs-meta)/1.2 var(--body);color:var(--muted)}
+.mts .mt-c{display:flex;flex-wrap:wrap;gap:5px}
+.mts .mt-c i{padding:5px 9px;border-radius:var(--r-pill);background:var(--surface-3);font:700 var(--fs-cap)/1.15 var(--body);font-style:normal;color:var(--ink)}
+.mts .mt-c b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.mts .none{min-height:38px;background:none}
+@media (max-width:560px){
+  .mts li{grid-template-columns:34px minmax(0,1fr);gap:4px 10px}
+  .mts .mt-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+  .mts .mt-c{grid-column:2}
+  .mts .mt-c:empty{display:none}
+}
+.mts .on{background:var(--key);box-shadow:var(--rim),inset 0 0 0 2px var(--accent)}
+.mts .on small{color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){
+  .pw td.new{animation:pwPop .42s cubic-bezier(.2,1.5,.4,1) backwards}
+  @keyframes pwPop{from{transform:scale(.55);opacity:.2}}
+  .mts .mt-c i{animation:pwPop .34s cubic-bezier(.2,1.3,.4,1) backwards}
+}
+.libsec.t-champagne .lh-b:focus-visible{outline-color:var(--gold-ink)}
+/* The light jewel as an entry's banner (Children, 26 Dec 2026): dark gold ink on the title and the chips, no shadow under it */
+.run-hero.t-champagne h1{color:var(--gold-ink);text-shadow:none}
+.run-hero.t-champagne :is(.chip,.chip.j,.chip:not(.j),.badge){background:rgba(255,255,255,.5);color:var(--gold-ink);text-shadow:none;box-shadow:inset 0 0 0 1px rgba(42,31,7,.16)}
+.run-hero.t-champagne *{--focus:var(--gold-ink)}
+.calcgo{justify-self:start;margin:12px 0 4px;color:var(--accent);border-color:var(--accent)}
+.calcgo svg{width:18px;height:18px}
+/* the pale gold jewel's icon in a list: dark ink, as on its tile */
+.ic.j.t-champagne{color:var(--gold-ink)}
+/* What's new and Still to confirm, a line each (26 Dec 2026) */
+.nws{display:grid}
+.nw{border-top:1px solid var(--line)}
+.nws > .nw:first-child{border-top:0}
+.nw summary{display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 2px;list-style:none;cursor:pointer;font:800 var(--fs-ctl)/1.3 var(--body)}
+.nw summary::-webkit-details-marker,.dgrp .nw summary::after{display:none}
+.dgrp .nws{padding:0 18px 6px}
+.dgrp .nw > summary{padding-inline:0;border:0;background:none}
+.nw summary span{flex:1;min-width:0}
+.nw summary svg{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .2s}
+.nw[open] summary svg{transform:rotate(90deg)}
+.nw p{margin:0 0 12px;max-width:33em;font-size:var(--fs-sec);line-height:1.5;color:var(--ink-2)}
+.nw .links{margin:0 0 14px}
+.confirm h2 small{font:700 var(--fs-cap) var(--mono)}
+.confirm > p{margin:0 0 6px;font-size:var(--fs-sec)}
+.confirm .nw{border-color:rgba(42,31,7,.16)}
+.confirm .nw p,.confirm .nw summary svg{color:inherit}
+@media (prefers-reduced-motion:reduce){.nw summary svg{transition:none}}
+/* The hub: headings inside a group, the outside links as one card, and the groups that fold on a phone */
+.cx-sub{display:flex;align-items:center;gap:8px;margin:0;padding:15px 18px 5px;font:850 var(--fs-ctl)/1.2 var(--display);letter-spacing:-.01em;color:var(--ink-2)}
+.cx-sub svg{width:16px;height:16px}
+.cx-gb > .cx-sub:not(:first-child){border-top:1px solid var(--line)}
+.cx-sub.also{border-top:1px solid var(--line);font-size:var(--fs-sm);color:var(--muted)}
+.cx-more{padding:0 0 16px;border-top:1px solid var(--line)}
+.cx-more p{margin:0;padding:0 18px 10px;font-size:var(--fs-sm);color:var(--muted)}
+.cx-ml{display:flex;flex-wrap:wrap;gap:7px;padding:0 18px}
+.cx-note{margin:0;padding:12px 18px 0;font-size:var(--fs-sm);color:var(--muted)}
+.cx-cats button{min-height:88px}
+#cxcats[hidden],#libcats[hidden]{display:none}
+/* On a phone the home Pathways and Rules tiles take the full width, their lists in two columns: twelve topics no longer make one tall half */
+@media (max-width:760px){#t-paths,#t-rules{grid-column:1/-1}#t-paths .gl,#t-rules .gl,#t-calc .gl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}#t-calc .gl span{white-space:normal}}
+/* Five or six keys in a row (the age bands) keep one line on a phone; short pairs in a result list stay side by side */
+@media (max-width:560px){.cf-seg .seg:has(button:nth-child(5)) button{padding-inline:3px;font-size:var(--fs-sm)}}
+@media (max-width:560px){.cx-list.two dl > div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){@supports (interpolate-size:allow-keywords){
+  .cx-gb.glide{interpolate-size:allow-keywords;overflow:clip;transition:height .3s var(--ease),opacity .22s ease}
+  @starting-style{.cx-gb.glide{height:0;opacity:0}}
+}}
+/* The palette's filters: one row of keys under the search box, scrolling sideways on a narrow phone */
+.paltry{display:flex;gap:7px;margin:0 0 10px;padding:2px 2px 4px;overflow-x:auto;scrollbar-width:none}
+.paltry::-webkit-scrollbar{display:none}
+.paltry button{flex:none;white-space:nowrap;min-height:38px;padding:7px 13px;border:1.5px dashed var(--line-2);border-radius:var(--r-pill);background:none;color:var(--ink);font:700 var(--fs-sm)/1.2 var(--mono)}
+.paltry button:hover{border-color:var(--accent);color:var(--accent)}
+.palf{display:flex;gap:7px;margin:0 0 10px;padding:2px 2px 4px;overflow-x:auto;scrollbar-width:none}
+.palf::-webkit-scrollbar{display:none}
+.palf button{flex:none;min-height:38px;padding:7px 13px;border:0;border-radius:var(--r-pill);background:var(--key);box-shadow:var(--rim);color:var(--ink-2);font:750 var(--fs-sm)/1.2 var(--body);white-space:nowrap}
+.palf button[aria-pressed="true"]{background:linear-gradient(150deg,var(--emerald-1),var(--emerald-2));color:#fff;box-shadow:var(--jewel-rim)}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>

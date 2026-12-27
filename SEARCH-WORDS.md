@@ -112,3 +112,50 @@ Every search right first before is still right first. On this round's set one se
 second to fourth), and these still find nothing useful: "wants to kill himself", "bengkak bibir", "dada sakit macam ditekan",
 "breathless lying flat", "hit by motorbike walk in", "kena sengat lebah", "seizure" and "very drowsy elderly" (the guide has no
 page on seizures).
+
+## Added on 26 and 27 Dec 2026, for Krishna's eye
+
+Search words only (rule 8): each points at the guide's own words and says nothing itself.
+
+**A reading typed with its name** (`READS` in `engine.js`). It opens the page whose own printed limit it crosses; the test checks that the limit is still printed there. Between the limits nothing changes. With a child's age or word in the search, a vital sign goes to PEWS+ instead, never to an adult's limit.
+
+| Typed | Opens | The limit, as that page prints it |
+|---|---|---|
+| sugar, glucose, dxt, cbg, gula under 3.9, or over 11 | Hypoglycaemia; Hyperglycaemia | "BG under 3.9 mmol/L"; "random BG over 11 mmol/L" (ebook) |
+| bp over 180, or over 110 diastolic | Hypertensive urgency | "BP over 180/110 mmHg" (ebook) |
+| hr, pulse, nadi over 150 | SVT | "Heart rate over 150 bpm" (ebook) |
+| k, potassium, kalium over 5.2, or under 3.5 | High potassium; Low potassium | "above 5.2 mmol/L (LITFL)"; "Below 3.5 mEq/L" |
+| na, sodium under 135 | Low sodium | "Below 135 (WikEM" |
+| temp, suhu 38 or more | fever pages, dengue first; a child's: paracetamol by weight | "Fever >= 38 C" (sore throat CPG) |
+| any other hr, bp, rr, spo2 | MTS 2022: level from vital signs | the calculator reads the printed table |
+
+**A number asked for** ("pharmacy number", "ct scan number", "nombor farmasi"): the guide's own numbers and the ED extension list first. If it holds none ("lab extension"), it says so and puts the list first.
+
+**Words for a topic:**
+
+| Typed | Searches for | Check |
+|---|---|---|
+| wants to kill himself, herself, myself; self harm; cederakan diri | suicide risk | |
+| mva, rta, motorbike, hit by; kemalangan, eksiden, langgar, jatuh motor | trauma walk-ins | |
+| slurring, weak arm, arm weakness, face droop; cakap pelat, tangan lemah, kebas sebelah | stroke | is "kebas sebelah" (numb on one side) right here? |
+| bee, wasp, insect sting; sengat lebah, tebuan | anaphylaxis | a sting with no reaction also lands there |
+| breathless lying flat | heart failure | |
+| breathless, sesak nafas | also asthma and pneumonia | the PE step stays first |
+| aggressive or violent patient, mengamuk | behavioural disturbance | |
+| severe headache, sakit kepala teruk | red flags, headache | |
+| fever | dengue first | |
+| dada sakit; scald, scalded; luka; terkehel, popped out; batuk berdarah; anak | chest pain; burn; wound; dislocation; haemoptysis; child | |
+| tertelan duit syiling, tertelan bateri | swallowed coin, swallowed battery | |
+| fitting now, still fitting, status epilepticus | the child's seizure drug doses | the guide has no adult seizure page |
+| sawan, sawan demam; batuk menyalak; kurang air; tempang; ubat demam; budak, bayi, kanak-kanak | seizure, febrile seizure; croup; dehydration; limping; paracetamol; child, baby | |
+| early warning, triage score, paed triage; triaj, tahap triaj; nafas laju, nadi laju | PEWS+; triage; fast breathing, fast heart rate | |
+| panadol syrup, sirap pcm | the child's paracetamol | |
+
+A word said twice, as Malay does ("muntah-muntah"), is read once.
+
+**What comes later:** children's pages wait behind the adult ones unless the search names a child or an age under 13; the triage course's case discussions wait unless a case is asked for; a room's extension waits behind a page of the same name ("tent").
+
+**Measured** (right page first, and in the top three; the live build of 24 Dec, then this one): the review set of 220, 199 and 214, then 208 and 216; the first reader's 42, 39 and 42, then 41 and 42; the second reader's 40, 32 and 38, then 35 and 40; the 44 of 7 Dec, 27 and 33, then 39 and 42; this round's own 60, 10 and 11, then 58 and 60. Those lists had all been looked at, so 50 more were written before they were run and scored once: 30 and 42 on the live build, 36 and 44 on this one. That is the honest gain. Their misses were then looked at too (46 and 50 now). Not one search that was right first before has been lost.
+
+Still weak: "sepsis" and "seizure" (no adult page of their own), "which tube for crp" and "blood tube colour" (the guide prints no test for each tube), "bilik rawatan".
+

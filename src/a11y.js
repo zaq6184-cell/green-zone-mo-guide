@@ -22,49 +22,81 @@ const VIEWS = [
   /* 26 Nov 2026, part 3: the four topics from open teaching sites, the three procedure scenes, the burns figure and the two calculators */
   ['wounds'], ['eye-red'], ['nosebleed-ent'], ['red-flags'], ['wounds--db'], ['eye-red--chem'], ['xray-guide--kn'], ['xray-guide--wr'], ['calc-ottawa'], ['nosebleed-ent--nbfa'], ['eye-red--aac'], ['calc-burns'], ['calc-lamax'], ['calc-tetanus'], ['where'], ['calc-tca'], ['gz-rules--ivtent'], ['gz-rules--tentok'], ['gz-rules--ivcca'],
   /* 22 Dec 2026: the eight teaching entries and the new 3D figures */
+  /* 27 Dec 2026: PEWS+ filled in, the triage level, the children's scores, an open calculator group, the library's Children group, a reading and a weight in the search, an open question */
+  ['calc-pews', 'pews'], ['calc-mtsv', 'mts'], ['calc-pfit'], ['calc-pdehy'], ['calc-croup'], ['calc-pas'], ['calc', 'group'], ['children--pews'], ['mts-2022'], ['mts-2022--adult'], ['paeds-scores'], ['paeds-scores--pas'], ['pathways', 'kids'], ['search', 'reading'], ['search', 'weight'], ['search', 'nonum'], ['new', 'question'],
   ['electrolytes'], ['urticaria'], ['early-pregnancy'], ['uti'], ['needlestick'], ['zoster'], ['shoulder-dislocation'], ['abscess'], ['xray-guide--hp3'], ['xray-guide--ell'], ['xray-guide--sh2'], ['xray-guide--hd3']
 ];
-const srv = spawn(process.execPath, [path.join(__dirname, 'serve.js')], {env:{...process.env, PORT:String(port)}, stdio:'ignore'});
-const wait = ms => new Promise(r => setTimeout(r, ms));
-(async () => {
-  await wait(1200);
-  const b = await chromium.launch(), axe = fs.readFileSync(AXE, 'utf8');
-  const found = new Map(), eye = new Map(); let pages = 0;
-  for (const theme of ['light', 'dark']) {
-    const ctx = await b.newContext({viewport:{width:390, height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true, colorScheme:theme, reducedMotion:'reduce', serviceWorkers:'block'});
-    const p = await ctx.newPage();
-    for (const [h, act] of VIEWS) {
-      await p.goto(`http://127.0.0.1:${port}/#${h}`); await p.waitForFunction(() => typeof MORE !== 'undefined' && MORE && typeof curView !== 'undefined' && curView, null, {timeout:20000}); await p.waitForTimeout(400);
-      if (act === 'answer') await p.click('#v-run .opts button, #v-run button.opt').catch(() => {});
-      if (act === 'tabs') await p.click('#ptab [role="tab"]:nth-child(2)').catch(() => {});
-      if (act === 'palette') { await p.fill('#gq', 'dengue'); await p.waitForTimeout(400); }
-      if (act === 'settings') await p.evaluate(() => openSettings());
-      if (act === 'menu') await p.click('#menubtn').catch(() => {});
-      if (act === 'now') await p.evaluate(() => { const d = document.querySelector('.nowsum'); if (d) d.open = true; });
-      if (act === 'filled'){ await p.evaluate(() => { [['rr', '28'], ['sp', '90'], ['sbp', '88'], ['pr', '135'], ['tp', '39.5']].forEach(([k, v]) => { const i = document.querySelector('#cf-' + k); if (i){ i.value = v; i.dispatchEvent(new Event('input', {bubbles:true})); } }); scrollTo(0, 0); }); await p.waitForTimeout(400); }
-      if (act === 'about') await p.evaluate(() => { const d = document.querySelector('.kb-about'); if (d) d.open = true; });
-      if (act === 'alerts') await p.evaluate(() => { renderAlerts('2026-11-26'); const m = document.querySelector('#alerts .al-more'); if (m) m.click(); });
-      if (act === 'grouped') { await p.fill('#gq', 'ceftriaxone'); await p.waitForTimeout(500); }
-      if (act === 'advms'){ await p.evaluate(() => selectTab('advice')); await p.click('#tp-advice [data-advlang="ms"]').catch(() => {}); }
-      await p.waitForTimeout(300);
-      await p.addScriptTag({content:axe});
-      const r = await p.evaluate(async () => {
-        const res = await axe.run(document, {runOnly:{type:'tag', values:['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']}, resultTypes:['violations', 'incomplete']});
-        const pick = l => l.map(v => ({id:v.id, impact:v.impact, help:v.help, nodes:v.nodes.filter(n => !n.target.join(' ').match(/^(\.view\[hidden\]|\[hidden\])/)).map(n => n.target.join(' ') + (n.failureSummary ? ' :: ' + n.failureSummary.split('\n').slice(1, 2).join(' ').trim() : ''))})).filter(v => v.nodes.length);
-        return {v:pick(res.violations), i:pick(res.incomplete)};
-      });
-      pages++;
-      for (const v of r.v) { const k = v.id; if (!found.has(k)) found.set(k, {help:v.help, impact:v.impact, at:new Map()}); v.nodes.forEach(n => found.get(k).at.set(n, (found.get(k).at.get(n) || []).concat(theme[0] + ':' + h + (act ? '/' + act : '')))); }
-      for (const v of r.i) eye.set(v.id, (eye.get(v.id) || 0) + v.nodes.length);
-    }
-    await ctx.close();
-  }
+/* Day and night, each in two halves, at the same time in one browser (one-browser.js) and on ports of their own (27 Dec 2026), then one report */
+const THEME = process.env.THEME, HALF = process.env.HALF;
+function report(pages, found, eye, lost){
   console.log(`${pages} views checked (${VIEWS.length} by day and by night)`);
-  if (!found.size) console.log('no violations');
+  if (lost.length) console.log('NOT CHECKED, the page could not be brought to its state: ' + lost.join('; '));
+  if (!found.size && !lost.length) console.log('no violations');
   for (const [k, f] of found) {
     console.log(`\n${k} (${f.impact}): ${f.help} - ${f.at.size} element(s)`);
     [...f.at].slice(0, ALL ? 999 : 6).forEach(([n, w]) => console.log('   ', n.slice(0, 220), ' [' + [...new Set(w)].slice(0, 4).join(', ') + (w.length > 4 ? ' ...' : '') + ']'));
   }
   console.log('\nto check by eye (axe could not decide):', [...eye].map(([k, n]) => k + ' ' + n).join(', ') || 'none');
+}
+if (!THEME) {
+  const {oneBrowser} = require('./one-browser.js');
+  oneBrowser('chromium').then(srv => Promise.all([['light', 0], ['dark', 0], ['light', 1], ['dark', 1]].map(([t, h], i) => new Promise(res => { let o = ''; const c = spawn(process.execPath, [__filename, String(port + i)], {env:{...process.env, THEME:t, HALF:String(h), WS:srv.wsEndpoint()}}); c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); c.on('close', () => res(o)); }))).then(async outs => { await srv.close().catch(() => {});
+    const found = new Map(), eye = new Map(), lost = []; let pages = 0, bad = false;
+    for (const o of outs) { const m = /^@@(.*)$/m.exec(o); if (!m) { console.log('a pass did not finish:\n' + o.slice(-600)); bad = true; continue; }
+      const r = JSON.parse(m[1]); pages += r.pages; for (const [k, f] of r.found) { if (!found.has(k)) found.set(k, {help:f.help, impact:f.impact, at:new Map()}); f.at.forEach(([n, w]) => found.get(k).at.set(n, (found.get(k).at.get(n) || []).concat(w))); } r.eye.forEach(([k, n]) => eye.set(k, (eye.get(k) || 0) + n)); lost.push(...r.lost); }
+    if (!bad) report(pages, found, eye, lost); process.exit(bad || lost.length ? 1 : 0);
+  })).catch(e => { console.error(e); process.exit(1); });
+  return;
+}
+const srv = spawn(process.execPath, [path.join(__dirname, 'serve.js')], {env:{...process.env, PORT:String(port)}, stdio:'ignore'});
+const wait = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  await wait(1200);
+  const b = await require('./one-browser.js').browser('chromium'), axe = fs.readFileSync(AXE, 'utf8');
+  const found = new Map(), eye = new Map(), lost = []; let pages = 0;
+  for (const theme of [THEME]) {
+    const ctx = await b.newContext({viewport:{width:390, height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true, colorScheme:theme, reducedMotion:'reduce', serviceWorkers:'block'});
+    const p = await ctx.newPage();
+    const ONLY = process.env.ONLY; /* ONLY=calc-pews,new checks those alone */
+    for (const [h, act] of VIEWS.filter((v, i) => (!ONLY || ONLY.split(',').includes(v[0])) && (!HALF || i % 2 === +HALF))) {
+      /* what the last page left open is closed first (27 Dec 2026: Settings stayed over the menu button, so the menu was never opened, silently) */
+      for (let k = 0; k < 2; k++) await p.keyboard.press('Escape').catch(() => {});
+      const T = [Date.now()], missed = e => { lost.push(theme[0] + ':' + h + '/' + act + ' (' + e.message.split('\n')[0].slice(0, 80) + ')'); }; await p.goto(`http://127.0.0.1:${port}/#${h}`); T.push(Date.now()); await p.waitForFunction(() => typeof MORE !== 'undefined' && MORE && typeof curView !== 'undefined' && curView, null, {timeout:20000}); await p.waitForTimeout(400);
+      if (act === 'answer') await p.click('#v-run .opts button, #v-run button.opt', {timeout:4000}).catch(missed);
+      if (act === 'tabs') await p.click('#ptab [role="tab"]:nth-child(2)', {timeout:4000}).catch(missed);
+      if (act === 'palette') { await p.fill('#gq', 'dengue'); await p.waitForTimeout(400); }
+      if (act === 'settings') await p.evaluate(() => openSettings());
+      if (act === 'menu') await p.click('#menubtn', {timeout:4000}).catch(missed);
+      if (act === 'now') await p.evaluate(() => { const d = document.querySelector('.nowsum'); if (d) d.open = true; });
+      if (act === 'filled'){ await p.evaluate(() => { [['rr', '28'], ['sp', '90'], ['sbp', '88'], ['pr', '135'], ['tp', '39.5']].forEach(([k, v]) => { const i = document.querySelector('#cf-' + k); if (i){ i.value = v; i.dispatchEvent(new Event('input', {bubbles:true})); } }); scrollTo(0, 0); }); await p.waitForTimeout(400); }
+      if (act === 'about') await p.evaluate(() => { const d = document.querySelector('.kb-about'); if (d) d.open = true; });
+      if (act === 'alerts') await p.evaluate(() => { renderAlerts('2026-11-26'); const m = document.querySelector('#alerts .al-more'); if (m) m.click(); });
+      if (act === 'grouped') { await p.fill('#gq', 'ceftriaxone'); await p.waitForTimeout(500); }
+      const typed = q => p.evaluate(q => { openPal(); document.querySelector('#gq').value = q; renderPal(); }, q);
+      if (act === 'reading') { await typed('hr 180'); await p.waitForTimeout(400); }
+      if (act === 'weight') { await typed('panadol 12kg'); await p.waitForTimeout(400); }
+      if (act === 'nonum') { await typed('lab extension'); await p.waitForTimeout(400); }
+      if (act === 'group') await p.click('#cxlist [data-csec="kids"]', {timeout:4000}).catch(missed);
+      if (act === 'kids') await p.evaluate(() => { const x = [...document.querySelectorAll('#libcats button')].find(b => /Children/.test(b.textContent)); if (x) x.click(); });
+      if (act === 'question') await p.evaluate(() => { const d = document.querySelector('.confirm .nw'); if (d) { d.open = true; d.scrollIntoView(); } });
+      const fill = v => p.evaluate(v => v.forEach(([k, x]) => { const b = document.querySelector(`#calcbox button[data-k="${k}"][data-sv="${x}"]`); if (b) b.click(); else { const i = document.querySelector('#cf-' + k); if (i) { i.value = x; i.dispatchEvent(new Event('input', {bubbles:true})); } } }), v);
+      if (act === 'pews') { await fill([['pb', '2'], ['prr', '45'], ['phr', '160'], ['psb', '100'], ['psp', '92'], ['pre', 'mild'], ['po2', 'none'], ['pcr', '>2 sec'], ['pav', 'V']]); await p.waitForTimeout(300); }
+      if (act === 'mts') { await fill([['mhr', '121'], ['mrr', '24'], ['msp', '91'], ['mtp', '39']]); await p.waitForTimeout(300); }
+      if (act === 'advms'){ await p.evaluate(() => selectTab('advice')); await p.click('#tp-advice [data-advlang="ms"]', {timeout:4000}).catch(missed); }
+      await p.waitForTimeout(300);
+      if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({content:axe});
+      const r = await p.evaluate(async () => {
+        /* the page on show only: the pages not shown are hidden, so axe judges nothing in them, but walking them took most of the time */
+        const res = await axe.run({include:[['html']], exclude:[['.view[hidden]']]}, {runOnly:{type:'tag', values:['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']}, resultTypes:['violations', 'incomplete']});
+        const pick = l => l.map(v => ({id:v.id, impact:v.impact, help:v.help, nodes:v.nodes.filter(n => !n.target.join(' ').match(/^(\.view\[hidden\]|\[hidden\])/)).map(n => n.target.join(' ') + (n.failureSummary ? ' :: ' + n.failureSummary.split('\n').slice(1, 2).join(' ').trim() : ''))})).filter(v => v.nodes.length);
+        return {v:pick(res.violations), i:pick(res.incomplete)};
+      });
+      pages++; T.push(Date.now()); if (process.env.TIMES) console.error(`${theme} ${h}/${act || ''} goto ${T[1] - T[0]} rest ${T[2] - T[1]}`);
+      for (const v of r.v) { const k = v.id; if (!found.has(k)) found.set(k, {help:v.help, impact:v.impact, at:new Map()}); v.nodes.forEach(n => found.get(k).at.set(n, (found.get(k).at.get(n) || []).concat(theme[0] + ':' + h + (act ? '/' + act : '')))); }
+      for (const v of r.i) eye.set(v.id, (eye.get(v.id) || 0) + v.nodes.length);
+    }
+    await ctx.close();
+  }
+  console.log('@@' + JSON.stringify({pages, found:[...found].map(([k, f]) => [k, {...f, at:[...f.at]}]), eye:[...eye], lost}));
   await b.close(); srv.kill(); process.exit(0);
 })().catch(e => { console.log(e.message); srv.kill(); process.exit(1); });
