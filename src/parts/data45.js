@@ -109,7 +109,7 @@ const poPages = d => [...new Set([...d.m.map(r => r.pg), ...[...(d.say || []), .
 const PEM_ORAL = 'https://pemcalc.com/oral.html';
 const PO_DISC = 'PEMCalc is a reference tool by Dr Kiran Nesarajah (pemcalc.com). Its numbers are used here as facts, in this guide\'s own words; it has not checked this guide. Check the drug, the dose, the maximum and the child\'s kidneys and liver against your hospital\'s own protocol and the pharmacy before you prescribe.';
 P['paeds-oral'] = {
-  isnew:true, title:'Children: medicines by mouth', grp:'cpg', own:true, kinds:{neutral:'The dose'},
+  title:'Children: medicines by mouth', grp:'cpg', own:true, kinds:{neutral:'The dose'},
   src:'MOH Paediatric Protocols, 5th edition (2025), and PEMCalc (read 27 Dec 2026)',
   lead:'A child\'s dose by mouth for ' + PO.length + ' medicines: the MOH protocol\'s dose first, and PEMCalc\'s beside it. It gives the dose of a medicine you have already chosen; it does not choose one.',
   start:'menu',

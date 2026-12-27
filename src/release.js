@@ -10,7 +10,7 @@
    The guard scan reads src/guard-values.local.json (never committed) and looks at every file that differs from the last commit
    and every new file git would add: a guarded value that appears more often than in the last commit stops it, so a value that is
    already there by design (a name cited in the records under rule 3) does not. It also stops if a file that must stay on this PC
-   (LECTURE-REVIEW.md, MEMO-RUN-THROUGH.md, the guard list, sources/) is not ignored by git, or if the built page, the offline
+   (LECTURE-REVIEW.md, MEMO-RUN-THROUGH.md, the guard list, sources/) is not ignored by git, if a file the worker names would not reach the web app as it was hashed, or if the built page, the offline
    copy and its worker come from different builds. */
 const fs = require('fs');
 const path = require('path');
@@ -50,6 +50,17 @@ console.log('page ' + pid); done.push('builds agree');
 
 /* What git would carry: files changed since the last commit, and new files it does not ignore */
 const git = (...a) => execFileSync('git', a, {cwd:ROOT, encoding:'utf8', maxBuffer:1 << 28, stdio:['ignore', 'pipe', 'ignore']});
+/* Every file the worker saves or keeps must reach the web app exactly as it was hashed: one that git ignores is a 404 there, and a text file with
+   Windows line endings is stored with others, so its bytes differ. Either way the worker's install fails, for everyone (27 Dec 2026) */
+process.stdout.write('Worker files ... ');
+const listed = n => Object.keys(JSON.parse((new RegExp('const ' + n + ' = (\\{[\\s\\S]*?\\n\\});').exec(sw) || [0, '{}'])[1])).map(f => 'app/' + (f || 'index.html'));
+const PRE = listed('PRE'), want = [...PRE, ...listed('KEEP')], carried = new Set(git('ls-files', '--cached', '--others', '--exclude-standard', 'app').split('\n')), known = new Set(git('ls-files', 'app').split('\n'));
+if (PRE.length < 50) fail('Worker files', 'app/sw.js lists only ' + PRE.length + ' files to save at install.');
+const lost = want.filter(f => !carried.has(f)), crlf = want.filter(f => /\.(html|js|json|txt|webmanifest)$/.test(f) && fs.readFileSync(path.join(ROOT, f)).includes('\r\n')), added = want.filter(f => !known.has(f));
+if (lost.length) fail('Worker files', 'the worker names files git would not carry: ' + lost.join(', '));
+if (crlf.length) fail('Worker files', 'Windows line endings, which git changes, so the served bytes would not match: ' + crlf.join(', '));
+console.log(`${want.length} files, ${PRE.length} at install${added.length ? '; new, to add to the commit by name: ' + added.join(', ') : ''}`); done.push('worker files');
+
 process.stdout.write('Kept on this PC ... ');
 const mustIgnore = ['LECTURE-REVIEW.md', 'MEMO-RUN-THROUGH.md', 'src/guard-values.local.json', 'sources/watch/x'];
 const notIgnored = mustIgnore.filter(f => spawnSync('git', ['check-ignore', '-q', f], {cwd:ROOT}).status !== 0);

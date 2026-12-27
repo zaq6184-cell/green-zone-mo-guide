@@ -484,7 +484,7 @@ P['xray-guide'] = {
     el:{q:'Elbow injury: what do you need?',
       hint:'The elbow extension test is the one validated test found for deciding on an elbow film: adults and children, within 72 hours of the injury (Appelboam, BMJ 2008). ' + xsrc('Appelboam and others, BMJ 2008;337:a2428 (open access, CC BY-NC)'),
       opts:[['Does this elbow need a film? The extension test','elx'],['Read an elbow film','elr']]},
-    elx:{check:'any', q:'Was the extension test studied in a patient like this? Any of these means it was not',
+    elx:{check:'any', q:'Is this a patient the extension test was not studied in?',
       hint:'The study took adults (over 15) and children (3 to 15) within 72 hours of an elbow injury, at five emergency departments in south-west England. The first eight items are its exclusion criteria; children under 3 were not included. ' + xsrc('Appelboam and others, BMJ 2008;337:a2428'),
       items:['Extension of this elbow was already limited before the injury',
         'Altered mental state',

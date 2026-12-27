@@ -24,6 +24,13 @@ const VIEWS = [
   /* 22 Dec 2026: the eight teaching entries and the new 3D figures */
   /* 27 Dec 2026: PEWS+ filled in, the triage level, the children's scores, an open calculator group, the library's Children group, a reading and a weight in the search, an open question */
   ['calc-poral'], ['calc-poral', 'med'], ['paeds-oral'], ['paeds-oral--azith'], ['calc-pna', 'na'], ['calc-psed'], ['calc-pfinf', 'finf'], ['calc-bms'], ['calc-pcamg'], ['calc-pcage'], ['paeds-scores--seddo'], ['calc-pews', 'pews'], ['calc-mtsv', 'mts'], ['calc-pfit'], ['calc-pdehy'], ['calc-croup'], ['calc-pas'], ['calc', 'group'], ['children--pews'], ['mts-2022'], ['mts-2022--adult'], ['paeds-scores'], ['paeds-scores--pas'], ['pathways', 'kids'], ['search', 'reading'], ['search', 'weight'], ['search', 'nonum'], ['new', 'question'],
+  /* and the review's: vital signs typed once, the notes beside a question, a step and an outcome, another patient, a drug by its use, a set of vital signs and a topic with no page in the search */
+  ['calc-obs', 'obs'], ['stroke-tia--lys'], ['svt--vera'], ['stroke-tia--cva'], ['vte-cpg--nbig'], ['snakebite-moh--mpv'], ['calc-snakeav', 'snake'], ['calc-croup', 'held'], ['search', 'use'], ['search', 'signs'], ['search', 'nopage'],
+  /* and part 5: a drip and an emergency worked out, a child's drip, the arrest clock before, during (three shocks, a question standing, hypothermia
+     ticked, the line that says it may be silent), after a late start, with its answers folded and with the pulse back, the patient's note, a drip in the search */
+  ['calc-drip-norad', 'drip'], ['calc-resus-rsi', 'resus'], ['calc-resus-tox', 'resus'], ['calc-pino', 'pino'], ['arrest'], ['arrest', 'running'], ['arrest', 'late'], ['arrest', 'answered'], ['arrest', 'pulse'], ['calc-news2', 'note'], ['search', 'dripq'],
+  /* the four topics of 28 Dec 2026: a question, a step, an outcome and a tab of each kind */
+  ['heat-illness'], ['heat-illness--cool'], ['scabies'], ['scabies--treat'], ['hfmd'], ['hfmd--notify'], ['bells-palsy'], ['bells-palsy--ster'], ['bells-palsy--home'], ['bells-palsy', 'tabs'], ['tools'],
   ['electrolytes'], ['urticaria'], ['early-pregnancy'], ['uti'], ['needlestick'], ['zoster'], ['shoulder-dislocation'], ['abscess'], ['xray-guide--hp3'], ['xray-guide--ell'], ['xray-guide--sh2'], ['xray-guide--hd3']
 ];
 /* Day and night, each in two halves, at the same time in one browser (one-browser.js) and on ports of their own (27 Dec 2026), then one report */
@@ -76,6 +83,16 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       if (act === 'reading') { await typed('hr 180'); await p.waitForTimeout(400); }
       if (act === 'weight') { await typed('panadol 12kg'); await p.waitForTimeout(400); }
       if (act === 'nonum') { await typed('lab extension'); await p.waitForTimeout(400); }
+      if (act === 'use') { await typed('vf'); await p.waitForTimeout(400); }
+      if (act === 'signs') { await typed('bp 88/54 hr 122 rr 24 spo2 94'); await p.waitForTimeout(400); }
+      if (act === 'nopage') { await typed('malaria'); await p.waitForTimeout(400); }
+      if (act === 'dripq') { await typed('noradrenaline drip'); await p.waitForTimeout(400); }
+      if (act === 'drip') { await p.evaluate(() => { cPut('drip', 'iw', '60'); cPut('drip', 'dose', '0.1'); renderCalc(); }); await p.waitForTimeout(300); }
+      if (act === 'resus') { await p.evaluate(() => { cPut('resus', 'wt', '70'); renderCalc(); }); await p.waitForTimeout(300); }
+      if (act === 'pino') { await p.evaluate(() => { cPut('pino', 'ik', 'adr'); cPut('pino', 'wt', '12'); cPut('pino', 'idose', '0.2'); renderCalc(); }); await p.waitForTimeout(300); }
+      const ARREST = {running:[['start', 400], ['vf', 380], ['vf', 260], ['adr', 200], ['vf', 30], ['amio', 6]], late:[['start', 30, {m:5}]], answered:[['start', 60, {m:5}], ['pre', 50, {q:'sh', v:3}], ['pre', 45, {q:'ad', v:0}], ['pre', 40, {q:'am', v:0}], ['vf', 30]], pulse:[['start', 400], ['vf', 380], ['rosc', 20]]}[act];
+      if (ARREST) { await p.evaluate(([log, act]) => { const n = Date.now(); arrLog = log.map(([k, a, x]) => ({k, x:'', t:n - a * 1000 - (x && x.m ? x.m * 60000 : 0), ...(x && x.m ? {cy:n - a * 1000} : {}), ...x})); arrSeen = n; arrCause = new Set(act === 'running' ? ['Hypothermia', 'Toxins'] : []); if (act === 'running'){ prefs.chime = 'off'; arrAsk = {k:'amio', t:n + 1e6, x:arrSame('amio', arrFold(), n)}; } arrSync(); arrPaint(); }, [ARREST, act]); await p.waitForTimeout(400); }
+      if (act === 'note') { await p.evaluate(() => { ptAdd({h:'#calc-news2', l:'NEWS2', x:'NEWS2 is 5: urgent review'}); ptOpen(); }); await p.waitForTimeout(400); }
       if (act === 'group') await p.click('#cxlist [data-csec="kids"]', {timeout:4000}).catch(missed);
       if (act === 'kids') await p.evaluate(() => { const x = [...document.querySelectorAll('#libcats button')].find(b => /Children/.test(b.textContent)); if (x) x.click(); });
       if (act === 'question') await p.evaluate(() => { const d = document.querySelector('.confirm .nw'); if (d) { d.open = true; d.scrollIntoView(); } });
@@ -84,6 +101,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       if (act === 'med') { await p.evaluate(() => { document.querySelector('.med-g [data-pv="cloxa"]').click(); const w = document.querySelector('#cf-wt'); w.value = '18'; w.dispatchEvent(new Event('input', {bubbles:true})); }); await p.waitForTimeout(300); }
       if (act === 'na') { await p.evaluate(() => { for (const [k, v] of [['wt', 12], ['na', 118]]){ const e = document.querySelector('#cf-' + k); e.value = v; e.dispatchEvent(new Event('input', {bubbles:true})); } document.querySelector('[data-k="ns"][data-sv="y"]').click(); }); await p.waitForTimeout(300); }
       if (act === 'finf') { await p.evaluate(() => { for (const [k, v] of [['fd', 25], ['ft', 38.2], ['fa', 3.1], ['fp', .2], ['fc', 4]]){ const e = document.querySelector('#cf-' + k); e.value = v; e.dispatchEvent(new Event('input', {bubbles:true})); } document.querySelector('[data-k="fi"][data-sv="n"]').click(); document.querySelector('[data-k="fu"][data-sv="n"]').click(); }); await p.waitForTimeout(300); }
+      if (act === 'obs') { await fill([['osb', '88'], ['odb', '54'], ['ohr', '122'], ['orr', '24'], ['osp', '94'], ['otp', '38.4'], ['oo2', 'n'], ['ocn', 'A']]); await p.waitForTimeout(300); }
+      if (act === 'snake') { await fill([['grp', 'pv']]); await p.waitForTimeout(150); await fill([['sp', 'mpv']]); await p.waitForTimeout(300); }
+      if (act === 'held') { await fill([['wt', '12']]); await p.evaluate(() => { Object.values(HELD).forEach(h => { h.t -= 12 * 60000; }); nowTick(); }); await p.waitForTimeout(200); }
       if (act === 'mts') { await fill([['mhr', '121'], ['mrr', '24'], ['msp', '91'], ['mtp', '39']]); await p.waitForTimeout(300); }
       if (act === 'advms'){ await p.evaluate(() => selectTab('advice')); await p.click('#tp-advice [data-advlang="ms"]', {timeout:4000}).catch(missed); }
       await p.waitForTimeout(300);

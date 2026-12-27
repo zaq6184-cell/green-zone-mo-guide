@@ -13,9 +13,9 @@
 const TT_READ = '14 Dec 2026';
 const tsrc = t => 'Source: ' + t + '. In the guide\'s own words; read ' + TT_READ + '.';
 const T_WT = 'WikEM, Testicular torsion', T_WA = 'WikEM, Torsion of testicular appendage', T_WU = 'WikEM, Ultrasound: testicular', T_WE = 'WikEM, Epididymitis';
-const T_RT = 'RCEMLearning, Testicular pain (K Bateman, reviewed 13 Dec 2024)', T_RB = 'RCEMLearning blog, Male urological issues in the ED (R Greig, 2020; the page says it has not yet been formally reviewed)', T_RC = 'RCEMLearning blog, Abdominal pain in children (S Stew, 2024)';
-const T_LE = 'LITFL, Epididymo-orchitis (2025)', T_LU = 'LITFL, Ultrasound Case 065 (J Rippey)', T_LN = 'LITFL, Network Five: Paediatrics, part 2 (2021)';
-const T_SP = 'St Emlyn\'s, Paediatric point of care ultrasound, part I (P Hulme, 2023)', T_SM = 'St Emlyn\'s, MLA revision guide, chapter 6', T_ST = 'St Emlyn\'s, Paeds tips you won\'t find in books (N May, 2014)';
+const T_RT = 'RCEMLearning, Testicular pain (K Bateman, reviewed 13 Dec 2024)', T_RC = 'RCEMLearning blog, Abdominal pain in children (S Stew, 2024)';
+const T_LE = 'LITFL, Epididymo-orchitis (2025)', T_LU = 'LITFL, Ultrasound Case 065 (J Rippey)';
+const T_SM = 'St Emlyn\'s, MLA revision guide, chapter 6', T_ST = 'St Emlyn\'s, Paeds tips you won\'t find in books (N May, 2014)';
 const T_PP4 = 'MOH, Paediatric Protocols for Malaysian Hospitals, 4th ed. (2018, 2nd print 2019), chapter 103, The Acute Scrotum, pp 569 to 570', T_PP5 = 'MOH, Paediatric Protocols for Malaysian Hospitals, 5th ed. (2025), chapter 108 (cited only)';
 const TW_BAR = 'Barbosa JA et al. J Urol 2013;189:1859-64 (abstract)', TW_MAN = 'Manohar CS et al. Urol Ann 2018;10:20-23 (full text)';
 const TT_EBOOK = [['#scrotal-pain','Ebook: acute scrotal pain (pp 59 to 63)']];

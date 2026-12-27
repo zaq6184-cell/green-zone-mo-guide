@@ -273,7 +273,7 @@ P['animal-bites'] = {
       opts:[['Yes: a possible risk', 'cat'], ['None of these', 'wound']]},
     cat:{q:'Wound category?', hint:'From the protocol\'s flow charts (Appendices 2 and 3).', fig:'woundcat', opts:[['Category 1: Intact skin', 'cat1'], ['Category 2: Superficial wound', 'hx2'], ['Category 3: Punctured wound', 'hx3']]},
     cat1:{end:'neutral', title:'Category 1: no vaccine, no RIG', items:['Treat accordingly. No vaccine/ rabies immunoglobulin needed.'], gap:'Appendix 2 and Appendix 3, flow charts of 15.07.2022.'},
-    hx2:{q:'History of post-exposure prophylaxis?', hint:'Category 2: the rabies vaccine flow chart (Appendix 2). Category 1 & 2 need no RIG (Appendix 3).', opts:[['No', 'vac'], ['Yes, less than 3 months ago', 'prior'], ['Yes, 3 months ago or more', 'boost']]},
+    hx2:{q:'History of post-exposure prophylaxis?', hint:'Category 2: the rabies vaccine flow chart (Appendix 2). Category 1 & 2 need no RIG (Appendix 3).', opts:[['No', 'vac'], ['Yes, less than 3 months ago', 'prior'], ['Yes, 3 months ago or more', 'boost'], ['Pre-exposure prophylaxis only', 'pre']]},
     hx3:{q:'History of pre- or post-exposure prophylaxis?', hint:'Category 3: the RIG flow chart asks about pre- or post-exposure prophylaxis (Appendix 3); the vaccine flow chart asks about post-exposure prophylaxis (Appendix 2).', opts:[['No', 'rig'], ['Post-exposure, less than 3 months ago', 'prior'], ['Post-exposure, 3 months ago or more', 'boost'], ['Pre-exposure prophylaxis only', 'pre']]},
     prior:{end:'neutral', title:'Post-exposure prophylaxis less than 3 months ago: no vaccine, no RIG', items:['Treat accordingly. No vaccine/ rabies immunoglobulin needed.'], gap:'Appendix 2 (a history of post-exposure prophylaxis < 3 months) and Appendix 3 (a history of pre- or post-exposure prophylaxis: no RIG).'},
     pre:{end:'neutral', title:'Pre-exposure prophylaxis only: no RIG; the vaccine is not covered', items:['No RIG: the RIG flow chart counts a history of pre- or post-exposure prophylaxis (Appendix 3)', 'The vaccine flow chart asks only about post-exposure prophylaxis, so it gives no vaccine schedule after pre-exposure prophylaxis: discuss with the EP'], gap:'Not in the protocol: the vaccine schedule after pre-exposure prophylaxis. Listed under Still to confirm.'},
@@ -367,12 +367,14 @@ P['infection-alerts'] = {
       gap:'Source: PUI MERS-CoV flow charts (MO Drive, undated). The case definition is not in the file: check the current MOH definition.'},
     covid:{end:'neutral', title:'COVID-19 screening in the ED', items:['Screen only symptomatic patients who need ward admission or surgery'], gap:'Source: letter HKL/JK/98/140/3, 23 May 2023 (HOD meeting 3/2023).'},
     notify:{end:'neutral', title:'Notifying an infection', items:[
+      'Within 24 hours: dengue, food poisoning, HFMD, leptospirosis, measles, rubella, tuberculosis, COVID-19, mpox, cholera, diphtheria, rabies, Nipah, MERS-CoV, Ebola, avian influenza, plague, polio, yellow fever and Zika. The other diseases on the form: within seven days (MOH notification form, Rev/2026)',
       'Complete the communicable disease notification form: write the patient\'s IC number, and sign and stamp it with your name',
       'Take it to the Shift Supervisor room and record it in the Notification Record Book (your proof)',
       'The PPP U32 shift supervisor checks it, and the forms go to the UKA twice a day (8 am and 4 pm)',
-      'Dengue: notify after a positive combo test; late notification can be fined RM1,000. The announcement asks that every combo test done is notified, so order it only when it is indicated',
+      'Dengue: notify after a positive combo test; the department\'s announcement warns of a RM1,000 fine for late notification. It asks that every combo test done is notified, so order it only when it is indicated',
+      'The law since 1 May 2025 goes further: for one person a fine of up to RM10,000, up to two years in prison, or both; or a compound of up to RM5,000 (Act A1742, sections 24 and 25)',
       'Hang the red dengue tag so the diagnosis is not lost when the patient moves zones'],
-      gap:'Sources: memo HKL/JK/98/188/3/(4)23, 3 Mar 2023; dengue announcement (MO Drive).'}
+      gap:'Sources: memo HKL/JK/98/188/3/(4)23, 3 Mar 2023; dengue announcement (MO Drive); MOH notification form, Rev/2026; Act 342 as amended by Act A1742 (2025).'}
   },
   see:[['#pneumonia','Community acquired pneumonia pathway'],['#dengue','Dengue fever pathway']],
   refs:['Suspected TB criteria 1 and 2; Management of patients with suspected TB (MO Drive, Infectious Diseases / Tuberculosis)','HKL Mpox clinical pathway, updated Sept 2024','UKI memo HKL/UKI/98/242/1 and Nipah flow chart, 3 Mar 2026; ASEAN disease alert no 3, 23 Jan 2026','PUI MERS-CoV flow charts (MO Drive)','Letter HKL/JK/98/140/3: COVID-19 screening in the ED, 23 May 2023','Memo HKL/JK/98/188/3/(4)23: notification of communicable diseases, 3 Mar 2023','Dengue announcement (MO Drive, Dengue)']
@@ -461,7 +463,7 @@ P['dengue'].dept = [
     ['Social','A reliable carer; can come back; no transport or money problem']]}},
   {h:'Give and record', src:'Dengue SOP 2.0; dengue announcement; memo HKL/JK/98/188/3/(4)23, 3 Mar 2023', items:[
     'Give the dengue home care leaflet, the outpatient dengue monitoring card and a clinic appointment with a referral letter',
-    'Notify after a positive combo test (late notification can be fined RM1,000), and record the time you referred to the primary team']}
+    'Notify after a positive combo test, within 24 hours (the announcement warns of a RM1,000 fine for late notification; the law now allows more, see Notifying an infection), and record the time you referred to the primary team']}
 ];
 P['dengue'].see = [['#calc-dengue','Shock index and pulse pressure check'],['#infection-alerts--notify','Notifying an infection']];
 

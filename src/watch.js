@@ -4,7 +4,7 @@
    writes a report, sources/watch/report-<date>.md (git-ignored), and prints one line for the push notification.
 
    It checks:
-   1. Current alerts: any alert within 7 days of its date, or past it (ALERTS in parts/engine.js).
+   1. Current alerts: any alert within 7 days of its date, or past it (parts/alerts.json).
    2. Dengue: whether JKN Selangor has published a newer weekly report than the alert's. If so it downloads it to
       sources/watch/, reads page 1 with pdftotext and drafts the new week's figures and line (the draft is for Krishna's
       session to check against the PDF and apply; nothing is applied here).
@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const {execFileSync} = require('child_process');
+const AL = require('./alerts.js');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'sources', 'watch');
@@ -34,13 +35,7 @@ async function get(url, opts = {}){
 }
 
 /* 1. The alerts and their dates */
-function alerts(){
-  const src = fs.readFileSync(path.join(__dirname, 'parts', 'engine.js'), 'utf8');
-  const block = src.slice(src.indexOf('const ALERTS = ['), src.indexOf('\n];', src.indexOf('const ALERTS = [')));
-  const out = [];
-  for (const m of block.matchAll(/\{k:'([a-z]+)', s:'([^']+)'[\s\S]*?href:'([^']+)', until:'(\d{4}-\d{2}-\d{2})'/g)) out.push({k:m[1], s:m[2], href:m[3], until:m[4]});
-  return out;
-}
+function alerts(){ return AL.load().lines; }
 /* The CPGs already in the guide: each entry with grp 'cpg' and its source line */
 function guideCpgs(){
   const out = [];
@@ -70,7 +65,7 @@ const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
   report.push('', '## 2. Dengue, Selangor', '');
   const dg = A.find(a => a.k === 'dengue'), m = dg && dg.href.match(/ME(\d+)_(?:20)?(\d\d)\.pdf$/);
   if (m){
-    const yy = +m[2]; let week = +m[1], found = null;
+    const yy = +m[2]; let week = +m[1], found = null; const all = [];
     /* JKN names a report ME48_26.pdf or ME48_2026.pdf (ME47 was renamed from the first to the second by 6 Dec 2026): both are
        tried. Its own list of reports (the home page) refuses plain requests (403, 7 Dec 2026), so it is not read. */
     for (let i = 1; i <= 3; i++){
@@ -82,7 +77,7 @@ const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
         if (r.status === 200 && r.buf && r.buf.slice(0, 4).toString() === '%PDF'){ hit = {w, y, url, buf:r.buf}; break; }
         if (r.status === 401 || r.status === 403 || r.status === 429) refused = `- ${url}: refused (${r.status}), not checkable.`;
       }
-      if (hit) found = hit; else { if (refused) report.push(refused); break; }
+      if (hit){ found = hit; all.push(hit); } else { if (refused) report.push(refused); break; }
     }
     if (!found) report.push(`- No newer report than ME${week}/${yy} yet.`);
     else {
@@ -92,9 +87,22 @@ const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
       const g = re => { const x = t.match(re); return x ? x[1] : null; };
       const wk = g(/sebanyak ([\d,]+) kes demam denggi telah dilaporkan di Negeri Selangor/), cum = g(/sehingga ME\d+\/\d+, ([\d,]+) kes/), pct = g(/peningkatan sebanyak ([\d.]+)% \([\d,]+ kes\) berbanding tempoh yang sama/), deaths = g(/Sebanyak [a-z ]+\((\d+)\) kes kematian/i), dates = g(/\(Tarikh ([\d.]+ - [\d.]+)\)/);
       report.push(`- New: ME${found.w}/20${found.y} (${dates || 'dates not read'}), saved to sources/watch/${path.basename(file)}.`,
-        `- Read from page 1 (check every number against the PDF before applying): week ${wk}; weeks 1 to ${found.w} ${cum}; ${pct}% more than 2025; ${deaths} deaths.`,
-        '- To apply in a session: add the week to the dengue alert\'s `fig.v`, update `t`, `d`, `src`, `href` and `until` (a week after the next report is due), and the test\'s week checks.');
-      summary.push(`Selangor dengue week ${found.w} is out (${wk || '?'} cases)`);
+        `- Read from page 1 (check every number against the PDF before applying): week ${wk}; weeks 1 to ${found.w} ${cum}; ${pct}% more than 2025; ${deaths} deaths.`);
+      /* the new line, checked (alerts.js dengue): a draft for his word, never applied here */
+      let line = dg, bad = [];
+      for (const h of all){
+        const pdf = path.join(OUT, `ME${h.w}_${h.y}.pdf`); if (h !== found) fs.writeFileSync(pdf, h.buf);
+        let p1 = ''; try { p1 = execFileSync('pdftotext', ['-f', '1', '-l', '1', pdf, '-'], {encoding:'utf8'}); } catch(e){}
+        const x = AL.dengue(line, p1, h.url, today); if (x.bad.length){ bad = x.bad.map(b => `ME${h.w}: ${b}`); break; } line = x.line;
+      }
+      const now = AL.load(), draft = path.join(OUT, 'alerts-draft.json');
+      if (!bad.length){
+        const next = {at: today > now.at.slice(0, 10) ? today : now.at.slice(0, 10) + '.' + (+(now.at.split('.')[1] || 0) + 1), lines: now.lines.map(l => l.k === 'dengue' ? JSON.parse(JSON.stringify(line)) : l)};
+        bad = AL.faults(next); if (!bad.length) fs.writeFileSync(draft, JSON.stringify(next, null, 1) + '\n');
+      }
+      report.push(...(bad.length ? ['- No draft: ' + bad.join('; ') + '. Read the PDF by hand.'] : [`- Draft: sources/watch/alerts-draft.json, every figure checked against the report's table, its own sums and the week before. The new line: "${line.t}"`,
+        '- To publish it, at Krishna\'s word: `node alerts.js --use ../sources/watch/alerts-draft.json` in src/, then commit src/parts/alerts.json and app/data/alerts.json and push. No build is needed.']));
+      summary.push(`Selangor dengue week ${found.w} is out (${wk || '?'} cases)${bad.length ? ', read it by hand' : ', draft ready'}`);
     }
   }
 

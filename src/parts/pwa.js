@@ -36,6 +36,7 @@
     try { await o.prompt(); const c = await o.userChoice; return !!c && c.outcome === 'accepted'; } catch (e) { return false; } finally { update(); }
   }
   window.GZ_PWA = {
+    kept: () => !!(navigator.serviceWorker && navigator.serviceWorker.controller), /* the worker answers with no signal: the last current alerts are among what it keeps */
     info: () => ({state, saved: last ? last.saved : 0, of: last ? last.of : 0, bytes: last ? last.bytes : 0, played: last ? last.played : 0,
       offer: !!offer, installed: installed(), online: navigator.onLine !== false}),
     install
@@ -134,7 +135,11 @@
     if (document.querySelector('#gz-upd')) return;
     const t = document.createElement('div');
     t.className = 'toast upd'; t.id = 'gz-upd'; t.setAttribute('role', 'status');
-    t.innerHTML = `<span>New version ready</span><button type="button" class="tb">Reload</button><button type="button" class="tx" aria-label="Not now">${typeof svg === 'function' ? svg('x') : '×'}</button>`;
+    /* a reload clears what lives on the screen only: the bedside reminders and clocks, the 20-minute clotting timer among them */
+    const said = () => { const live = typeof rems === 'undefined' ? 0 : rems.length; if (typeof arrLog !== 'undefined' && arrLog.length) return 'New version ready. Reloading clears the arrest clock and its log'; if (typeof ptk !== 'undefined' && ptk.length) return 'New version ready. Reloading clears this patient\'s note' + (live ? ' and your reminders' : ''); return 'New version ready' + (live ? `. Reloading clears your ${live === 1 ? 'running reminder' : live + ' running reminders'}` : ''); };
+    const say = () => { const s = t.querySelector('span'); if (s && s.textContent !== said()) s.textContent = said(); };
+    addEventListener('gz-rem', () => setTimeout(say, 0));
+    t.innerHTML = `<span>${said()}</span><button type="button" class="tb">Reload</button><button type="button" class="tx" aria-label="Not now">${typeof svg === 'function' ? svg('x') : '×'}</button>`;
     t.querySelector('.tb').addEventListener('click', () => location.reload());
     t.querySelector('.tx').addEventListener('click', () => t.remove());
     document.body.appendChild(t);
@@ -142,8 +147,12 @@
 
   sw.addEventListener('message', e => {
     const d = e.data || {};
-    if (d.gz === 'ready'){ state = 'saved'; if (d.page && d.page !== PAGE) offerReload(); ask(); }
-    else if (d.gz === 'status'){ state = 'saved'; last = d; update(); }
+    if (d.gz === 'ready'){
+      state = 'saved'; if (d.page && d.page !== PAGE) offerReload(); ask();
+      /* the antidote guide and the abbreviation list may have come from the older build's copy while this one was being saved: read them again */
+      if (had) try { [[AX, 'antidotes', renderAx], [KB, 'abbreviations', renderKb]].forEach(([x, v, draw]) => { if (x.state !== 'ready') return; x.state = 'idle'; if (!document.querySelector('#v-' + v).hidden) draw(); }); } catch (e) {}
+    }
+    else if (d.gz === 'status'){ state = d.whole === false ? 'saving' : 'saved'; last = d; update(); }
     else if (d.gz === 'missing'){ missing = d; if (!saving) allUI(); }
   });
   /* The first time the worker takes charge of this page, pass the fonts the page has already loaded through it once (they
@@ -160,7 +169,12 @@
     /* A patient opening home care advice from a QR code (#pt-...) gets the advice only: no worker, nothing saved ahead */
     if (/^#pt-/.test(location.hash)) return;
     const r = sw.register('sw.js', {scope: './'});
-    Promise.resolve(r).then(reg => { if (!reg) state = 'failed'; else if (sw.controller) state = 'saved'; ask(); }, () => { state = 'failed'; update(); });
+    Promise.resolve(r).then(reg => {
+      if (!reg) state = 'failed'; else if (sw.controller) state = 'saved'; ask();
+      /* A guide left open all shift asks for a newer build when it comes back on screen, at most once an hour: a corrected dose waited for a reload */
+      let asked = Date.now();
+      if (reg && reg.update) document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' || Date.now() - asked < 3600e3 || navigator.onLine === false) return; asked = Date.now(); Promise.resolve(reg.update()).catch(() => {}); });
+    }, () => { state = 'failed'; update(); });
     if (installed() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   };
   if (document.readyState === 'complete') go(); else addEventListener('load', go);

@@ -63,14 +63,14 @@ P['suicide-risk-cpg'] = {
 /* Tuberculosis, 4th edition (MaHTAS, 2021): the patient who may have TB, first tests, notification, and drug reactions */
 P['tb-cpg'] = {
   title:'Tuberculosis: CPG 4th edition (2021)', grp:'cpg', src:'CPG Management of Tuberculosis, 4th ed. (2021)',
-  lead:'The national TB guideline (2021) for the emergency department: who to suspect, the first tests, notification within seven days, reactions to TB drugs that bring patients back, and when to refer. Isolation is the department\'s memo: the CPG does not cover it.',
+  lead:'The national TB guideline (2021) for the emergency department: who to suspect, the first tests, notification (within 24 hours of diagnosis since 2026), reactions to TB drugs that bring patients back, and when to refer. Isolation is the department\'s memo: the CPG does not cover it.',
   kw:'tb tuberculosis ptb batuk kering cough haemoptysis night sweats sputum afb xpert notification notify anti-tb drug reaction dili hepatitis rash batuk darah',
   start:'menu',
   nodes:{
     menu:{q:'What do you need?', hint:'CPG Management of Tuberculosis, 4th edition (MaHTAS, 2021). Printed page numbers. "TB in healthcare workers" and drug-resistant TB are covered by separate guidelines (p vi).', opts:[
       ['Could this be TB? (2, p2)','sus'],
       ['First tests (p2 to 3, p9)','inv'],
-      ['Notify (p2)','notify'],
+      ['Notify: within 24 hours of diagnosis','notify'],
       ['Isolation in the department','iso'],
       ['A patient on TB drugs with a rash, jaundice or other reaction (p58 to 63)','adr'],
       ['When to refer','ref']]},
@@ -87,9 +87,12 @@ P['tb-cpg'] = {
       '"Sputum should be sent for Xpert Ultra if smear negative pulmonary tuberculosis is suspected." (Recommendation 6, p9)',
       '"In patients suspected to have smear negative PTB, referral to a centre with experience in TB management is indicated." (p9)'],
       next:'notify'},
-    notify:{end:'neutral', title:'Notify within seven days', items:[
+    notify:{end:'neutral', title:'Notify within 24 hours of diagnosis', items:[
+      'Within 24 hours of diagnosis: the Ministry\'s Case Definitions for Infectious Diseases (4th edition, 2026, pp 94 and 114) and its notification form (Rev/2026)',
+      'This guideline is older and prints seven days:',
       '"All patients with clinically diagnosed or bacteriologically confirmed tuberculosis must be notified under the Prevention and Control of Infectious Diseases Act, 1988 (Act 342) to the District Health Office. TB notification is mandatory within seven days of diagnosis and failure to notify is compoundable." (p2)'],
-      gap:'Source: CPG Management of Tuberculosis, 4th ed. (2021), p2. Who notifies from the emergency department is the department\'s practice, not in the CPG.'},
+      links:[['#infection-alerts--notify','Notifying an infection: HKL\'s form']],
+      gap:'Sources: MOH, Case Definitions for Infectious Diseases in Malaysia, 4th edition (2026), and notification form Rev/2026; CPG Management of Tuberculosis, 4th ed. (2021), p2.'},
     iso:{end:'neutral', title:'Isolation: the department\'s memo, not the CPG', items:[
       'The CPG has no section on isolation, airborne precautions or masks for a suspected patient. The department\'s suspected TB steps are on Infection alerts.',
       'The only related line: "Breastfeeding should be continued in lactating mothers because the amount of anti-TB drug in breastmilk is minimal. However, surgical mask should be used if the mother is infectious." (p20 to 21)'],
@@ -101,7 +104,12 @@ P['tb-cpg'] = {
       'Liver: "anti-TB treatment that contains RIF, INH or PZA must be stopped immediately when DILI is suspected." American Thoracic Society criteria: "in patients with symptomatic hepatitis, an ALT ≥3 times the upper limit of normal (ULN)"; "in patients without any symptoms, an ALT ≥5 times the ULN." (p60 to 61)',
       'Skin: "SCARs are potentially life-threatening and hence patients with suspected SCAR should be referred to dermatologists for co-management." (p60)',
       '"for mild to moderate ADR, treat the symptom and continue TB treatment." "for severe ADR, withhold or switch the anti-TB regimen." (p63)'],
-      next:'adrout'},
+      next:'adrq'},
+    adrq:{q:'Is a severe reaction suspected?', hint:'Among them: drug-induced liver injury (DILI), and severe skin reactions (SCARs), "potentially life-threatening" (p60 to 61).', opts:[['Yes, or not sure','adrout'],['No: mild to moderate','adrmild']]},
+    adrmild:{end:'neutral', title:'Mild to moderate: treat the symptom, continue TB treatment', items:[
+      '"for mild to moderate ADR, treat the symptom and continue TB treatment." (p63)',
+      '"All patients with ADR should be treated compassionately, offered symptomatic treatment & given reassurance of getting good medical care." (Quick Reference, p7)'],
+      gap:'Source: CPG Management of Tuberculosis, 4th ed. (2021), p63 and its Quick Reference, p7. Not in the source: a drug or dose for the symptom, or when to review.'},
     adrout:{end:'refer', title:'Severe reaction: stop or switch, and refer', items:[
       '"Patients with suspected severe ADR, including DILI, should have their TB treatment stopped immediately or switched to an alternative anti-TB regimen. All patients with ADR should be treated compassionately, offered symptomatic treatment & given reassurance of getting good medical care. They should be referred to specialists for drug challenge/dechallenge or drug desensitisation when indicated." (Quick Reference, p7)',
       '"In anti-TB DILI, liver function should be monitored closely, and anti-TB drugs be reintroduced when the liver function becomes normal. Physicians/paediatricians with experience managing TB should be consulted." (p60 to 61)'],

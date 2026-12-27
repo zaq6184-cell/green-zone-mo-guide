@@ -268,3 +268,16 @@ Also changed: the `page` fields of `pain` ("45–51") and `paracetamol-overdose`
 - **Dengue row 14, ideal body weight for women (p31):** the cell now shows the print, "45.5 kg + 0.98 × (height in cm − 152)", and says the dengue CPG, 4th edition, prints 0.91 and the calculators use 0.91. Read from the page by the main session too.
 - **B43, midazolam for a child (p8):** still not applied (the calculator quotes the cell). Read from the page by the main session: "IM 0.1-0.2 mg/kg – 0.5mg/kg" is in the Starting Dose column, so the guide's "max 0.5 mg/kg" is a reading of the print, not the print. It is an open item.
 - **`engine.js`:** the paracetamol calculator's source is "Ebook p52"; the adjusted weight calculator's note says the ebook prints 0.98 for women and the CPG 0.91.
+
+
+## Part 6: 27 Dec 2026, from the review of the whole guide
+
+Three places where the guide's route was not the page's, or where the page leaves the MO with no way on, and one left as it was. Each was read again on its page image. No dose, criterion or number changed.
+
+- **Pain, after the morphine protocol (p49, PA-75):** a score still not over 6 went straight to going home. The page sends it back to charts (1) and (2), so it now goes to the reassessment question: under 4 to the green box, 4 to 6 to moderate pain, over 6 to the protocol. The line "refer to Clinical Pathway for Pain (1) and (2)" is gone from the green box, since the route itself does it.
+- **SVT, after verapamil, esmolol or amiodarone (p55), not changed:** neither drug box has a way out on the page (the arrow to the discharge criteria leaves the heart failure question), and the guide goes on to the discharge criteria, as before. A question of the guide's own ("Reverted to sinus rhythm?", and a patient still in SVT to the EP) was written on 27 Dec and taken out before release on 28 Dec: the page does not print it, and Krishna has not said that it may be added (rule 5). A note beside both drug steps says what the page does print. The question is put to him again.
+- **Scrotal pain, "Which diagnosis?" (p59 to 61):** only page 60's three diagnoses could be chosen. Page 59's own box for a diagnosis other than torsion, with page 61's 4-hour review and its rule for a child, is now a fourth answer. Both non-urgent endings now say who authorises home, as page 61 does: "by Urology/ Paediatric Surgery doctor".
+- **Stroke (p28):** the question on time says that the page prints no answer for an onset nobody saw, or on waking.
+- Also: "Obsess" is spelled as elsewhere in one line of the ACS notes.
+
+Everything else the review found missing or different stands beside the step as a note (`src/parts/data46.js`), never inside the ebook's own words.

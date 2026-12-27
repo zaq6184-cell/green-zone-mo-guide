@@ -3,8 +3,8 @@
    id and every file it handles with its hash (the first 16 hex digits of its SHA-256). The claude.ai artifact never has
    it, and pwa.js registers it only on github.io and localhost.
 
-   Install    The page, the manifest and the small stills (img/, tiles/, the film covers in media/ and the poster
-              thumbnails) go into a cache named for this build. Every copy must match the build's hash, so a stale copy
+   Install    The page, the manifest, the small stills (img/, tiles/, the film covers in media/ and the poster thumbnails)
+              and, since 27 Dec 2026, the antidote guide, the abbreviation list and the reminder chime go into a cache named for this build. Every copy must match the build's hash, so a stale copy
               is never kept, and a file unchanged since an earlier build is copied from the old cache, not downloaded
               again. Only the page is essential: a still that fails now is saved when it is first shown. With Data Saver
               on, only the page and the manifest are fetched ahead.
@@ -27,6 +27,9 @@
               that same download, so nothing is fetched twice; a poster sheet once it has been opened. Each must match
               the build. Kept files survive updates while they are unchanged, and films and sounds are served in byte
               ranges, so they seek offline.
+   Alerts     data/alerts.json, the current alerts (27 Dec 2026): from the network, since it can be newer than the build, and the last copy
+              (the first is taken at install) for when there is none. Its hash is in no list here. The page checks it before it shows a
+              line of it.
    Fonts      The Google Fonts stylesheet and font files are kept as the page loads them, so the guide keeps its type.
    Everything Settings, "Save everything" (12 Nov 2026): on a tap only, the page asks which kept files are still missing
               (with their sizes) and fetches each one in full; the fetch passes through this worker, which keeps it as above.
@@ -36,7 +39,7 @@ const VERSION = '__VERSION__', PAGE = '__PAGE__';
 const PRE = __PRE__;   /* path: hash, saved at install ('' is the page) */
 const KEEP = __KEEP__; /* path: hash, kept once used */
 const SIZE = __SIZE__; /* path: bytes, for the kept files: what Save everything would download */
-const NAME = 'green-zone-mo-guide-', CACHE = NAME + VERSION, KEPT = NAME + 'kept', FONTS = NAME + 'fonts';
+const NAME = 'green-zone-mo-guide-', CACHE = NAME + VERSION, KEPT = NAME + 'kept', FONTS = NAME + 'fonts', NEWS = NAME + 'alerts';
 const BASE = new URL('./', self.location.href).href;
 const WAIT = 1500, GIVE_UP = 30000;
 let pending = null; /* the page request on its way: {got, at} */
@@ -45,7 +48,7 @@ const PLAYED = /^(media|audio|clips)\/.+\.(mp4|mp3)$/; /* the films and sounds a
 const hash = async buf => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
 const pathOf = url => url.startsWith(BASE) ? decodeURIComponent(url.slice(BASE.length).split(/[?#]/)[0]) : null;
 const own = (body, type, extra) => new Response(body, {headers: Object.assign({'Content-Type': type || ''}, extra)});
-const older = names => names.filter(n => n.startsWith(NAME) && ![CACHE, KEPT, FONTS].includes(n));
+const older = names => names.filter(n => n.startsWith(NAME) && ![CACHE, KEPT, FONTS, NEWS].includes(n));
 const has = (o, k) => k !== null && Object.prototype.hasOwnProperty.call(o, k);
 
 self.addEventListener('install', e => e.waitUntil((async () => {
@@ -54,6 +57,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   const lean = !!(self.navigator.connection && self.navigator.connection.saveData);
   await Promise.all(Object.keys(PRE).filter(p => p === '' || p === 'manifest.webmanifest' || !lean)
     .map(p => save(cache, earlier, p).catch(err => { if (p === '') throw err; })));
+  if (!lean) await fetch(BASE + 'data/alerts.json', {cache: 'no-cache'}).then(async r => { if (r.ok) await (await caches.open(NEWS)).put(BASE + 'data/alerts.json', r); }).catch(() => {});
   await self.skipWaiting();
 })()));
 
@@ -97,7 +101,7 @@ self.addEventListener('message', e => {
       return Promise.all((await c.keys()).map(async r => ({p: pathOf(r.url), size: (await (await c.match(r)).blob()).size})));
     }));
     const mine = pre.filter(x => has(PRE, x.p)), sum = a => a.reduce((s, x) => s + x.size, 0);
-    e.source.postMessage({gz: 'status', page: PAGE, version: VERSION, saved: mine.length, of: Object.keys(PRE).length,
+    e.source.postMessage({gz: 'status', page: PAGE, version: VERSION, whole: mine.some(x => x.p === ''), saved: mine.length, of: Object.keys(PRE).length,
       bytes: sum(mine) + sum(kept), played: kept.filter(x => PLAYED.test(x.p || '')).length});
   })());
 });
@@ -108,6 +112,7 @@ self.addEventListener('fetch', e => {
   const p = pathOf(req.url);
   if (p !== null){
     if (p === '' || p === 'index.html') e.respondWith(page(e));
+    else if (p === 'data/alerts.json') e.respondWith(news(e));
     else if (has(PRE, p)) e.respondWith(still(e, p));
     else if (has(KEEP, p)) e.respondWith(/\.(mp4|mp3)$/.test(p) ? media(e, p) : later(e, p));
     return; /* anything else (sw.js, the icons) goes to the network as usual */
@@ -129,7 +134,11 @@ async function page(e){
   const {got, at} = pending;
   const answer = a => new Response(a.body, a.init); /* each open its own copy of the one answer */
   const saved = await caches.match(BASE, {cacheName: CACHE});
-  if (!saved) return got.then(answer); /* an error page too: shown only when nothing is saved */
+  if (!saved){ /* an error page too: shown only when nothing is saved. A saved copy that has gone (the browser cleared it, or another site on this address did) is put back from the
+                  same answer, if it is this build's page: until 27 Dec 2026 it stayed lost until the next build */
+    e.waitUntil(got.then(async a => { if (a.ok && await hash(a.body) === PRE['']) await (await caches.open(CACHE)).put(BASE, own(a.body, 'text/html; charset=utf-8')); }).catch(() => {}));
+    return got.then(answer);
+  }
   const left = WAIT - (Date.now() - at);
   let timer, res = null;
   if (left > 0) res = await Promise.race([got.catch(() => null), new Promise(r => { timer = setTimeout(r, left, null); })]);
@@ -137,6 +146,15 @@ async function page(e){
   if (res && res.ok) return answer(res);
   e.waitUntil(got.catch(() => {})); /* a late answer still lands in the browser's cache, ready for the next update */
   return saved;
+}
+
+async function news(e){
+  const url = BASE + 'data/alerts.json', c = await caches.open(NEWS);
+  try {
+    const res = await fetch(url, {cache: 'no-cache'});
+    if (res.ok){ e.waitUntil(c.put(url, res.clone()).catch(() => {})); return res; }
+  } catch (x) {}
+  return (await c.match(url)) || new Response('', {status: 504});
 }
 
 async function still(e, p){

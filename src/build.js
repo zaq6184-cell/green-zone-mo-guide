@@ -23,11 +23,12 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const strip = require('./strip.js');
 
 const PARTS = path.join(__dirname, 'parts');
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const APP = path.join(OUT, 'app');
-const SCRIPTS = ['data.js', 'data2.js', 'data3.js', 'data4.js', 'data5.js', 'data6.js', 'data7.js', 'data8.js', 'data9.js', 'data10.js', 'data11.js', 'data12.js', 'data13.js', 'data14.js', 'data15.js', 'data16.js', 'data17.js', 'data18.js', 'data19.js', 'data20.js', 'data21.js', 'data22.js', 'data23.js', 'data24.js', 'data25.js', 'data26.js', 'data27.js', 'data28.js', 'data29.js', 'data30.js', 'data31.js', 'data32.js', 'data33.js', 'data34.js', 'data35.js', 'data36.js', 'data37.js', 'data38.js', 'data39.js', 'data40.js', 'data41.js', 'data42.js', 'data43.js', 'data44.js', 'data45.js', 'engine.js'];
+const SCRIPTS = ['data.js', 'data2.js', 'data3.js', 'data4.js', 'data5.js', 'data6.js', 'data7.js', 'data8.js', 'data9.js', 'data10.js', 'data11.js', 'data12.js', 'data13.js', 'data14.js', 'data15.js', 'data16.js', 'data17.js', 'data18.js', 'data19.js', 'data20.js', 'data21.js', 'data22.js', 'data23.js', 'data24.js', 'data25.js', 'data26.js', 'data27.js', 'data28.js', 'data29.js', 'data30.js', 'data31.js', 'data32.js', 'data33.js', 'data34.js', 'data35.js', 'data36.js', 'data37.js', 'data38.js', 'data39.js', 'data40.js', 'data41.js', 'data42.js', 'data43.js', 'data44.js', 'data45.js', 'data46.js', 'data47.js', 'data48.js', 'clock.js', 'engine.js'];
 const stop = msg => { console.error(msg); process.exit(1); };
 
 /* LF line endings throughout, as git keeps the files (.gitattributes), so the hashes in sw.js match what GitHub Pages serves */
@@ -40,7 +41,7 @@ const hash16 = data => crypto.createHash('sha256').update(data).digest('hex').sl
    "// @light" (or sits in a block that opens with a "@light" comment and closes with an "@end light" comment), and stays in the first script at its file's place, so every
    entry the first script has is whole. MORE_IDS names the entries still to come and P_ORDER the order of every entry, as in a
    single script. The artifact page is the same two scripts. */
-const HEAVY = new Set(['data4.js', 'data5.js', 'data6.js', 'data7.js', 'data9.js', 'data13.js', 'data14.js', 'data15.js', 'data16.js', 'data17.js', 'data24.js', 'data34.js', 'data35.js', 'data36.js', 'data38.js', 'data39.js', 'data41.js', 'data42.js', 'data44.js', 'data45.js']);
+const HEAVY = new Set(['data4.js', 'data5.js', 'data6.js', 'data7.js', 'data9.js', 'data13.js', 'data14.js', 'data15.js', 'data16.js', 'data17.js', 'data24.js', 'data34.js', 'data35.js', 'data36.js', 'data38.js', 'data39.js', 'data41.js', 'data42.js', 'data44.js', 'data45.js', 'data46.js', 'data47.js', 'data48.js']);
 const parts2 = (text) => {
   const light = [], heavy = []; let on = false;
   for (const l of text.split('\n')){
@@ -54,7 +55,7 @@ const parts2 = (text) => {
 /* Run the data files as the page will (nothing else runs: they only fill P) to learn every entry's place and which entries the
    second script brings; the first script's data must run without the second */
 const keysOf = files => { const src = files.join('\n') + '\nreturn Object.keys(P);'; try { return new Function(src)(); } catch (e) { stop('The data does not run: ' + e.message); } };
-const DATA = SCRIPTS.filter(f => f !== 'engine.js');
+const DATA = SCRIPTS.filter(f => f !== 'engine.js' && f !== 'clock.js'); /* clock.js (the arrest clock, the patient's note) is code, not data */
 const P_ORDER = keysOf(DATA.map(read));
 const lightKeys = new Set(keysOf(DATA.map(f => HEAVY.has(f) ? parts2(read(f)).light : read(f))));
 const MORE_IDS = P_ORDER.filter(id => !lightKeys.has(id));
@@ -65,10 +66,17 @@ const MORE_IDS = P_ORDER.filter(id => !lightKeys.has(id));
   globalThis.P_ORDER_ = P_ORDER;
   const whole = runP(DATA.map(read).join('\n'));
   const two = runP(DATA.map(f => HEAVY.has(f) ? parts2(read(f)).light : read(f)).join('\n') + '\n' + DATA.filter(f => HEAVY.has(f)).map(f => parts2(read(f)).heavy).join('\n'));
+  /* Without its comments (strip.js) the data must build the same entries too */
+  if (runP(strip.js(DATA.map(read).join('\n'))) !== whole) stop('strip.js changed an entry: build with the comments in until it is mended.');
   delete globalThis.P_ORDER_;
   if (whole !== two){ const a = JSON.parse(whole), b = JSON.parse(two), i = a.findIndex((x, j) => JSON.stringify(x) !== JSON.stringify(b[j])); stop('In two parts the entry ' + a[i][0] + ' comes out differently: a line in a second-part file that changes another entry needs "// @light", or a first-part line that changes a second-part entry must wait for it (MORE_AFTER, see data20.js).'); }
 }
-const js1 = `const MORE_IDS = new Set(${JSON.stringify(MORE_IDS)}), P_ORDER = ${JSON.stringify(P_ORDER)};\n` +
+/* The current alerts (parts/alerts.json, checked by alerts.js): in the page, and beside it as data/alerts.json for the web app to read when a newer list is out */
+const AL = require('./alerts.js'), alerts = AL.load();
+{ const bad = AL.faults(alerts, P_ORDER); if (bad.length) stop('parts/alerts.json: ' + bad.join('; ')); }
+fs.mkdirSync(path.join(APP, 'data'), {recursive: true});
+fs.writeFileSync(path.join(APP, 'data', 'alerts.json'), AL.served(alerts));
+const js1 = `let ALERTS_AT = ${JSON.stringify(alerts.at)}, ALERTS = ${JSON.stringify(AL.clean(alerts).lines)};\nconst MORE_IDS = new Set(${JSON.stringify(MORE_IDS)}), P_ORDER = ${JSON.stringify(P_ORDER)};\n` +
   SCRIPTS.map(f => HEAVY.has(f) ? parts2(read(f)).light : read(f)).join('\n');
 const js2 = SCRIPTS.filter(f => HEAVY.has(f)).map(f => parts2(read(f)).heavy).join('\n') + '\ngzMore();';
 const js = js1 + '\n' + js2;
@@ -80,8 +88,12 @@ try {
   stop('The joined script does not parse: ' + e.message);
 }
 
+/* The page leaves the source's comments behind (strip.js, 27 Dec 2026): 92 KB less for a phone to download, about 8% */
 const head = read('head.html');
-const page = head + '\n<script>\n' + js1 + '\n</script>\n<script>\n' + js2 + '\n</script>\n';
+const lean = (f, text) => { try { return f(text); } catch (e) { stop('strip.js could not leave the comments out: ' + e.message); } };
+const out1 = lean(strip.js, js1), out2 = lean(strip.js, js2);
+try { new Function(out1 + '\n' + out2); new Function(out1); } catch (e) { stop('Without its comments the script does not parse: ' + e.message); }
+const page = lean(strip.html, head) + '\n<script>\n' + out1 + '\n</script>\n<script>\n' + out2 + '\n</script>\n';
 if (!page.startsWith('<title>')) console.warn('Warning: the page should start with its <title> (the artifact host reads it from the first 8 KB).');
 if (/serviceWorker|manifest\.webmanifest|apple-touch-icon|\bsw\.js\b/.test(page)) stop('The artifact page must not mention the service worker, the manifest or the touch icon: they belong in parts/pwa.js and build.js, for app/ only.');
 
@@ -160,14 +172,14 @@ const manifest = JSON.stringify(MANIFEST, null, 2) + '\n';
 /* app/index.html with pwa.js, which carries the page's id: a hash of the page with the id left blank, so the service
    worker of a newer build can tell an open page from an older build that a newer one is saved */
 const one = (text, key, file) => { if (text.split(key).length !== 2) stop(file + ' must hold ' + key + ' exactly once.'); return text; };
-let app = one(SHELL + page + '<script>\n' + read('pwa.js') + '</script>\n</body></html>\n', "'__PAGE__'", 'parts/pwa.js');
+let app = one(SHELL + page + '<script>\n' + lean(strip.js, read('pwa.js')) + '</script>\n</body></html>\n', "'__PAGE__'", 'parts/pwa.js');
 const PAGE_ID = hash16(app).slice(0, 12);
 app = app.replace("'__PAGE__'", () => `'${PAGE_ID}'`);
 
 /* What the service worker handles, from the files in app/ */
 const walk = dir => fs.existsSync(dir) ? fs.readdirSync(dir, {withFileTypes: true}).flatMap(d => d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]) : [];
-const files = ['img', 'tiles', 'media', 'poster', 'ebook', 'xray', 'abdo', 'abdo3d', 'spin', 'data', 'memo', 'sp', 'og', 'clips', 'audio', 'ai'].flatMap(d => walk(path.join(APP, d))).map(f => path.relative(APP, f).split(path.sep).join('/')).sort();
-const SMALL = /^(img\/[^/]+|tiles\/[^/]+|media\/[^/]+|poster\/[^/]+-thumb)\.webp$/; /* the small stills: saved at install */
+const files = ['img', 'tiles', 'media', 'poster', 'ebook', 'xray', 'abdo', 'abdo3d', 'spin', 'data', 'memo', 'sp', 'og', 'clips', 'audio', 'ai'].flatMap(d => walk(path.join(APP, d))).map(f => path.relative(APP, f).split(path.sep).join('/')).filter(f => f !== 'data/alerts.json').sort(); /* the alerts' file has no hash here: it may be newer than the page (sw.js, news) */
+const SMALL = /^((img\/[^/]+|tiles\/[^/]+|media\/[^/]+|poster\/[^/]+-thumb)\.webp|data\/[^/]+\.json|audio\/chime\.mp3)$/; /* the small stills, and what must work with no signal: the antidotes, the abbreviations and the reminder chime. Saved at install */
 const LATER = /^(og\/[^/]+\.jpg|poster\/[^/]+\.webp|ebook\/[^/]+\.webp|xray\/[^/]+\.webp|abdo\/[^/]+\.webp|abdo3d\/.+\.webp|spin\/[^/]+\.webp|data\/[^/]+\.json|memo\/[^/]+\.webp|sp\/[^/]+\.webp|ai\/[^/]+\.(bin|txt)|(media|clips|audio|tiles)\/[^/]+\.(mp4|mp3))$/; /* poster sheets, films, sounds and the smart search model: kept once used */
 const PRE = {'': hash16(app), 'manifest.webmanifest': hash16(manifest)}, KEEP = {}, SIZE = {};
 let preBytes = Buffer.byteLength(app) + Buffer.byteLength(manifest), keepBytes = 0;

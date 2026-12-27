@@ -112,9 +112,9 @@ const MEMOS = {
     hint:'"...memastikan semua dokumen tersebut disediakan dan dikemaskini, sebelum pesakit discaj balik atau masuk ke wad." The department found many of these missing, which makes medical reports hard to write, especially in medicolegal cases.',
     items:['The patient clerking note, by the MO', 'The nursing or patient report', 'The observation chart', 'The Early Warning Sign form'],
     opts:[['All four are done', 'recok'], ['Not yet', 'recno']]};
-  G.nodes.recok = {end:'discharge', title:'The records are complete', items:['The patient can go home or to the ward once the rest of the disposition is settled'],
+  G.nodes.recok = {end:'neutral', title:'The records are complete', items:['The patient can go home or to the ward once the rest of the disposition is settled'],
     links:[['#gz-rules--reas', 'Before you admit, discharge or transfer'], ['#safe-practice--dcchk', 'The discharge check']], gap:SRC('2022-14')};
-  G.nodes.recno = {end:'observe', title:'Finish the records before the patient leaves', items:['Write or update what is missing: the clerking note is yours; the nursing report, the observation chart and the Early Warning Sign form are the nurses\' and PPPs\'', 'Then complete the disposition'],
+  G.nodes.recno = {end:'neutral', title:'Finish the records before the patient leaves', items:['Write or update what is missing: the clerking note is yours; the nursing report, the observation chart and the Early Warning Sign form are the nurses\' and PPPs\'', 'Then complete the disposition'],
     gap:SRC('2022-14')};
 
   G.nodes.cv = {end:'neutral', title:'The lab calls a critical result', fig:'memo-2022-23', items:[
@@ -130,7 +130,7 @@ const MEMOS = {
     'Take the completed form to the Shift Supervisor\'s room (Bilik Penyelia Syif) yourself, and record the hand-over in the Notification Record Book there, as proof of hand-over',
     'The PPP U32 in charge of the shift checks every form is complete; the PPK takes them to the Unit Kesihatan Awam HKL (UKA) twice a day, at 8.00 am and 4.00 pm',
     'Why: forms were still failing to reach UKA within 24 hours'],
-    links:[['#infection-alerts', 'Infection alerts']],
+    links:[['#infection-alerts--notify', 'Which diseases, and how fast'], ['#infection-alerts', 'Infection alerts']],
     gap:SRC('2023-04', 'from the Head of the PPP supervisors, with its flow chart')};
 
   G.nodes.stemi = {q:'STEMI going to IJN: is the KVAS 10 team available?', fig:'memo-2023-05', hint:'You tell MECC; MECC activates KVAS 10 and tells you whether it is free.',
@@ -227,18 +227,18 @@ const MEMOS = {
       'Intubated: the ETT is confirmed in the right position, with no complication of intubation such as a pneumothorax or a blocked ETT, before any paralytic agent or a higher sedation dose (3 iii)'],
     opts:[['All done', 'refok'], ['Not yet', 'refno']]};
   Y.nodes.refok = {end:'neutral', title:'Received safely: carry on with the plan', items:['Re-examined, documents and results complete, the tube checked'], gap:SRC('2022-22')};
-  Y.nodes.refno = {end:'observe', title:'Finish the checks before you go on', items:['"Tidak dibenarkan memberi ubat \'paralytic agent\' atau meningkatkan dos ubat sedation sebelum memastikan ETT pada kedudukan yang betul": no paralytic and no higher sedation dose until the ETT is confirmed in place (3 iii)', 'Re-examine, and chase any missing document or result'], gap:SRC('2022-22')};
+  Y.nodes.refno = {end:'neutral', title:'Finish the checks before you go on', items:['"Tidak dibenarkan memberi ubat \'paralytic agent\' atau meningkatkan dos ubat sedation sebelum memastikan ETT pada kedudukan yang betul": no paralytic and no higher sedation dose until the ETT is confirmed in place (3 iii)', 'Re-examine, and chase any missing document or result'], gap:SRC('2022-22')};
 
   Y.nodes.tr = {q:'Transfer: is this a high-risk patient, on inotropes or ventilated (invasive or non-invasive)?', fig:'memo-2023-14', hint:'Every inter-departmental transfer uses three forms: the Inter-Departmental Transfer of Adult Patients risk assessment (HKL/PKT-14-01), the patient sending checklist and the equipment checklist.',
     opts:[['Yes, high risk', 'trhi'], ['No', 'trews']]};
   Y.nodes.trews = {q:'The Early Warning Score, recorded half an hour before the transfer?', hint:'"For EWS ≥ 1, to inform Doctor" (the risk form).',
     opts:[['EWS 0', 'trlo'], ['EWS 1 to 5', 'trmed'], ['Over 5', 'trhi']]};
-  Y.nodes.trlo = {end:'discharge', title:'Low-risk transfer', items:['"Accompanied by PPK/JM/JT/ Pen.Peg.Perubatan"', 'The memo asks for its three forms on every transfer: the risk assessment, the patient sending checklist and the equipment checklist'], gap:SRC('2023-14', 'the risk assessment flow chart (HKL/PKT-14, issue 02, amendment 01, in force January 2016)')};
+  Y.nodes.trlo = {end:'neutral', title:'Low-risk transfer', items:['"Accompanied by PPK/JM/JT/ Pen.Peg.Perubatan"', 'The memo asks for its three forms on every transfer: the risk assessment, the patient sending checklist and the equipment checklist'], gap:SRC('2023-14', 'the risk assessment flow chart (HKL/PKT-14, issue 02, amendment 01, in force January 2016)')};
   Y.nodes.trmed = {q:'Medium-risk transfer. Consult the PP: is the transfer essential now?', opts:[['Yes', 'trmy'], ['No', 'trwait']]};
-  Y.nodes.trmy = {end:'observe', title:'Medium risk: transfer with trained staff', items:['"Transfer with PP/PPS and JT/Pen. Peg. Perubatan with appropriate training as judged by managing PP"', 'Fill in the transfer checklist, with monitoring'], gap:SRC('2023-14', 'the risk assessment flow chart')};
+  Y.nodes.trmy = {end:'neutral', title:'Medium risk: transfer with trained staff', items:['"Transfer with PP/PPS and JT/Pen. Peg. Perubatan with appropriate training as judged by managing PP"', 'Fill in the transfer checklist, with monitoring'], gap:SRC('2023-14', 'the risk assessment flow chart')};
   Y.nodes.trhi = {q:'High risk. Consult the specialist in charge: is the transfer essential now?', opts:[['Yes', 'trhy'], ['No', 'trwait']]};
   Y.nodes.trhy = {end:'admit', title:'High risk: transfer with an ALS-trained doctor', items:['"Transfer with: PP with ALS training and PPS/ JT/ Pen.Peg.Perubatan"', 'Fill in the transfer checklist, with monitoring'], gap:SRC('2023-14', 'the risk assessment flow chart: "EWS =0" low, "EWS =1 - 5" medium, "EWS > 5" high (a faint scan, read against the 5 beside it)')};
-  Y.nodes.trwait = {end:'observe', title:'Not essential now: resuscitate and delay the transfer', items:['"Resuscitate & delay transfer"'], gap:SRC('2023-14', 'the risk assessment flow chart')};
+  Y.nodes.trwait = {end:'neutral', title:'Not essential now: resuscitate and delay the transfer', items:['"Resuscitate & delay transfer"'], gap:SRC('2023-14', 'the risk assessment flow chart')};
 
   Y.nodes.alb = {end:'neutral', title:'Human albumin needs the Emergency Physician', fig:'memo-2024-13', items:['"...prekripsi Human Albumin perlu mendapat persetujuan dan tandatangan timbal dari Pakar Kecemasan": a human albumin prescription needs the Emergency Physician\'s agreement and countersignature (2)', 'Effective immediately (3)'], gap:SRC('2024-13', 'from morning meeting 25/2024')};
 

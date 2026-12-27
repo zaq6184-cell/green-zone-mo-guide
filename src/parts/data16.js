@@ -147,7 +147,7 @@ P['abdo-handbook'] = {
       'Observe / review: Uncertain diagnosis, evolving pain, discordant results or persistent symptoms despite initial treatment.',
       'Observe / review: Serial vitals/examination, response to treatment and result review; senior input and explicit next action if not improving.',
       'If the scan is negative but the patient is not well: Review whether the right study/protocol was used, revisit the differential and discuss with the senior/radiologist. Observation, repeat examination or further targeted investigation may still be needed. [8]'],
-      links:[['#em-watch','EM Watch'],['#yellow-zone','Yellow Zone']],
+      links:[['#yellow-zone','Yellow Zone']],
       gap:hbp('2 and 22', '5,7,8,15,17,23')},
     dcq:{check:'all', q:'Discharge only if: all of these?',
       hint:'Discharge: low risk after reassessment; oral intake, follow-up and return advice. (Handbook pp. 2 and 22)',

@@ -57,7 +57,7 @@ const PD_ALDER = [
 ];
 
 P['paeds-scores'] = {
-  isnew:true, title:'Children: scores, signs and doses', grp:'cpg', own:true,
+  title:'Children: scores, signs and doses', grp:'cpg', own:true,
   src:'MOH Paediatric Protocols, 5th edition (2025), and each score\'s own paper',
   lead:'What a child\'s numbers mean and what to do next: normal values by age, fever, asthma, croup, bronchiolitis, pneumonia, gastroenteritis and fluids, fits, head injury, sepsis, a limp, pain, anaphylaxis and overdose. Each has its calculator. Where to send the child is on Children in the ED.',
   kw:'paeds pemcalc',
@@ -113,7 +113,7 @@ P['paeds-scores'] = {
         'Salbutamol by MDI and spacer now, then every 60 minutes as needed, or nebulised salbutamol; and an oral steroid',
         'All of it within 60 minutes of triage; vital signs and PAS every 60 minutes',
         'PAS still 5 to 7: consider discharge, with a discharge plan and a short course of prednisolone',
-        'PAS up to 8 to 11: treat as moderate',
+        'PAS rises to 8 to 11: treat as moderate',
         'Before discharge (p184): stable on 4-hourly inhaled bronchodilators, eating and sleeping well, PAS 7 or less, SpO2 over 94% on air, and peak flow over 70% of best or predicted after a bronchodilator; an Asthma Action Plan; primary care within two weeks and a paediatric asthma clinic within one to two months',
         'Admit instead (p184): no answer to standard home treatment or to nebulised salbutamol, or a relapse within 4 hours of it'],
       links:[['#calc-pas', 'PAS with doses'], ['#children--asthma', 'The department\'s asthma poster'], ['#asthma-zone', 'Asthma Zone flow']], gap:pdsrc('p184 to p187')},

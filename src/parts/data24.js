@@ -165,7 +165,7 @@ P['ed-scores'] = {
     sah:{check:'any', q:'Ottawa SAH rule: any one of these?', hint:'For alert patients over 15 with a new acute severe nontraumatic headache that reaches maximum intensity within 1 hour of onset (CMAJ 2017, Figure 1). Not for patients with new neurological deficits, previous aneurysms, SAH or brain tumours, or a history of similar headaches (3 or more episodes over 6 months or more). The 2013 paper (JAMA, abstract) writes the age as 40 years or older; the 2017 figure prints over 40: the step uses 40 or older.',
       items:['Age 40 years or older', 'Symptom of neck pain or stiffness', 'Witnessed loss of consciousness', 'Onset during exertion', 'Thunderclap headache (peak pain instantly)', 'Limited neck flexion on examination'],
       opts:[['Any one: investigation required for SAH','sahyes'],['None of them','sahno']]},
-    sahyes:{end:'refer', title:'Investigation required for SAH (Ottawa SAH rule)', items:['Investigate for subarachnoid haemorrhage', 'In the 2017 validation (6 Canadian emergency departments, 1153 patients, 67 with SAH) the rule was 100% sensitive (95% CI 94.6% to 100%), with a specificity of 13.6%'], gap:'Perry JJ et al. JAMA 2013;310:1248-55; Perry JJ et al. CMAJ 2017;189:E1379-85. The ebook has no headache pathway: refer by the department\'s usual route.'},
+    sahyes:{end:'refer', title:'Investigation required for SAH (Ottawa SAH rule)', items:['Investigate for subarachnoid haemorrhage', 'In the 2017 validation (6 Canadian emergency departments, 1153 patients, 67 with SAH) the rule was 100% sensitive (95% CI 94.6% to 100%), with a specificity of 13.6%'], gap:'Perry JJ et al. JAMA 2013;310:1248-55; Perry JJ et al. CMAJ 2017;189:E1379-85. The ebook has no headache pathway: refer by the department\'s usual route.', links:[['#red-flags--hasah','Thunderclap headache: CT and what next']]},
     sahno:{end:'neutral', title:'None: investigation for SAH not required by the rule', items:['The rule applies only to the patients described on the previous step: alert, no new neurological deficit, headache peaking within 1 hour', 'It was derived and validated in Canadian emergency departments (2013, 2017)'], gap:'Perry JJ et al. JAMA 2013;310:1248-55; CMAJ 2017;189:E1379-85 (Figure 1).'},
 
     /* PERC: Kline JA et al. J Thromb Haemost 2008;6:772-80 (abstract, PMID 18318689); derivation 2004;2:1247-55 */
@@ -282,8 +282,8 @@ P['ed-scores'] = {
       'Most measurements were in awake children. Heart rates in asleep children tended to be lower, but not significantly (P = 0.06)',
       'The age bands share their ends (0 to 3 months, 3 to 6 months): the paper does not say which band a child exactly on a boundary falls in',
       'The paper gives no blood pressure or SpO2'],
-      links:[['#calc-vitals','Check a child\'s heart and breathing rates'], ['#children','Children in the ED']],
-      gap:'Fleming S, Thompson M, Stevens R, et al. Lancet 2011;377:1011-8, and its web appendix (Web Tables 4 and 5, p12). The department\'s own paediatric ranges are not in the guide: see Still to confirm.'}
+      links:[['#calc-vitals','Check a child\'s heart and breathing rates'], ['#children--pews','PEWS+ chart'], ['#children','Children in the ED']],
+      gap:'Fleming S, Thompson M, Stevens R, et al. Lancet 2011;377:1011-8, and its web appendix (Web Tables 4 and 5, p12). PEWS+, the chart given by the guide owner on 26 Dec 2026, is on its own step.'}
   },
   refs:['Johnston SC, Rothwell PM, Nguyen-Huynh MN, et al. Validation and refinement of scores to predict very early stroke risk after transient ischaemic attack. Lancet 2007;369:283-92. https://pubmed.ncbi.nlm.nih.gov/17258668/',
     'Perry JJ, Stiell IG, Sivilotti ML, et al. Clinical decision rules to rule out subarachnoid hemorrhage for acute headache. JAMA 2013;310:1248-55. https://pubmed.ncbi.nlm.nih.gov/24065011/',

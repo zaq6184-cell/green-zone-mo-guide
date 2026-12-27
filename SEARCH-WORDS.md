@@ -163,3 +163,40 @@ Still weak: "sepsis" and "seizure" (no adult page of their own), "which tube for
 ## 27 Dec 2026, part 2: a child's medicines
 
 Search words only (rule 8). Malay: "sirap antibiotik" (a child's medicines by mouth), "ubat antibiotik" and "antibiotik" (antibiotic). English: "antibiotic syrup", "syrup antibiotic", "febrile infant", "febrile neonate". Each medicine is found by its name and by the brand PEMCalc or the ward uses: Augmentin, Unasyn, Bactrim, EES, Tamiflu, Panadol, Motilium.
+
+
+## 27 Dec 2026, part 4: the review
+
+Search words only (rule 8). For Krishna's eye.
+
+**Bleeding:** ugib, lgib, pr bleed, melaena (and malaena, malena, melena), haematemesis, vomiting blood, muntah darah, berak darah: "gi bleed". **Low blood pressure:** low bp, hypotensive, tekanan darah rendah: the MTS level from vital signs. **Shorthand:** aeba (asthma), aecopd, aecoad and coad (COPD), af, urti (sore throat), apo and adhf (heart failure), dfu, nof and neck of femur (hip fracture), drf, cap, fbi, tca, aur, nsi, dhf, lbp, curb65, cha2ds2vasc, covid19. An abbreviation of two letters typed alone counts in any case, since a phone's keyboard gives "pe", not "PE".
+
+**Face:** bell's palsy, muka senget: "facial palsy". **How long:** a cough of 2 weeks or more points to TB, "day 3 of fever" to dengue, vomiting in pregnancy to hyperemesis. "2 months" beside what an adult has is how long it has lasted, not a child's age; "8mo" is a child. **Signs typed together** ("5yo hr 150 rr 40"): the readings are taken out of the words searched, so a child's open PEWS+ and an adult's the triage level (they opened the adult dengue guideline). A topic with no page beside one that has ("dengue malaria") says so and shows the other.
+
+**No page, said plainly** (`NOPAGE`; scabies, heat stroke and hand, foot and mouth left it on 28 Dec 2026, when their pages were written): melioidosis, malaria, drowning, haemorrhoids, jellyfish, stingray, centipede, leech, ringworm, mouth ulcers, dysmenorrhoea, syphilis, and the scores Ranson, Rockall, Blatchford, PESI, APACHE, Child-Pugh, NIHSS and Mallampati. Until now "scabies" opened the rabies prescription, "heat stroke" the acute stroke pathway and "hand foot mouth" the hand X-rays. Sciatica, stye and pseudogout show the nearest page and say so. A word leaves this list the day its page is written.
+
+**What a drug is for:** the words each page of the ED dosing guide prints under Indication (`EDDG.uses`, checked word for word by `edd.js`), with everyday words for them (vf, rsi, inotropes, pph, and anaphylaxis for adrenaline). A reading, an age or how long is no question about a drug: "hr 180" and "chest pain 45yo" list none. A search that names a use lists those drugs; it never ranks or advises. One drug alone is not shown for a complaint the guide has a page on ("chest pain" is not verapamil, which the dosing guide prints for cocaine).
+
+**Measured** (right page first, and in the top three): the six lists, 224 and 233 of 237, 41 and 42 of 42, 35 and 40 of 40, 40 and 42 of 44, 58 and 60 of 60, 46 and 50 of 50, none lost. A new list of 56 resuscitation searches, written before any change: 26 right first on the live build, 56 on this one. It was then used to finish the work, so a new list is needed to measure the next change.
+
+
+## 28 Dec 2026: heat, scabies, HFMD, facial weakness, the drips and the arrest clock
+
+Search words only (rule 8). For Krishna's eye.
+
+| Typed | Searches for | Check |
+|---|---|---|
+| strok haba, strok panas; kelesuan haba; gelombang haba; prickly heat; fun run | heat stroke; heat exhaustion; heatwave; heat rash; marathon | |
+| cuaca panas, panas terik, berpanas, penyakit berkaitan haba; hot sun, in the sun, hot weather | heat illness | |
+| temp, suhu, fever or demam of 40 or more, with a word such as confused, collapsed, fitting, keliru, pengsan, worker, runner, sun, panas | heat illness first, then the fever pages | the page itself says a reading under 40 does not rule heat stroke out |
+| kudis buta; gatal malam, gatal waktu malam; itch at night | scabies | |
+| penyakit tangan kaki mulut, tangan kaki dan mulut, kaki tangan mulut | hand, foot and mouth disease | one part of the body alone ("hand infection", "sakit mulut") no longer opens it |
+| muka senget, mulut senget, sebelah muka lemah, lumpuh muka; one side of face weak | facial weakness **and** stroke | muka herot, mulut herot, facial droop and slurred speech stay with stroke |
+| 7th nerve, cn vii, facial nerve, saraf muka; cannot close one eye, mata tak boleh tutup | facial weakness | |
+| lemah separuh badan, lemah sebelah badan, sebelah badan; kaki lemah, lemah kaki, weak leg | stroke, then cauda equina | is "lemah kaki" right here? |
+| infant not feeding, baby not feeding | the children's PEWS+ score | the hand, foot and mouth page had taken it over |
+| a drug's name with drip, infusion, ml/h, pump or a weight | that drug's drip, before anything else; a child's inotropes when a child is named | |
+
+The new pages hold no everyday word among their own search words: tried beside the list, "penyakit kencing manis" had opened heat illness, "lemah kaki" facial weakness, "run over by car" heat illness and "hand infection" HFMD.
+
+**Measured** (right page first, and in the top three): 40 new searches written before the topics went in and before any word was added: 35 and 37 on the first try, 40 and 40 now. The seven older lists keep their marks, none lost.

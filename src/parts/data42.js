@@ -222,7 +222,7 @@ P['urticaria'] = {
   title:'Urticaria and angioedema short of anaphylaxis', grp:'cpg', own:true,
   src:'WikEM, RCEMLearning, LITFL and St Emlyn\'s, in the guide\'s own words; the ebook\'s anaphylaxis pathway leads',
   lead:'Hives and facial swelling that are not anaphylaxis: how to tell, what to give, ACE inhibitor and hereditary angioedema, and who can go home. From open educational sources read on 22 Dec 2026. No Malaysian guideline read covers urticaria or angioedema; the ebook\'s anaphylaxis pathway (pp15 to 16) stays the department\'s route, and its "not anaphylaxis" branch prints no steps.',
-  kw:'urticaria angioedema hives wheals itchy rash gatal ruam ruam gatal biduran bengkak bibir bengkak muka angio-oedema hereditary hae c1 esterase icatibant chronic urticaria',
+  kw:'urticaria angioedema hives wheals itch itching itchy rash gatal ruam ruam gatal biduran bengkak bibir bengkak muka angio-oedema hereditary hae c1 esterase icatibant chronic urticaria',
   start:'menu',
   nodes:{
     menu:{q:'What is it?', hint:'If it might be anaphylaxis, the ebook\'s pathway leads (pp15 to 16): the first choice below checks.', opts:[
@@ -875,8 +875,7 @@ P['needlestick'] = {
       'Check the worker\'s antibody level; if it is low, immunoglobulin and a complete booster course spread over 6 months (LITFL OSCE)',
       'The ED pharmacy list has hepatitis B immunoglobulin (human) injection and the hepatitis B vaccine (Senarai Ubat Farmasi Kecemasan HKL, 2025, rows 78 and 79; ED pharmacy drug list)',
       'Hepatitis C: no prophylaxis; test and follow up (WikEM, LITFL, St Emlyn\'s); treatment works well if started early after seroconversion (LITFL OSCE)',
-      'Check tetanus as well as hepatitis B status (LITFL OSCE)',
-      'The ED pharmacy list has a hepatitis B vaccine (on the list only)'],
+      'Check tetanus as well as hepatitis B status (LITFL OSCE)'],
       links:[['#wounds--tet','Tetanus'],['#pharmacy','ED pharmacy list']],
       gap:esrc22(NS_W1 + '; ' + NS_W3 + '; ' + NS_L1 + '; ' + NS_L2 + '; ' + NS_S1) + ' The HBIG dose is left out: WikEM\'s is a US figure. Neither HKL document gives a hepatitis B step; the department\'s steps are under Still to confirm.'},
 
@@ -930,7 +929,8 @@ eduSteps('needlestick');
 */
 const HZ_W1 = 'WikEM, Acute herpes zoster (29 Jan 2025)', HZ_W2 = 'WikEM, Herpes zoster ophthalmicus (4 Feb 2026)', HZ_W3 = 'WikEM, Herpes zoster oticus (17 Apr 2024)', HZ_W4 = 'WikEM, Postherpetic neuralgia (29 Jan 2025)', HZ_W5 = 'WikEM, Varicella (12 Jul 2023)';
 const HZ_L1 = 'LITFL, A Pox On Your Eye (C Nickson, modified 21 Dec 2025)', HZ_L2 = 'LITFL, Ramsay Hunt Syndrome (T Dean, J Hayes, modified 12 Feb 2026)', HZ_L3 = 'LITFL CCC, Varicella Zoster (C Nickson, modified 3 Nov 2020)';
-const HZ_R1 = 'RCEMLearning, Facial Palsy (modified 16 Mar 2026)', HZ_R2 = 'RCEMLearning, 24-Hour Ophthalmic Emergencies, part 1 (modified 6 Nov 2026)', HZ_R3 = 'RCEMLearning, Atraumatic Red Eye (modified 13 Mar 2026)', HZ_R4 = 'RCEMLearning, Eye: Initial Assessment (2021)', HZ_R5 = 'RCEMLearning, Vertigo (reviewed 26 Feb 2026)', HZ_R6 = 'RCEMLearning, Chest Pain Syndromes (2019)';
+const HZ_R1 = 'RCEMLearning, Facial Palsy (modified 16 Mar 2026)', HZ_R2 = 'RCEMLearning, 24-Hour Ophthalmic Emergencies, part 1 (modified 6 Nov 2026)', HZ_R3 = 'RCEMLearning, Atraumatic Red Eye (modified 13 Mar 2026)', HZ_R5 = 'RCEMLearning, Vertigo (reviewed 26 Feb 2026)', HZ_R6 = 'RCEMLearning, Chest Pain Syndromes (2019)';
+const HZ_PONS = 'The pons and a severe palsy: LITFL, Seventh Cranial Nerve Lesions (modified 13 Jun 2025) and Bell\'s Palsy (modified 20 Oct 2026); WikEM, Stroke (9 Jul 2022) and Facial paralysis (22 Mar 2026); read 27 Dec 2026.';
 const HZ_NAGB = 'https://sites.google.com/moh.gov.my/nag/contents/section-a-adult/';
 const HZ_NAG_A14 = [HZ_NAGB + 'a14-skin-soft-tissue-infections', 'NAG 2024, A14: skin and soft tissue infections (7.2 varicella zoster, 7.3 herpes zoster)'];
 const HZ_NAG_A7 = [NAG_A7[0], 'NAG 2024, A7: ocular infections (3.8 herpes zoster ophthalmicus)'];
@@ -948,7 +948,7 @@ P['zoster'] = {
     menu:{q:'Where is the rash, or what is the worry?', hint:'In any red eye, look at the face for a dermatomal rash (RCEMLearning).', opts:[
       ['A band of blisters on the body or a limb','dx'],
       ['On the forehead, around the eye or on the tip of the nose','hzo'],
-      ['A facial palsy, severe ear pain, or blisters in or behind the ear','rhs'],
+      ['A facial palsy, severe ear pain, or blisters in or behind the ear','rhq'],
       ['Widespread, or the patient is immunocompromised','imm'],
       ['Pain that stays after the rash has gone','phn'],
       ['Who can catch it','ic']]},
@@ -1023,24 +1023,37 @@ P['zoster'] = {
       links:[HZ_NAG_A7, HZ_NAG_A14,['#ckd-cpg--abx','CKD CPG: antivirals by kidney function (its Doses tab)']],
       gap:esrc22(HZ_L1 + '; ' + HZ_W2) + ' Not in the sources read: how soon Hutchinson\'s sign with a normal eye examination should see the eye team (same day or the next clinic). Under Still to confirm.'},
 
+    rhq:{q:'Any blisters, or severe ear pain?', info:[
+        'First a stroke: a spared forehead, weak or clumsy limbs, double vision or trouble speaking goes to the stroke pathway (RCEM, WikEM)',
+        'Then the ear canal: with diabetes or weak immunity, severe ear pain may be malignant otitis externa, an urgent ENT referral (RCEM)',
+        'Then blisters: in and behind the ear, the side of the neck, the tongue, the inside of the cheek and the palate (LITFL, RCEM)'],
+      pl:[['#stroke-tia','Stroke and TIA'],['#nosebleed-ent--moe','Malignant otitis externa: the check'],['#bells-palsy','Facial weakness: Bell\'s palsy or not']], opts:[['Yes, either one','rhs'],['Neither: a facial palsy alone','rhno']]},
+    rhno:{end:'neutral', title:'A facial palsy alone: not Ramsay Hunt so far', items:[
+      'A central cause first: ask the patient to close the eyes tightly or wrinkle the forehead. If the forehead is spared the lesion is central, such as a stroke, a subdural haematoma or a tumour, and needs imaging (RCEM): start with the stroke pathway',
+      'A weak forehead does not rule a stroke out: one in the pons weakens it too (LITFL). Look for a sixth nerve palsy, vertigo, hearing loss, ataxia and weak limbs on the other side (WikEM)',
+      'Come back if a rash develops: in 15% of Ramsay Hunt the blisters appear after the facial weakness (RCEM)',
+      'Nothing else in the history or on examination: likely Bell\'s palsy. Go through the first list on its page, linked below, before you say so; its eye care, steroid and follow-up are there too'],
+      links:[['#bells-palsy','Facial weakness: Bell\'s palsy or not'],['#stroke-tia','Stroke and TIA'],['#zoster--rhs','Ramsay Hunt: its signs']], gap:esrc22(HZ_R1) + ' ' + HZ_PONS},
     rhs:{step:'Ramsay Hunt syndrome (zoster of the facial nerve)', items:[
       'A facial nerve palsy with a vesicular rash: zoster reactivating in the seventh cranial nerve (RCEM, LITFL)',
       'Look for blisters in every presumed Bell\'s palsy: in and behind the ear, the side of the neck, the tongue, the inside of the cheek and the palate (LITFL, RCEM)',
-      'Severe ear pain is a clue: it may come before both the palsy and the blisters; Bell\'s palsy typically causes little or no pain (LITFL)',
-      'There may also be tinnitus, hearing loss and vertigo (WikEM); it is on RCEM\'s list of peripheral causes of vertigo',
+      'Severe ear pain is a clue: it may come before both the palsy and the blisters (LITFL). Some pain does not rule out Bell\'s palsy: typically little or none (LITFL), but pain in the face or behind the ear, or a full ear, in about half (RCEM)',
+      'With diabetes or weak immunity, look in the ear canal first: malignant otitis externa also gives severe ear pain and a facial palsy, and needs urgent ENT referral (RCEM, WikEM)',
+      'There may also be tinnitus, hearing loss and vertigo (WikEM); it is on RCEM\'s list of peripheral causes of vertigo. A stroke in the pons also gives a facial palsy with vertigo and hearing loss (WikEM): check the eye movements, the limbs and balance',
       'In 15% the blisters appear after the facial weakness, so a patient diagnosed with Bell\'s palsy must come back if a rash develops (RCEM)',
       'A worse outlook than Bell\'s palsy; poorer over 50 or with complete paralysis (LITFL, WikEM)',
-      'In Bell\'s palsy, adding an antiviral to the steroid has not been shown to help; in Ramsay Hunt, RCEM\'s best evidence, though high-quality studies are lacking, favours the two together (RCEM)',
-      esrc22(HZ_R1 + '; ' + HZ_L2 + '; ' + HZ_W3 + '; ' + HZ_R5)], next:'rhsend'},
+      'In Bell\'s palsy, adding an antiviral to the steroid has not been shown to help (RCEM; WikEM and LITFL consider one when it is severe); in Ramsay Hunt, RCEM\'s best evidence, though high-quality studies are lacking, favours the two together',
+      esrc22(HZ_R1 + '; ' + HZ_L2 + '; ' + HZ_W3 + '; ' + HZ_R5) + ' WikEM, Malignant otitis externa (read 28 Dec 2026). ' + HZ_PONS], next:'rhsend'},
     rhsend:{end:'neutral', title:'Ramsay Hunt: antiviral and steroid, and where', items:[
       'An antiviral with a steroid: prednisolone 60 mg daily, the form the ED pharmacy stocks (5 mg tablets), where WikEM names prednisone 60 mg daily for 7 days; how long, 7 days or a taper, is for ORL to say and is under Still to confirm. RCEM, high-dose steroid with aciclovir, on the best evidence there is (high-quality studies are lacking); LITFL, the steroid\'s benefit is less clear but expert consensus favours it',
+      'Before the steroid: pregnant, a child, diabetes or another steroid caution (WikEM\'s list, for any use)? Ask a senior first, as on the facial weakness page, linked below',
       'When to start: WikEM says treatment works best started within 3 days of symptoms (its line heads the whole treatment list); LITFL, the antiviral within 72 hours',
-      'Severe, with vertigo, tinnitus or hearing loss: consider an IV antiviral first, then oral (LITFL)',
+      'Severe, with vertigo, tinnitus or hearing loss: first make sure it is not a stroke. WikEM admits severe cases and considers an IV antiviral; LITFL, consider IV first, then oral',
       HZ_AV,
-      'Protect the eye; consider ophthalmology if the eye will not close (LITFL)',
-      'Where it goes differs: primary care follow-up (WikEM); neurology review for every case, and many may need admission (LITFL)'],
-      links:[HZ_NAG_A14,['#ckd-cpg--abx','CKD CPG: antivirals by kidney function (its Doses tab)'],['#red-flags--dz1','Dizziness or vertigo: red flags']],
-      gap:esrc22(HZ_W3 + '; ' + HZ_R1 + '; ' + HZ_L2) + ' The team that takes it, and how long the steroid runs, are under Still to confirm.'},
+      'Protect the eye. A lid that does not close fully: ophthalmology follow-up (RCEM, for any facial nerve palsy); LITFL says consider it',
+      'Where it goes differs. WikEM: primary care follow-up on one page; ENT or neurology follow-up, and admission when severe, on its newer page (Facial paralysis). LITFL: neurology review for every case, and many may need admission'],
+      links:[['#bells-palsy--eye','Eye care: drops, ointment and tape'],['#bells-palsy--ster','The steroid: reasons to ask first'],['#zoster--ic','Who can catch it'],HZ_NAG_A14,['#ckd-cpg--abx','CKD CPG: antivirals by kidney function (its Doses tab)'],['#red-flags--dz1','Dizziness or vertigo: red flags']],
+      gap:esrc22(HZ_W3 + '; ' + HZ_R1 + '; ' + HZ_L2) + ' WikEM, Facial paralysis (22 Mar 2026) and Prednisone, read 27 Dec 2026. The team that takes it, and how long the steroid runs, are under Still to confirm.'},
 
     imm:{step:'Widespread zoster, or an immunocompromised patient', items:[
       'Disseminated: more than 20 lesions outside the main and neighbouring dermatomes (WikEM; its footnote adds 3 or more dermatomes); it can spread to the liver, lung and brain',
@@ -1095,7 +1108,7 @@ P['zoster'] = {
         'Ramsay Hunt: treatment best within 3 days (WikEM, a line over its whole treatment list) or the antiviral within 72 hours (LITFL)']},
       {h:'Ramsay Hunt', src:'Read 22 Dec 2026', items:[
         'Steroid: 60 mg daily for 7 days of prednisone (WikEM; the guide names prednisolone, the form the ED pharmacy stocks), high-dose on the best evidence there is, high-quality studies lacking (RCEM), favoured by expert consensus on less clear evidence (LITFL)',
-        'Where it goes: primary care follow-up (WikEM) against neurology review for every case, with many needing admission (LITFL)']},
+        'Where it goes: primary care follow-up (WikEM, its zoster page), ENT or neurology follow-up and admission when severe (WikEM, its Facial paralysis page), or neurology review for every case, with many needing admission (LITFL)']},
       {h:'Disseminated zoster', src:'WikEM', items:['More than 20 lesions outside the main and neighbouring dermatomes (WikEM\'s text) against 3 or more dermatomes (its footnote); no other source read defines it']}]},
     {l:'Sources', notes:[
       {h:'Educational sources (admitted 26 Nov 2026, facts only)', src:'Read 22 Dec 2026', items:[
@@ -1382,7 +1395,7 @@ P['abscess'] = {
       'A systematic review and meta-analysis: 95% sensitivity and 85% specificity, a different question from whether scanning before incision improves outcomes; RCEM\'s reviewer often scans when in doubt rather than cutting blind (RCEM FOAMed)',
       'WikEM\'s abscess page: small recent studies found bedside ultrasound of limited use here, as it rarely changes management',
       'WikEM\'s ultrasound page: in one study, novice scanners predicted a positive drainage with a sensitivity of 0.97 and a specificity of 0.67, against 0.76 and 0.83 for clinical examination'],
-      gap:esrc22(AB_WA + '; ' + AB_WU + '; ' + AB_RU)},
+      links:[['#abscess--id','A collection: incision and drainage'],['#abscess--notready','No collection, or not ready'],['#cellulitis','Cellulitis pathway']], gap:esrc22(AB_WA + '; ' + AB_WU + '; ' + AB_RU)},
 
     la:{end:'neutral', title:'Abscess: numbing it', items:[
       'WikEM: numb the skin of the planned incision, or a field or regional block; in some cases procedural sedation',
@@ -1434,7 +1447,7 @@ P['abscess'] = {
       'Risk factors include diabetes and Crohn\'s disease (WikEM)',
       'RCEM: all need surgical drainage, normally under general anaesthetic in theatre, though in some centres, mainly in the US, superficial ones are drained in the ED; its incision and drainage blog: perianal abscesses always go to the specialty',
       'WikEM: an isolated perianal abscess is the only kind treated in the ED, followed by frequent sitz baths; ischiorectal, intersphincteric and supralevator abscesses are drained in theatre; all need surgical referral and follow-up',
-      'Antibiotics do not treat a closed abscess: it needs drainage (RCEM). Added antibiotics are normally needed only if complicated, deep, with cellulitis or immunocompromised (RCEM); WikEM calls them controversial, for high-risk patients only, such as the elderly, diabetic, systemic signs (fever, leukocytosis), valvular heart disease, cellulitis or immunosuppression',
+      'Antibiotics do not treat a closed abscess: it needs drainage (RCEM). Added antibiotics are normally needed only if complicated, deep, with cellulitis or immunocompromised (RCEM); WikEM calls them controversial, for high-risk patients only, such as the elderly, diabetic, systemic signs (fever, leucocytosis), valvular heart disease, cellulitis or immunosuppression',
       'Whether the Green Zone drains an isolated perianal abscess is under Still to confirm'],
       gap:esrc22(AB_RN + '; ' + AB_WN + '; ' + AB_RI) + ' ' + AB_SITES},
     br:{end:'refer', title:'Breast abscess: refer', items:[

@@ -66,7 +66,7 @@ const MTS_CHILD = {
   Pain:[['Child over 5 years', '>7', '>4', 'little pain', 'no pain']]
 };
 P['mts-2022'] = {
-  isnew:true, title:'Malaysian Triage Scale 2022', src:'MOH, MTS 2022', grp:'rules', sub:'protocol',
+  title:'Malaysian Triage Scale 2022', src:'MOH, MTS 2022', grp:'rules', sub:'protocol',
   lead:'The five triage levels and how soon each is seen, the vital signs that set a level in adults and in children, and what makes Level 1, 2 or 3 at the first look.',
   kw:'mts triage level levels triage scale malaysian triage category zone resuscitation emergency urgent early care routine waiting time to treatment first look uptriage vital signs level 1 2 3 4 5 tahap triaj saringan',
   start:'menu',

@@ -363,7 +363,7 @@ P['acs-cpg'] = {
       opts:[['Yes, present','hi'],['None','irc']]},
     irc:{check:'any', q:'Intermediate-Risk criteria? (Table 4)', hint:'Table 4 (p42). Low-Risk Criteria: any characteristics not mentioned above.',
       items:['Diabetes mellitus','LVEF < 40% or congestive heart failure','Early post-infarction angina','Prior revascularization (PCI/CABG)','GRACE risk score 109 - 140','TIMI risk score 3 & 4'],
-      opts:[['Yes, present','im'],['None: Low-Risk','lo']]},
+      opts:[['Yes, present','im'],['None: Low-Risk','loq']]},
     vh:{end:'refer', title:'Very-High-Risk: monitored bed or critical care, urgent invasive strategy', items:[
       'Admit to a monitored bed/ critical care (Table 8)',
       'Wherever possible, individuals with very-high-risk criteria should undergo an invasive strategy as soon as possible, preferably < 24-48 hours of admission',
@@ -375,6 +375,8 @@ P['acs-cpg'] = {
       links:[['#acs-cpg--rxn','NSTE-ACS drugs'],['#acs--nstemi','Ebook: NSTE-ACS route']], gap:'CPG Tables 4 and 8 (p42–44). The ebook refers NSTEMI to CCU.'},
     im:{end:'admit', title:'Intermediate-Risk: admit, invasive strategy this admission', items:['Admit (Table 8)','Consider early (this admission) invasive strategy'],
       links:[['#acs-cpg--rxn','NSTE-ACS drugs']], gap:'CPG Tables 4 and 8 (p42–44).'},
+    loq:{check:'all', q:'Before Low-Risk goes home: do both hold?', hint:'Table 8 (p44) asks for the first; the second is one of Table 4\'s High-Risk criteria (p42).', items:['No recurrence of symptoms','The troponin results are back, with no rise or fall compatible with MI'], opts:[['Both hold','lo'],['Not both','lonot']]},
+    lonot:{end:'observe', title:'Not Low-Risk yet', items:['Symptoms came back: go through the risk criteria again (Table 4, p42)','Troponin results still to come: this end waits for them','A rise or fall compatible with MI is a High-Risk criterion (Table 4, p42)'], links:[['#acs-cpg--vhr','Table 4: the risk criteria again']], gap:'CPG Table 4 (p42) and Table 8 (p44). The ebook admits unstable angina to the medical ward.'},
     lo:{end:'discharge', title:'Low-Risk: discharge, investigate as an outpatient', items:[
       'Patients with no recurrence of symptoms and none of the criteria as listed in Table 4, pg 42 are to be considered at low risk of ischemic events. Allow discharge and carry out further cardiac investigations as outpatient (Table 8, p44)',
       'They should have non-invasive assessment for inducible or silent ischemia',
@@ -495,7 +497,7 @@ P['acs-cpg'] = {
       gap:'CPG p104, p110, p112, p123. The phosphodiesterase inhibitor window is also printed as within the last 24 to 48 hours (p25) and within 48 hours (p77, p174). Morphine is 3-5mg in 7.1 (p93) and 5-10mg in 10.2 (p123). The CPG names no PPI or dose.'},
 
     home:{q:'Going home: which applies?', hint:'Rule out does not equate to discharge (p69). These are the CPG\'s routes out of the ED.',
-      opts:[['Ruled out by Flowchart 6: pain free with a low score','dch'],['Low-Risk NSTE-ACS by Table 4','lo'],['Indeterminate group (Table 9)','ind'],['Very low likelihood of ACS, or another cause','nc']]}
+      opts:[['Ruled out by Flowchart 6: pain free with a low score','dch'],['Low-Risk NSTE-ACS by Table 4','loq'],['Indeterminate group (Table 9)','ind'],['Very low likelihood of ACS, or another cause','nc']]}
   },
 
   /* Reference tabs: each note names its CPG page */

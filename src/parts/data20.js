@@ -162,8 +162,8 @@ const SP_PAGE = 'https://linktr.ee/hkldoctors_starterpack', SP_FARM = 'https://l
         'A STAT dose on its own prescription, apart from the maintenance dose',
         'Legible, with your name printed by your signature, and your stamp'],
         opts:[['All in order', 'chkok'], ['Not yet', 'chkfix']]},
-      chkok:{end:'discharge', title:'The prescription is ready to sign', items:['A house officer\'s prescription also needs an MO\'s or specialist\'s countersignature'], links:[['#prescribing--cosign', 'Countersigning']], gap:C('Good Prescribing Practice 2.0, HKL, 2025 (its do\'s and don\'ts, for HKL internal use; in the guide\'s own words)')},
-      chkfix:{end:'observe', title:'Fix it before you sign', items:['The pharmacy does not supply a prescription without allergy status, and supplies only the STAT dose when STAT and maintenance share a prescription', 'Write a new prescription for an unclear drug name or an abbreviation that is not on the hospital\'s list'], links:[['#prescribing--allergy', 'Allergy status'], ['#prescribing--stat', 'STAT and maintenance'], ['#prescribing--screen', 'What the pharmacy sends back']], gap:C('Good Prescribing Practice 2.0, HKL, 2025; pharmacy letters of Aug 2024 and 9 Dec 2024; Panduan Penyaringan Preskripsi Pesakit Dalam, 2023')},
+      chkok:{end:'neutral', title:'The prescription is ready to sign', items:['A house officer\'s prescription also needs an MO\'s or specialist\'s countersignature'], links:[['#prescribing--cosign', 'Countersigning']], gap:C('Good Prescribing Practice 2.0, HKL, 2025 (its do\'s and don\'ts, for HKL internal use; in the guide\'s own words)')},
+      chkfix:{end:'neutral', title:'Fix it before you sign', items:['The pharmacy does not supply a prescription without allergy status, and supplies only the STAT dose when STAT and maintenance share a prescription', 'Write a new prescription for an unclear drug name or an abbreviation that is not on the hospital\'s list'], links:[['#prescribing--allergy', 'Allergy status'], ['#prescribing--stat', 'STAT and maintenance'], ['#prescribing--screen', 'What the pharmacy sends back']], gap:C('Good Prescribing Practice 2.0, HKL, 2025; pharmacy letters of Aug 2024 and 9 Dec 2024; Panduan Penyaringan Preskripsi Pesakit Dalam, 2023')},
       allergy:{end:'neutral', title:'Allergy status on every prescription', fig:'memo-b10', items:[
         'Every department must mark the patient\'s allergy status on every prescription, at HKL, HTA and IPR (decided at the drugs and therapeutics committee, JKUT Induk, 12 Jun 2024)',
         '"Jabatan Farmasi tidak akan membekalkan ubat bagi preskripsi yang tidak ditandakan status alahan": the pharmacy will not supply a prescription with no allergy status marked',
@@ -292,8 +292,9 @@ const SP_PAGE = 'https://linktr.ee/hkldoctors_starterpack', SP_FARM = 'https://l
   const link = (id, k, l) => { const n = node(id, k); if (n && !(n.links || []).some(x => x[0] === l[0])) n.links = [...(n.links || []), l]; };
   /* The notifiable disease memo (3 Mar 2023) is written out on the Green Zone rules page, with its pages; the infection page keeps its dengue lines */
   const nf = node('infection-alerts', 'notify');
-  if (nf && node('gz-rules', 'notif') && nf.items.length === 5 && /^Complete the communicable disease notification form/.test(nf.items[0])){
-    nf.items = ['The form, the Shift Supervisor\'s room, the Notification Record Book and the forms to UKA at 8 am and 4 pm: the memo\'s steps are on the Green Zone rules page, with the memo itself', ...nf.items.slice(3)];
+  if (nf && node('gz-rules', 'notif')){
+    const at = nf.items.findIndex(x => /^Complete the communicable disease notification form/.test(x)); /* that line and the two after it: the memo's own steps */
+    if (at >= 0) nf.items = [...nf.items.slice(0, at), 'The form, the Shift Supervisor\'s room, the Notification Record Book and the forms to UKA at 8 am and 4 pm: the memo\'s steps are on the Green Zone rules page, with the memo itself', ...nf.items.slice(at + 3)];
     link('infection-alerts', 'notify', ['#gz-rules--notif', 'Notifying a disease: the memo']);
   }
   /* Prescriptions: the ED memo of 21 Dec 2023 and the hospital's rules (2024 to 2026) point to each other */

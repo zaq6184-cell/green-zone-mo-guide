@@ -31,7 +31,7 @@ const JOURNEY = [
    alt:'Illustration: a triage nurse takes a seated patient\'s blood pressure at the Green Zone counter',
    who:'Triage', title:'Triage, then secondary triage',
    items:['Triage gives the patient MTS level 4 or 5, which brings them to the Green Zone','Then secondary triage','Then ECG, wound irrigation or dressing, only if needed','Patients move one way, and next they come to you'],
-   links:[['#gz-rules--oneway','No repeat tests after secondary triage'],['#gz-rules--down','Down-triage: only the EP can allow it'],['#gz-rules--dengue','Dengue from a KK: straight to OW?'],['#asthma-zone','Asthma: the 5000 queue'],['#children--pat','Children: ETD or PEDWCH']]},
+   links:[['#gz-rules--oneway','No repeat tests after secondary triage'],['#gz-rules--down','Down-triage: only the EP can allow it'],['#gz-rules--dengue','Dengue from a KK: straight to OW?'],['#asthma-zone','Asthma: the 5000 queue'],['#children--pat','Children: ETD or PED HTA']]},
   {short:'You, the MO', ic:'stetho', sub:'Consultation', img:'img/gz-03-consult.webp', clip:'clips/stop2-consult.mp4', mo:true,
    say:'You fill in the green slip. For the diagnosis, open its pathway.',
    alt:'Illustration: a medical officer writes notes while a patient sits across the desk in the consultation room',
@@ -75,8 +75,20 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 27 Dec 2026';
+const APP_VER = 'Version 8, updated 28 Dec 2026';
 const V8 = [
+  [`Drips and emergency drugs by weight`, `Pick a drip, type the dose and the weight, and read the pump's rate in ml an hour, or turn a running rate back into its dose: 41 drips. Pick an emergency (cardiac arrest, anaphylaxis and asthma, intubation, fits, a fast or slow heart, high potassium, thrombolysis, bleeding, poisoning) and read what to draw up, in mg and ml. Every figure is from the ED dosing and dilution guide of January 2026, its printed page a tap away, and a second reader checked them against the pages. A dose over the most the page prints gives no rate, and the weight asked for is the one the page names. A child's inotropes follow the Ministry's protocol.`, [['#calc-drip', 'Drips'], ['#calc-resus', 'Emergency drugs'], ['#calc-pino', 'A child\'s inotropes']], []],
+  [`A cardiac arrest clock`, `One tap starts it. It counts the two-minute cycles and the time since the last adrenaline, and says when the next rhythm check is due, on the screen, by sound and, if you turn it on, by voice. Tap each shock and drug as it is given, and copy the log with its times afterwards. The reversible causes and the drug doses are on the same page. It prompts and never decides, and nothing is stored: the web app asks before a reload stops a running clock or clears a log you have not copied.`, [['#arrest', 'Cardiac arrest clock'], ['#calc-resus-arrest', 'Drug doses in an arrest'], ['#code-blue', 'Code Blue']], []],
+  [`One note for this patient`, `Add to note puts each score, dose and outcome you worked out into one text, in the order you did them, ready to copy into your notes or a referral. It never asks for a name, asks whether it is still the same patient after 10 minutes, and a reload clears it.`, [['#calc', 'Calculators'], ['#tools', 'Shift tools']], []],
+  [`Four more topics: heat, scabies, HFMD, Bell's palsy`, `Heat illness; scabies; hand, foot and mouth disease; and facial weakness, Bell's palsy or not. The Ministry's documents lead where they speak, then WikEM, RCEMLearning, LITFL and St Emlyn's, in the guide's own words, each line with its source and checked against it by a second reader. Where the sources differ both are given, and what the ED stocks is said first. The department's choices are under Still to confirm.`, [['#heat-illness', 'Heat illness'], ['#scabies', 'Scabies'], ['#hfmd', 'Hand, foot and mouth'], ['#bells-palsy', 'Facial weakness']], ['#zoster']],
+  [`Alerts that update themselves`, `The web app now reads the current alerts from a small file of its own, so a new week's figures show the next time you open it with a signal, without waiting for a new version of the guide.`, [['#home', 'Home']], []],
+  [`Calculators, checked again and corrected`, `Every calculator was tried with awkward answers, and these were wrong until this version. The snake calculator could keep an antivenom from the snake chosen before. Pneumonia in a child let a baby under 2 months go home. Low blood pressure in dengue (70/45) showed in green, and so did a pulse pressure of 21 to 29. A high calcium was offered calcium by vein. The head injury list could say discharge beside "CT indicated". The adult calculators worked out an adult dose for a small child: they now give no adult dose under 30 kg. A score no longer shows a green zero because one box was ticked and unticked: tap None of these when none apply. NEWS2 asks for air or oxygen and for the conscious level, instead of taking air and alert for granted.`, [['#calc', 'Calculators'], ['#calc-snakeav', 'Antivenom by snake'], ['#calc-ppneu', 'Pneumonia in a child'], ['#calc-news2', 'NEWS2'], ['#calc-head', 'Mild TBI']], []],
+  [`Routes corrected in eight pathways`, `Some answers led to the wrong place. A pain score of 5 or 6 after morphine went to going home: it is now asked again. A positive Dix-Hallpike goes home only without a warning sign, and a negative one has its own answer. A facial palsy without a rash is no longer called Ramsay Hunt and points to stroke first. Continuous vertigo with no nystagmus is no longer read as reassuring: it has its own answer. Scrotal pain has an answer for a diagnosis the page does not name. Low-Risk in the ACS guideline asks its two conditions. A mild reaction to TB drugs, uptriage and a bite after pre-exposure vaccine each have their own answer. Tuberculosis and leptospirosis are to be notified within 24 hours, by the Ministry's 2026 case definitions and form: the guide said seven days and one week.`, [['#pain', 'Pain'], ['#red-flags', 'Dizziness and headache'], ['#zoster', 'Shingles'], ['#scrotal-pain', 'Scrotal pain'], ['#acs-cpg', 'ACS guideline']], ['#pain', '#red-flags', '#zoster', '#scrotal-pain', '#acs-cpg', '#tb-cpg', '#gz-rules', '#animal-bites']],
+  [`What the page leaves out, beside the step`, `The ebook (2025) and the ED's own drug guides (dosing and dilution, January 2026; antimicrobials, February 2024) print different doses for some drugs, and some of the department's documents send a patient to different places. Over 50 steps now say so where you need it, with a button that opens the printed page. The snake steps say which antivenom HKL holds, and from where. Which document leads is for the department to settle: the questions are at the top of Still to confirm.`, [['#svt--vera', 'Verapamil in SVT'], ['#snakebite-moh--mpv', 'Malayan pit viper'], ['#hypoglycaemia--iv', 'IV dextrose'], ['#new', 'Still to confirm']], ['#stroke-tia', '#svt', '#dvt', '#anaphylaxis', '#behavioural-disturbance', '#scrotal-pain', '#hyperglycaemia', '#hypertensive-urgency', '#dengue', '#asthma', '#hypoglycaemia', '#biliary', '#renal-colic', '#vte-cpg', '#snakebite-moh', '#infection-alerts', '#mau-admission', '#em-watch', '#acs']],
+  [`Vital signs, typed once`, `Type a set of vital signs once and see the triage level (MTS 2022), NEWS2 (PEWS+ for a child), qSOFA and the dengue vital signs together, with the most urgent on top. Search reads them too: "bp 88/54 hr 122 rr 24 spo2 94" shows the scales straight away, and says whose they are; a child's open PEWS+. Nothing is saved.`, [['#calc-obs', 'Vital signs, typed once'], ['#search', 'Search']], []],
+  [`The next patient`, `The numbers you typed stay on the page until you clear them. After 10 minutes, or when a new weight is typed somewhere else, the page now asks whether this is still the same patient. New patient clears the weight, every calculator, the discharge check and the clearance in one tap, and leaves your reminders running. Nothing is stored: a reload clears it all.`, [['#calc', 'Calculators'], ['#tools', 'Shift tools']], []],
+  [`Find a drug by what it is for`, `Search now knows what each drug in the ED dosing guide is for: "vf", "status epilepticus", "variceal bleed", "eclampsia" or "raised icp" lists the drugs its Indication rows name, each opening its own pages. It lists and does not choose. A topic the guide does not have, such as malaria, says so instead of opening the nearest spelling. "Chest pain for 2 months" is no longer taken for a 2-month-old, and AEBA, PR bleed, NOF and other shorthand is understood.`, [['#search', 'Search'], ['#dilution', 'Dilution guide']], []],
+  [`Steadier on a weak signal`, `The antidotes, the abbreviations and the reminder's chime are now saved with the web app, so they open with no signal. A printed page that cannot load says so. Your first answers stay when the rest of the page arrives. On Android, the phone's Back closes the window on top (a printed page, search, settings) before it leaves the page. A second tap on a bedside reminder adds one for the next patient, and the 20-minute clotting test now falls due in the same tray, from any page.`, [['#antidotes', 'Antidotes'], ['#abbreviations', 'Abbreviations'], ['#install', 'Install the guide']], []],
   [`Children's doses, read again and corrected`, `In a severe asthma attack the score now lists the nebuliser with oxygen first, not puffs, and keeps magnesium for a score that has not come down; prednisolone from 12 years runs 5 to 7 days. The seizure and high potassium doses gained their speeds and dilutions, and the sedation doses their cautions. From 50 kg, a child's drug dose no longer grows with the weight where its source prints no maximum: the guide says so and points to the adult dose. This changes magnesium in asthma (now 2.47 g once, from the ED dosing guide), the steroids in croup, bicarbonate, and several sedation drugs and medicines by mouth. Calcium resonium stops at the 15 to 30 g the protocol prints for an adult, ondansetron at 8 mg, and flumazenil shows its limit of 1 mg in all. Under 50 kg the figures are the same, with more warnings where a dose passes another source's maximum. A baby's dose no longer shows over 15 kg unless you choose the age.`, [['#calc-pas', 'Asthma score and doses'], ['#calc-croup', 'Croup score and doses'], ['#calc-psed', 'Child\'s sedation doses'], ['#calc-phyperk', 'High potassium doses'], ['#calc-poral', 'Medicines by mouth']], ['#paeds-scores', '#paeds-oral', '#children']],
   [`A child's medicines by mouth, from the weight`, `Type a child's weight, tap the medicine, and the dose is there in mg for 21 medicines, from amoxicillin to paracetamol. The MOH Paediatric Protocols (5th edition, 2025) come first wherever they print a dose by mouth, each with its page. PEMCalc's dose, most often from Hospital Tunku Azizah's own table, stands below under its name, and where the two differ you see both. The maximum is applied for you, a dose with no printed maximum says so, and each medicine shows what the ED pharmacy stocks. Search goes straight there: "amoxicillin 12kg" opens the dose for 12 kg. It gives the dose of a medicine you have already chosen; for which antibiotic, it links to the National Antimicrobial Guideline. PEMCalc is a reference tool by Dr Kiran Nesarajah: check any dose against your own hospital's protocol before you prescribe.`, [['#calc-poral', 'Medicines by mouth'], ['#paeds-oral', 'Every dose, with its source'], ['#calc-ppcm', 'Paracetamol in ml']], ['#paeds-oral']],
   [`Six more children's tools from PEMCalc`, `Now inside the guide: low and high sodium; sedation doses for a procedure, with a check of who should not be sedated here; three rules for a young infant's fever; the Bacterial Meningitis Score; low calcium and magnesium; and the corrected age of a baby born early. Sodium and sedation follow the MOH protocol, with PEMCalc's numbers beside it, and the rules cite their own papers. Eight of PEMCalc's tools stay as links: resuscitation, newborn resuscitation, blood products, infusions, ventilator settings, growth, blood pressure centiles, and PRAM.`, [['#calc-pna', 'Child\'s sodium'], ['#calc-psed', 'Child\'s sedation doses'], ['#calc-pfinf', 'Fever in the first 60 days'], ['#calc-bms', 'Meningitis score'], ['#calc-pcamg', 'Low calcium or magnesium'], ['#calc-pcage', 'Corrected age']], ['#paeds-scores']],
@@ -225,7 +237,6 @@ const NUMS = [
   {g:'Emergencies', lbl:'Forensic, death at the scene', val:'ext 6695', copy:'ext 6695', note:'A death at the scene of a Code Blue: the primary team declares it, and the body goes directly to Forensic.', href:'#code-blue--death', link:'Death at the scene', src:'Code Blue Manual 2022/2024'},
   {g:'Patients and families', lbl:'Medical interpreter', val:'Line 0', note:'Mandarin, Tamil, Nepali or Bangladeshi: call line 0 (IbuSawat HKL); the telephonist puts you through to the interpreter.', href:'#interpreter', link:'Interpreters', src:'HKL memo, 9 Jul 2026'}
 ];
-const KEY_NUMS = [0, 1, 3, 4];
 
 /* The explainer: chapters and the caption lines with their start times (seconds) */
 const CHAPTERS = [[0,'New to the Green Zone?'],[7.9,'Patients move one way'],[17.87,'The green slip and the treatment room'],[26.23,'Down-triage: the EP allows it'],[36.3,'Open the pathway'],[45.03,'Waiting for results: the CCA'],[55.07,'IV antibiotics and no bed'],[64,'Before discharge'],[73.83,'When to call the EP']];
@@ -281,8 +292,8 @@ const QUIZ = [
   {q:'You see a shoulder dislocation in the Green Zone. Who do you refer to?', o:['The ortho MO on call 1 or 2, before or after reduction','The orthopaedic clinic at Wisma Kayu, with a letter','No one, as long as it reduces','The orthopaedic team, as an opinion only'], a:0,
    why:'Refer every joint dislocation, including the shoulder, to the ortho MO on call 1 or 2, before or after reduction, not to the clinic. Make a formal referral: opinion-only referrals are not accepted.', href:'#referral-rules--ortho'},
   /* 6 Dec 2026: eleven more, each answered in the guide's own words with its step (the three CPGs of that round, the shift, EMACC, EM Watch and the Animal Bite Clinic) */
-  {q:'A patient is diagnosed with TB in the Green Zone. By when must it be notified to the District Health Office?', o:['Within seven days of diagnosis','Within 24 hours','Within one month','Only once the sputum culture is positive'], a:0,
-   why:'TB CPG (2021), p2: "TB notification is mandatory within seven days of diagnosis and failure to notify is compoundable." It covers clinically diagnosed or bacteriologically confirmed TB (Act 342).', href:'#tb-cpg--notify'},
+  {q:'A patient is diagnosed with TB in the Green Zone. By when must it be notified to the District Health Office?', o:['Within 24 hours of diagnosis','Within seven days','Within one month','Only once the sputum culture is positive'], a:0,
+   why:'Within 24 hours of diagnosis, since the Ministry\'s 2026 case definitions (4th edition, pp 94 and 114) and its notification form (Rev/2026). The TB CPG of 2021 printed seven days, so older copies still say so.', href:'#tb-cpg--notify'},
   {q:'A patient on TB treatment complains of blurred vision. Which drug does the TB CPG link to visual impairment?', o:['Ethambutol','Rifampicin','Isoniazid','Pyrazinamide'], a:0,
    why:'TB CPG, Appendix 6 (p83 to 84): ethambutol, "Visual impairment". Rifampicin turns urine orange/red; isoniazid can cause burning, numbness or tingling in the hands or feet.', href:'#tb-cpg--adr'},
   {q:'A patient on TB drugs has symptomatic hepatitis. By the American Thoracic Society criteria in the TB CPG, which ALT suggests drug-induced liver injury?', o:['ALT 3 times the upper limit of normal or more','ALT 2 times the upper limit of normal','ALT 10 times the upper limit of normal','Any raised ALT'], a:0,
@@ -348,25 +359,33 @@ const V7 = [
   ['Orthopaedic referral memo, 17 May 2024','The Lampiran 1 urgent criteria, on-call or clinic referral, CMR within 2 hours, and the memo to show when a referral is declined.',[['#referral-rules--ortho','Orthopaedic referral']]],
   ['IPR admission criteria','Who can be transferred to IPR, the exclusions and the specialist on-call line.',[['#referral-rules--ipr','Transfer to IPR'],['#numbers','Numbers']]]
 ];
-const NEW7 = [['#gz-rules--oneway','One-way flow: no repeat tests'],['#gz-rules--down','Down-triage: only the EP can allow it'],['#gz-rules--ivab','IV antibiotics when no bed is free'],['#gz-rules--ep4','When the primary team is delayed'],['#gz-rules--kk','Redirect to a KK or private GP'],['#referral-rules--ortho','Orthopaedic referral: on call or clinic'],['#referral-rules--ipr','Transfer to IPR (respiratory)']];
 const CONFIRM = [
-  'From the children\'s medicines by mouth and PEMCalc\'s other tools (27 Dec 2026). PEMCalc takes most of its doses by mouth from Hospital Tunku Azizah\'s own table, so that hospital\'s pharmacy may be able to settle the first four. Still to confirm: (1) Which dose the department follows where the MOH protocol and PEMCalc differ: azithromycin for pneumonia (10 then 5 mg/kg, or 15 then 7.5); amoxicillin for pneumonia (80 to 90 mg/kg a day in 2 doses with no printed maximum, or 25 to 30 mg/kg 3 times a day, at most 1,000 mg); cephalexin; erythromycin; oseltamivir under 1 year (by weight, or a fixed dose by age); and prednisolone in asthma. (2) Cloxacillin for infected eczema: the protocol prints 15 mg/kg a day (p554), a quarter of PEMCalc\'s dose and far under its own 25 to 50 mg/kg a dose for impetigo (p558). (3) Morphine for a child\'s sedation: the protocol prints 200 to 500 micrograms/kg over 1 year (p744), but 100 to 200 for a hypercyanotic spell (p232) and for intubation (p747), as PEMCalc does (at most 10 mg): is p744 a misprint? The guide gives no dose. (4) Co-amoxiclav: whether the dose counts the amoxicillin alone in pneumonia and urinary infection, as the protocol says for impetigo. (5) Low sodium in a child: a rise of at most 12 mmol/L in 24 hours (protocol, p67) or 8 (PEMCalc). (6) Which children the ED sedates, and who may do it. (7) PEMCalc gives no permission to reuse it, so only its numbers are here, in the guide\'s own words: whether its author agrees to more. (8) A heavier child: from 50 kg the guide gives no by-weight figure for a drug whose source prints no maximum for a dose. That line is the guide\'s own, taken from its paracetamol calculator: is 50 kg right? And for magnesium in asthma from 50 kg, which dose: the ED dosing guide\'s 2.47 g once (p117, which the calculator now gives), the 2 g in the asthma in adults CPG (p41), or 50 mg/kg?',
+  'Which doses lead where they differ, the ebook\'s or the ED dosing guide\'s? The ebook is of 2025 and the dosing guide (3rd edition) of January 2026, and both are the department\'s own; the ebook\'s SVT page names the ED\'s 2018 "Quick Dosing & Dilution Guide" among its sources (p56). The step or table that prints the ebook\'s dose says what the other prints (27 Dec 2026). The ebook first in each: (1) Verapamil in SVT, first dose: 2 to 2.5 mg over 2 minutes; 5 to 10 mg over 2 to 3 minutes (p224). (2) Amiodarone 150 mg in SVT: over 30 minutes; over 10 to 30 minutes (p10). (3) Hydrocortisone in acute asthma: 200 mg, then 100 mg TDS; 100 mg stat, then 50 mg QID (p85). In adrenal insufficiency: 100 mg QID; 100 mg stat, then 50 mg 6 hourly (p85). (4) Dextrose 20%: 75 to 100 ml over 20 minutes; 125 ml over 15 minutes, prepared from D10% (p31). (5) Diclofenac: 200 mg a day at most, by mouth or IM; for the injection, 150 mg a day at most, for 2 days at most, and contraindicated with a ClCr under 30 or in liver failure (p36). (6) Tramadol in the elderly: 50 mg to start, 300 mg a day at most, to be avoided if possible; 25 mg IV (p219, which also limits a ClCr under 30 to 200 mg a day and cirrhosis to 50 mg twice a day, where the ebook prints no such limits). (7) Fentanyl for severe pain: 50 to 100 mcg; 25 to 50 mcg (p59). (8) Haloperidol for agitation: 5 to 10 mg by mouth or IM every 30 to 60 minutes, 20 mg a day at most; 2 to 10 mg IV or IM every 15 minutes or more, 30 mg a day at most, 0.5 to 1 mg to start in the elderly, and in hyperactive delirium 5 mg a day at most (p75). (9) Midazolam for agitation: 0.07 to 0.1 mg/kg IM, usually 5 mg; 2.5 to 5 mg IV or IM (p125). (10) Cefuroxime: 750 mg QID for a scrotal abscess; 1.5 g stat, then 750 mg to 1.5 g every 8 hours, less often with a CrCl of 30 or less, for no named use (ED antimicrobial guide, February 2024). (11) Flumazenil for an overdose: 0.2 mg again each minute; 0.2, then 0.3, then 0.5 mg, its routine use called controversial (p62). (12) Glucagon in anaphylaxis, for a patient on a beta-blocker in both: 1 mg every 5 minutes; 1 to 5 mg over 5 minutes, when refractory to adrenaline (p72). (13) Adrenaline by infusion: 1 mg in 500 ml for anaphylaxis; 3 mg or 6 mg in 50 ml for shock and symptomatic bradycardia, 30 or 60 times stronger (p2): should one strength be used? (14) IV morphine for severe pain: 0.5 or 1 mg every 5 minutes; 1 to 4 mg every 1 to 4 hours, and up to 10 mg every 4 hours only at low risk of respiratory depression (p128).',
+  'Where two of the department\'s documents send a patient differently (27 Dec 2026). Still to confirm: (1) Sepsis in the tent: may a stable patient under 85 with sepsis wait there? The memo of 27 Aug 2026 bars only those of 85 and over; the memo of 30 May 2024 uptriages every patient diagnosed with sepsis. (2) The tent, a companion at 65 and over: its age line advises one, and its term 3 does not allow one for a patient who can walk. (3) Dengue, going home: does the SOP\'s pulse pressure "over 20" still stand, when the dengue CPG (2026) counts under 30 as an unstable vital sign? (4) A positive Trop T after low-risk chest pain: enoxaparin 40 mg SC (the department note), or 1 mg/kg twice daily (dosing guide, p49; ACS CPG, Appendix X)? (5) Enoxaparin over 120 kg: a ceiling of 120 or 150 mg a dose (dosing guide, p49), or none (VTE CPG, 2013, p87 to 88)? (6) PCC for a major bleed on warfarin: HKL\'s form (dosing guide, p69), or the VTE CPG\'s doses (2013)? (7) Cholecystitis without jaundice: Gastroenterology (ebook, p24), or General Surgery (the Combined Endoscopy Unit\'s letter, Dec 2018)? (8) Renal colic in pregnancy: urology first (ebook, p53), or O&G (the ureteric colic pathway)? (9) Psychiatry in office hours: the clinic or a KK (ebook), or the MO on call (minutes, 7 Feb 2023)? (10) Suspected Nipah, unstable: the Decon Room, or R1 cubicle 1 or 2? (11) MAU: does the exclusion "Acute myocardial infarction" mean STEMI only? (12) EM Watch: does it take pneumonia, gastroenteritis, syncope and scrotal pain, as the ebook offers? (13) A child\'s weight from age: (age + 4) × 2, or 3 × age + 7? (14) Asthma: home on 4 to 6 puffs as needed (ebook), or 4 puffs every 4 to 6 hours for a day, then 2 as needed (Asthma Zone); reassess after 15 to 20 minutes, or 10; and what "uptriage to SARI" is called now. (15) A patient referred for non-urgent scrotal pain and not yet seen: tell the EP at 2 hours (memo, 30 Apr 2026), or give the team the ebook\'s 4 hours first (p61)?',
+  'From the cardiac arrest clock (28 Dec 2026; the Ministry\'s ALS manual of 2022, the UK and European guidelines of 2025, RCEMLearning, LITFL). Still to confirm: (1) The first adrenaline in VF or pulseless VT: after the 2nd shock (the ALS manual, p64, p68 and p70; LITFL) or after the 3rd (the UK and European guidelines; RCEMLearning)? The clock offers it from the 2nd and says so. (2) When the pulse comes back and is lost again, are shocks and doses counted afresh? No source read says. (3) Three quick shocks: do they count as one when timing the drugs (the UK and European guidelines)? The ALS manual does not say. (4) Temperature once the pulse is back: 32 to 36 °C for at least 24 hours (the ALS manual, p97), or, if still comatose, no fever above 37.7 °C for at least 72 hours (RCEMLearning)? (5) Stopping in asystole with no reversible cause left: 20 to 25 minutes if it was the first rhythm and the team is highly trained (the ALS manual, p103), 20 (the European guideline) or at least 45 (the UK guideline)?',
+  'From the drips and the emergency drugs by weight (28 Dec 2026; the ED dosing and dilution guide, 3rd edition, January 2026). Still to confirm: (1) Phenylephrine by a peripheral line (p158): the page allows "100 mcg/ml" only, yet the strength it calls low is 200 mcg/ml. (2) Magnesium for torsades with a pulse: over 15 minutes (p117) or 20 (p119). (3) Phenobarbital (p155): "Use ideal BW", then "If ideal BW < actual BW, use actual BW": which weight? (4) Ideal, adjusted and lean body weight: the guide doses many drugs on them and prints no formula. Which one does the Pharmacy use? (5) Fat emulsion 20% (p58): at 0.25 ml/kg/min the most in all, 10 ml/kg, comes after about 35 minutes, but the page prints 60 minutes: which ends it? (6) Calcium gluconate in a calcium channel blocker or beta-blocker overdose (p21): the most is printed as "3 – 6 g": which end is the limit? Over 5 to 10 minutes the bolus runs faster than the 200 mg a minute the same page prints for hyperkalaemia, and no dilution is printed for it. The drip of 60 to 120 mg/kg an hour passes the Ministry\'s antidote guide (2022, p17), which stops at 30 ml an hour of the 10%. (7) Flumazenil by drip: 0.1 to 1 mg an hour (p62), or 0.1 to 0.4 (the Ministry\'s antidote guide, p30). (8) High-dose insulin for the same overdose (p98): no dextrose to run with it is printed. (9) Protamine after heparin: halved for every 2 hours gone by, counting the last 2 to 3 hours of an infusion (p177), or sooner, by the table of the heparin protocol, which counts the last 2 (p79). (10) Noradrenaline, double strength (p143): five printed rates stand up to 0.5 ml an hour away from their dose, for example 60.1 for 85 kg at 1.9 mcg/kg/min (worked out, 60.6). (11) PCC (p68): "PS requires c/s EP". Does the EP sign the PS, or is asking the EP enough?',
+  'From the teaching entry on heat illness (28 Dec 2026; the MOH guideline of 2016, WikEM, RCEMLearning, LITFL). Still to confirm: (1) Heat stroke, how to cool: which method can start in the Green Zone and on the way to the Red Zone (spray and fan, ice packs, immersion), and where the equipment is kept. (2) When to stop cooling: about 38 °C and no lower (MOH 2016), 38.5 °C (RCEMLearning) or 39 °C (WikEM). (3) Which thermometer: a rectal reading in the Green Zone, or an ear reading (MOH 2016 accepts one placed correctly; WikEM calls it unreliable). (4) Heat exhaustion, going home: how long to watch, where (the Green Zone has no observation area) and what must be true first. The same for heat syncope. (5) Triage: an alert patient at 37.5 °C or more, or with "heat related injuries", is Level 3 in the Malaysian Triage Scale 2022, but work instruction AK-07 allows a mild fever in the Green Zone. Which leads? (6) The heat illness return: who sends it at HKL and on which form, and whether the 2021 route still stands. (7) Whether the MOH guideline of 2016 is still current: no newer edition was found. (8) A child: no source read prints a cooling method, fluid, drug dose or target for one.',
+  'From the teaching entry on scabies (28 Dec 2026; the MOH guideline of 2015, the MOH Paediatric Protocols of 2025, WikEM, RCEMLearning). Still to confirm: (1) Permethrin 5%: MOH 2015 puts it first, and lists nothing else in pregnancy and breastfeeding, but it is category A/KK and not on the ED pharmacy list. How does a Green Zone MO get it, by day and at night? And benzyl benzoate 12.5%, sulphur 6% and oral ivermectin? (2) The first cream for an adult: permethrin, with benzyl benzoate 25% second (MOH 2015), or as the National Antimicrobial Guideline prints it (A14, 8.1)? (3) Benzyl benzoate 25%, the ED\'s cream: again after 7 days (MOH 2015, p15) or not (p8); diluted for ages 2 to 12 (Hospital USM) or never (MOH 2015, p12); above the neck in a frail or immunocompromised adult (p15) or never on the head (Hospitals Kuala Penyu and USM); and for ages 12 to 17, which MOH 2015 has no row for. How much is supplied for one adult\'s 3 days: no source read prints it (Hospital USM\'s leaflets: 30 ml, beside a single application). (4) Infected scabies: cream and antibiotic together, 48 hours apart, or the infection first? On MOH 2015, p9, which of the two is to wait? (5) Crusted scabies, an uncertain diagnosis, and scabies that treatment has not cleared: which HKL team or clinic, how soon, which ED room until then, and when do contact precautions end? (6) The review 2 and 4 weeks after treatment: where? (7) Contacts: can the household be registered and prescribed for at the same visit, since HKL bars corridor prescribing? (8) Notifying: the MOH form (Rev/2026) does not name scabies, and one district office (Kuala Langat) asks for it within 24 hours. Does HKL or the Kuala Lumpur health office want it? And whom do exposed staff tell? (9) What the ED\'s gamma benzene hexachloride 0.1% lotion is for, and how to make a 1:10,000 potassium permanganate soak from the 1.5% solution.',
+  'From the teaching entry on hand, foot and mouth disease (28 Dec 2026; the MOH case definitions of 2026 and guideline of 2007, Sarawak\'s protocol of 2018, WikEM, RCEMLearning, St Emlyn\'s). Still to confirm: (1) Danger signs: may Sarawak\'s list of 2018 lead at HKL, beside the national list of 2007? Two of its signs would admit many children by themselves: one reading of 38.5 °C, and feeding less (its own flow chart asks for less urine as well). (2) Where the child is seen: PED HTA or the ETD isolation room, an infant under 1 year included, and who takes the referral when there is a danger sign. (3) Back to nursery or school: at least 10 days from the first symptoms and a doctor\'s clearance (MOH, 2007), until well (MOH nursery guideline, 2007), or 14 days (Sarawak, 2018)? (4) Notifying: memo (4)23\'s paper form or e-Notifikasi, and whether HKL notifies herpangina. (5) Sudden floppy weakness under 15 years (acute flaccid paralysis): notify within 24 hours (Paediatric Protocols, 2025) or 7 days (case definitions, 2026)? (6) Hands: soap and water (Sarawak: 75% alcohol rub does not kill EV71), or the usual alcohol rub? (7) Toys: bleach at 0.5% (MOH, 2007) or 0.01% (MOH nursery guideline, 2007; Sarawak)?',
+  'From the teaching entry on facial weakness (28 Dec 2026; RCEMLearning, WikEM, LITFL, the Malaysian stroke CPG of 2020). No Malaysian guideline on Bell\'s palsy was found. Still to confirm: (1) Triage: does a clear lower motor neurone palsy with nothing else stay in the Green Zone? AK-07 (p5) keeps new focal neurological symptoms out, and MTS 2022 puts an obvious neurological deficit at Level 2. (2) The steroid: prednisolone 50 mg for 10 days, 60 mg for 5 days then down by 10 mg a day, 1 mg/kg up to 75 mg for 5 days, or 60 to 80 mg for 5 to 7 days? At what glucose is it held, and does stomach protection go with it? (3) An antiviral with it in a severe palsy (House-Brackmann IV to VI)? The ED stocks aciclovir (A/KK) and no valaciclovir. (4) The eye: where does a patient get lubricant drops, night ointment, pads and tape, also after hours? How soon does the eye clinic see a lid that does not close? (5) Follow-up: which clinic, how soon, and may EMACC or EM Watch do the first review? Where does a dependent patient go, who should not be sent to the ENT or Eye clinic? (6) In pregnancy: who decides on the steroid, and at what dose? (7) With known vascular disease or its risk factors: is a palsy that looks typical still scanned? (8) With ear disease, a lump or an injury: which HKL ENT route, and how soon? (9) In a child: is a steroid given, does every child go to the ENT clinic, and is that at HKL or HTA?',
+  'From the review of the whole guide (27 Dec 2026): the ED dosing and dilution guide (3rd edition, January 2026), its infusion tables worked through again. Its pages open here as printed. Still to confirm with the Emergency Pharmacy: (1) Dobutamine, double strength (p45): the title prints "(10 mcg/ml)" where 500 mg in 50 ml is 10 mg/ml, and two rates stand apart from their neighbours: 45 kg at 7 mcg/kg/min prints 1.7 (worked out, 1.9), and 60 kg at 14 prints 5.3 (5.0). (2) Phenylephrine, high concentration (p162): the column for 2.2 mcg/kg/min repeats the rates of 2.3, 4 to 5% too high. (3) Dopamine, double strength (p48): 85 kg at 17 mcg/kg/min prints 10.6 (10.8). (4) Terbutaline for an extravasation is on p209, but p47 and p141 send the reader to page 211, and p211 and p222 to page 223. (5) The snakebite guideline\'s atropine for a child, 50 micrograms/kg, passes its own adult dose of 0.6 mg from about 12 kg: is a most meant?',
+  'From the children\'s medicines by mouth and PEMCalc\'s other tools (27 Dec 2026). PEMCalc takes most of its doses by mouth from Hospital Tunku Azizah\'s own table, so that hospital\'s pharmacy may be able to settle the first four. Still to confirm: (1) Which dose the department follows where the MOH protocol and PEMCalc differ: azithromycin for pneumonia (10 then 5 mg/kg, or 15 then 7.5); amoxicillin for pneumonia (80 to 90 mg/kg a day in 2 doses with no printed maximum, or 25 to 30 mg/kg 3 times a day, at most 1,000 mg); cephalexin; erythromycin; oseltamivir under 1 year (by weight, or a fixed dose by age); and prednisolone in asthma. (2) Cloxacillin for infected eczema: the protocol prints 15 mg/kg a day (p554), a quarter of PEMCalc\'s dose and far under its own 25 to 50 mg/kg a dose for impetigo (p558). (3) Morphine for a child\'s sedation: the protocol prints 200 to 500 micrograms/kg over 1 year (p744), but 100 to 200 for a hypercyanotic spell (p232) and for intubation (p747), as PEMCalc does (at most 10 mg): is p744 a misprint? The guide gives no dose. (4) Co-amoxiclav: whether the dose counts the amoxicillin alone in pneumonia and urinary infection, as the protocol says for impetigo. (5) Low sodium in a child: a rise of at most 12 mmol/L in 24 hours (protocol, p67) or 8 (PEMCalc). (6) Which children the ED sedates, and who may do it. (7) PEMCalc gives no permission to reuse it, so only its numbers are here, in the guide\'s own words: whether its author agrees to more. (8) A heavier child: from 50 kg the guide gives no by-weight figure for a drug whose source prints no maximum for a dose. That line is the guide\'s own, taken from its paracetamol calculator: is 50 kg right?',
   'From the PEWS+ chart, the Malaysian Triage Scale 2022 and the children\'s calculators (26 Dec 2026). Still to confirm: (1) The PEWS+ chart: who issued it and when; whether it is the chart ED HKL uses from 1 Jan 2027; which zone a total of 0, or over 8, belongs to; and what to do when a blood pressure cannot be taken. (2) The national triage course\'s own PEWS chart (version 1/2024, a draft) differs: at 5 to 11 years its normal breathing rate is 15 to 20 and heart rate 70 to 100, with no cell for 101 to 110; its zones are under 3, 4 to 5 and over 6, so 3 and 6 have none; and one of its worked cases (8 months, heart rate 170) is scored 4 where the chart gives 3. The guide follows the PEWS+ chart. (3) MTS 2022: SpO2 of 90 to 91% on air is Level 2, and under 90% Level 1 at the first look (p3), but the adult vital signs table puts everything under 92% at Level 2 (p6); it prints no level for pain 1 to 3, a GCS of 13 or 14, or a breathing rate of 41 to 44 under 3 months. (4) Paediatric Protocols, 5th edition (2025): the 5th centile systolic is 65 + 2 × age (p2) or 70 + 2 × age (p85); the Paediatric Asthma Score prints no points for a rate of exactly 40, 36, 31 or 28; the Westley bands leave out 12; rectal diazepam is not printed at 5 or 12 years; intramuscular midazolam is 0.2 mg/kg or 5 mg at 13 to 40 kg; valproate runs over 5 to 10 minutes (p276) or 1 to 5 (p277); and the paracetamol level that starts NAC after 24 hours is 10 mg/dl on the chart (p696) and 10 micrograms/ml in the text (p697, p699). (5) Which the department follows where its own notes differ from the protocol: dexamethasone in mild croup (0.15 or 0.3 to 0.6 mg/kg); prednisolone and ipratropium puffs in asthma; and NAC volumes under 20 kg (7 then 14 ml/kg, or the hospital\'s 250 then 500 ml). (6) Oral ondansetron for a child: the 2026 MPA guideline allows one dose, the protocol advises against antiemetics (p79), and it is not on the ED pharmacy list of 14 Apr 2025. (7) A child\'s head injury at HKL: who decides on a CT, and where it is done; and which team sees a child with a possible septic hip.',
-  'From the teaching entry on potassium and sodium (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) High potassium: where the line is: above 5.5 mEq/L (WikEM) or above 5.2 mmol/L (LITFL); the guide\'s own figures are 5.5 (ebook, ACE inhibitor contraindication), 5.6 (CKD CPG, reduce a new ACEi or ARB) and the dialysis form\'s 6.5 (CKD/ESRF) and 6 (AKI); (2) Calcium: for any ECG change, and considered above 7 (WikEM), or only for a wide QRS, sine wave, arrhythmia or arrest (RCEM); the dilution guide names no trigger. Peaked T waves alone: which rule the department follows; (3) Calcium gluconate 10% dose: the dilution guide\'s 1 g undiluted over 5 minutes (printed p21) against 10 ml over 5 to 10 minutes (WikEM), 10 ml (LITFL), 10 to 20 ml over 5 to 10 minutes (RCEM); (4) Insulin and dextrose: the dilution guide\'s 10 units then D50% 50 ml over 5 minutes, dextrose to be considered for omission at 13.9 mmol/L or more ("Consider omitting D50%", printed p98), against RCEM\'s 50 ml of 50% over 15 to 30 minutes, LITFL\'s 10 units with 50 ml of 50%, WikEM\'s 5 units with 25 to 50 g (and >17 mmol/L to omit dextrose); (5) D50%: the dilution guide\'s insulin page prints it, but no 50% dextrose is on the ED pharmacy list or in the dilution guide\'s own drug list (Dextrose 20% only, printed p31): what the department gives; (6) Nebulised salbutamol for high potassium (10 to 20 mg RCEM, 20 mg LITFL): whether the department uses it, and at what dose (the dilution guide has the injection only, printed p188); (7) RCEM\'s salbutamol sentence says "hypokalaemia" in its hyperkalaemia section, and its ECG list prints the PR as shortening where WikEM and LITFL say prolonged: a second reader to check both on RCEM\'s page; (8) A well patient with a mildly raised, real potassium and a normal ECG: no source read gives a discharge or recheck rule; whether the FAST clinic line "Incidental electrolyte disturbance, asymptomatic and corrected" covers it; (9) Where an admitted high potassium goes (MAU, CCU, a monitored bed, nephrology) at HKL; (10) Low potassium IV: the dilution guide\'s 1 to 1.5 g over 1 hour (2.5 to 3.0) and 1 to 3 g over 1 hour (under 2.5), peripheral maximum 1 g over 1 hour (printed p167), against RCEM\'s maximum 20 mmol an hour, WikEM\'s 10 to 20 mEq an hour peripherally (up to 40 central) and LITFL\'s 10 to 20 mmol an hour; (11) Magnesium: 5 ml of 50% over 30 minutes (RCEM) or 2 g IV (WikEM); the dilution guide\'s hypomagnesaemia dose (printed pp117 to 120) was not read this round; (12) Low potassium 2.5 to 3.0 with no symptoms, ECG change or ongoing loss: WikEM\'s discharge rule stops at 3.0 and it monitors below 3.0; the dilution guide gives IV KCl for that band under "Symptomatic or severe hypokalaemia": admit, oral replacement, or home; (13) Low potassium going home: WikEM\'s discharge rule (3.0 to 3.5, no symptoms, correctable cause, oral replacement tolerated, normal ECG, recheck in 24 to 48 hours) has no Malaysian counterpart; the oral dose (WikEM\'s is in US units) and where the recheck is done; (14) Insulin in DKA: held below 3.3 (WikEM) against below 3.5 (T2DM CPG line; the dilution guide, printed p98); (15) Low sodium: below 135 (WikEM, LITFL Nickson) or below 130 (LITFL Cadogan); symptoms usually only below 125 (LITFL) or 120 (WikEM); (16) Glucose correction of sodium: three formulas (WikEM, LITFL Nickson, LITFL Cadogan): which the department uses; (17) Sodium correction limits: 10 then 8 a day (WikEM), 10 a day (LITFL Nickson), 0.5 an hour and 12 in 24 hours with no symptoms (LITFL Cadogan); (18) Severe low sodium: 3% saline 150 ml over 20 minutes (WikEM) or 100 ml every 10 minutes (LITFL); no hypertonic saline is in the dilution guide: what the department stocks and gives; (19) The FAST clinic line for low sodium (over 125, no symptoms) is from draft criteria: is it current.',
-  'From the teaching entry on hives and swelling (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) Anaphylaxis criteria: RCEM\'s three together (sudden onset, skin or mucosal change, a life-threatening A, B or C problem) against the any-one-of-three criteria in LITFL and WikEM, under which hives with persisting vomiting or crampy pain after a likely allergen counts: which the department uses beside the ebook\'s pathway; (2) Steroids and antihistamines: the ebook\'s anaphylaxis pathway gives IV hydrocortisone and IV chlorpheniramine; RCEM (Resuscitation Council UK) no longer advises routine steroids in anaphylaxis and calls antihistamines third line; WikEM still lists a steroid for an allergic reaction, with a 5-day course at home (US drugs); (3) The antihistamine for hives going home, its oral dose and how long: no source read gives them; the ED pharmacy list has loratadine 10 mg and chlorpheniramine 4 mg tablets. The dilution guide\'s chlorpheniramine injection (10 to 20 mg, max 40 mg a day, printed p24) is for "Allergic conditions": does the department use it for hives alone; (4) H2 blockers: faster early relief in one trial (RCEM) against hives only, not swelling, at 2 hours (WikEM); the ebook\'s table names ranitidine, the ED pharmacy list has famotidine 20 mg tablets; (5) Observation of face or lip swelling alone: 4 to 6 hours (WikEM), 4 to 8 hours (LITFL), 24 hours after adrenaline (WikEM); (6) Adrenaline pen: every acute allergic reaction (WikEM) against a severe attack that needed adrenaline or suspected hereditary angioedema (RCEM), two if given (RCEM); availability at HKL (the ebook\'s advice says it depends on availability); (7) EM Watch: the ebook sends anaphylaxis home with TCA EM Watch in 1 to 2 days; RCEM gives hives alone no follow-up: does hives or mild angioedema alone need EM Watch; (8) An ARB after ACE inhibitor angioedema: it can recur (LITFL) against low cross-reactivity, may be tried (RCEM); (9) Icatibant: faster resolution in a trial WikEM cites (a phase 2 trial, St Emlyn\'s says) against no difference in the phase 3 trial (St Emlyn\'s); whether HKL stocks icatibant or C1 esterase inhibitor, and who treats hereditary angioedema; (10) Who admits angioedema at HKL (ORL, medical), and the route for a fibreoptic look at the larynx; (11) observation after anaphylaxis: after two adrenaline doses or a previous biphasic reaction, RCEM watches for 6 hours and the ebook for 12 (pp15 to 16); after more than two doses, severe asthma or severe breathing trouble, RCEM watches 12 hours.',
-  'From the teaching entry on early pregnancy (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) Early pregnancy: does the department ever send home a UPT-positive patient without a scan-confirmed intrauterine pregnancy? The KPK circular Bil. 9/2024 (Lampiran 1) prints only "Rujuk Hospital / Pakar O&G dengan SEGERA"; WikEM (US practice) sends a stable patient with a low hCG home with a 48-hour repeat. The guide offers no home path; (2) Early pregnancy: does an intrauterine pregnancy confirmed on an earlier scan (another clinic, an earlier visit) count as "scan-confirmed" for the circular, or must the ED scan again?; (3) Early pregnancy: who scans a UPT-positive patient in the ED (the circular says "Buat pemeriksaan ultrasound (USG)"; the interdepartment reminder of 17 May 2022 says gynaecology cases are not sent to HTA for a scan)?; (4) Early pregnancy: when is a serum beta-hCG sent after a negative urine test while ectopic is still suspected (St Emlyn\'s: urine about 96% sensitive, serum close to 100%)?; (5) Anti-D in early pregnancy: does the ED or O&G give it, for which events, and what dose? The sources differ: RCEM 250 IU under 20 weeks for ectopic, molar, termination and heavy, repeated or painful bleeding (as 12 weeks approaches, in one of its two lists); WikEM (relaying ACOG 2024) none routinely under 12 weeks, 50 or 300 micrograms; LITFL 250 IU first trimester, 625 IU beyond; St Emlyn\'s (relaying NICE, June 2026) none to 11+6 weeks. The dosing and dilution guide lists Anti RhD 1500 IU (300 mcg)/2 ml (printed p13, read 22 Dec 2026) for incompatible transfusions of Rh(D)-positive red cells, and prints "Not available in HKL": Pharmacy loans it from Hospital Tunku Azizah; (6) Early pregnancy, intrauterine pregnancy seen: the O&G route and follow-up for a threatened miscarriage (os closed, stable), and where an open os (inevitable or incomplete miscarriage) goes: the sources read name no ED route for an open os, and the guide sends it to O&G; (7) Early pregnancy: does the ED give a uterotonic (ergometrine, oxytocin, Syntometrine) or misoprostol for bleeding after the os is cleared, or are these O&G\'s? The dosing and dilution guide indexes oxytocin 10 units/ml (printed pp 149 to 150) and Syntometrine (printed p151, indexed as "Oxytocin 5 units & Ergotamine Maleate 0.5mg/ml"), not plain ergometrine; (8) Septic miscarriage: the antibiotic (WikEM\'s regimen is not copied); the NAG has a section on it (A6, Obstetrics and gynaecological infections, 3. Septic miscarriage), linked by name only; (9) Hyperemesis: the department\'s antiemetic order (RCEM, LITFL and WikEM differ; cyclizine, chlorpromazine, domperidone, doxylamine (Xonvea) and dimenhydrinate are on neither the ED pharmacy list nor the dosing and dilution guide); urine ketones (RCEM: no longer used; WikEM and LITFL: used); the IV fluid (RCEM 0.9% saline with KCl, no dextrose; WikEM D5NS with ketonuria), its volume, rate and potassium (in no source read); the thiamine dose (RCEM 100 mg three times a day or IV Pabrinex; LITFL 100 mg daily) and whether Parentrovite (printed p130) stands in for Pabrinex; the weight loss for admission (over 5%, RCEM; over 10%, WikEM); and which team admits (O&G or medical); (10) Hyperemesis with a positive UPT, no pain or bleeding, and no scan yet: may she go home, or does the circular\'s scan come first? Neither the circular nor the sources read say; (11) Written return advice for hyperemesis (in no source read), and Malay return advice for early pregnancy bleeding (in no source read).',
-  'From the teaching entry on urinary infection (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) UTI, blood cultures in pyelonephritis: "NOT indicated" (WikEM, both pages: blood and urine organisms matched 97% of the time) against "if unwell" and a septic screen in urosepsis (LITFL). The department\'s practice?; (2) UTI, imaging: who gets a renal ultrasound, and when? RCEM\'s one page says pyelonephritis "always requires a renal ultrasound", now or at follow-up, and also that routine imaging is not needed in most young women with uncomplicated infection and that ultrasound for every pyelonephritis is probably best kept for suspected complications; LITFL makes imaging for obstruction "the most important consideration"; WikEM lists stones, poor response, men, the elderly, diabetes and severe illness as reasons to consider imaging; (3) UTI, the age line: a UTI is complicated over 65 (RCEM, WikEM cystitis page), and admission is considered over 60 (WikEM pyelonephritis page); (4) UTI, where pyelonephritis is admitted at HKL: MAU (its flow chart of 18 Oct 2022 lists UTI and pyelonephritis), urology (LITFL: an obstructive lesion), or, in pregnancy, O&G or medical; (5) UTI in pregnancy: is every pyelonephritis admitted (RCEM: "generally will require inpatient admission"), or the second trimester (WikEM)? Asymptomatic bacteriuria: treated (RCEM) or cultured and treated only above 100,000 CFU (WikEM, relaying ACOG 2023)?; (6) UTI: follow-up for a pyelonephritis sent home (who reads the culture, and the imaging), and the microscopy cut-off the laboratory reports against (more than 10 white cells per mm2, RCEM; more than 5 with symptoms, WikEM); (7) UTI, admitting pyelonephritis: LITFL counts a fever of 38°C or more as severe pyelonephritis, while RCEM and WikEM treat a well febrile patient at home; WikEM\'s list is for considering admission. Which reasons does the department use?; (8) UTI: written return advice for cystitis and pyelonephritis (in no source read), in English and Malay.',
-  'From the teaching entry on needlestick and body-fluid exposure (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) Whether the two HKL documents are current: the flow chart (signed 15 Mar 2018) and the sharps injury guideline (undated), with the forms WEHU A1, A2 and OHU-SIS 1 and the OSH Unit route they name; (2) The Physician Clinic extension for a sharps injury in office hours: 1017/1178 (HKL flow chart, 15 Mar 2018) against 1017 alone (HKL guideline, undated); (3) First aid: wash under running water and cover with a waterproof plaster (HKL flow chart) against soap and water, or alcohol hand rub when there is none (HKL guideline); and "express blood" (LITFL) against encourage gentle bleeding, do not scrub or suck (St Emlyn\'s); (4) What the Green Zone MO does when an injured worker comes to the ED (the HKL documents route the worker through the supervisor to the Physician Clinic or the Medical Department\'s 3rd on-call MO, and name no ED role), and who takes the source\'s and the worker\'s bloods on the day (the HKL guideline lists them as immediate actions; WikEM says some systems test nothing on the day); (5) HIV PEP: timing (within 2 hours, WikEM and LITFL; ideally within 24 hours, St Emlyn\'s; all no later than 72 hours), the number of drugs (3 or more, WikEM, US 2013; 2 or 3 in Australasia by the source\'s HIV status, 3 in most of the world, LITFL) and where the starter doses are kept after hours: the national MOH guideline on occupational exposures (search result: 2009) was not read; (6) Hepatitis B after exposure: the department\'s steps and where hepatitis B immunoglobulin comes from (only WikEM\'s US table was read); (7) Follow-up testing: post-exposure tests at 6 weeks, 3 and 6 months, with or without 1 year (LITFL) against HIV testing ending at 4 or 6 months by test type (WikEM) against at least 45 days after PEP ends, with no blanket six months (St Emlyn\'s); (8) A needlestick in a member of the public (not a health care worker): no source read covers it; (9) Whether the ED also wants its own incident report for a needlestick injury (the department\'s incident form has a "Needle Stick Injuries (NSI)" category).',
-  'From the teaching entry on shingles (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) Which adults with zoster get an antiviral, and the window: the NAG (A14, 7.3) prints its own list and window; WikEM gives within 72 hours of the rash, or later while new vesicles are forming, and any time when immunocompromised; HZO under 1 week (WikEM) against within 72 hours but considered in almost all (LITFL); Ramsay Hunt: treatment within 3 days (WikEM, over its whole treatment list) or the antiviral within 72 hours (LITFL); (2) Oral aciclovir for zoster: the frequency the CKD CPG\'s Appendix 3 prints differs from the educational sources\' (no dose is shown in this entry); (3) Hutchinson\'s sign with a normal eye examination: how soon the eye team should see the patient (no source read says), and the department\'s eye route; (4) Ramsay Hunt: which team takes it (primary care follow-up, WikEM; neurology review for every case, many may need admission, LITFL), and how long the steroid runs, 7 days (WikEM) or a taper, for ORL to say. Since 24 Dec 2026 the step names prednisolone 60 mg daily, the form the ED pharmacy stocks, where WikEM names prednisone; (5) Where a patient with disseminated zoster waits in the ED under airborne precautions, and whether a localised zoster patient is isolated or the lesions covered; (6) Staff exposure: a pregnant or non-immune staff member exposed to a zoster patient, and when a staff member with zoster may work (no source read covers either); (7) Whether chickenpox or zoster is notifiable in Malaysia (RCEM gives UK law only); (8) Postherpetic neuralgia: the department\'s choice of drug and dose (WikEM names a gabapentinoid or a lignocaine 5% patch; LITFL amitriptyline or gabapentin; no Malaysian source read gives a dose).',
-  'From the teaching entry on shoulder dislocation (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) Who reduces a shoulder dislocation in the Green Zone when the orthopaedic team cannot do it at once: already in CONFIRM (triage course, Lecture 4, point (6), the orthopaedic memo\'s 2.1.1); this entry points at it and adds nothing; (2) A film before reduction: WikEM lists when it may be skipped (under 40, atraumatic, several past dislocations, clinically certain; all or any is not said); the RCEM FOAMed reviewer\'s bottom line (May 2023) always films older patients and any hint of trauma first. Which does the department want?; (3) The second view: WikEM, three views with a modified axillary, and the Y view to tell anterior from posterior; RCEM, two views (AP and modified axial), the axial preferred, and the Y view not recommended for a posterior dislocation; the guide\'s own film steps (xray-guide--sh to --sh3) use the Y view; (4) Sedation for a shoulder in the Green Zone: who sedates, and with what staff and monitoring. The doses were set on 24 Dec 2026 from the dosing and dilution guide, the MOH ETD pain guideline (2020) and RCEM; the sources still differ on fentanyl with midazolam (the MOH guideline lists the pair, RCEMLearning calls it not safe practice). Is Entonox or Penthrox (RCEM\'s first choice) stocked? Neither is on the ED pharmacy list or in the dosing and dilution guide; (5) Intra-articular lignocaine instead of sedation: the maximum for this use, for Pharmacy to check (the dosing guide points to the LA/RA guide for local anaesthesia). The step shows 20 ml of 1% (200 mg, WikEM) and warns that the dosing guide\'s 2% makes 20 ml 400 mg; RCEM says the injection has been reported useful, but at operation on an acute dislocation it is often found misplaced; (6) After an ED reduction: the sling or splint (WikEM, adduction and internal rotation, about a week, then 1 to 3 weeks; RCEM, traditionally three weeks, with MR evidence for an external rotation splint), and who sees the patient and when; (7) Posterior dislocation: reduction under procedural sedation (WikEM) or a general anaesthetic (LITFL), and immobilisation in adduction and internal rotation (WikEM) or neutral or external rotation for 4 weeks (LITFL); (8) A chronic dislocation, the cut-off: WikEM gives over 4 weeks, 3 to 4 weeks and over 3 weeks on its pages; (9) An anterior dislocation with a fracture: whether it may be reduced in the ED is not in the sources read (WikEM lists a humeral neck or shaft fracture as a contraindication on its inferior dislocation page only).',
-  'From the teaching entry on skin abscess (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm: (1) Which HKL team drains which abscess (general surgery; orthopaedics or plastics for the hand; breast surgeons; others), and whether Green Zone staff drain a simple skin abscess at all; (2) Packing: not necessary on the evidence (WikEM, incision and drainage page); when over 5 cm, pilonidal, immunocompromised or diabetic (WikEM, abscess page); every cavity packed, with pack changes (RCEM); or loop drainage (WikEM; LITFL\'s reviews). Which does the department use?; (3) Irrigating the cavity: no benefit (WikEM) against cleaning inside with flushes (RCEM); (4) Anaesthesia: local, field or regional block (WikEM) against cold spray (RCEM\'s author, who says others disagree); (5) Antibiotics after a well-drained simple abscess: not needed if cleaned well (RCEM), an NNT of 14 (WikEM, Talan 2016), not practice changing (LITFL on the same trial); (6) An abscess not yet ready to drain: antibiotics and a review in 48 hours (RCEM); WikEM\'s abscess page has no such step; and where that review happens; (7) An isolated perianal abscess: drained in the ED (WikEM) or all anorectal abscesses to surgery, normally under general anaesthetic (RCEM, which notes that some centres, mainly in the US, drain superficial ones in the ED); (8) A breast abscess: needle aspiration in the ED when the skin is healthy (WikEM) or ideally the specialty, drained under ultrasound (RCEM); (9) Follow-up after drainage: a wound check at 1 to 2 or 2 days (WikEM) or a district nurse within 48 hours (RCEM); the Malaysian route (Klinik Kesihatan dressing, the ED, EMACC); (10) A finger pulp abscess (felon): WikEM refers to hand surgery only if systemically ill or complicated; does the department want every one seen by orthopaedics or plastics?; (11) Ultrasound before cutting: RCEM\'s reviewer scans when in doubt (95% sensitivity, 85% specificity); WikEM cites small studies in which it rarely changed management.',
+  'From the teaching entry on potassium and sodium (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s). Still to confirm: (1) High potassium: where the line is: above 5.5 mEq/L (WikEM) or above 5.2 mmol/L (LITFL); the guide\'s own figures are 5.5 (ebook, ACE inhibitor contraindication), 5.6 (CKD CPG, reduce a new ACEi or ARB) and the dialysis form\'s 6.5 (CKD/ESRF) and 6 (AKI); (2) Calcium: for any ECG change, and considered above 7 (WikEM), or only for a wide QRS, sine wave, arrhythmia or arrest (RCEM); the dilution guide names no trigger. Peaked T waves alone: which rule the department follows; (3) Calcium gluconate 10% dose: the dilution guide\'s 1 g undiluted over 5 minutes (printed p21) against 10 ml over 5 to 10 minutes (WikEM), 10 ml (LITFL), 10 to 20 ml over 5 to 10 minutes (RCEM); (4) Insulin and dextrose: the dilution guide\'s 10 units then D50% 50 ml over 5 minutes, dextrose to be considered for omission at 13.9 mmol/L or more ("Consider omitting D50%", printed p98), against RCEM\'s 50 ml of 50% over 15 to 30 minutes, LITFL\'s 10 units with 50 ml of 50%, WikEM\'s 5 units with 25 to 50 g (and >17 mmol/L to omit dextrose); (5) D50%: the dilution guide\'s insulin page prints it, but no 50% dextrose is on the ED pharmacy list or in the dilution guide\'s own drug list (Dextrose 20% only, printed p31): what the department gives; (6) Nebulised salbutamol for high potassium (10 to 20 mg RCEM, 20 mg LITFL): whether the department uses it, and at what dose (the dilution guide has the injection only, printed p188); (7) RCEM\'s salbutamol sentence says "hypokalaemia" in its hyperkalaemia section, and its ECG list prints the PR as shortening where WikEM and LITFL say prolonged: a second reader to check both on RCEM\'s page; (8) A well patient with a mildly raised, real potassium and a normal ECG: no source read gives a discharge or recheck rule; whether the FAST clinic line "Incidental electrolyte disturbance, asymptomatic and corrected" covers it; (9) Where an admitted high potassium goes (MAU, CCU, a monitored bed, nephrology) at HKL; (10) Low potassium IV: the dilution guide\'s 1 to 1.5 g over 1 hour (2.5 to 3.0) and 1 to 3 g over 1 hour (under 2.5), peripheral maximum 1 g over 1 hour (printed p167), against RCEM\'s maximum 20 mmol an hour, WikEM\'s 10 to 20 mEq an hour peripherally (up to 40 central) and LITFL\'s 10 to 20 mmol an hour; (11) Magnesium: 5 ml of 50% over 30 minutes (RCEM) or 2 g IV (WikEM); the dilution guide\'s hypomagnesaemia dose (printed pp117 to 120) was not read this round; (12) Low potassium 2.5 to 3.0 with no symptoms, ECG change or ongoing loss: WikEM\'s discharge rule stops at 3.0 and it monitors below 3.0; the dilution guide gives IV KCl for that band under "Symptomatic or severe hypokalaemia": admit, oral replacement, or home; (13) Low potassium going home: WikEM\'s discharge rule (3.0 to 3.5, no symptoms, correctable cause, oral replacement tolerated, normal ECG, recheck in 24 to 48 hours) has no Malaysian counterpart; the oral dose (WikEM\'s is in US units) and where the recheck is done; (14) Insulin in DKA: held below 3.3 (WikEM) against below 3.5 (T2DM CPG line; the dilution guide, printed p98); (15) Low sodium: below 135 (WikEM, LITFL Nickson) or below 130 (LITFL Cadogan); symptoms usually only below 125 (LITFL) or 120 (WikEM); (16) Glucose correction of sodium: three formulas (WikEM, LITFL Nickson, LITFL Cadogan): which the department uses; (17) Sodium correction limits: 10 then 8 a day (WikEM), 10 a day (LITFL Nickson), 0.5 an hour and 12 in 24 hours with no symptoms (LITFL Cadogan); (18) Severe low sodium: 3% saline 150 ml over 20 minutes (WikEM) or 100 ml every 10 minutes (LITFL); no hypertonic saline is in the dilution guide: what the department stocks and gives; (19) The FAST clinic line for low sodium (over 125, no symptoms) is from draft criteria: is it current.',
+  'From the teaching entry on hives and swelling (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s). Still to confirm: (1) Anaphylaxis criteria: RCEM\'s three together (sudden onset, skin or mucosal change, a life-threatening A, B or C problem) against the any-one-of-three criteria in LITFL and WikEM, under which hives with persisting vomiting or crampy pain after a likely allergen counts: which the department uses beside the ebook\'s pathway; (2) Steroids and antihistamines: the ebook\'s anaphylaxis pathway gives IV hydrocortisone and IV chlorpheniramine; RCEM (Resuscitation Council UK) no longer advises routine steroids in anaphylaxis and calls antihistamines third line; WikEM still lists a steroid for an allergic reaction, with a 5-day course at home (US drugs); (3) The antihistamine for hives going home, its oral dose and how long: no source read gives them; the ED pharmacy list has loratadine 10 mg and chlorpheniramine 4 mg tablets. The dilution guide\'s chlorpheniramine injection (10 to 20 mg, max 40 mg a day, printed p24) is for "Allergic conditions": does the department use it for hives alone; (4) H2 blockers: faster early relief in one trial (RCEM) against hives only, not swelling, at 2 hours (WikEM); the ebook\'s table names ranitidine, the ED pharmacy list has famotidine 20 mg tablets; (5) Observation of face or lip swelling alone: 4 to 6 hours (WikEM), 4 to 8 hours (LITFL), 24 hours after adrenaline (WikEM); (6) Adrenaline pen: every acute allergic reaction (WikEM) against a severe attack that needed adrenaline or suspected hereditary angioedema (RCEM), two if given (RCEM); availability at HKL (the ebook\'s advice says it depends on availability); (7) EM Watch: the ebook sends anaphylaxis home with TCA EM Watch in 1 to 2 days; RCEM gives hives alone no follow-up: does hives or mild angioedema alone need EM Watch; (8) An ARB after ACE inhibitor angioedema: it can recur (LITFL) against low cross-reactivity, may be tried (RCEM); (9) Icatibant: faster resolution in a trial WikEM cites (a phase 2 trial, St Emlyn\'s says) against no difference in the phase 3 trial (St Emlyn\'s); whether HKL stocks icatibant or C1 esterase inhibitor, and who treats hereditary angioedema; (10) Who admits angioedema at HKL (ORL, medical), and the route for a fibreoptic look at the larynx; (11) observation after anaphylaxis: after two adrenaline doses or a previous biphasic reaction, RCEM watches for 6 hours and the ebook for 12 (pp15 to 16); after more than two doses, severe asthma or severe breathing trouble, RCEM watches 12 hours.',
+  'From the teaching entry on early pregnancy (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s). Still to confirm: (1) Early pregnancy: does the department ever send home a UPT-positive patient without a scan-confirmed intrauterine pregnancy? The KPK circular Bil. 9/2024 (Lampiran 1) prints only "Rujuk Hospital / Pakar O&G dengan SEGERA"; WikEM (US practice) sends a stable patient with a low hCG home with a 48-hour repeat. The guide offers no home path; (2) Early pregnancy: does an intrauterine pregnancy confirmed on an earlier scan (another clinic, an earlier visit) count as "scan-confirmed" for the circular, or must the ED scan again?; (3) Early pregnancy: who scans a UPT-positive patient in the ED (the circular says "Buat pemeriksaan ultrasound (USG)"; the interdepartment reminder of 17 May 2022 says gynaecology cases are not sent to HTA for a scan)?; (4) Early pregnancy: when is a serum beta-hCG sent after a negative urine test while ectopic is still suspected (St Emlyn\'s: urine about 96% sensitive, serum close to 100%)?; (5) Anti-D in early pregnancy: does the ED or O&G give it, for which events, and what dose? The sources differ: RCEM 250 IU under 20 weeks for ectopic, molar, termination and heavy, repeated or painful bleeding (as 12 weeks approaches, in one of its two lists); WikEM (relaying ACOG 2024) none routinely under 12 weeks, 50 or 300 micrograms; LITFL 250 IU first trimester, 625 IU beyond; St Emlyn\'s (relaying NICE, June 2026) none to 11+6 weeks. The dosing and dilution guide lists Anti RhD 1500 IU (300 mcg)/2 ml (printed p13, read 22 Dec 2026) for incompatible transfusions of Rh(D)-positive red cells, and prints "Not available in HKL": Pharmacy loans it from Hospital Tunku Azizah; (6) Early pregnancy, intrauterine pregnancy seen: the O&G route and follow-up for a threatened miscarriage (os closed, stable), and where an open os (inevitable or incomplete miscarriage) goes: the sources read name no ED route for an open os, and the guide sends it to O&G; (7) Early pregnancy: does the ED give a uterotonic (ergometrine, oxytocin, Syntometrine) or misoprostol for bleeding after the os is cleared, or are these O&G\'s? The dosing and dilution guide indexes oxytocin 10 units/ml (printed pp 149 to 150) and Syntometrine (printed p151, indexed as "Oxytocin 5 units & Ergotamine Maleate 0.5mg/ml"), not plain ergometrine; (8) Septic miscarriage: the antibiotic (WikEM\'s regimen is not copied); the NAG has a section on it (A6, Obstetrics and gynaecological infections, 3. Septic miscarriage), linked by name only; (9) Hyperemesis: the department\'s antiemetic order (RCEM, LITFL and WikEM differ; cyclizine, chlorpromazine, domperidone, doxylamine (Xonvea) and dimenhydrinate are on neither the ED pharmacy list nor the dosing and dilution guide); urine ketones (RCEM: no longer used; WikEM and LITFL: used); the IV fluid (RCEM 0.9% saline with KCl, no dextrose; WikEM D5NS with ketonuria), its volume, rate and potassium (in no source read); the thiamine dose (RCEM 100 mg three times a day or IV Pabrinex; LITFL 100 mg daily) and whether Parentrovite (printed p130) stands in for Pabrinex; the weight loss for admission (over 5%, RCEM; over 10%, WikEM); and which team admits (O&G or medical); (10) Hyperemesis with a positive UPT, no pain or bleeding, and no scan yet: may she go home, or does the circular\'s scan come first? Neither the circular nor the sources read say; (11) Written return advice for hyperemesis (in no source read), and Malay return advice for early pregnancy bleeding (in no source read).',
+  'From the teaching entry on urinary infection (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s). Still to confirm: (1) UTI, blood cultures in pyelonephritis: "NOT indicated" (WikEM, both pages: blood and urine organisms matched 97% of the time) against "if unwell" and a septic screen in urosepsis (LITFL). The department\'s practice?; (2) UTI, imaging: who gets a renal ultrasound, and when? RCEM\'s one page says pyelonephritis "always requires a renal ultrasound", now or at follow-up, and also that routine imaging is not needed in most young women with uncomplicated infection and that ultrasound for every pyelonephritis is probably best kept for suspected complications; LITFL makes imaging for obstruction "the most important consideration"; WikEM lists stones, poor response, men, the elderly, diabetes and severe illness as reasons to consider imaging; (3) UTI, the age line: a UTI is complicated over 65 (RCEM, WikEM cystitis page), and admission is considered over 60 (WikEM pyelonephritis page); (4) UTI, where pyelonephritis is admitted at HKL: MAU (its flow chart of 18 Oct 2022 lists UTI and pyelonephritis), urology (LITFL: an obstructive lesion), or, in pregnancy, O&G or medical; (5) UTI in pregnancy: is every pyelonephritis admitted (RCEM: "generally will require inpatient admission"), or the second trimester (WikEM)? Asymptomatic bacteriuria: treated (RCEM) or cultured and treated only above 100,000 CFU (WikEM, relaying ACOG 2023)?; (6) UTI: follow-up for a pyelonephritis sent home (who reads the culture, and the imaging), and the microscopy cut-off the laboratory reports against (more than 10 white cells per mm2, RCEM; more than 5 with symptoms, WikEM); (7) UTI, admitting pyelonephritis: LITFL counts a fever of 38°C or more as severe pyelonephritis, while RCEM and WikEM treat a well febrile patient at home; WikEM\'s list is for considering admission. Which reasons does the department use?; (8) UTI: written return advice for cystitis and pyelonephritis (in no source read), in English and Malay.',
+  'From the teaching entry on needlestick and body-fluid exposure (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s). Still to confirm: (1) Whether the two HKL documents are current: the flow chart (signed 15 Mar 2018) and the sharps injury guideline (undated), with the forms WEHU A1, A2 and OHU-SIS 1 and the OSH Unit route they name; (2) The Physician Clinic extension for a sharps injury in office hours: 1017/1178 (HKL flow chart, 15 Mar 2018) against 1017 alone (HKL guideline, undated); (3) First aid: wash under running water and cover with a waterproof plaster (HKL flow chart) against soap and water, or alcohol hand rub when there is none (HKL guideline); and "express blood" (LITFL) against encourage gentle bleeding, do not scrub or suck (St Emlyn\'s); (4) What the Green Zone MO does when an injured worker comes to the ED (the HKL documents route the worker through the supervisor to the Physician Clinic or the Medical Department\'s 3rd on-call MO, and name no ED role), and who takes the source\'s and the worker\'s bloods on the day (the HKL guideline lists them as immediate actions; WikEM says some systems test nothing on the day); (5) HIV PEP: timing (within 2 hours, WikEM and LITFL; ideally within 24 hours, St Emlyn\'s; all no later than 72 hours), the number of drugs (3 or more, WikEM, US 2013; 2 or 3 in Australasia by the source\'s HIV status, 3 in most of the world, LITFL) and where the starter doses are kept after hours: the national MOH guideline on occupational exposures (search result: 2009) was not read; (6) Hepatitis B after exposure: the department\'s steps and where hepatitis B immunoglobulin comes from (only WikEM\'s US table was read); (7) Follow-up testing: post-exposure tests at 6 weeks, 3 and 6 months, with or without 1 year (LITFL) against HIV testing ending at 4 or 6 months by test type (WikEM) against at least 45 days after PEP ends, with no blanket six months (St Emlyn\'s); (8) A needlestick in a member of the public (not a health care worker): no source read covers it; (9) Whether the ED also wants its own incident report for a needlestick injury (the department\'s incident form has a "Needle Stick Injuries (NSI)" category).',
+  'From the teaching entry on shingles (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s). Still to confirm: (1) Which adults with zoster get an antiviral, and the window: the NAG (A14, 7.3) prints its own list and window; WikEM gives within 72 hours of the rash, or later while new vesicles are forming, and any time when immunocompromised; HZO under 1 week (WikEM) against within 72 hours but considered in almost all (LITFL); Ramsay Hunt: treatment within 3 days (WikEM, over its whole treatment list) or the antiviral within 72 hours (LITFL); (2) Oral aciclovir for zoster: the frequency the CKD CPG\'s Appendix 3 prints differs from the educational sources\' (no dose is shown in this entry); (3) Hutchinson\'s sign with a normal eye examination: how soon the eye team should see the patient (no source read says), and the department\'s eye route; (4) Ramsay Hunt: which team takes it (WikEM: primary care follow-up on one page, ENT or neurology follow-up and admission when severe on a newer one; LITFL: neurology review for every case, many may need admission), and how long the steroid runs, 7 days (WikEM) or a taper, for ORL to say. Since 24 Dec 2026 the step names prednisolone 60 mg daily, the form the ED pharmacy stocks, where WikEM names prednisone; (5) Where a patient with disseminated zoster waits in the ED under airborne precautions, and whether a localised zoster patient is isolated or the lesions covered; (6) Staff exposure: a pregnant or non-immune staff member exposed to a zoster patient, and when a staff member with zoster may work (no source read covers either); (7) Whether chickenpox or zoster is notifiable in Malaysia (RCEM gives UK law only); (8) Postherpetic neuralgia: the department\'s choice of drug and dose (WikEM names a gabapentinoid or a lignocaine 5% patch; LITFL amitriptyline or gabapentin; no Malaysian source read gives a dose).',
+  'From the teaching entry on shoulder dislocation (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s). Still to confirm: (1) Who reduces a shoulder dislocation in the Green Zone when the orthopaedic team cannot do it at once: already in CONFIRM (triage course, Lecture 4, point (6), the orthopaedic memo\'s 2.1.1); this entry points at it and adds nothing; (2) A film before reduction: WikEM lists when it may be skipped (under 40, atraumatic, several past dislocations, clinically certain; all or any is not said); the RCEM FOAMed reviewer\'s bottom line (May 2023) always films older patients and any hint of trauma first. Which does the department want?; (3) The second view: WikEM, three views with a modified axillary, and the Y view to tell anterior from posterior; RCEM, two views (AP and modified axial), the axial preferred, and the Y view not recommended for a posterior dislocation; the guide\'s own film steps (xray-guide--sh to --sh3) use the Y view; (4) Sedation for a shoulder in the Green Zone: who sedates, and with what staff and monitoring. The doses were set on 24 Dec 2026 from the dosing and dilution guide, the MOH ETD pain guideline (2020) and RCEM; the sources still differ on fentanyl with midazolam (the MOH guideline lists the pair, RCEMLearning calls it not safe practice). Is Entonox or Penthrox (RCEM\'s first choice) stocked? Neither is on the ED pharmacy list or in the dosing and dilution guide; (5) Intra-articular lignocaine instead of sedation: the maximum for this use, for Pharmacy to check (the dosing guide points to the LA/RA guide for local anaesthesia). The step shows 20 ml of 1% (200 mg, WikEM) and warns that the dosing guide\'s 2% makes 20 ml 400 mg; RCEM says the injection has been reported useful, but at operation on an acute dislocation it is often found misplaced; (6) After an ED reduction: the sling or splint (WikEM, adduction and internal rotation, about a week, then 1 to 3 weeks; RCEM, traditionally three weeks, with MR evidence for an external rotation splint), and who sees the patient and when; (7) Posterior dislocation: reduction under procedural sedation (WikEM) or a general anaesthetic (LITFL), and immobilisation in adduction and internal rotation (WikEM) or neutral or external rotation for 4 weeks (LITFL); (8) A chronic dislocation, the cut-off: WikEM gives over 4 weeks, 3 to 4 weeks and over 3 weeks on its pages; (9) An anterior dislocation with a fracture: whether it may be reduced in the ED is not in the sources read (WikEM lists a humeral neck or shaft fracture as a contraindication on its inferior dislocation page only).',
+  'From the teaching entry on skin abscess (22 Dec 2026; WikEM, RCEMLearning, LITFL, St Emlyn\'s). Still to confirm: (1) Which HKL team drains which abscess (general surgery; orthopaedics or plastics for the hand; breast surgeons; others), and whether Green Zone staff drain a simple skin abscess at all; (2) Packing: not necessary on the evidence (WikEM, incision and drainage page); when over 5 cm, pilonidal, immunocompromised or diabetic (WikEM, abscess page); every cavity packed, with pack changes (RCEM); or loop drainage (WikEM; LITFL\'s reviews). Which does the department use?; (3) Irrigating the cavity: no benefit (WikEM) against cleaning inside with flushes (RCEM); (4) Anaesthesia: local, field or regional block (WikEM) against cold spray (RCEM\'s author, who says others disagree); (5) Antibiotics after a well-drained simple abscess: not needed if cleaned well (RCEM), an NNT of 14 (WikEM, Talan 2016), not practice changing (LITFL on the same trial); (6) An abscess not yet ready to drain: antibiotics and a review in 48 hours (RCEM); WikEM\'s abscess page has no such step; and where that review happens; (7) An isolated perianal abscess: drained in the ED (WikEM) or all anorectal abscesses to surgery, normally under general anaesthetic (RCEM, which notes that some centres, mainly in the US, drain superficial ones in the ED); (8) A breast abscess: needle aspiration in the ED when the skin is healthy (WikEM) or ideally the specialty, drained under ultrasound (RCEM); (9) Follow-up after drainage: a wound check at 1 to 2 or 2 days (WikEM) or a district nurse within 48 hours (RCEM); the Malaysian route (Klinik Kesihatan dressing, the ED, EMACC); (10) A finger pulp abscess (felon): WikEM refers to hand surgery only if systemically ill or complicated; does the department want every one seen by orthopaedics or plastics?; (11) Ultrasound before cutting: RCEM\'s reviewer scans when in doubt (95% sensitivity, 85% specificity); WikEM cites small studies in which it rarely changed management.',
   'From the guide checked again (15 Dec 2026). Still to confirm: (1) a public holiday on a Sunday: the guide leaves out both the Sunday and its replacement Monday from EMACC\'s count (on 7 Feb, 6 Jun and 15 Aug 2027), so a discharge on Sat 14 Aug 2027 gives Fri 20 Aug, where counting the Sunday as a weekend day would give Thu 19 Aug; (2) whether the waiting tent of the Green Zone flow ("wait in the waiting tent") is the tent of the IV antibiotic memo of 27 Aug 2026, whose criteria keep some patients out of it.',
   'From the testicular torsion notes and the TWIST score (14 Dec 2026). Still to confirm: (1) whether the department uses the TWIST score, and with which bands: 0 to 2, 3 to 4, 5 to 7 (Barbosa 2013, as Manohar 2018 prints them), 0, 1 to 5, 6 to 7 (Sheth 2016) or a high score of 7 (Frohlich 2017); (2) whether a high score may go to theatre without a scan, as Sheth 2016 allows, beside the ebook\'s referral clocks; (3) manual detorsion while waiting: whether, by whom and how (180 degrees repeated, WikEM; at least 360 degrees, RCEM); neither the ebook nor the MOH paediatric protocols describe it; (4) the scan figures: the ebook prints sensitivity 96 to 100% and specificity 84 to 95% for the urgent scrotal ultrasound (p61), the MOH paediatric protocols 85% and 100% for colour Doppler (4th ed., p570); (5) what the 2014 erratum to the TWIST derivation paper (J Urol 2014;192:619) corrects: it could not be read.',
   'From Where next at HKL and the follow-up date calculator (13 Dec 2026). Still to confirm: (1) the days the MAU FAST clinic runs: the course slide prints 8:00 am to 4:30 pm only; (2) which hour the 48 hours for a neuromedical CT brain review run from, and what "neuromedical" covers (memo 3(21)23).',
   'From the content check of 13 Dec 2026. Still to confirm: (1) dengue, the men\'s haematocrit: the ebook\'s warning sign is 46% under 60 years and 42% over 60 (p32), where the department\'s discharge bloods (Dengue SOP 2.0, Oct 2023) ask for under 45 (men under 60) and under 40 (men over 60); (2) hyperglycaemia at 4 hours: the ebook prints no branch for 10 to 15 mmol/L (p41); (3) a child\'s epididymitis: cephalexin is printed "25-50mg tds/qid" with no per-kilogram unit (p62); (4) behavioural disturbance: a patient with a history of violence who scores BARS 4 has no branch (p5).',
   'From the three CPGs added on 6 Dec 2026 (depression 2019, tuberculosis 2021, periodontal abscess 2016; quoted as printed). Still to confirm: (1) the department\'s route for a patient after a suicide attempt or with active suicidal ideas (the CPG says referral "may be done through the emergency and trauma department", and prints no safety plan, discharge criteria or Mental Health Act procedure); (2) who notifies TB from the emergency department, and who takes a patient with a severe reaction to TB drugs; (3) the dental and oral surgery route for a periodontal abscess with systemic spread, and for a dental review within 24 to 48 hours; (4) the periodontal abscess CPG prints metronidazole 200 mg in its amoxycillin and metronidazole row against 400 mg elsewhere in the same table, and names NAG 2015: which the department follows.',
   'From the alerts of 1 Dec 2026. Still to confirm: the department\'s protocol for a returned traveller with fever from an area with Ebola (Bundibugyo virus: the DR Congo, Kenya, Nigeria; WHO, 4 Dec 2026): where to isolate, whom to call, and which MOH guideline applies. The guide has no Ebola or viral haemorrhagic fever protocol, so its alert gives only WHO\'s figures and opens the infection alerts. MOH\'s statement of May 2026 could not be read here (moh.gov.my refuses scripted requests).',
-  'From the open teaching sites round of 26 Nov 2026 (WikEM, RCEMLearning, LITFL, St Emlyn\'s; sources/edu/). Still to confirm, each where the sources differ or the department\'s own practice is not written down: (1) local anaesthetic: which maximum the department uses for plain lidocaine (5 mg/kg, max 300 mg, WikEM; 3 mg/kg, RCEM wounds; 4.5 mg/kg, RCEM module) and bupivacaine, and whether adrenaline is used in fingers; (2) tetanus: the department\'s wound rule (RCEM\'s UK rule and WikEM\'s US rule differ; no current Malaysian schedule was found), and the Sero-Tet dose for prevention (the department\'s dosing and dilution guide prints 500 units once for tetanus treatment, the educational sources 250 IU), and which LA/RA guide its lignocaine page refers to; (3) nosebleed: the ENT route for a packed nose, who removes a pack and when, antibiotics with a pack, and which of a vasoconstrictor, silver nitrate, tranexamic acid and nasal packs the ED stocks; (4) the eye route for chemical injury, red flags and angle closure, the ED drugs for angle closure, and, against the MOH Standard Practice Guidelines for AMOs in Ophthalmology (2024, which the guide now leads with), the irrigation volume (2 pints, MOH; 1 to 3 litres, the teaching sites) and the pH end-point; (5) wounds: which team takes a hand tendon and a face wound, and antibiotics (the MOH AMO emergency guideline, Appendix 15, lists IV antibiotics to prevent infection; RCEM says routine prophylaxis for simple wounds has no scientific basis); (6) cauda equina: the route to MRI and the spinal team, and whether a bladder scan is used; (7) giant cell arteritis: the referral route and who starts steroids.',
+  'From the open teaching sites round of 26 Nov 2026 (WikEM, RCEMLearning, LITFL, St Emlyn\'s). Still to confirm, each where the sources differ or the department\'s own practice is not written down: (1) local anaesthetic: which maximum the department uses for plain lidocaine (5 mg/kg, max 300 mg, WikEM; 3 mg/kg, RCEM wounds; 4.5 mg/kg, RCEM module) and bupivacaine, and whether adrenaline is used in fingers; (2) tetanus: the department\'s wound rule (RCEM\'s UK rule and WikEM\'s US rule differ; no current Malaysian schedule was found), and the Sero-Tet dose for prevention (the department\'s dosing and dilution guide prints 500 units once for tetanus treatment, the educational sources 250 IU), and which LA/RA guide its lignocaine page refers to; (3) nosebleed: the ENT route for a packed nose, who removes a pack and when, antibiotics with a pack, and which of a vasoconstrictor, silver nitrate, tranexamic acid and nasal packs the ED stocks; (4) the eye route for chemical injury, red flags and angle closure, the ED drugs for angle closure, and, against the MOH Standard Practice Guidelines for AMOs in Ophthalmology (2024, which the guide now leads with), the irrigation volume (2 pints, MOH; 1 to 3 litres, the teaching sites) and the pH end-point; (5) wounds: which team takes a hand tendon and a face wound, and antibiotics (the MOH AMO emergency guideline, Appendix 15, lists IV antibiotics to prevent infection; RCEM says routine prophylaxis for simple wounds has no scientific basis); (6) cauda equina: the route to MRI and the spinal team, and whether a bladder scan is used; (7) giant cell arteritis: the referral route and who starts steroids; (8) continuous vertigo with no nystagmus: WikEM calls it reassuring, St Emlyn\'s finds it consistent with a cerebellar stroke, so the guide does not send that patient home: who sees them?',
   'From the content round of 26 Nov 2026 (national documents read on 25 Nov 2026). Still to confirm: (1) the national Nipah guideline (January 2026), brought into force by circular KPK Bil. 16/2026 of 6 May 2026, after the UKI memo (3 Mar 2026) and the department memo: its list of hospitals for confirmed cases (Annex 5) names Hospital Sungai Buloh and Hospital Tunku Azizah for Selangor, KL and Putrajaya, not HKL, while the UKI memo admits to SW28; and for screening and history-taking it asks staff for a three-ply surgical mask, gown and gloves (9.1), where the department memo asks for full PPE with N95 or PAPR. Which applies at HKL, which of its phases applies now, and do the memos need updating? (2) The HKL mpox pathway (Sept 2024) predates the national Guidelines of MPOX Management Malaysia, Third Edition (18 Sep 2025), which could not be opened on 25 Nov 2026 (its download fails on mpox.moh.gov.my). The national outpatient flowchart of Sept 2024 also screens an unexplained rash with no contact, and travel to affected countries, and admits for persistent fever beyond day 5, dehydration, and age under 2 or over 60, which the HKL pathway does not list. Has the department checked its pathway against the 3rd edition?',
   'From the Malay versions added on 24 Nov 2026 (approved by the guide owner the same day). Still to confirm: the Asthma Zone advice comes from the asthma memo of Nov 2025, while its patient page names the ebook as its source.',
   `From the documents added on 21 Nov 2026 at the guide owner's "add the documents that was left out". Still to confirm: (1) the MOH procedure for discharge at own risk (KPK circular Bil. 24/2021) is written for ward inpatients and never mentions the emergency department: does the department apply it in the ED, and is its Borang A the AOR form the department policy 2026 (32.3) means; (2) the MOH abbreviation list Bil.1/2024 was issued with circular KPK Bil.4/2024 (19 Apr 2024), which allows only the Ministry's approved abbreviations in medical records, and gives only the meanings it prints (TDS only as "Toilet, Debridement And Suturing", BD only as "Binswanger's Disease"): where its do-not-use list (named in its row 1500, and not attached to the circular) is; (3) the leptospirosis circular Bil. 26/2021 prints the child's amoxicillin as "50 mg/kg dose oral 608 hourly" (in both copies circulated), gives no regimen for children aged 8 and over, and is written for primary care: what the department uses; (4) the smoking products circular Bil. 25/2026 names no route for sending its notification form to the PKD: how the department sends it; (5) the CME deck on the aggressive patient (circulated 13 Oct 2026, undated) has its own dose table (slide 53, haloperidol, olanzapine, risperidone, lorazepam, diazepam and midazolam): how it compares with the ebook's table on the behavioural disturbance pathway, which stays the department's route; (6) the MOH Antidotes Quick Guide (2022) prints lines its reader found doubtful, shown as printed with a Check mark: calcium gluconate's maximum "3000-6000mg/kg/dose" after 60 mg/kg/dose; dantrolene's indication "Malignant hypothermia" and its 70 ml title against 60 ml of water for injection; atropine "0.5 to 2.4 mg/kg/hour"; bromocriptine's two maximums; D-penicillamine's two daily doses; methylene blue's two dose paragraphs; folinic acid's 50 mg/5 ml title against 50 mg/ml; and the storage tables of idarucizumab and the 3-factor PCC, which contradict the text under them; whether a later edition exists; and how its entries compare with the ebook\'s pathways and the hospital\'s regimens (N-acetylcysteine with the paracetamol overdose pathway and the HKL NAC regimen; naloxone and flumazenil), which has not been done; (7) the aggressive patient deck\'s HKL risk-of-violence form prints "> 2" factors for high risk and "≥ 2" for moderate (slide 22); (8) the CT brain CME prints the narrow window as "WW: 8 WL:32" (slide 4), shown as printed.`,
@@ -384,12 +403,12 @@ const CONFIRM = [
   'EMACC follows memo HKL/JK/98/188/3(01)24 of 11 Jan 2024 since 12 Nov 2026 (the guide owner\'s decision), in place of the SOP of 1 Feb 2018: the TCA on the slip hijau and Counter 10, 7.30 am to 3.30 pm, the first visit no earlier than day 4 (urgent) or day 5, at most 2 visits within a month, blood results to EM WATCH; and EMACC runs 8 am to 3 pm, Monday to Friday (the guide owner, 12 Nov 2026). Still to confirm: a written source for those hours (the memo prints 7.30 am to 3.30 pm for the MOs, and the department policy, 2026, 8.3.3, 9 am to 4 pm on working days); work instruction AK-13 (an unsigned 2026 copy) phones the registration counter for a Google Sheet slot from 4 days after discharge; no 2026 document prints ext 7040; who EMACC is for still comes from the 2018 SOP; and the ebook\'s "EMACC or EMWATCH in 24 to 48 hours" (for example abdominal pain) against the memo\'s first EMACC visit on day 4 or day 5.',
   'Numbers against the current directory: Neuro Rehab 7099, the MAU 6682 / 6684 (both 2022 documents; a 2020 department table gives ext 5137 and 6838), the SCAN team line and the IPR on-call line.',
   'The MERS-CoV case definition, which is not in the PUI file.',
-  'The MOH snakebite guideline (2017): Tables 15 and 16 leave four pit vipers and a krait\'s second choice blank, and give no dose for an unidentified bite and no maximum; and in HKL, where an observation-only or post-antivenom patient goes, who arranges the bloods at 5-7 days, the antivenom stock, and the RECS contact. CPG-REVIEW-SNAKEBITE.md.',
+  'The MOH snakebite guideline (2017): Tables 15 and 16 leave four pit vipers and a krait\'s second choice blank, and give no dose for an unidentified bite and no maximum; and in HKL, where an observation-only or post-antivenom patient goes, who arranges the bloods at 5-7 days, and the RECS contact. The ED dosing guide (January 2026, p189 to 196) says which antivenoms HKL holds; still open: which one HKL gives for a Malayan pit viper (its own is not listed, and p190 puts this snake under the green pit viper antivenom, which the MOH guideline says does not cover it, p64), and where one for a krait or a sea snake comes from. CPG-REVIEW-SNAKEBITE.md.',
   'The written source for "only the EP can allow a down-triage": the down-triage memo of 4 Oct 2022 says the MO must examine first and document it, but does not mention the EP.',
-  'Where the calculators\' sources stop: paracetamol at exactly 50 kg; a creatinine clearance of exactly 30 for fondaparinux and Clexane; how to split the total daily insulin dose into basal and bolus; which SOAP band counts as moderate dehydration, and how to treat a child over 10% dehydrated (the department\'s notes; the Paediatric Protocols 2025 answer both, in the guide since 26 Dec 2026); whether there is a first-line drug at BARS 7; for paracetamol overdose, the activated charcoal dose, the N-acetylcysteine regimen (answered in part on 12 Nov 2026: the hospital\'s circular of 10 Jan 2022, on the paracetamol overdose entry and its calculator, gives three bags, or two with fluid restriction or under 40 kg; the MOH Antidotes Quick Guide, 2022, gives two), the nomogram treatment line and which band exactly 8 hours belongs to; and child doses in anaphylaxis (the ebook gives none; the guide shows the Paediatric Protocols\' since 26 Dec 2026).',
+  'Where the calculators\' sources stop: an adult dose for a light patient (no calculator works out an adult dose under 30 kg, the guide\'s own line of 27 Dec 2026: is 30 kg right?); paracetamol at exactly 50 kg by mouth (the ED dosing guide\'s IV dose from 50 kg is 1 g, p154); a creatinine clearance of exactly 30 for fondaparinux and Clexane (the ebook prints over and under 30; the ED dosing guide changes the dose only under 30, p50 and p66); how to split the total daily insulin dose into basal and bolus; which SOAP band counts as moderate dehydration, and how to treat a child over 10% dehydrated (the department\'s notes; the Paediatric Protocols 2025 answer both, in the guide since 26 Dec 2026); whether there is a first-line drug at BARS 7; for paracetamol overdose, the activated charcoal dose, the N-acetylcysteine regimen (answered in part on 12 Nov 2026: the hospital\'s circular of 10 Jan 2022, on the paracetamol overdose entry and its calculator, gives three bags, or two with fluid restriction or under 40 kg; the MOH Antidotes Quick Guide, 2022, gives two), the nomogram treatment line and which band exactly 8 hours belongs to; and child doses in anaphylaxis (the ebook gives none; the guide shows the Paediatric Protocols\' since 26 Dec 2026).',
   'Which dengue source the Green Zone follows where the ebook (built from the CPG 3rd edition, 2015) and the CPG 4th edition (2026) differ: shock CRT over 2 or over 3 seconds; persistent vomiting over 2 times in 24 hours or over 3 a day; the list of warning signs (the ebook has persistent diarrhoea and a tender liver, the CPG liver enlargement over 2 cm, postural hypotension and reduced urine output); and oral fluids (2 litres a day, or 200 ml an hour while awake).',
   'Points inside the dengue CPG (4th edition) itself: Algorithm 1 starts 3–5 ml/kg/hr for 1 hour, the text (p44) for 1–2 hours; Table 5 has no row for exactly 5 days of fever, and covers 9 of the 16 result patterns; and the CPG gives no formula for the MAP.',
-  'Which asthma source the Green Zone follows where the ebook (built from the 2017 CPG) and the Asthma in Adults CPG, 2nd edition (2024) differ: prednisolone 30 mg a day for 5 days, or 0.5 to 1 mg/kg with a maximum of 50 mg for 5 to 7 days; IV magnesium sulphate 2.47 g or 2 g; SC terbutaline, which the CPG keeps for critical care; ipratropium at moderate and every 20 minutes, or for severe only every 4 to 6 hours; a severe respiratory rate over 30 or over 25; grading and discharge on PEF, which Table 9 does not use; a discharge SpO2 over 95% or 94% and above; and an observation route, which the CPG does not have. The full table is in CPG-REVIEW-ASTHMA.md.',
+  'Which asthma source the Green Zone follows where the ebook (built from the 2017 CPG) and the Asthma in Adults CPG, 2nd edition (2024) differ: prednisolone 30 mg a day for 5 days, or 0.5 to 1 mg/kg with a maximum of 50 mg for 5 to 7 days; SC terbutaline, which the CPG keeps for critical care; ipratropium at moderate and every 20 minutes, or for severe only every 4 to 6 hours; a severe respiratory rate over 30 or over 25; grading and discharge on PEF, which Table 9 does not use; a discharge SpO2 over 95% or 94% and above; and an observation route, which the CPG does not have. The full table is in CPG-REVIEW-ASTHMA.md.',
   'Points inside the asthma CPG (2nd edition) itself: Table 9 prints SpO2 <90% and PaO2 <60 mmHg under both severe and life-threatening, and the guide lists them as life-threatening by its note to classify using the most severe parameters; mild SpO2 is ≥95% in Table 9 but ≤95% in Algorithms 3 and 4, and the current quick reference prints ≥95% and accessory muscle use absent; oxygen targets of ≥94% (the algorithms, Recommendation 9 and the improvement footnote) and 94 to 98% in pregnancy; prednisolone by the ideal body weight, with no formula; IV hydrocortisone 100 mg stat or 200 mg a day in divided doses; and follow-up within 1 to 2 weeks or within seven days. The current quick reference differs from the CPG in its emergency department algorithm too: ipratropium bromide 0.5 mg stat in the severe box (the CPG: every 4 - 6 hours), no Consider HFNC, and deescalate where the CPG now says step-down; the guide follows the CPG.',
   'The gout CPG (2nd edition, 2021): the Green Zone gout rule (HKL letter, 29 Nov 2024) words several of Recommendation 12\'s rheumatology referral criteria differently (men under 30, against early onset at age <30 years; at least three months of allopurinol), which may come from the letter itself. The CPG gives no pathway for suspected septic arthritis or joint aspiration, no NSAID course length and no gastroprotection. Inside it: colchicine 1.2 mg then 0.6 mg in the trials (p35) but 1 mg then 0.5 mg in Appendix 5B (p68); no renal row for a CrCl of 90 or more; and NSAIDs in pregnancy restricted to the first and second trimester (Appendix 5C) but avoided from 20 weeks (FDA advice, p40). The full review is in CPG-REVIEW-GOUT.md.',
   'The head injury CPG (2015) against the ebook\'s mild TBI pathway: the CPG admits every patient aged 65 or over or on an anticoagulant or antiplatelet whatever the CT shows (a boxed statement, p19), where the ebook can send them home after a normal CT; it counts vomiting twice or more, the ebook more than twice; its advice card covers 24 hours, the ebook 48; it has six urgent-CT factors the ebook lacks, and no PTA charting. Inside it: three observation schedules, a six-hour observation with no start point, and no list of indications for neuro-trauma referral. The full review is in CPG-REVIEW-HEAD-INJURY.md.',
@@ -504,6 +523,7 @@ const ICONS = {
   review:'<path d="M14 3.5H7A2 2 0 0 0 5 5.5v13a2 2 0 0 0 2 2h4"/><path d="M8.5 8h6M8.5 11.5h3"/><circle cx="16" cy="15.5" r="3.3"/><path d="m18.5 18 2 2"/>',
   map:'<path d="M4 6.5 9 4l6 2.5L20 4v13.5L15 20l-6-2.5L4 20z"/><path d="M9 4v13.5M15 6.5V20"/>',
   stop:'<path d="M8.3 3.5h7.4l4.8 4.8v7.4l-4.8 4.8H8.3l-4.8-4.8V8.3z"/><path d="M12 8v5M12 16.2h.01"/>',
+  warn:'<path d="M10.3 4.1 2.9 17.2A2 2 0 0 0 4.6 20.2h14.8a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0z"/><path d="M12 9.2v4.6M12 16.9h.01"/>',
   flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 3.5 2 3.5H5"/>',
   comment:'<path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.3-4.2A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 10.5h6M9 13.5h4"/>',
   mic:'<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>',
@@ -568,6 +588,7 @@ function cbPick(b){
 let wbEnd = 0, wbT = null;
 const wbLeft = () => wbEnd ? Math.max(0, Math.round((wbEnd - Date.now()) / 1000)) : 1200;
 const wbFmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+const WB_AT = 'snakebite-moh--labs', WB_PH = 'Tip the tube once: the 20 minutes are up';
 const wbAt = s => !wbEnd ? 'Start it when the blood goes into the tube' : s ? 'Tip the tube once at ' + new Date(wbEnd).toTimeString().slice(0, 5) : 'Tip the tube once now';
 function wbTimer(){
   const s = wbLeft();
@@ -577,14 +598,15 @@ function wbTimer(){
 function wbTick(){
   const s = wbLeft();
   $$('.wb-tm').forEach(t => { t.querySelector('.wb-cd').textContent = wbFmt(s); t.querySelector('.wb-at').textContent = wbAt(s); t.classList.toggle('due', !s); t.querySelector('[data-wbct]').textContent = 'Restart the 20 minutes'; });
-  if (!s){ if (wbT) wbDue(); clearInterval(wbT); wbT = null; }
+  if (!s){ clearInterval(wbT); wbT = null; }
   wakeSync();
 }
-/* Time to tip the tube: a long buzz, held until the guide is back on screen if the phone had moved to another app */
-let wbLate = false;
-function wbDue(){ if (document.visibilityState === 'visible'){ buzz('alarm'); chime('clock'); } else wbLate = true; }
-document.addEventListener('visibilitychange', () => { if (wbLate && document.visibilityState === 'visible'){ wbLate = false; buzz('alarm'); chime('clock'); } });
-function wbctStart(){ chimeArm(); wakeNo = false; wbEnd = Date.now() + 1200000; clearInterval(wbT); wbT = null; wbTick(); wbT = setInterval(wbTick, 1000); }
+/* It is a row of the reminder tray (27 Dec 2026, from the review: when it fell due on another page it only buzzed and chimed, so a muted phone
+   showed nothing, and its "00:00, tip the tube once now" stayed for the next patient). The tray rings, now or when the guide is back on screen,
+   and Done puts the figure back to 20:00 */
+function wbClear(){ wbEnd = 0; clearInterval(wbT); wbT = null; $$('.wb-tm').forEach(t => { t.outerHTML = wbTimer(); }); }
+function wbctStart(){ chimeArm(); wakeNo = false; wbEnd = Date.now() + 1200000; clearInterval(wbT); wbT = null; wbTick(); wbT = setInterval(wbTick, 1000);
+  rems = rems.filter(r => !r.wb); rems.push({n:++remSeq, addr:WB_AT, wb:true, clk:true, m:20, ph:WB_PH, t:'20WBCT, snake bite', end:wbEnd, due:false, late:false, at:Date.now()}); remDraw(); if (!remT) remT = setInterval(remTick, 1000); }
 /* ================= Bedside reminders (17 Nov 2026) =================
    Where a step prints a short bedside interval ("Reassess after 10 minutes", "repeat every 20 minutes"), a button starts a
    reminder for that interval, as printed. REMIND lists each step, the minutes and the phrase that sets them, and the test checks
@@ -593,6 +615,7 @@ function wbctStart(){ chimeArm(); wakeNo = false; wbEnd = Date.now() + 1200000; 
    (standing rule 4); a reload clears it. When one is due it buzzes and opens the tray; if the phone had moved to another app, it
    does so when the guide is back on screen. */
 const REMIND = {
+  'heat-illness--mild':[[30, 'Look again at 30 minutes']],
   'anaphylaxis--airp':[[10, 'Nebulised adrenaline, repeat every 10 minutes']],
   'asthma--m1':[[10, 'Reassess after 10 minutes']],
   'asthma--m2':[[10, 'reassess after 10 minutes; may repeat up to 3 times']],
@@ -637,37 +660,40 @@ function remBtns(id, k){
 function remStart(addr, i){
   wakeNo = false; /* a tap asks the browser again, even after a refusal */
   chimeArm();
-  const [m, ph, c] = REMIND[addr][i], [id] = addr.split('--'), old = c ? null : rems.find(r => r.addr === addr && r.i === i);
-  if (old){ old.end = Date.now() + m * 60000; old.due = old.late = false; }
-  else rems.push({n:++remSeq, addr, i, m, ph, t:P[id].title, end:Date.now() + m * 60000, due:false, late:false, at:c ? Date.now() : 0});
-  buzz('ok'); toast(c ? `Clock started: due ${remAt(Date.now() + m * 60000)}` : old ? `Reminder restarted: ${m} min` : `Reminder set: ${m} min`);
+  const [m, ph, c] = REMIND[addr][i], [id] = addr.split('--'), twin = rems.some(r => r.addr === addr && r.i === i && !r.due);
+  /* a second tap adds one, for a second patient (27 Dec 2026, from the review: it restarted the first, whose ten minutes then passed unheard) */
+  rems.push({n:++remSeq, addr, i, m, ph, t:P[id].title, end:Date.now() + m * 60000, due:false, late:false, at:Date.now(), clk:!!c});
+  buzz('ok'); toast(c ? `Clock started: due ${remAt(Date.now() + m * 60000)}` : twin ? `A second reminder: due ${remAt(Date.now() + m * 60000)}. The first keeps running` : `Reminder set: ${m} min`);
   remDraw(); if (!remT) remT = setInterval(remTick, 1000);
 }
 function remTick(){
   const now = Date.now(); let rang = false;
   /* one ring a tick, however many come due together (15 Dec 2026) */
-  rems.forEach(r => { if (!r.due && r.end <= now){ r.due = true; if (document.visibilityState === 'visible'){ if (!rang) remRing(r); } else r.late = true; rang = true; } });
+  rems.forEach(r => { if (!r.due && !r.arr && r.end <= now){ r.due = true; if (document.visibilityState === 'visible'){ if (!rang) remRing(r); } else r.late = true; rang = true; } });
   if (rang) remDraw();
   else $$('#rmd [data-rn]').forEach(o => { const r = rems.find(x => x.n === +o.dataset.rn); if (r && !r.due) o.textContent = remFmt(r.end - now); });
-  if (!rems.some(r => !r.due)){ clearInterval(remT); remT = null; }
+  if (!rems.some(r => !r.due && !r.arr)){ clearInterval(remT); remT = null; }
 }
-function remRing(r){ buzz('alarm'); chime(r.at || r.auto ? 'clock' : 'due'); remOpen = true; const l = document.getElementById('rmdlive'); if (l) l.textContent = 'Reminder due: ' + r.ph + ', ' + r.t; }
+function remRing(r){ buzz('alarm'); chime(r.clk || r.auto ? 'clock' : 'due'); remOpen = !(curView === 'arrest' && arrInt); /* on the arrest clock's page it is a line under the keys, and the list does not open over the next page */ const l = document.getElementById('rmdlive'); if (l) l.textContent = 'Reminder due: ' + r.ph + ', ' + r.t; }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   const late = rems.filter(r => r.late); if (!late.length) return;
   late.forEach(r => { r.late = false; }); remRing(late[0]); remDraw();
 });
 function remDraw(){
+  dispatchEvent(new Event('gz-rem')); /* the web app's new-version notice says what a reload would clear */
   const el = $('#rmd'); if (!el) return;
-  document.documentElement.classList.toggle('rmd-on', rems.length > 0);
+  const R = curView === 'arrest' ? rems.filter(r => !r.arr) : rems; /* the arrest clock's own page shows its times large */
+  document.documentElement.classList.toggle('rmd-on', R.length > 0);
   wakeSync();
-  if (!rems.length){ el.hidden = true; el.innerHTML = ''; remOpen = false; return; }
-  const now = Date.now(), due = rems.filter(r => r.due), run = rems.filter(r => !r.due).sort((a, b) => a.end - b.end), top = due[0] || run[0];
+  if (!R.length){ el.hidden = true; el.innerHTML = ''; remOpen = false; return; }
+  const now = Date.now(), due = R.filter(r => r.due), run = R.filter(r => !r.due).sort((a, b) => a.end - b.end), top = due[0] || run[0];
   const left = r => r.due ? 'Due now' : remFmt(r.end - now);
-  const row = r => `<li class="${r.due ? 'due' : ''}"><span class="rmd-t"><b>${esc(whCapR(r.ph))}</b><small>${esc(r.t)}${r.at ? ` · started ${remAt(r.at)}, due ${remAt(r.end)}` : ''}</small></span><output${r.due ? '' : ` data-rn="${r.n}"`}>${left(r)}</output><span class="rmd-a"><a class="btn sm" href="${remHref(r.addr)}" data-ropen>Open the step</a>${r.due ? `<button type="button" class="sm" data-ragain="${r.n}">Again, ${remDur(r.m)}</button>` : ''}<button type="button" class="ib" data-rdone="${r.n}" aria-label="${r.due ? 'Done: clear this reminder' : 'Cancel this reminder'}">${svg('x')}</button></span></li>`;
+  const row = r => `<li class="${r.due ? 'due' : ''}"><span class="rmd-t"><b>${esc(whCapR(r.ph))}</b><small>${esc(r.t)}${r.at ? ` · started ${remAt(r.at)}, due ${remAt(r.end)}` : ''}</small></span><output${r.due ? '' : ` data-rn="${r.n}"`}>${left(r)}</output><span class="rmd-a">${r.arr ? `<a class="btn sm" href="#arrest" data-ropen>Open the clock</a>${r.arr === 'adr' ? '<button type="button" class="sm" data-arq="adr">1 mg given now</button>' : ''}</span></li>` : `<a class="btn sm" href="${remHref(r.addr)}" data-ropen>Open the step</a>${r.due && !r.auto ? `<button type="button" class="sm" data-ragain="${r.n}">Again, ${remDur(r.m)}</button>` : ''}<button type="button" class="ib" data-rdone="${r.n}" aria-label="${r.due ? 'Done: clear this reminder' : 'Cancel this reminder'}">${svg('x')}</button></span></li>`}`;
   el.hidden = false;
   el.className = 'rmd' + (due.length ? ' is-due' : '') + (remOpen ? ' open' : '');
-  el.innerHTML = `<button type="button" class="rmd-p" id="rmdp" aria-expanded="${remOpen}" aria-label="Reminders: ${rems.length}. ${due.length ? 'Due: ' : 'Next: '}${esc(top.ph)}">${svg('clock')}<span class="rmd-pt"><b>${due.length ? 'Due: ' : ''}${esc(due.length ? top.ph : whCapR(top.ph))}</b><small>${esc(top.t)}</small></span><output${top.due ? '' : ` data-rn="${top.n}"`}>${top.due ? 'Now' : remFmt(top.end - now)}</output>${rems.length > 1 ? `<span class="rmd-n">${rems.length}</span>` : ''}</button>`
+  /* the arrest clock's words are never cut short: what a phone would cut is the condition ("not in polymorphic VT") */
+  el.innerHTML = `<button type="button" class="rmd-p${top.arr ? ' full' : ''}" id="rmdp" aria-expanded="${remOpen}" aria-label="Reminders: ${R.length}. ${due.length ? 'Due: ' : 'Next: '}${esc(top.ph)}">${svg('clock')}<span class="rmd-pt"><b>${due.length ? 'Due: ' : ''}${esc(due.length ? top.ph : whCapR(top.ph))}</b><small>${esc(top.t)}</small></span><output${top.due ? '' : ` data-rn="${top.n}"`}>${top.due ? 'Now' : remFmt(top.end - now)}</output>${R.length > 1 ? `<span class="rmd-n">${R.length}</span>` : ''}</button>`
     + (remOpen ? `<div class="rmd-l"><ul>${[...due, ...run].map(row).join('')}</ul><p class="rmd-note">Reminders live on this screen only. They hold the step and the time, nothing about the patient, and a reload clears them.</p></div>` : '');
 }
 /* wired from the start-up line, once the page's helpers exist */
@@ -675,8 +701,8 @@ function remWire(){ const el = document.getElementById('rmd'); if (el) el.addEve
   const t = e.target;
   if (t.closest('#rmdp')){ remOpen = !remOpen; remDraw(); const p = $('#rmdp'); if (p) p.focus(); return; }
   const a = t.closest('[data-ragain]'), d = t.closest('[data-rdone]');
-  if (a){ const r = rems.find(x => x.n === +a.dataset.ragain); if (r){ if (r.at) rems = rems.filter(x => x !== r); if (r.auto) autoRemind(r.auto); else remStart(r.addr, r.i); } return; }
-  if (d){ rems = rems.filter(x => x.n !== +d.dataset.rdone); remDraw(); const p = $('#rmdp'); if (p) p.focus(); return; }
+  if (a){ const r = rems.find(x => x.n === +a.dataset.ragain); if (r){ if (r.auto){ autoRemind(r.auto); return; } rems = rems.filter(x => x !== r); if (r.wb) wbctStart(); else remStart(r.addr, r.i); } return; }
+  if (d){ if (rems.some(x => x.n === +d.dataset.rdone && x.wb)) wbClear(); rems = rems.filter(x => x.n !== +d.dataset.rdone); remDraw(); const p = $('#rmdp'); if (p) p.focus(); return; }
   if (t.closest('[data-ropen]')){ remOpen = false; setTimeout(remDraw, 0); }
 }); }
 /* Infographics for the rabies protocol (10 Nov 2026), drawn from its flow charts and appendices; a node or note names one in fig */
@@ -959,7 +985,6 @@ FIGS.ivflow = () => `<div class="fig figiv"><p class="iv-k"><span>Lampiran A</sp
 const A3S = {f:['abdo3d/frames-a.webp', 'abdo3d/frames-b.webp'], per:13, cols:5, rows:3, lit:'abdo3d/front-lit.webp', lcols:3, lrows:3};
 let A3_REG = typeof HB_REGIONS !== 'undefined' ? HB_REGIONS : [];
 MORE_DO.push(() => { A3_REG = typeof HB_REGIONS !== 'undefined' ? HB_REGIONS : []; });
-const a3pad = i => String(i).padStart(2, '0');
 const a3c = pts => { const a = pts.split(' ').map(s => s.split(',').map(Number)); return [a.reduce((t, q) => t + q[0], 0) / a.length, a.reduce((t, q) => t + q[1], 0) / a.length]; };
 function a3svg(i, on){
   return A3D.frames[i][1].map((pts, r) => { const [x, y] = a3c(pts); return `<g class="a3-g${on === r + 1 ? ' on' : ''}" data-a3r="${r + 1}" role="button" tabindex="0" aria-label="Region ${esc(A3_REG[r][0])}"><polygon points="${pts}"/><text x="${x.toFixed(0)}" y="${(y + 14).toFixed(0)}">${r + 1}</text></g>`; }).join('');
@@ -990,7 +1015,7 @@ function a3frame(fig, i){
   i = Math.max(0, Math.min(A3D.frames.length - 1, i));
   const on = +fig.dataset.on || 0;
   fig.dataset.i = i;
-  if (!a3loaded.size) A3S.f.forEach(u => { const im = new Image(); im.src = u; a3loaded.add(im); });
+  if (!a3loaded.size) A3S.f.forEach(u => { const im = new Image(); im.onerror = () => { if (!a3loaded.size) return; a3loaded.clear(); toast('The 3D views did not load. Check the connection and turn it again'); $$('[data-a3]').forEach(f => { f.dataset.i = A3D.front; a3view(f, A3D.front, +f.dataset.on || 0); f.querySelector('svg').innerHTML = a3svg(A3D.front, +f.dataset.on || 0); const y = f.querySelector('[data-a3yaw]'); if (y) y.value = A3D.front; }); }; im.src = u; a3loaded.add(im); });
   a3view(fig, i, on);
   fig.querySelector('svg').innerHTML = a3svg(i, on);
   const yaw = A3D.frames[i][0], r = fig.querySelector('[data-a3yaw]'); if (+r.value !== i) r.value = i;
@@ -1153,7 +1178,7 @@ Object.assign(SPIN_INFO, {
     hint:'Drag sideways to turn the hand, or tap a number.',
     cap:'Two of the three injuries above, where they are: Bennett\'s at the base of the thumb metacarpal, and mallet finger at the back of the base of a distal phalanx, here the middle finger\'s. The step does not say where a boxer\'s fracture lies, so it is not marked. Their places are a guide. The right hand, from the back. ' + BP3D_CREDIT}, {label:i => SPIN_PTS.wrist[i].label, info:i => SPIN_PTS.wrist[i].info()}),
   pelvis:Object.assign({t:'The pelvic ring, in 3D', home:'Front view',
-    alt:'The bones of the pelvis and the top of both femurs on a glass base, seen from the front, with seven numbered points on the femoral neck, the pubic rami, the obturator foramen, the pubic symphysis, the sacroiliac joint and the arcuate lines of the sacrum',
+    alt:'The bones of the pelvis and the top of both femurs on a glass base, seen from the front, with six numbered points on the femoral neck, the obturator foramen, the pubic symphysis, the sacroiliac joint and the arcuate lines of the sacrum',
     hint:'Drag sideways to turn the pelvis, or tap a number.',
     cap:'The pelvis from the front, as an AP film shows it: the patient\'s right is on the screen\'s left. Each point says what the hip and pelvis steps say about it; their places are a guide. ' + BP3D_CREDIT}, spinPtsInfo('pelvis')),
   elbow:Object.assign({t:'The elbow, in 3D', home:'Front view',
@@ -1221,7 +1246,7 @@ function spinLoad(fig){
   const k = fig.dataset.spin;
   if (spinReady.has(k)) return Promise.resolve();
   if (!spinGet[k]){ $$(`[data-spin="${k}"]`).forEach(f => f.classList.add('spin-loading'));
-    spinGet[k] = new Promise(res => { const im = new Image(); im.onload = im.onerror = () => { spinReady.add(k); $$(`[data-spin="${k}"]`).forEach(f => { f.classList.remove('spin-loading'); f.classList.add('spin-ready'); spinPaint(f, +f.dataset.i); }); res(); }; im.src = `spin/${spinSrc(k)}.webp`; }); }
+    spinGet[k] = new Promise(res => { const im = new Image(), end = ok => { if (ok) spinReady.add(k); else { delete spinGet[k]; toast('The 3D views did not load. Check the connection and turn it again'); } $$(`[data-spin="${k}"]`).forEach(f => { f.classList.remove('spin-loading'); if (ok) f.classList.add('spin-ready'); spinPaint(f, ok ? +f.dataset.i : spinS(k).first || 0); if (!ok) f.dataset.i = spinS(k).first || 0; }); res(); }; im.onload = () => end(true); im.onerror = () => end(false); im.src = `spin/${spinSrc(k)}.webp`; }); }
   return spinGet[k];
 }
 function spinPaint(fig, i){
@@ -1328,6 +1353,7 @@ const figHTML = k => FIGS[k] ? FIGS[k]() : '';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const escT = t => esc(t).replace(/([a-z]{6,}\/)(?=[a-z]{6,})/gi, '$1<wbr>'); /* a title's two long words joined by a slash part at the slash */
 const byTitle = (a, b) => P[a].title.localeCompare(P[b].title);
 const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
@@ -1409,7 +1435,7 @@ function chime(k){
    lock, or the claude.ai frame refuses it, nothing changes. */
 const WAKE_OK = () => !!(navigator.wakeLock && navigator.wakeLock.request);
 let wakeL = null, wakeAsk = null, wakeNo = false;
-function wakeNeed(){ return prefs.awake !== 'off' && document.visibilityState === 'visible' && (rems.some(r => !r.due && !r.at && !r.auto) || (!!wbEnd && wbLeft() > 0) || hfOn || /^#code-blue(--|$)/.test(location.hash)); }
+function wakeNeed(){ return prefs.awake !== 'off' && document.visibilityState === 'visible' && (rems.some(r => !r.due && !r.clk && !r.auto) || (!!wbEnd && wbLeft() > 0) || hfOn || !!arrInt || /^#code-blue(--|$)/.test(location.hash)); }
 function wakeSync(){
   if (!WAKE_OK()) return;
   const need = wakeNeed();
@@ -1433,7 +1459,7 @@ function copyText(text, o = {}){
     if (o.el){ const r = document.createRange(); r.selectNodeContents(o.el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); flash('Selected: copy it'); }
     else toast(o.fail || 'Copying is blocked here');
   };
-  try { navigator.clipboard.writeText(text).then(() => { buzz('ok'); flash(o.ok || 'Copied'); }, select); } catch(e){ select(); }
+  try { navigator.clipboard.writeText(text).then(() => { buzz('ok'); flash(o.ok || 'Copied'); if (o.done) o.done(); }, select); } catch(e){ select(); }
 }
 
 /* ================= Groups: body systems for the ebook, then flow and protocols ================= */
@@ -1445,14 +1471,14 @@ const PROT_IDS = Object.keys(P).filter(id => P[id].sub === 'protocol');
 const CATS = [
   {k:'heart', t:'Heart and vessels', s:'Heart', ic:'heart', c:'c-heart', j:'t-garnet', ids:['acs','acs-cpg','heart-failure','hypertensive-urgency','svt','syncope','dvt','vte-cpg']},
   {k:'breath', t:'Breathing and allergy', s:'Breathing', ic:'lungs', c:'c-breath', j:'t-sapphire', ids:['asthma','asthma-cpg','copd-cpg','pneumonia','anaphylaxis','urticaria'], also:['asthma-zone','tb-cpg']},
-  {k:'brain', t:'Brain and behaviour', s:'Brain', ic:'brain', c:'c-brain', j:'t-plum', ids:['stroke-tia','mild-tbi','head-injury-cpg','red-flags','suicide-risk-cpg','behavioural-disturbance'], also:['ct-brain']},
+  {k:'brain', t:'Brain and behaviour', s:'Brain', ic:'brain', c:'c-brain', j:'t-plum', ids:['stroke-tia','mild-tbi','head-injury-cpg','red-flags','bells-palsy','suicide-risk-cpg','behavioural-disturbance'], also:['ct-brain']},
   {k:'abdo', t:'Abdomen, kidney, scrotum and pregnancy', s:'Abdomen', ic:'abdomen', c:'c-abdo', j:'t-teal', ids:['abdominal-pain','abdo-handbook','gastroenteritis','biliary','renal-colic','ckd-cpg','scrotal-pain','testicular-torsion','uti','early-pregnancy'], also:['electrolytes']},
-  {k:'infect', t:'Infection and skin', s:'Infection', ic:'virus', c:'c-infect', j:'t-bronze', ids:['dengue','dengue-cpg','cellulitis','tb-cpg','zoster','abscess','needlestick'], also:['infection-alerts','pneumonia','uti','sore-throat-cpg','diabetic-foot-cpg','perio-cpg']},
+  {k:'infect', t:'Infection and skin', s:'Infection', ic:'virus', c:'c-infect', j:'t-bronze', ids:['dengue','dengue-cpg','cellulitis','tb-cpg','hfmd','scabies','zoster','abscess','needlestick'], also:['infection-alerts','pneumonia','uti','sore-throat-cpg','diabetic-foot-cpg','perio-cpg']},
   {k:'meta', t:'Sugar, salts and joints', s:'Sugar and salts', ic:'droplet', c:'c-meta', j:'t-indigo', ids:['hyperglycaemia','hypoglycaemia','t2dm-cpg','diabetic-foot-cpg','gout-cpg','electrolytes']},
-  {k:'tox', t:'Poisoning, bites and stings', s:'Poisoning, bites', ic:'flask', c:'c-prot', j:'t-obsidian', ids:['paracetamol-overdose','snakebite-moh'], also:['animal-bites','needlestick','anaphylaxis']},
+  {k:'tox', t:'Poisoning, bites and heat', s:'Poisoning, bites', ic:'flask', c:'c-prot', j:'t-obsidian', ids:['paracetamol-overdose','snakebite-moh','heat-illness'], also:['animal-bites','needlestick','anaphylaxis']},
   {k:'injury', t:'Injuries, teeth and pain', s:'Injuries and pain', ic:'bone', c:'c-injury', j:'t-slate', ids:['wounds','xray-guide','shoulder-dislocation','hip-fracture-cpg','avulsed-tooth-cpg','perio-cpg','pain','cancer-pain-cpg'], also:['trauma-walkins','missed-fractures','mild-tbi','head-injury-cpg']},
-  {k:'eent', t:'Eye, ear, nose and throat', s:'Eye and ENT', ic:'eye', c:'c-breath', j:'t-teal', ids:['eye-red','nosebleed-ent','sinusitis-cpg','sore-throat-cpg'], also:['zoster']},
-  {k:'kids', t:'Children', s:'Children', ic:'kid', c:'c-infect', j:'t-champagne', ids:['paeds-scores','paeds-oral','children','fb-children-cpg'], also:['oscc','testicular-torsion','avulsed-tooth-cpg']},
+  {k:'eent', t:'Eye, ear, nose and throat', s:'Eye and ENT', ic:'eye', c:'c-breath', j:'t-teal', ids:['eye-red','nosebleed-ent','sinusitis-cpg','sore-throat-cpg'], also:['bells-palsy','zoster']},
+  {k:'kids', t:'Children', s:'Children', ic:'kid', c:'c-infect', j:'t-champagne', ids:['paeds-scores','paeds-oral','children','fb-children-cpg'], also:['hfmd','oscc','testicular-torsion','avulsed-tooth-cpg']},
   {k:'scores', t:'Scores and triage', s:'Scores and triage', ic:'scale', c:'c-flow', j:'t-sapphire', ids:['ed-scores'], also:['mts-2022','paeds-scores']},
   {k:'flow', t:'Green Zone flow and referrals', s:'Flow and referrals', ic:'route', c:'c-flow', j:'t-emerald', ids:FLOW_IDS, also:['mts-2022']},
   {k:'prot', t:'Department protocols', s:'Protocols', ic:'prot', c:'c-prot', j:'t-obsidian', ids:PROT_IDS.filter(id => id !== 'children'), also:['children']}
@@ -1578,34 +1604,52 @@ const termRe = (w, loose) => new RegExp((loose ? '()' : '(^|[^a-z0-9])') + reEsc
 const STOPW = new Set(('a an and dan the of for with which what very my is ' +
   /* 7 Dec 2026: more joining words ("boil on buttock" kept "on" and found the hip fracture CPG) */
   'on at after when from by his her he she it its was were has had i am are be been this that how lot now').split(' '));
+/* What was typed, without the marks a sentence carries (27 Dec 2026: "SOB." and "hypoglycaemia (sugar 2.1)" found nothing, and "2yo, fever" opened
+   Dengue). A decimal point, a slash, a plus, a minus and a percent sign stay */
+const tidyQ = q => String(q || '').replace(/^[\s,;:!?."“”]+|[\s,;:!?."“”]+$/g, ''); /* the pages' own find boxes: the ends only, since a drug's printed name holds brackets */
+const cleanQ = q => q.replace(/[,;:!?"“”()[\]]+|\.(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
 /* How long it has lasted is not what it is (27 Dec 2026: "child fever 3 days rash" opened the pages that count in days): left out while two
-   words remain. Weeks stay, because a cough of 2 weeks is a sign of its own */
-const DUR_T = /(^|\s)\d+\s?(?:days?|hari)(?=\s|$)/gi;
-const noDur = q => { const d = q.replace(DUR_T, ' '); return d.toLowerCase().split(/\s+/).filter(w => w && !STOPW.has(w)).length > 1 ? d : q; };
+   words remain. Weeks stay, because a cough of 2 weeks is a sign of its own. The same day, from the review: while any word remains
+   ("fever 3 days" opened the rules for fever in the first 60 days of life, "3 days" being the start of "60 days"), and months, years, 3/7
+   and "ago" too ("chest pain 2 months" opened abdominal pain, "stroke 2 years ago" the children's page). An age is not a duration: kidAge */
+const DUR_T = /(^|\s)(?:(?:for|since|last|past|x)\s+)?x?(?:\d+\s?(?:days?|hari|mths?|months?|bulan|yrs?|years?|tahun)|(?:[1-9]|[12]\d|3[01])\/(?:7|12))(?:\s+(?:ago|lepas|lalu|duration))?(?=\s|$)(?![\s-]+old)/gi;
+const noDur = q => { const d = q.replace(DUR_T, ' '); return d.toLowerCase().split(/\s+/).some(w => w && !STOPW.has(w)) ? d : q; };
 function terms(q){ const t = noDur(q.toLowerCase()).split(/\s+/).filter(Boolean), k = t.filter(w => !STOPW.has(w)); return k.length ? k : t; }
 /* A child's medicine (e.po, 27 Dec 2026) is found by its own name only, never by meaning ("midazolam" listed a child's co-trimoxazole); with no
    child, age or weight in the search it stands with the drug lists, after the guide's own pages, as every drug row does */
-const kidOf = q => KID_Q.test(q) || KID_AGE.test(q) || !!palWt;
+const kidOf = q => KID_Q.test(q) || kidAge(q) || !!palWt && +palWt < 50; /* from 50 kg the children's calculators give no figure (KID_KG) */
+const DRIP_Q = /(^|[^a-z])(drips?|infusions?|pump|ml ?\/ ?hr?|mls?|mcg ?\/ ?kg|inotropes?|(vaso)?pressors?|syringe|resus|resuscitation|by weight)([^a-z]|$)/i;
 const poNamed = (e, ts) => ts.some(w => w.length > 2 && termRe(w).test(e.pn));
+/* A drip or an emergency's drugs (e.dk, 27 Dec 2026) is found the same way, by its drug or its condition, never by the words that only ask for
+   a dose; asked for as a drip or a dose it leads, and otherwise it follows the guide's own pages for what was typed */
+const ASK_T = /^(drips?|infusions?|pumps?|ml\/?hr?|mls?|m?c?g\/kg.*|syringes?|resus|resuscitation|drugs?|doses?|dosing|medications?|weight|by|rate|iv|adults?)$/i, DOSE_Q = /(^|[^a-z])(drugs?|doses?|dosing|draw up|medications?)([^a-z]|$)/i;
+const dkNamed = (e, ts) => ts.some(w => w.length > 1 && !ASK_T.test(w) && (w.length > 2 ? termRe(w) : new RegExp('(^|[^a-z0-9])' + reEsc(w) + '($|[^a-z0-9])', 'i')).test(e.pn));
+/* a child's inotropes (c-) for a search that names a child, the adult drips for every other (28 Dec 2026) */
+const dkKid = q => KID_Q.test(q) || kidAge(q);
+const dkAsk = (e, ts, q) => (e.dk.startsWith('c-') ? dkKid(q) && (DRIP_Q.test(q) || /dopamin|dobutamin|norad|milrinon/i.test(q)) : !(e.dk.startsWith('c-') || dkKid(q) && !e.dk.startsWith('r-')) && (DRIP_Q.test(q) || !!palWt || e.dk.startsWith('r-') && DOSE_Q.test(q))) && dkNamed(e, ts);
+const dkScore = (e, ts, q, s) => dkAsk(e, ts, q) ? s + 12 : e.dk.startsWith('r-') && ts.every(w => wholeIn(w, e.kw)) ? Math.min(s, ts.length > 1 ? 8.5 : 4.5) : Math.min(s, .96);
+/* Hand, foot and mouth disease is named by three everyday words: one of them alone is a part of the body ("hand infection", "foot pain") (28 Dec 2026) */
+const PART_W = /^(hands?|foot|feet|mouths?)$/i, partOf = ts => ts.filter(w => PART_W.test(w)).length < 2;
+const inName = (e, w, ts) => termRe(w).test(e.title) && !(/^#hfmd/.test(e.href) && PART_W.test(w) && partOf(ts));
 function search(q, loose){
   const ts = terms(q), kidq = kidOf(q);
   if (!ts.length) return [];
   const res = ts.map(w => termRe(w, loose));
   /* the words as typed, together, in a title or an entry's own search words count for more (7 Dec 2026: "blood in urine") */
   /* \s, not s (15 Dec 2026, from the audit: the backslashes had been lost, so the bonus never applied) */
-  const full = q.toLowerCase().trim().replace(/\s+/g, ' '), ph = full.includes(' ') ? full : null, late = lateFor(q);
+  const full = q.toLowerCase().trim().replace(/\s+/g, ' '), ph = full.includes(' ') ? full : null, late = lateFor(q), part = partOf(ts);
   return (SIX || IDX).map(e => {
-    if (e.po && !poNamed(e, ts)) return null;
+    if (e.po && !poNamed(e, ts) || e.dk && !SIX && !dkNamed(e, ts)) return null;
     /* A calculator's own search words (ckw) lift it only in a search of the calculators: in the whole guide they put it above the ebook's
        pathway (26 Dec 2026: "chest pain" opened the Obsess check first) */
     let s = 0; const ek = e.kw || (SIX && e.ckw);
     for (let i = 0; i < ts.length; i++){
       /* An entry's own search words (kw) find it too, not only lift it (30 Nov 2026: "palpitations" found nothing) */
-      const inT = res[i].test(e.title), inB = res[i].test(e.body), inK = !!ek && res[i].test(ek);
+      const inB = res[i].test(e.body), inK = !!ek && res[i].test(ek), inT = res[i].test(e.title) && !(part && /^#hfmd/.test(e.href) && PART_W.test(ts[i]));
       if (!inT && !inB && !inK) return null;
       /* A title that starts with the word scores most; a one- or two-letter start only counts in full as a whole word ("MC", not "McIsaac") */
       const t0 = e.title.toLowerCase();
-      if (t0.startsWith(ts[i])) s += ts[i].length > 2 || new RegExp('^' + reEsc(ts[i]) + '($|[^a-z0-9])').test(t0) ? 7 : 3; else if (inT) s += 5;
+      if (inT && t0.startsWith(ts[i])) s += ts[i].length > 2 || new RegExp('^' + reEsc(ts[i]) + '($|[^a-z0-9])').test(t0) ? 7 : 3; else if (inT) s += 5;
       /* An entry's own search words (kw): a whole-word match counts like a title word, a little less when the title matched too */
       if (ek && new RegExp('(^|[^a-z0-9])' + reEsc(ts[i]) + '($|[^a-z0-9])', 'i').test(ek)) s += inT ? 3 : 5; else if (inK) s += 2;
       if (inB) s += 1;
@@ -1614,12 +1658,13 @@ function search(q, loose){
     /* a title typed in full is that page ("high potassium" is the step, not the entry that holds it) (27 Dec 2026) */
     if (e.title.toLowerCase() === full) s += 8;
     if (e.kind === 'Pathway' || e.kind === 'Guideline') s += .5;
-    if (late(e)) s = Math.max(.95, s - 4);
+    if (!e.dk && late(e)) s = Math.max(.95, s - 4);
     /* an extension after a page of the same name, unless a number was asked for: "tent" is the tent's rules (27 Dec 2026) */
     if (e.ext && !SIX) s = Math.max(.95, s - 4);
     /* An ED pharmacy drug comes after the pathways, rules and guidelines that mention it (the list keeps its own order) */
     /* 0.95, below a step found only in its text (1), which a tie used to put after the drug row (15 Dec 2026) */
-    if (e.kind === 'Drug' || e.kind === 'Dilution' || e.kind === 'Antimicrobial' || e.kind === 'Antidote' || e.po && !kidq) s = Math.min(s, .95);
+    if (e.dk) s = dkScore(e, ts, q, s);
+    if (e.kind === 'Drug' || e.kind === 'Dilution' || e.kind === 'Antimicrobial' || e.kind === 'Antidote' || e.po && !kidq) s = Math.min(s, ts.some((w, i) => res[i].test(e.title)) ? .95 : .94); /* the drug typed before one whose page only mentions it (27 Dec 2026: "vasopressin" put terbutaline first) */
     /* The CPG shelf and the ED links page are outside the guide: after its own pages and the drug lists, as smart search
        already orders them (30 Nov 2026: "stroke" opened the stroke registry's link first, the ebook's CVA and TIA eighth) */
     if (e.kind === 'National CPG' || e.kind === 'Link') s = Math.min(s, .9);
@@ -1639,7 +1684,7 @@ const kidPg = e => /^#(paeds-scores|paeds-oral|children)(--|$)/.test(e.href) || 
 /* The triage course's case discussions are for teaching: after the working pages, unless a case is asked for (27 Dec 2026: "diabetic foot
    ulcer" opened one before the guideline) */
 const CASE_Q = /(^|[^a-z])(cases?|cbd|kes)([^a-z]|$)/i, casePg = e => e.href.startsWith('#cbd-2');
-const lateFor = q => { if (SIX) return () => 0; const a = !KID_Q.test(q) && !KID_AGE.test(q), c = !CASE_Q.test(q); return e => c && casePg(e) ? .2 : a && kidPg(e) ? .1 : 0; };
+const lateFor = q => { if (SIX) return () => 0; const a = !KID_Q.test(q) && !kidAge(q), c = !CASE_Q.test(q), ts = terms(q); return e => c && casePg(e) ? .2 : a && kidPg(e) ? .1 : e.dk && !dkAsk(e, ts, q) && !(e.dk.startsWith('r-') && ts.length > 1 && ts.every(w => wholeIn(w, e.kw))) ? .12 : 0; };
 let SIX = null;
 const inIndex = (ix, f) => { const was = SIX; SIX = ix; try { return f(); } finally { SIX = was; } };
 const LIM = () => SIX ? 200 : 14;
@@ -1682,7 +1727,7 @@ const ALIASES = [
   ['pink form', 'em watch form'], ['borang pink', 'em watch form'], ['google meet', 'em watch'],
   /* abbreviations */
   ['sob', 'breathless'], ['pcm', 'paracetamol'], ['htn', 'hypertensive'], ['loc', 'loss of consciousness'], ['dm', 'diabetes'],
-  ['fb', 'foreign body'], ['hpt', 'hypertensive'], ['ugib', 'bleeding'], ['age', 'gastroenteritis', 1], ['pe', 'pulmonary embolism', 1], ['od', 'overdose', 1], ['mi', 'myocardial infarction', 1],
+  ['fb', 'foreign body'], ['hpt', 'hypertensive'], ['age', 'gastroenteritis', 1], ['pe', 'pulmonary embolism', 1], ['od', 'overdose', 1], ['mi', 'myocardial infarction', 1],
   /* 7 Dec 2026, from the searches of 30 Nov 2026 that still missed: each points at the guide's own words (SEARCH-WORDS.md) */
   ['asma', 'asthma'], ['serangan asma', 'asthma'], ['mulut herot', 'stroke'], ['muka herot', 'stroke'], ['separuh badan', 'stroke'], ['lemah separuh', 'stroke'],
   ['gatal seluruh badan', 'anaphylaxis'], ['tangan', 'hand'], ['bp', 'blood pressure'], ['boil', 'skin abscess'], ['bisul', 'skin abscess'],
@@ -1696,14 +1741,37 @@ ALIASES.push(...[['sawan demam', 'febrile seizure'], ['febrile fit', 'febrile se
   ['slurring', 'stroke'], ['weak arm', 'stroke'], ['arm weakness', 'stroke'], ['face drooping', 'stroke'], ['face droop', 'stroke'], ['cakap pelat', 'stroke'], ['tangan lemah', 'stroke'], ['kebas sebelah', 'stroke'],
   ['panadol syrup', 'child paracetamol'], ['pcm syrup', 'child paracetamol'], ['paracetamol syrup', 'child paracetamol'], ['sirap pcm', 'child paracetamol'],
   ['jatuh motor', 'motorbike accident'], ['luka', 'wound'], ['terkehel', 'dislocation'], ['popped out', 'dislocation'], ['bitten', 'bite'], ['scratched', 'scratch'], ['positive upt', 'early pregnancy'], ['upt positive', 'early pregnancy'],
+  /* 27 Dec 2026, from the review: what opened the wrong page or nothing */
+  ['low bp', 'level from vital signs'], ['bp low', 'level from vital signs'], ['low blood pressure', 'level from vital signs'], ['hypotensive', 'level from vital signs'], ['tekanan darah rendah', 'level from vital signs'],
+  ['ugib', 'gi bleed'], ['lgib', 'gi bleed'], ['pr bleed', 'gi bleed'], ['melaena', 'gi bleed'], ['malaena', 'gi bleed'], ['malena', 'gi bleed'], ['melena', 'gi bleed'], ['haematemesis', 'gi bleed'], ['hematemesis', 'gi bleed'], ['vomiting blood', 'gi bleed'], ['muntah darah', 'gi bleed'], ['berak darah', 'gi bleed'],
+  ['aeba', 'asthma'], ['aecopd', 'copd'], ['aecoad', 'copd'], ['coad', 'copd'], ['af', 'atrial fibrillation', 1], ['curb65', 'curb-65'], ['cha2ds2vasc', 'cha2ds2-vasc'], ['chadsvasc', 'cha2ds2-vasc'], ['covid19', 'covid'], ['nsi', 'needlestick', 1], ['dhf', 'dengue', 1],
+  ['lbp', 'back pain', 1], ['urti', 'sore throat'], ['apo', 'heart failure', 1], ['adhf', 'heart failure'], ['dfu', 'diabetic foot'], ['nof', 'hip fracture', 1], ['neck of femur', 'hip fracture'], ['drf', 'distal radius', 1], ['cap', 'pneumonia', 1], ['fbi', 'foreign body ingestion', 1], ['tca', 'follow-up date', 1], ['aur', 'urinary retention', 1],
+  ['bells palsy', 'facial palsy'], ['bell palsy', 'facial palsy'], ["bell's palsy", 'facial palsy'],
+  /* 28 Dec 2026, with the pages on heat, scabies, HFMD and facial weakness. A lopsided face shows the stroke pathway too: the page itself asks about it first */
+  ...['muka senget', 'mulut senget', 'sebelah muka lemah', 'lumpuh muka', 'one side of face weak', 'half face weak'].flatMap(a => [[a, 'facial palsy'], [a, 'stroke']]),
+  ...['seventh nerve', '7th nerve', 'cn vii', 'cn 7', 'facial nerve', 'facial paralysis', 'saraf muka', 'cannot close one eye', 'cannot close his eye', 'cannot close her eye', 'cannot close eye', 'cannot close the eye', 'eye cannot close', 'mata tak boleh tutup', 'mata tidak boleh tutup', 'tak boleh tutup mata'].map(a => [a, 'facial palsy']),
+  ['lemah separuh badan', 'stroke'], ['lemah sebelah badan', 'stroke'], ['sebelah badan', 'stroke'], ...['kaki lemah', 'lemah kaki', 'leg weakness', 'weak leg', 'weak legs'].flatMap(a => [[a, 'stroke'], [a, 'cauda equina']]),
+  ['kudis buta', 'scabies'], ['gatal malam', 'scabies'], ['gatal waktu malam', 'scabies'], ['gatal di waktu malam', 'scabies'], ['itchy at night', 'scabies'], ['itching at night', 'scabies'], ['itch at night', 'scabies'],
+  ...['tangan kaki mulut', 'tangan kaki dan mulut', 'kaki tangan mulut', 'kaki tangan dan mulut'].flatMap(a => [['penyakit ' + a, 'hfmd'], [a, 'hfmd']]),
+  ...['heat stoke', 'strok haba', 'strok panas'].map(a => [a, 'heat stroke']), ...['cuaca panas', 'panas terik', 'berpanas', 'hot sun', 'hot weather', 'under the sun', 'in the sun', 'in sun', 'penyakit berkaitan haba'].map(a => [a, 'heat illness']),
+  ['prickly heat', 'heat rash'], ['kelesuan haba', 'heat exhaustion'], ['gelombang haba', 'heatwave'], ['fun run', 'marathon'],
   ['burn percentage', 'burn'], ['tbsa', 'burn'], ['paed triage', 'pews'], ['child triage', 'pews'], ['paediatric triage', 'pews'],
   ['sengat lebah', 'bee sting'], ['lebah', 'bee'], ['tebuan', 'wasp'], ['dada sakit', 'chest pain'], ['scalded', 'burn'], ['scald', 'burn'], ['sakit kepala teruk', 'severe headache'],
   ['aggressive patient', 'behavioural disturbance'], ['violent patient', 'behavioural disturbance'], ['mengamuk', 'behavioural disturbance'], ['cederakan diri', 'self harm'], ['kalium tinggi', 'high potassium'], ['skor', 'score'], ['jatuh', 'fall'], ['drip rate', 'maintenance fluids'],
   /* 27 Dec 2026, part 2: a child's medicines, and the infant fever rules */
   ['sirap antibiotik', 'child medicines by mouth'], ['antibiotic syrup', 'child medicines by mouth'], ['syrup antibiotic', 'child medicines by mouth'], ['ubat antibiotik', 'antibiotic'], ['antibiotik', 'antibiotic'], ['febrile infant', 'fever first 60 days'], ['febrile neonate', 'fever first 60 days']]
   .map(([a, to]) => ({a, to, caps:false, re:new RegExp('(^|\\s)' + reEsc(a) + '(?=\\s|$)', 'i')})));
-const KID_AGE = /(^|\s)(?:(?:[1-9]|1[0-2])\s?(?:y\/?o|yrs?|years?|tahun)|\d{1,2}\s?(?:m\/o|mths?|months?|bulan))(?:[\s-]old)?(?=\s|$)/i;
+const KID_AGE = /(^|\s)(?:(?:[1-9]|1[0-2])\s?(?:y\/?o|yrs?|years?|tahun)|\d{1,2}\s?(?:m\/o|mths?|months?|bulan)|\d{1,2}mo)(?:[\s-]old)?(?=\s|$)/i;
+/* "2yo", "3 years old" and "8 m/o" are ages. "2 years" alone is an age beside what a small child is brought for, or a medicine a child takes by
+   mouth, and otherwise how long it has lasted (27 Dec 2026: "chest pain 2 months" and "bp 210/120 defaulted 2 months" were read as a child's) */
+const AGE_OLD = /(^|\s)\d{1,2}(?:mo|\s?(?:y\/?o|m\/o)|\s?(?:yrs?|years?|tahun|mths?|months?|bulan)[\s-]old)(?=\s|$)/i, AGE_NOT = /(^|\s)(?:for|since|last|past|x|ago|lepas|lalu|pregnan\w*|hamil|trimester|gestation|gravid\w*|post\W?(?:natal|partum))(?=\s|$)/i;
+const AGE_CX = [/(^|\s)(?:fever|demam|cough\w*|batuk|wheez\w*|vomit\w*|muntah|diarrh\w*|cirit|rash|ruam|fits?|seizures?|sawan|stridor|cry\w*|menangis|limp\w*)(?=\s|$)/i, /(^|\s)(?:fever|demam|wheez\w*|vomit\w*|muntah|diarrh\w*|cirit|fits?|seizures?|sawan|stridor|cry\w*|menangis|feed\w*)(?=\s|$)/i];
+const kidAge = q => { const m = KID_AGE.exec(q); if (!m) return false; if (AGE_OLD.test(q)) return true; if (AGE_NOT.test(q)) return false;
+  return AGE_CX[/m(?:th|onth)|bulan/i.test(m[0]) ? 1 : 0].test(q) || typeof PO !== 'undefined' && q.toLowerCase().split(/\s+/).some(w => w.length > 3 && PO.some(d => termRe(w).test(d.n + ' ' + (d.b || '')))); };
 ALIASES.push({a:'2 years old', to:'child', caps:false, re:KID_AGE});
+ALIASES.push({a:'cough 2 weeks', to:'tuberculosis cough', caps:false, re:/(^|\s)(?:cough\w*|batuk)\s+(?:(?:for|x|since|selama)\s+)?(?:(?:[2-9]|\d\d)\s?(?:weeks?|wks?|minggu)|(?:[2-9]|\d\d)\/52|\d+\s?(?:mths?|months?|bulan)|\d+\/12)(?=\s|$)(?![\s-]+old)/i});
+ALIASES.push({a:'vomiting in pregnancy', to:'hyperemesis', caps:false, re:/(^|\s)(?:pregnan\w*\b.*\bvomit\w*|vomit\w*\b.*\bpregnan\w*|hamil\b.*\bmuntah|muntah\b.*\bhamil|morning sickness)(?=\s|$)/i});
+ALIASES.push({a:'day 3 of fever', to:'dengue', caps:false, re:/(^|\s)(?:d|day\s?|hari\s?(?:ke\s?)?)[1-9]\s+(?:of\s+)?(?:fever|illness|demam)(?=\s|$)/i});
 /* A count of tablets is an overdose ("took 20 panadol", "makan 30 biji ubat") (7 Dec 2026) */
 ALIASES.push({a:'took 20', to:'overdose', caps:false, re:/(^|\s)(?:(?:took|taken|ate|swallowed|makan|telan|ambil)\s+\d+(?:\s*(?:tablets?|tabs?|pills?|biji))?|\d+\s*(?:tablets?|tabs?|pills?|biji))(?=\s|$)/i});
 const US_UK = [[/([^a])emi(a|c)/, '$1aemi$2'], [/^hem(a|o)/, 'haem$1'], [/^edema/, 'oedema'], [/^esophag/, 'oesophag'], [/^diarrhea/, 'diarrhoea'], [/^pediat/, 'paediat'],
@@ -1714,22 +1782,25 @@ const ukOf = w => { for (const [re, to] of US_UK) if (re.test(w)) return w.repla
    checks: nothing here is a limit of its own (rule 8). Any other vital sign points to the calculator that puts it on its triage level,
    PEWS+ for a child, so an adult's limit is never read against a child's heart rate */
 const VS_TO = kid => kid ? 'pews score' : 'level from vital signs';
+const HOT_Q = /(^|\s)(?:confus\w*|collaps\w*|drows\w*|delir\w*|unconscious|fits?|fitting|seizures?|sun|heat|hot|outdoors?|run(?:ner|ning)?|marathon|athlete|recruit|soldier|construction|worker|labourer|keliru|pengsan|panas|haba|buruh|larian)(?=\s|$)/i;
 const READS = [
   {lo:0.5, hi:99, n:'(?:random )?(?:blood )?(?:sugar|glucose)|bg|cbg|cbs|rbs|dxt|reflo|gula', to:v => v < 3.9 ? 'hypoglycaemia' : v > 11 && v < 100 ? 'hyperglycaemia' : null, at:[['hypoglycaemia', 'BG under 3.9 mmol/L'], ['hyperglycaemia', 'random BG over 11 mmol/L']]},
   {lo:40, hi:300, n:'bp|blood pressure|tekanan darah', to:(v, d, kid) => !kid && (v > 180 || d > 110) ? 'hypertensive urgency' : VS_TO(kid), at:[['hypertensive-urgency', 'BP over 180/110 mmHg']]},
   {lo:20, hi:300, n:'hr|heart ?rate|pulse(?: rate)?|pr|nadi', to:(v, d, kid) => !kid && v > 150 ? 'supraventricular tachycardia' : VS_TO(kid), at:[['svt', 'Heart rate over 150 bpm']]},
   {lo:4, hi:100, n:'rr|resp(?:iratory)? rate|breathing rate|spo2|o2 sats?|sats?|(?:oxygen |o2 )?saturation', to:(v, d, kid) => VS_TO(kid), at:[]},
-  {lo:30, hi:45, n:'temp(?:erature)?|suhu', to:(v, d, kid) => v >= 38 ? (kid ? 'child fever' : 'fever') : null, at:[['sore-throat-cpg', 'Fever ≥ 38°C']]},
+  {lo:30, hi:45, n:'temp(?:erature)?|suhu|fever|demam', to:(v, d, kid, t) => v >= 40 && !kid && HOT_Q.test(t) ? 'heat stroke' : v >= 38 ? (kid ? 'child fever' : 'fever') : null, at:[['sore-throat-cpg', 'Fever ≥ 38°C'], ['heat-illness', 'A reading under 40 °C does not rule heat stroke out']]},
   {lo:1, hi:11, n:'k\\+?|potassium|kalium', to:v => v > 5.2 && v < 12 ? 'high potassium' : v < 3.5 ? 'low potassium' : null, at:[['electrolytes--kreal', 'above 5.2 mmol/L (LITFL)'], ['electrolytes--lk1', 'Below 3.5 mEq/L']]},
   {lo:91, hi:190, n:'na\\+?|sodium|natrium', to:v => v > 90 && v < 135 ? 'low sodium' : null, at:[['electrolytes--na1', 'Below 135 (WikEM']]}
-].map(r => ({...r, re:new RegExp('(^|\\s)(?:' + r.n + ')\\s*(?:is|was|=|:|of|at)?\\s*(\\d+(?:\\.\\d+)?)(?:\\s*\\/\\s*(\\d+))?(?:\\s*(?:mmol(?:\\/l)?|meq(?:\\/l)?|bpm|mmhg|%|°?c))?(?=\\s|$)(?!\\s*(?:mg|mcg|ml|g|units?|iu|y\\/?o|yrs?|years?|m\\/o|mths?|months?|weeks?|days?|hrs?|hours?|tahun|bulan|minggu|hari|jam)(?:[\\s-]|$))', 'i')}));
+].map(r => ({...r, re:new RegExp('(^|\\s)(?:' + r.n + ')\\s*(?:is|was|=|:|of|at)?\\s*(\\d+(?:\\.\\d+)?)(?:\\s*\\/\\s*(\\d+))?(?:\\s*(?:mmol(?:\\/l)?|meq(?:\\/l)?|bpm|mmhg|%|°?c))?(?=\\s|$)(?!\\s*(?:mg|mcg|ml|g|units?|iu|y\\/?o|yrs?|years?|m\\/o|mths?|months?|weeks?|days?|hrs?(?!\\s*(?:is|was|=|:|of|at)?\\s*\\d)|hours?|tahun|bulan|minggu|hari|jam)(?:[\\s-]|$))', 'i')})); /* "temp 39 hr 180" is a heart rate, not 39 hours */
 function readOf(t){
-  const kid = KID_Q.test(t) || KID_AGE.test(t), out = [];
+  const kid = KID_Q.test(t) || kidAge(t), out = [], inR = (r, m) => m && +m[2] >= r.lo && +m[2] <= r.hi;
+  /* every reading taken out, not only the one looked at: "5yo hr 150 rr 40" searched for "rr" and put the adult dengue guideline first (27 Dec 2026) */
+  let left = t; for (const r of READS) for (let m, i = 0; i < 3 && inR(r, m = r.re.exec(left)); i++) left = left.replace(r.re, ' ');
   for (const r of READS){
     const m = r.re.exec(t); if (!m || /vit(amin)?\s+k\b/i.test(t) || +m[2] < r.lo || +m[2] > r.hi) continue;
-    const to = r.to(+m[2], m[3] ? +m[3] : 0, kid); if (!to) continue;
+    const to = r.to(+m[2], m[3] ? +m[3] : 0, kid, t); if (!to) continue;
     /* what else was typed: "chest pain hr 110" is chest pain first; "passed out sugar 2.1" is hypoglycaemia, then syncope */
-    const rest = t.replace(r.re, ' ').replace(KID_AGE, ' ').split(/\s+/).filter(w => w && !KID_Q.test(w) && !/^(old|year|years|months?)$/i.test(w)).join(' ').toLowerCase();
+    const rest = left.replace(KID_AGE, ' ').split(/\s+/).filter(w => w && !KID_Q.test(w) && !/^(old|year|years|months?)$/i.test(w)).join(' ').toLowerCase();
     out.push({a:m[0].trim().toLowerCase(), to, caps:false, re:r.re, read:{rest, page:!/fever|vital signs|pews/.test(to)}});
   }
   return out;
@@ -1740,6 +1811,8 @@ function aliasesOf(q){
   const t = aliasQ(q), hit = [], all = [...readOf(t), ...ALIASES];
   for (const x of all){
     const src = x.caps ? t : t.toLowerCase();
+    if (x.re === KID_AGE && !kidAge(src)) continue;
+    if (x.caps && x.a !== 'age' && t.toLowerCase() === x.a.toLowerCase()){ if (!hit.some(h => h.to === x.to)) hit.push({a:x.a, to:x.to, read:x.read, q:x.to}); continue; } /* typed alone, in any case: a phone's keyboard gives "pe", not "PE" (27 Dec 2026) */
     if (x.re.test(src) && !hit.some(h => h.to === x.to)) hit.push({a:x.a, to:x.to, read:x.read, q:src.replace(x.re, '$1' + x.to).trim()});
   }
   /* a phrase is read whole: "ubat demam" is paracetamol, not "ubat" and a fever (26 Dec 2026) */
@@ -1751,6 +1824,15 @@ function aliasesOf(q){
   if (hit.length > 1 && !hit.some(h => h.read)){ let c = t; for (const x of all) if (hit.some(h => h.a === x.a)) c = c.replace(x.re, '$1' + x.to); hit.unshift({a:hit.map(h => h.a).join(' + '), to:hit.map(h => h.to).join(' '), q:c.toLowerCase().trim(), all:true}); }
   return hit;
 }
+/* Topics the guide has no page on (27 Dec 2026). "scabies" was corrected to rabies and opened the rabies prescription, "heat stroke" opened
+   the acute stroke pathway and "hand foot mouth" the hand X-rays: a confident wrong page is worse than none. Each of these is said plainly,
+   and only a near topic of the guide's own (the second word) is searched instead. The test checks that no page, search word or list of
+   the guide has any of them, so one leaves this list the day its page is written. */
+const NOPAGE = [['melioidosis'], ['malaria'], ['drown(?:ing|ed)|lemas'], ['ha?emorrhoids?|piles|buasir'],
+  ['sciatica', 'back pain'], ['stye|chalazion|ketumbit', 'red eye'], ['pseudogout', 'gout'], ['jellyfish|obor obor'], ['stingray|ikan pari'], ['centipedes?|lipan'], ['leech(?:es)?|lintah|pacat'], ['ringworm|tinea|kurap'], ['mouth ulcers?|ulser mulut', 'hfmd'], ['dysmenorrh?o?ea|period pain|senggugut'], ['syphilis'],
+  ['ranson'], ['rockall'], ['blatchford'], ['pesi'], ['apache'], ['child ?pugh'], ['nihss'], ['mallampati'], ['sleep apno?ea|osa']]
+  .map(([w, near]) => ({w, near:near || '', re:new RegExp('(?:^|\\s)(' + w + ')(?=\\s|$)', 'i')}));
+const noPage = q => { if (SIX) return null; const t = aliasQ(q); for (const n of NOPAGE){ const m = n.re.exec(t); if (m) return {w:m[1], near:n.near, rest:t.replace(n.re, ' ').split(/\s+/).filter(x => x && !/^\d/.test(x) && !STOPW.has(x.toLowerCase()) && !USE_ASK.test(x) && !KID_Q.test(x) && !/^(?:treat\w*|manag\w*|rawat\w*|creams?|rash|itch\w*|signs?|symptoms?|patients?|cases?|adults?|old)$/i.test(x)).join(' ')}; } return null; };
 let VOCAB = null;
 function vocab(){
   if (VOCAB) return VOCAB;
@@ -1793,6 +1875,15 @@ function numFind(q){
 /* Asked for a number the guide does not hold ("lab extension"): it says so, and the department's extension list comes first */
 const NUM_ASK = /(^|\s)(?:(?:tele)?phone|tel|extn?|extension|hotline|sambungan|nombor)(?=\s|$)|\snumbers?$/i;
 function findMore(q){
+  const np = noPage(q);
+  if (np){
+    /* what else was typed may have its own page: "dengue malaria" and "drowning cardiac arrest" found nothing at all (27 Dec 2026, from the second reading) */
+    const own = x => { const f = findWords(x); return f.r.length && !f.loose && !f.fixed && !f.part && (f.also.length || terms(x).every(w => termRe(w).test(f.r[0].title) || wholeIn(w, f.r[0].kw))) ? f : null; }, f = np.rest && own(np.rest);
+    if (f) return {...f, nopage:np.w, near:'', rest:np.rest};
+    const each = np.rest.split(' ').filter(w => w.length > 3).map(w => [w, own(w)]).filter(x => x[1]); /* two topics of the guide's own, neither page holding both words: the first of each, then the second */
+    if (each.length){ const r = []; for (let i = 0; i < 5; i++) each.forEach(x => { const e = x[1].r[i]; if (e && !r.includes(e)) r.push(e); }); return {...each[0][1], r:r.slice(0, LIM()), also:[], nopage:np.w, near:'', rest:each.map(x => x[0]).join(', ')}; }
+    return {r:np.near ? findWords(np.near).r.slice(0, 6) : [], loose:false, also:[], fixed:null, nopage:np.w, near:np.near};
+  }
   const nb = numFind(q), o = findWords(q);
   if (!nb.length){
     const rest = !SIX && NUM_ASK.test(q) ? q.replace(NUM_Q, ' ').replace(/\s+/g, ' ').trim() : '', dir = /[a-z]{2}/i.test(rest) && IDX.find(e => e.href === '#numbers' && e.kind === 'Tool');
@@ -1801,9 +1892,12 @@ function findMore(q){
   const s = new Set(nb); return {...o, r:[...nb, ...(o.loose ? [] : o.r.filter(e => !s.has(e)))].slice(0, LIM()), loose:false, part:false, fixed:null, num:true};
 }
 function findWords(q){
-  const base = find(q), out = {r:base.r, loose:base.loose, also:[], fixed:null};
+  const base = find(q);
+  /* one or two pages with the words only somewhere in a long text are not the whole answer ("pregnant itchy" is in the page on hand, foot and mouth): those with all but one word follow (28 Dec 2026) */
+  if (!SIX && !base.loose && base.r.length && base.r.length < 3){ const tq = terms(q); if (tq.length > 1 && !base.r.some(e => e.dk || tq.some(w => inName(e, w, tq) || wholeIn(w, e.kw)))){ const have = new Set(base.r); base.r = [...base.r, ...butOne(tq).filter(e => !have.has(e))].slice(0, LIM()); } }
+  const out = {r:base.r, loose:base.loose, also:[], fixed:null};
   /* Aliases: the guide's own words first, then what the typed words found */
-  const al = aliasesOf(q);
+  const al = !SIX && base.r[0] && base.r[0].dk && !base.loose && dkAsk(base.r[0], terms(q), q) ? [] : aliasesOf(q); /* "gtn drip rate" is the GTN drip, not "drip rate" */
   if (al.length){
     const seen = new Set(), r = [];
     /* the alias in place of its words; if that finds nothing, the guide's own words alone ("alahan teruk" is anaphylaxis) */
@@ -1841,16 +1935,18 @@ function findWords(q){
   const qw = q.trim().split(/\s+/).filter(w => !NUM_T.test(w));
   if (qw.length && qw.length < q.trim().split(/\s+/).length){ const r = findMore(qw.join(' ')); if (r.r.length) return {...r, fixed:r.fixed || qw.join(' ')}; }
   /* No page has every word: the pages that have all but one, said in the note (7 Dec 2026: "which tube for crp") */
-  const tk = terms(fx.join(' '));
-  if (tk.length >= 2 && tk.length <= 6){
-    const lists = tk.map((_, i) => { const r = find(tk.filter((w, k) => k !== i).join(' ')); return r.loose ? [] : r.r; }), seen = new Set(), r = [];
-    for (let k = 0; k < LIM(); k++) for (const l of lists) if (l[k] && !seen.has(l[k].href)){ seen.add(l[k].href); r.push(l[k]); }
-    if (r.length) return {...out, r:r.slice(0, LIM()), loose:false, part:true};
-  }
+  const r = butOne(terms(fx.join(' ')));
+  if (r.length) return {...out, r, loose:false, part:true};
   return out;
 }
+function butOne(tk){
+  if (tk.length < 2 || tk.length > 6) return [];
+  const lists = tk.map((_, i) => { const r = find(tk.filter((w, k) => k !== i).join(' ')); return r.loose ? [] : r.r; }), seen = new Set(), r = [];
+  for (let k = 0; k < LIM(); k++) for (const l of lists) if (l[k] && !seen.has(l[k].href)){ seen.add(l[k].href); r.push(l[k]); }
+  return r.slice(0, LIM());
+}
 /* What a find box says when it did not search exactly what was typed, as the palette does */
-const findNote = (q, kw) => kw.fixed ? `Nothing for “${esc(q)}”. Showing results for <b>${esc(kw.fixed)}</b>.` : kw.part ? `Nothing has every word of “${esc(q)}”. Showing what has all but one.` : kw.also.length ? `Including results for <b>${kw.also.map(esc).join('</b>, <b>')}</b>.` : '';
+const findNote = (q, kw) => kw.nopage ? `The guide has no page on “${esc(kw.nopage)}”.` : kw.fixed ? `Nothing for “${esc(q)}”. Showing results for <b>${esc(kw.fixed)}</b>.` : kw.part ? `Nothing has every word of “${esc(q)}”. Showing what has all but one.` : kw.also.length ? `Including results for <b>${kw.also.map(esc).join('</b>, <b>')}</b>.` : '';
 /* ================= Smart search (13 Nov 2026) =================
    Krishna: "Improve the search capabilities, if possible AI", and for its download, "First time it's needed".
    A small open model (Model2Vec potion-retrieval-32M, MIT licence, cut to 128 dimensions: app/ai/, made by src/ai.js) turns a
@@ -2074,12 +2170,12 @@ function aiScores(M, q){
 /* Words and meaning together. Returns null when smart search has nothing to add (not ready, digits, too short). */
 /* a typed word that is one of an entry's own search words, whole ("palpitations" on SVT), is as sure as its title, when no other
    of the next three has every word among its own search words too (then meaning decides between them, as before) */
-const wholeIn = (w, t) => !!t && new RegExp('(^|[^a-z0-9])' + reEsc(w) + '($|[^a-z0-9])', 'i').test(t);
+const wholeIn = (w, t) => !!t && new RegExp('(^|[^a-z0-9])' + reEsc(w) + (w.length > 4 ? 's?' : '') + '($|[^a-z0-9])', 'i').test(t); /* "palpitation" is palpitations */
 function smartFind(q, kw){
   /* a number or a reading is left out of the meaning (7 Dec 2026: "took 20 panadol" turned smart search off); a search that is only
      numbers (an extension), or a score's name with its number (NEWS2, CURB-65), stays with words */
   const q0 = q; q = noDur(q).split(/\s+/).filter(w => !NUM_T.test(w)).join(' ');
-  if (prefs.ai === 'off' || /\d/.test(q) || q.replace(/[^a-z]/gi, '').length < 3) return null;
+  if (kw.nopage || prefs.ai === 'off' || /\d/.test(q) || q.replace(/[^a-z]/gi, '').length < 3) return null;
   /* a Malay search goes to the Malay model once it is ready; until then, and for everything else, the English one */
   const M = msQuery(q) && AIMS.state === 'ready' ? AIMS : AI, MIN = M === AIMS ? AIMS_MIN : AI_MIN, WEAK = M === AIMS ? AIMS_WEAK : AI_WEAK;
   if (M.state !== 'ready') return null;
@@ -2093,17 +2189,17 @@ function smartFind(q, kw){
   if (!A) return null;
   const {best, at} = A.sc, ts = terms(fixUsed || kw.stem ? kw.fixed : q0).filter(w => !NUM_T.test(w)), pos = new Map(IDX.map((e, i) => [e, i]));
   const inX = SIX && new Set(SIX), late = lateFor(q0), kd = i => late(IDX[i]);
-  const near = [...best.keys()].filter(i => best[i] >= MIN && (!inX || inX.has(IDX[i])) && (!IDX[i].po || poNamed(IDX[i], ts))).sort((a, b) => (best[b] - (side(b) ? .3 : 0) - kd(b)) - (best[a] - (side(a) ? .3 : 0) - kd(a))).slice(0, 14);
+  const near = [...best.keys()].filter(i => best[i] >= MIN && (!inX || inX.has(IDX[i])) && (!IDX[i].po || poNamed(IDX[i], ts)) && (!IDX[i].dk || inX || dkNamed(IDX[i], ts))).sort((a, b) => (best[b] - (side(b) ? .3 : 0) - kd(b)) - (best[a] - (side(a) ? .3 : 0) - kd(a))).slice(0, 14);
   const own = near.filter(i => !side(i)), closest = own.length ? best[own[0]] : 0;
   /* Words that are sure keep their order (every typed word in the top result's title, or a Malay or everyday word the
      guide knows); meaning then only adds what they missed, after them */
-  const sure = kw.num || kw.r.length && !late(kw.r[0]) && (!kw.fixed || fixUsed || kw.stem) && ((kw.al && kw.al.has(kw.r[0].href)) || (!kw.loose && (ts.every(w => termRe(w).test(kw.r[0].title)) || (ts.every(w => wholeIn(w, kw.r[0].kw)) && !kw.r.slice(1, 4).some(e => ts.every(w => wholeIn(w, e.kw)))))));
+  const sure = kw.num || kw.r.length && (!late(kw.r[0]) || !!kw.r[0].dk) && (!kw.fixed || fixUsed || kw.stem) && ((!!kw.r[0].dk && dkAsk(kw.r[0], ts, q0)) || (kw.al && kw.al.has(kw.r[0].href)) || (!kw.loose && (ts.every(w => termRe(w).test(kw.r[0].title)) || (ts.every(w => wholeIn(w, kw.r[0].kw)) && !kw.r.slice(1, 4).some(e => !e.dk && !side(pos.get(e)) && ts.every(w => wholeIn(w, e.kw)))))));
   let order;
   if (sure) order = [...kw.r.map(e => pos.get(e)).filter(i => i !== undefined), ...near.filter(i => !kw.r.includes(IDX[i]))].slice(0, inX ? 40 : 14);
   else {
     const pts = new Map();
     /* a word found in a title counts for more than one found only in the text ("fainted" is in Code Blue's text; Syncope is what is meant) */
-    kw.r.forEach((e, k) => { const i = pos.get(e); if (i !== undefined) pts.set(i, Math.max(0, best[i]) + (kw.fixed && !fixUsed && !kw.stem ? .06 : ts.some(w => termRe(w).test(e.title) || wholeIn(w, e.kw)) ? .18 : .06) / (1 + k * .5)); });
+    kw.r.forEach((e, k) => { const i = pos.get(e); if (i !== undefined) pts.set(i, Math.max(0, best[i]) + (kw.fixed && !fixUsed && !kw.stem ? .06 : ts.some(w => inName(e, w, ts) || wholeIn(w, e.kw)) ? .18 : .06) / (1 + k * .5)); });
     near.forEach(i => { if (!pts.has(i)) pts.set(i, best[i]); });
     pts.forEach((v, i) => { if (late(IDX[i])) pts.set(i, v - late(IDX[i])); });
     /* the guide's own pages first, then the drug lists, shelf and links, each by score */
@@ -2135,26 +2231,30 @@ function snippet(body, ts, loose){
   return highlight((a ? '…' : '') + body.slice(a, z) + (z < body.length ? '…' : ''), ts, loose);
 }
 function highlight(text, ts, loose){
-  let h = esc(text);
-  ts.filter(w => w.length > 1).forEach(w => {
-    h = h.replace(new RegExp((loose ? '()' : '(^|[^a-z0-9;])') + '(' + reEsc(esc(w)) + ')', 'gi'), '$1<mark>$2</mark>');
-  });
-  return h;
+  /* in one pass over the plain text (27 Dec 2026: "bite mark" ran its second word over the tags of the first, and pieces of them showed) */
+  const ws = [...new Set(ts.filter(w => w.length > 1))].sort((a, b) => b.length - a.length); if (!ws.length) return esc(text);
+  let h = '', at = 0;
+  for (const m of text.matchAll(new RegExp((loose ? '()' : '(^|[^a-z0-9])') + '(' + ws.map(reEsc).join('|') + ')', 'gi'))){ const s = m.index + m[1].length; h += esc(text.slice(at, s)) + '<mark>' + esc(m[2]) + '</mark>'; at = s + m[2].length; }
+  return h + esc(text.slice(at));
 }
 
 /* ================= Saved and recent (this browser only) ================= */
-const savedIds = () => store.get('gz-saved', []).filter(id => P[id]);
+/* A stored list is read as a list or not at all, and an address must be one of the guide's own (27 Dec 2026, from the review: "#constructor" was kept as a
+   recent page, and the guide then stopped at every opening). P, its steps and the calculators hold no inherited names */
+const bare = () => { [P, CALCS, ...Object.values(P).map(p => p.nodes)].forEach(o => { if (o && Object.getPrototypeOf(o)) Object.setPrototypeOf(o, null); }); };
+const stList = k => { const v = store.get(k, []); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; };
+const savedIds = () => stList('gz-saved').filter(id => P[id]);
 const keepId = id => !!P[id] || (!MORE && MORE_SET.has(id)); /* an entry still on its way (gzMore) keeps its place in a list */
 const isSaved = id => savedIds().includes(id);
 function toggleSave(id){
-  const s = store.get('gz-saved', []).filter(keepId), on = !s.includes(id);
+  const s = stList('gz-saved').filter(keepId), on = !s.includes(id);
   store.set('gz-saved', on ? [id, ...s].slice(0, 24) : s.filter(x => x !== id));
   toast(on ? 'Saved to your list' : 'Removed from your list');
   refreshSaved();
   return on;
 }
-const recentIds = () => store.get('gz-recent', []).filter(id => P[id]);
-function remember(id){ store.set('gz-recent', [id, ...store.get('gz-recent', []).filter(keepId).filter(x => x !== id)].slice(0, 6)); }
+const recentIds = () => stList('gz-recent').filter(id => P[id]);
+function remember(id){ store.set('gz-recent', [id, ...stList('gz-recent').filter(keepId).filter(x => x !== id)].slice(0, 6)); }
 function rowItem(id, tag){
   const p = P[id], c = catOf(id);
   return `<li><a href="#${id}"><i class="jd ${c.j}" aria-hidden="true"></i><span class="rt"><b>${esc(p.title)}</b><small>${tag} · ${esc(metaOf(p))}</small></span>${dotsOf(outsOf(p))}${tag === 'Saved' ? svg('star', 'star', true) : svg('chev', 'chev')}</a></li>`;
@@ -2278,15 +2378,19 @@ function nowChips(id, node){
   const a = '#' + id, b = a + '--' + node, hs = HOURS.filter(h => h.on.some(x => x === a || x === b));
   return hs.length ? `<div class="nowc" data-nowc="${hs.map(h => h.k).join(' ')}" aria-label="Hours now">${nowChipsIn(hs, myNow())}</div>` : '';
 }
+/* A tile that redraws on the clock gives the keyboard its place back (27 Dec 2026: every 30 s it was lost) */
+const keepFocus = (el, draw) => { const F = 'a[href],button,summary,input,select,[tabindex="0"]', i = el && el.contains(document.activeElement) ? [...el.querySelectorAll(F)].indexOf(document.activeElement) : -1; draw(); if (i >= 0){ const t = el.querySelectorAll(F)[i]; if (t) t.focus({preventScroll:true}); } };
 function nowTick(){
+  if (curView === 'home' && !document.hidden) alertsGet(); /* at most once an hour */
   if (document.hidden) return;
   const now = myNow();
-  if (curView === 'home'){ renderNow(); renderAlerts(); }
+  if (curView === 'home'){ renderGreet(); keepFocus($('#tl-now'), renderNow); keepFocus($('#alerts'), renderAlerts); }
   if (curView === 'where') whTick();
+  heldDraw();
   if (curView === 'calc' && calcTab === 'paraod' && cGet('paraod', 'at') && $('#couts')) calcOut(); /* the hours since ingestion keep counting while it stays open */
   $$('.nowc').forEach(el => { el.innerHTML = nowChipsIn(HOURS.filter(h => el.dataset.nowc.split(' ').includes(h.k)), now); });
 }
-setInterval(nowTick, 30000);
+setInterval(nowTick, 30000); setTimeout(() => { if (curView === 'home' && !document.hidden) alertsGet(); }, 2500); /* newer alerts, once the first screen has settled */
 document.addEventListener('visibilitychange', () => { nowTick(); if (!document.hidden){ const t = textScale(); if (t.os !== TS.os) applyPrefs(); } });
 
 /* ================= Current alerts (26 Nov 2026) =================
@@ -2295,33 +2399,32 @@ document.addEventListener('visibilitychange', () => { nowTick(); if (!document.h
    the guide's page carries that (rule 8). A line hides itself after `until` (inclusive, the date in Malaysia, UTC+8, as myNow
    reads it), and the card hides itself when none is in date. Check each source again before `until`, and replace or remove the
    line. The rabies and flood lines rest on news pages quoting the state and the Health Ministry (no statement was found on
-   moh.gov.my); the dengue line on JKN Selangor's own report. Drawn from the page's first part; nothing is stored. */
-const ALERTS = [
-  {k:'dengue', s:'Dengue, Selangor', at:'#dengue-cpg', atl:'Dengue CPG, 4th edition', ats:'Dengue CPG',
-   t:'Dengue in Selangor: 38,437 cases in weeks 1 to 49 of 2026, 75.1% more than the same weeks of 2025, and 38 deaths against 6. Week 49 had 1,023, up 2.9% on the week before.',
-   d:'Week 49, 6 to 12 Dec 2026', src:'JKN Selangor, situation report ME49/2026', sl:'JKN Selangor',
-   href:'https://jknselangor.moh.gov.my/images/2026/denggi/ME49_26.pdf', until:'2026-12-27', /* read on 15 Dec 2026 (page 1 with pdftotext, each figure checked against the running totals); JKN renamed ME47_26.pdf to ME47_2026.pdf a week after it came out, so check this address at the next round */
-   /* 1 Dec 2026: each week's cases as its own JKN Selangor report prints them on page 1 (ME36_26.pdf to ME49_26.pdf, "sebanyak N kes
-      demam denggi telah dilaporkan di Negeri Selangor"); week 36 is 6 to 12 Sep 2026 */
-   fig:{k:'trend', w0:36, d0:'2026-09-06', v:[1016, 758, 677, 611, 604, 547, 557, 622, 638, 674, 802, 798, 994, 1023], what:'Selangor, dengue cases a week', src:'JKN Selangor situation reports ME36 to ME49/2026'}},
-  {k:'rabies', s:'Rabies', at:'#animal-bites', atl:'Animal bites and rabies', ats:'Animal bites',
-   t:'Rabies: seven deaths in Malaysia this year as of 12 Oct 2026, six in Sarawak and one in Kedah. The Kedah man, bitten by a stray dog in August, had been seen at a health facility and was not given post-exposure prophylaxis.',
-   d:'12 Oct 2026', src:'Veterinary Services Department (22 Oct) and Kedah State Health Department (27 Sep), as reported by Bernama in The Star', sl:'The Star, 22 Oct',
-   href:'https://www.thestar.com.my/news/nation/2026/10/22/seven-rabies-deaths-recorded-in-malaysia-so-far-this-year-says-dvs-director', until:'2026-12-31',
-   sl2:'The Star, 27 Sep', href2:'https://www.thestar.com.my/news/nation/2026/09/27/man-dies-of-rabies-in-kedah039s-first-human-case-since-1998',
-   /* 1 Dec 2026: the national count, read on its page (the DVS senior director, 22 Oct 2026); the map is Natural Earth's (public domain) */
-   fig:{k:'map', pins:[['sarawak', 'Sarawak', 6], ['kedah', 'Kedah', 1]], what:'Rabies deaths in 2026 by state, as of 12 Oct', src:'Veterinary Services Department, as reported by Bernama'}},
-  {k:'flood', s:'Floods', at:'#infection-alerts--lepto', atl:'Fever after a flood: leptospirosis', ats:'Leptospirosis',
-   t:'Northeast monsoon, 27 Oct 2026 to March 2027: the Health Ministry names leptospirosis, diarrhoea, food poisoning and respiratory tract infections as flood-related illnesses.',
-   d:'9 Nov 2026', src:'Health Ministry statement, as reported by The Star', sl:'The Star',
-   href:'https://www.thestar.com.my/news/nation/2026/11/09/floods-85-emergency-medical-teams-on-standby-says-health-ministry', until:'2027-03-31'},
-  /* 13 Dec 2026: WHO's own Disease Outbreak News 2026-DON632 (4 Dec 2026, data as of 2 Dec), read on its page. The guide has no Ebola or viral haemorrhagic fever protocol,
-     so the line says only what WHO says and its pill opens the infection alerts; the department's protocol is under Still to confirm */
-  {k:'ebola', s:'Ebola, Africa', at:'#infection-alerts', atl:'Infection alerts', ats:'Infection alerts',
-   t:'Ebola (Bundibugyo virus) is still a WHO public health emergency of international concern, confirmed on 18 Nov 2026. The DR Congo had 12,550 confirmed cases and 6,209 confirmed deaths as of 2 Dec; Kenya and Nigeria have confirmed cases without community transmission.',
-   d:'2 Dec 2026', src:'WHO, Disease Outbreak News 2026-DON632 (4 Dec 2026)', sl:'WHO',
-   href:'https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632', until:'2027-01-03'}
-];
+   moh.gov.my); the dengue line on JKN Selangor's own report. Drawn from the page's first part; nothing is stored.
+
+   Since 27 Dec 2026 the lines are in parts/alerts.json, with a note on where each was read. build.js puts them in the page (ALERTS and
+   ALERTS_AT, the date of the list) and writes the same list to app/data/alerts.json. The web app asks for that small file when it opens
+   and once an hour while it is used, and shows it when it is newer than the page: so a week's new figures need one small file pushed
+   (node alerts.js), not a new build that every phone downloads again. It is checked before it is shown (alertsOk) and written out as
+   text; one that is wrong in any part is left out whole, and the page keeps its own list. The claude.ai copy cannot fetch, so it
+   shows the list it was published with. */
+/* Is this a list the page may show? Every line whole, every address https, every route one of the guide's own, every date a date */
+function alertsOk(j){
+  const S = (x, n) => typeof x === 'string' && x.length > 0 && x.length <= n, D = x => typeof x === 'string' && /^\d{4}-\d\d-\d\d$/.test(x) && !isNaN(Date.parse(x)), U = x => S(x, 300) && /^https:\/\/[\w.-]+\/[^\s"'<>]*$/.test(x);
+  const N = x => Number.isInteger(x) && x >= 0 && x < 1e7;
+  const fig = f => f === undefined || (!!f && S(f.what, 80) && S(f.src, 120) && (f.k === 'trend' ? N(f.w0) && D(f.d0) && Array.isArray(f.v) && f.v.length > 2 && f.v.length < 54 && f.v.every(N) : f.k === 'map' && Array.isArray(f.pins) && f.pins.length > 0 && f.pins.every(p => Array.isArray(p) && !!AL_MAP.at[p[0]] && S(p[1], 30) && N(p[2]))));
+  const line = a => !!a && typeof a.k === 'string' && /^[a-z]{2,16}$/.test(a.k) && S(a.s, 24) && typeof a.at === 'string' && /^#[a-z0-9-]{2,60}$/.test(a.at) && S(a.atl, 60) && S(a.ats, 30) && S(a.t, 480) && S(a.d, 60) && S(a.src, 220) && S(a.sl, 40) && U(a.href) && D(a.until) && (a.href2 === undefined && a.sl2 === undefined || U(a.href2) && S(a.sl2, 40)) && fig(a.fig);
+  return !!j && typeof j.at === 'string' && /^\d{4}-\d\d-\d\d(\.\d)?$/.test(j.at) && Array.isArray(j.lines) && j.lines.length <= 8 && j.lines.every(line) && new Set(j.lines.map(a => a.k)).size === j.lines.length;
+}
+let alertsAsk = 0;
+function alertsGet(){
+  /* with no signal the web app still has the last list it was given, which can be newer than the page (pwa.js, kept) */
+  if (FRAMED || !/^https?:$/.test(location.protocol) || !navigator.onLine && !(window.GZ_PWA && GZ_PWA.kept()) || Date.now() - alertsAsk < 36e5) return;
+  alertsAsk = Date.now();
+  fetch('data/alerts.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
+    if (!alertsOk(j) || j.at <= ALERTS_AT) return;
+    ALERTS = j.lines; ALERTS_AT = j.at; renderAlerts();
+  }).catch(() => { alertsAsk = Date.now() - 36e5 + 6e4; }); /* asked again in a minute at the soonest */
+}
 /* The rabies map's outline: Malaysia (filled) and its neighbours (faint), from Natural Earth 1:50,000,000 admin 0 (public domain),
    simplified; 20 units a degree from 99.4 E, 7.6 N (made on 1 Dec 2026) */
 const AL_MAP = {"w": 404, "h": 142, "my": "M14 23L16 19L17 18L19 21L25 23L27 23L29 27L33 27L34 33L32 37L34 39L37 36L43 34L46 36L48 36L49 35L54 27L57 28L63 35L74 44L80 55L81 59L81 64L79 77L81 82L81 93L83 97L88 100L96 118L98 122L97 124L96 125L94 124L92 120L92 123L86 123L82 125L79 121L67 115L63 111L55 107L48 101L42 98L38 94L39 92L38 87L26 73L28 72L24 65L24 59L19 40L19 32L14 23ZM363 69L354 65L342 65L340 66L337 65L332 66L329 65L326 68L323 73L323 83L321 91L317 91L314 94L314 99L316 102L308 107L307 109L309 112L308 114L306 115L305 120L302 123L300 122L290 123L284 127L282 126L272 123L271 121L262 121L256 123L254 129L250 130L248 132L234 131L222 135L207 122L205 120L205 116L203 115L205 111L206 115L209 117L214 118L219 118L226 121L230 121L234 124L236 124L233 122L233 121L235 117L237 111L236 106L237 103L239 105L241 104L241 99L244 96L267 91L273 88L281 77L290 67L292 60L295 61L298 67L300 67L303 71L305 71L308 69L309 64L307 58L313 54L314 64L318 65L317 57L315 54L319 53L323 50L324 48L321 47L320 44L324 40L324 41L327 41L330 40L333 34L335 29L342 22L348 12L349 13L349 15L348 20L350 19L355 13L357 14L358 18L365 23L366 27L364 28L365 32L362 34L368 33L372 31L374 35L371 36L371 38L377 36L379 36L382 37L384 40L391 43L396 43L397 45L397 48L395 50L385 53L380 52L377 52L376 55L383 62L384 63L383 64L372 67L366 65L363 69ZM96 97L95 97L96 95L96 97ZM18 46L16 46L17 43L19 44L18 46ZM9 23L10 25L7 27L5 24L9 23ZM355 9L354 10L353 7L355 5L357 5L357 8L355 9ZM240 104L238 103L239 97L240 98L240 104ZM370 68L365 69L366 67L370 68Z", "nb": "M14 -20L18 -20L22 -20L20 -20L22 -20L36 -20L38 -20L33 -20L35 -20L31 -20L35 -20L54 -20L65 -20L73 -20L78 -20L91 -20L108 -20L108 -20L125 -20L122 -20L122 -20L113 -20L108 -20L76 -20L63 -20L58 -20L62 -20L67 -20L67 -20L71 -20L64 -20L63 -20L49 -20L30 -20L31 -20L24 -20L12 -20L12 -20L-5 -20L-5 -20L-3 -20L9 -20L12 -20L18 -13L23 7L17 -3L15 0L20 8L32 15L42 15L54 27L49 35L46 36L43 34L34 39L32 37L33 27L17 18L14 23L6 14L4 5L-1 5L-14 -13L-16 -15L-20 -12L-20 -16L-13 -20L4 -20L-6 -20L-5 -20L-20 -20L-20 -20L-17 -20L-16 -20L-10 -20L-15 -20L-19 -20L-20 -20L-20 -20L-20 -20L-20 -20L-20 -20L-20 -20L-10 -20L-7 -20L2 -20L1 -20L10 -20L14 -20ZM178 78L174 78L177 76L172 72L177 68L180 72L178 78ZM-20 47L-20 48L-20 64L-20 70L7 88L22 108L30 113L29 107L33 107L42 118L52 123L60 135L71 139L72 144L63 148L79 142L85 146L88 151L81 156L81 162L86 162L99 162L102 162L109 162L105 162L111 162L120 162L133 162L129 162L130 162L127 162L119 162L114 162L105 162L104 162L89 162L63 162L55 162L44 162L30 162L18 162L5 151L-5 145L-16 115L-20 105L-20 95L-20 80L-20 76L-20 55L-20 46L-20 40L-20 40L-20 46L-20 47ZM424 132L424 143L424 146L424 145L424 142L424 141L416 147L412 156L413 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L424 162L417 162L421 162L418 162L421 162L403 162L399 162L404 162L401 162L392 162L389 162L388 162L394 162L398 162L398 162L402 162L406 162L409 162L406 154L417 133L424 135L424 127L424 125L424 131L424 132L424 135L424 133L424 135L424 118L424 122L424 132ZM205 111L203 114L205 120L222 135L234 131L248 132L254 129L256 123L262 121L271 121L272 123L284 127L290 123L302 123L309 112L308 107L316 102L314 94L321 91L326 68L329 65L354 65L363 69L361 70L368 78L353 80L359 83L359 88L364 91L363 93L373 106L368 111L392 132L383 136L370 130L371 134L367 137L362 147L363 162L350 162L347 162L347 162L338 162L340 162L341 162L338 162L343 162L343 162L338 162L339 162L335 162L337 162L331 162L306 162L303 162L299 162L299 162L286 162L284 162L279 162L273 162L271 162L267 162L258 162L249 162L246 162L231 162L230 162L226 162L223 162L217 162L214 162L211 162L212 162L208 162L197 162L199 162L194 160L197 151L191 145L190 134L195 127L192 127L194 122L200 114L205 111ZM46 110L46 116L42 117L40 112L46 110ZM61 132L58 130L57 124L61 127L61 132ZM73 137L62 135L62 130L73 137ZM104 128L104 135L101 131L97 132L104 128ZM108 156L112 158L110 158L101 156L103 152L108 156ZM-19 162L-20 162L-19 157L-20 152L-17 157L-19 162ZM315 54L318 65L314 64L313 60L313 54L315 54ZM313 54L307 58L309 64L305 71L293 60L312 52L313 54Z", "at": {"kedah": [20, 24], "sarawak": [272, 100]}};
@@ -2330,7 +2433,8 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 function alWeek(f, i){
   const a = new Date(Date.parse(f.d0 + 'T00:00:00Z') + i * 7 * 864e5), b = new Date(a.getTime() + 6 * 864e5);
   const same = a.getUTCMonth() === b.getUTCMonth();
-  return {n:f.w0 + i, at:a.getUTCDate() + (same ? '' : ' ' + MON[a.getUTCMonth()]) + ' to ' + b.getUTCDate() + ' ' + MON[b.getUTCMonth()], v:f.v[i]};
+  const n = f.w0 + i, yr = f.wks || 52; /* the weeks in the year the chart starts in: after its last, week 1 again */
+  return {n:n > yr ? n - yr : n, at:a.getUTCDate() + (same ? '' : ' ' + MON[a.getUTCMonth()]) + ' to ' + b.getUTCDate() + ' ' + MON[b.getUTCMonth()], v:f.v[i]};
 }
 /* The figure under an alert line (1 Dec 2026): a trend that draws itself in, or a map whose markers pulse. Both read out what is
    chosen; the line's own text above says it all too. Nothing is stored. */
@@ -2341,7 +2445,7 @@ function alFig(a){
     const W = AL_TW, H = AL_TH, n = f.v.length, mx = Math.max(...f.v), mn = Math.min(...f.v), lo = Math.max(0, mn - (mx - mn) * .35);
     const X = i => 8 + i * (W - 16) / (n - 1), Y = v => 8 + (H - 26) * (1 - (v - lo) / (mx - lo));
     const pts = f.v.map((v, i) => [X(i), Y(v)]), line = pts.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join('');
-    const last = alWeek(f, n - 1), first = alWeek(f, 0), lbl = f.v.map((v, i) => 'week ' + (f.w0 + i) + ' ' + v.toLocaleString('en-GB')).join(', ');
+    const last = alWeek(f, n - 1), first = alWeek(f, 0), lbl = f.v.map((v, i) => 'week ' + alWeek(f, i).n + ' ' + v.toLocaleString('en-GB')).join(', ');
     return `<figure class="al-fig al-trend" data-alfig="${a.k}" data-i="${n - 1}">
       <svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${esc(f.what)}, weeks ${first.n} to ${last.n}: ${esc(lbl)}. Arrow keys move along the weeks.">
         <defs><linearGradient id="alg-${a.k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
@@ -2400,7 +2504,7 @@ const myDay = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)
 const alertsIn = day => ALERTS.filter(a => (day || myDay()) <= a.until);
 function renderAlerts(day){
   const el = $('#alerts'); if (!el) return;
-  const A = alertsIn(day), keys = A.map(a => a.k).join(' ');
+  const A = alertsIn(day), keys = ALERTS_AT + ' ' + A.map(a => a.k).join(' ');
   if (el.dataset.alset === keys && (A.length ? el.innerHTML : !el.innerHTML)) return; /* unchanged: keep focus and what is open */
   el.dataset.alset = keys;
   el.hidden = !A.length;
@@ -2412,8 +2516,8 @@ function renderAlerts(day){
   setBanded(el, 'alerts', `<div class="al-h"><h2>Current alerts</h2><span class="tag mono"><span class="vh">In date: </span>${A.length}</span><button type="button" class="al-more" data-almore aria-expanded="${o}" aria-controls="al-l">${o ? 'Less' : 'More'}</button></div>
     <p class="al-sum" data-alsum>${A.map(a => `<span>${esc(a.s)}</span>`).join('')}</p>
     <ul class="al-l" id="al-l">${A.map(a => `<li class="al-r" data-alk="${a.k}"><p class="al-t">${esc(a.t)}</p>${alFig(a)}
-      <p class="al-m"><span>${esc(a.d)}</span><span class="al-s"> · Source: ${esc(a.src)}</span><span class="al-lk"> · <a class="al-src" href="${a.href}" target="_blank" rel="noopener noreferrer" title="${esc(a.src)}">${esc(a.sl)}${svg('ext')}</a></span>${a.href2 ? `<span class="al-lk"> · <a class="al-src" href="${a.href2}" target="_blank" rel="noopener noreferrer">${esc(a.sl2)}${svg('ext')}</a></span>` : ''}</p>
-      <a class="pill al-go" href="${a.at}"><span class="al-gs">${esc(a.ats)}</span><span class="al-gf">${esc(a.atl)}</span>${svg('chev')}</a></li>`).join('')}</ul>`);
+      <p class="al-m"><span>${esc(a.d)}</span><span class="al-s"> · Source: ${esc(a.src)}</span><span class="al-lk"> · <a class="al-src" href="${esc(a.href)}" target="_blank" rel="noopener noreferrer" title="${esc(a.src)}">${esc(a.sl)}${svg('ext')}</a></span>${a.href2 ? `<span class="al-lk"> · <a class="al-src" href="${esc(a.href2)}" target="_blank" rel="noopener noreferrer">${esc(a.sl2)}${svg('ext')}</a></span>` : ''}</p>
+      <a class="pill al-go" href="${a.at}"><span class="al-gs">${esc(a.ats)}</span><span class="al-gf">${esc(a.atl)}</span>${svg('chev')}</a></li>`).join('')}</ul><p class="al-as">Last checked ${+ALERTS_AT.slice(8, 10)} ${MON[+ALERTS_AT.slice(5, 7) - 1]} ${ALERTS_AT.slice(0, 4)}</p>`);
   alWire();
 }
 document.addEventListener('click', e => {
@@ -2449,7 +2553,7 @@ function renderResume(){
   const L = lastStep(); el.hidden = !L;
   if (!L){ el.innerHTML = ''; return; }
   const c = catOf(L.id), what = L.n.end ? kindLabel(L.p, L.n.end) + ': ' + L.n.title : nodeText(L.n);
-  el.innerHTML = `<a class="rsm" href="${L.h}"><span class="ic j ${c.j}">${svg(c.ic)}</span><span class="rsm-t"><small>Pick up where you left off <time datetime="${new Date(L.t).toISOString()}">${agoText(Date.now() - L.t)}</time></small><b>${esc(L.p.title)}</b><span>${esc(clip(what, 96))}</span></span><span class="rsm-go" aria-hidden="true">${svg('chev')}</span></a>` +
+  el.innerHTML = `<a class="rsm" href="${esc(L.h)}"><span class="ic j ${c.j}">${svg(c.ic)}</span><span class="rsm-t"><small>Pick up where you left off <time datetime="${new Date(L.t).toISOString()}">${agoText(Date.now() - L.t)}</time></small><b>${esc(L.p.title)}</b><span>${esc(clip(what, 96))}</span></span><span class="rsm-go" aria-hidden="true">${svg('chev')}</span></a>` +
     `<button type="button" class="rsm-x" data-rsmx aria-label="Forget this step" title="Forget">${svg('x')}</button>`;
 }
 document.addEventListener('click', e => {
@@ -2458,13 +2562,15 @@ document.addEventListener('click', e => {
 });
 
 const PIN_MAX = 12;
-const pinOk = h => { const m = /^#calc-([a-z0-9]+)$/.exec(h); if (m) return !!CALCS[m[1]]; const [id, k] = String(h).slice(1).split('--'); return !!(P[id] && k && P[id].nodes[k]); };
-const pinIds = () => store.get('gz-pins', []).filter(pinOk);
+const CALC_H = /^#calc-([a-z0-9]+)(?:-([a-z0-9]+))?$/; /* #calc-drip-norad: a drip or an emergency named in the address (27 Dec 2026) */
+const subName = m => m && m[2] && (typeof CX_SUB !== 'undefined') && CX_SUB[m[1]] ? (CX_SUB[m[1]][1](m[2]) || {}) : null;
+const pinOk = h => { const m = CALC_H.exec(h); if (m) return !!CALCS[m[1]] && (!m[2] || !MORE || !!(subName(m) || {}).k); const [id, k] = String(h).slice(1).split('--'); return !!(P[id] && k && P[id].nodes[k]); };
+const pinIds = () => stList('gz-pins').filter(pinOk);
 const isPinned = h => pinIds().includes(h);
 const clip = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…';
 function pinInfo(h){
-  const m = /^#calc-([a-z0-9]+)$/.exec(h);
-  if (m){ const c = CALCS[m[1]], g = CALC_G[c.g]; return {href:h, title:c.t, sub:'Calculator', kind:'Calculator', meta:g.t, ic:g.ic, j:g.j}; }
+  const m = CALC_H.exec(h);
+  if (m){ const c = CALCS[m[1]], g = CALC_G[c.g], sb = subName(m); return {href:h, title:sb && (sb.n || sb.t) ? (sb.n ? 'Drip: ' + sb.n.toLowerCase() : sb.t + ': drugs') : c.t, sub:'Calculator', kind:'Calculator', meta:g.t, ic:g.ic, j:g.j}; }
   const [id, k] = h.slice(1).split('--'), p = P[id], n = p.nodes[k], c = catOf(id);
   return {href:h, title:clip(n.end ? n.title : nodeText(n), 64), sub:p.title, kind:'Step', meta:p.title, ic:c.ic, j:c.j};
 }
@@ -2478,7 +2584,7 @@ function syncPins(h){
     x.setAttribute('aria-label', on ? 'Pinned to the home page. Tap to unpin' : 'Pin to the home page'); x.innerHTML = svg('pin', '', on) + (lbl ? `<span class="bl">${on ? 'Pinned' : 'Pin'}</span>` : ''); });
 }
 function togglePin(h){
-  const s = store.get('gz-pins', []).filter(x => pinOk(x) || keepId(String(x).slice(1).split('--')[0])), on = !s.includes(h);
+  const s = stList('gz-pins').filter(x => pinOk(x) || keepId(String(x).slice(1).split('--')[0])), on = !s.includes(h);
   if (on && s.length >= PIN_MAX){ toast('Up to ' + PIN_MAX + ' pins: unpin one first'); return false; }
   store.set('gz-pins', on ? [h, ...s] : s.filter(x => x !== h));
   buzz('ok'); toast(on ? 'Pinned to the home page' : 'Unpinned');
@@ -2489,7 +2595,7 @@ function renderPins(){
   const el = $('#pins'); if (!el) return;
   const s = pinIds();
   el.hidden = !s.length;
-  el.innerHTML = s.length ? `<div class="pins-h"><h2>Pinned</h2><small>${s.length} of ${PIN_MAX}</small></div><ul class="pins-x">${s.map(h => { const i = pinInfo(h); return `<li><a class="pinc" href="${h}"><span class="ic j ${i.j}">${svg(i.ic)}</span><span class="pinc-t"><b>${esc(i.title)}</b><small>${esc(i.sub)}</small></span></a></li>`; }).join('')}</ul>` : '';
+  el.innerHTML = s.length ? `<div class="pins-h"><h2>Pinned</h2><small>${s.length} of ${PIN_MAX}</small></div><ul class="pins-x">${s.map(h => { const i = pinInfo(h); return `<li><a class="pinc" href="${esc(h)}"><span class="ic j ${i.j}">${svg(i.ic)}</span><span class="pinc-t"><b>${esc(i.title)}</b><small>${esc(i.sub)}</small></span></a></li>`; }).join('')}</ul>` : '';
   const x = el.querySelector('.pins-x'); if (x) requestAnimationFrame(() => edgeFade(x));
 }
 
@@ -2534,8 +2640,10 @@ function renderAx(){
   if (AX.state !== 'ready'){ if (AX.state === 'idle' && !$('#v-antidotes').hidden) axLoad(); /* drawn early when the phone is idle: load only once the page is shown */
     $('#axn').textContent = AX.state === 'failed' ? '' : 'Getting the guide ready: about 57 KB, once.';
     L.innerHTML = AX.state === 'failed' ? '<p class="empty">The guide could not be loaded. Check the connection and open this page again.</p>' : ''; return; }
-  const q = ($('#axq').value || '').trim().toLowerCase(), R = AX.d.rows;
-  const hit = r => !q || r.n.toLowerCase().includes(q) || String(r.f).toLowerCase().includes(q) || (q.length >= 4 && r.h.some(([h, v]) => /^indication/i.test(h) && v.toLowerCase().includes(q)));
+  const q = tidyQ($('#axq').value).toLowerCase(), R = AX.d.rows;
+  const us = q.replace(/aesth/g, 'esth').replace(/haem/g, 'hem').replace(/oedema/g, 'edema'); /* the guide prints American spellings (Local anesthetic toxicity) */
+  const has = t => { const s = String(t).toLowerCase(); return s.includes(q) || s.includes(us); };
+  const hit = r => !q || has(r.n) || has(r.f) || (/^FAT EMULSION/.test(r.n) && /^(smof ?)?(intra)?lipid/.test(q)) || (q.length >= 4 && r.h.some(([h, v]) => /^indication/i.test(h) && has(v)));
   const hits = R.map((r, i) => [r, i]).filter(([r]) => hit(r));
   $('#axn').textContent = q ? `${hits.length} of ${R.length} antidotes` : `${R.length} antidotes, in the guide's own order. Tap one to open it.`;
   const one = hits.length === 1;
@@ -2570,7 +2678,7 @@ function kbLoad(){
     KB.meta = d.meta; KB.rows = d.rows; KB.by = new Map();
     d.rows.forEach(r => { const k = kbKey(r[0]); if (!KB.by.has(k)) KB.by.set(k, []); KB.by.get(k).push(r); });
     KB.state = 'ready';
-    if (!$('#pal').hidden && $('#gq').value.trim() && !askCtl) renderPal(); /* never over a question being asked, or its answer */
+    if (!$('#pal').hidden && $('#gq').value.trim() && !askCtl && !palMoved()) renderPal(); /* never over a question being asked, or its answer, nor under a finger that has moved */
     if (lazyDone.has('abbreviations')) renderKb();
   }).catch(() => { KB.state = 'failed'; if (lazyDone.has('abbreviations')) renderKb(); });
 }
@@ -2586,7 +2694,7 @@ function renderKb(){
   if (KB.state !== 'ready'){ if (KB.state === 'idle' && !$('#v-abbreviations').hidden) kbLoad();
     $('#kbn').textContent = KB.state === 'failed' ? '' : 'Getting the list ready: about 48 KB, once.';
     L.innerHTML = KB.state === 'failed' ? '<p class="empty">The list could not be loaded. Check the connection and open this page again.</p>' : ''; return; }
-  const raw = ($('#kbq').value || '').trim(), q = raw.toLowerCase(), k = kbKey(raw);
+  const raw = tidyQ($('#kbq').value), q = raw.toLowerCase(), k = kbKey(raw);
   let hits = [];
   if (q){
     const exact = KB.rows.filter(r => kbKey(r[0]) === k), starts = k ? KB.rows.filter(r => kbKey(r[0]) !== k && kbKey(r[0]).startsWith(k)) : [];
@@ -2616,21 +2724,21 @@ function renderToolsKb(){
 let palF = 'all', palWt = '';
 let kidH_ = null; /* built at the first search: the calculators are defined further down */
 const kidH = () => kidH_ || (kidH_ = new Set(['#paeds-scores', '#paeds-oral', '#children', '#fb-children-cpg', '#oscc--child', ...cxIds(CALC_G.kids).map(k => '#calc-' + k)]));
-const PAL_F = [['all', 'All'], ['guide', 'Pathways', e => /^(Pathway|Guideline|Handbook|Protocol|Rule|Step)$/.test(e.kind) || !!P[e.href.slice(1).split('--')[0]]], ['calc', 'Calculators', e => e.kind === 'Calculator'],
+const PAL_F = [['all', 'All'], ['guide', 'Pathways', e => /^(Pathway|Guideline|Handbook|Protocol|Rule|Step)$/.test(e.kind) || !!P[e.href.slice(1).split('--')[0]]], ['calc', 'Calculators', e => e.kind === 'Calculator' || e.kind === 'Drip'],
   ['kids', 'Children', e => kidH().has(e.href) || kidH().has(e.href.split('--')[0])], ['drug', 'Drugs', e => palGrp(e) === 'drug']];
 const palFilt = () => `<div class="palf" role="group" aria-label="Search in">${PAL_F.map(([k, t]) => `<button type="button" data-pf="${k}" aria-pressed="${palF === k}">${t}</button>`).join('')}</div>`;
 $('#palbody').addEventListener('click', e => { const b = e.target.closest('[data-pf]'); if (!b) return; palF = b.dataset.pf; renderPal(); const nb = $(`#palbody .palf [data-pf="${palF}"]`); if (nb) nb.focus(); });
 /* "panadol 12kg", "croup 14 kg": the weight is left out of the search and carried into the calculator you open, in memory only (rule 4) */
 const WT_T = /(^|\s)(\d{1,3}(?:\.\d+)?)\s?kgs?(?=\s|$)/i;
-const hasWt = id => { const f = CALCS[id] && CALCS[id].fields; return !!f && /'wt'/.test(typeof f === 'function' ? String(f) : JSON.stringify(f).replace(/"/g, "'")); };
+const hasWt = id0 => { const id = id0.split('-')[0], c = CALCS[id], f = c && c.fields; return !!f && c.wtk ? true : !!f && /'wt'/.test(typeof f === 'function' ? String(f) : JSON.stringify(f).replace(/"/g, "'")); };
 $('#palbody').addEventListener('click', e => palWtGo(e.target.closest('a[href^="#calc-"]')), true);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) palWtGo(palLinks()[palSel]); }, true);
+document.addEventListener('keydown', e => { if (palEnter(e)) palWtGo(palLinks()[palSel]); }, true);
 /* What the box can read, one tap each (27 Dec 2026): a reading, a weight, a number, a child, Malay */
-const PAL_TRY = ['hr 180', 'panadol 12kg', 'pharmacy number', '2yo fever', 'sesak nafas'];
+const PAL_TRY = ['bp 88/54 hr 122 rr 24 spo2 94', 'panadol 12kg', 'hr 180', 'pharmacy number', '2yo fever', 'sesak nafas'];
 $('#palbody').addEventListener('click', e => { const b = e.target.closest('[data-try]'); if (!b) return; const g = $('#gq'); g.value = b.dataset.try; renderPal(); g.focus({preventScroll:true}); });
-function palWtGo(a){ const h = a && a.getAttribute('href'); if (palWt && h && h.startsWith('#calc-') && hasWt(h.slice(6))){ calcMem.wt = palWt; if (h.slice(6) === calcTab) renderCalc(); } }
+function palWtGo(a){ const h = a && a.getAttribute('href'); if (palWt && h && h.startsWith('#calc-') && hasWt(h.slice(6))){ calcMem.wt = palWt; HELD.wt = {t:Date.now(), from:'search'}; if (h.slice(6).split('-')[0] === calcTab) renderCalc(); } }
 function renderPal(){
-  const q0 = $('#gq').value.trim(), wm = q0.match(WT_T), q1 = wm ? q0.replace(WT_T, '$1').replace(/\s+/g, ' ').trim() : q0, q = q1 || q0, body = $('#palbody');
+  const q0 = cleanQ($('#gq').value), wm = q0.match(WT_T), q1 = wm ? q0.replace(WT_T, '$1').replace(/\s+/g, ' ').trim() : q0, q = q1 || q0, body = $('#palbody');
   palWt = wm && q1 && +wm[2] >= 1 && +wm[2] <= 200 ? wm[2] : '';
   let h = '';
   if (!q){
@@ -2652,7 +2760,9 @@ function renderPal(){
     if (msQuery(q) && (AIMS.state === 'idle' || AIMS.state === 'failed') && !aiMsTried && prefs.ai !== 'off' && !SAVE_DATA){ aiMsTried = true; aiLoadMs(); }
     const sm = inF(() => smartFind(q, kw)), r = sm ? sm.r : kw.r, {loose, also} = kw, fixed = kw.fixed && (!sm || sm.fixUsed || kw.r.includes(sm.r[0])) ? kw.fixed : null; /* a corrected word is never silent */
     const ts = terms(fixed || q).concat(also.flatMap(terms));
-    const note = sm && sm.weak ? `<div class="pal-fix pal-weak" id="gfix">These are the nearest by meaning. If none fits, the guide may not cover “${esc(q)}”: see the <a href="#guidelines">national CPGs</a>.</div>`
+    const note = kw.nopage && kw.rest ? `<div class="pal-fix pal-weak" id="gfix">The guide has no page on “${esc(kw.nopage)}”. Showing results for <b>${esc(kw.rest)}</b>.</div>`
+      : kw.nopage ? `<div class="pal-fix pal-weak" id="gfix">The guide has no page on “${esc(kw.nopage)}”. The nearest it has: <b>${esc(kw.near)}</b>.</div>`
+      : sm && sm.weak ? `<div class="pal-fix pal-weak" id="gfix">These are the nearest by meaning. If none fits, the guide may not cover “${esc(q)}”: see the <a href="#guidelines">national CPGs</a>.</div>`
       : fixed ? `<div class="pal-fix" id="gfix">Nothing for “${esc(q)}”. Showing results for <b>${esc(fixed)}</b>.</div>`
       : kw.nonum ? `<div class="pal-fix" id="gfix">The guide holds no number for “${esc(kw.nonum)}”. The ED extension list is first.</div>`
       : kw.part ? `<div class="pal-fix" id="gfix">No page has every word of “${esc(q)}”. Showing the pages that have all but one.</div>`
@@ -2660,15 +2770,18 @@ function renderPal(){
     const ai = AIMS.state === 'loading' && msQuery(q) ? `<div class="pal-ai" id="gai">${svg('spark')}<span>Getting Malay smart search ready: about 8 MB, once. Searching meanwhile.</span></div>`
       : AI.state === 'loading' ? `<div class="pal-ai" id="gai">${svg('spark')}<span>Getting smart search ready: about 8 MB, once. Searching by words meanwhile.</span></div>`
       : sm && sm.moved && !sm.weak ? `<div class="pal-ai" id="gai">${svg('spark')}<span>Smart search: closest in meaning first, all from the guide's own pages.</span></div>`
-      : AI.state === 'idle' && SAVE_DATA && prefs.ai !== 'off' ? `<div class="pal-ai" id="gai">${svg('spark')}<span>Smart search waits while Data Saver is on.</span><button type="button" class="sm" id="gaidl">Download, 8 MB</button></div>` : '';
+      : (AI.state === 'idle' || AI.state === 'failed') && SAVE_DATA && prefs.ai !== 'off' ? `<div class="pal-ai" id="gai">${svg('spark')}<span>Smart search waits while Data Saver is on.</span><button type="button" class="sm" id="gaidl">Download, 8 MB</button></div>` : '';
     const dcs = drugsFor([fixed || q, ...also]), dcard = /^(all|drug)$/.test(palF) && dcs.length && dcs.length <= 2 ? dcs.map(drugCard).join('') : '', kbc = palF === 'all' ? kbCard(q) : '';
+    obsQ = palF === 'all' || palF === 'calc' || palF === 'kids' ? obsOf(q0) : null; const ocard = !obsQ ? '' : MORE ? (() => { try { return obsCard(obsQ); } catch (e){ console.error(e); return ''; } })() : `<section class="drugc obsc"><div class="dc-h"><span class="ic j t-emerald">${svg('heart')}</span><span class="dc-ht"><b>Vital signs</b><small>The scales are still arriving with the rest of the guide: your numbers show here in a moment.</small></span></div></section>`; /* qSOFA and the children's scales are in the second part */
+    const us = !dcard && !ocard && /^(all|drug)$/.test(palF) ? usesFor(q) : null, utop = us && useTop(us, r), ucard = us && (utop || us.hits.length > 1) ? useCard(q, us) : '';
     if (KB.state === 'idle' && !SAVE_DATA && /^\S{2,10}$/.test(q)) kbLoad();
-    const wc = palWt && palF === 'all' ? inIndex(IDX.filter(e => e.kind === 'Calculator' && hasWt(e.href.slice(6))), () => findMore(q)).r.slice(0, 3) : [];
+    const wc = palWt && palF === 'all' ? inIndex(IDX.filter(e => (e.kind === 'Calculator' || e.dk && dkNamed(e, terms(q))) && hasWt(e.href.slice(6))), () => findMore(q)).r.slice(0, 3) : [];
     const wt = palWt ? `<div class="pal-fix" id="gwt">${esc(palWt)} kg goes into the calculator you open. It is not saved.</div>` + (wc.length ? `<div class="grp">Doses for ${esc(palWt)} kg</div><ul class="pal-res" id="gwtres" role="listbox" aria-label="Calculators for ${esc(palWt)} kg">${wc.map(e => palEntry(e, ts, loose)).join('')}</ul>` : '') : '';
-    h = palFilt() + askBtn(q) + ai + wt + (r.length ? note + dcard + `<div class="grp">${r.length} result${r.length > 1 ? 's' : ''}${loose && !sm ? ' (partial matches)' : ''}</div><ul class="pal-res" id="gres" role="listbox" aria-label="Search results">` + palGrouped(r, e => palEntry(e, ts, loose, sm && sm.snip)) + '</ul>' + kbc
-      : kbc + `<div class="pal-none">Nothing ${kbc ? 'else ' : ''}found for “${esc(q)}”${palF === 'all' ? '' : ' in ' + PAL_F.find(x => x[0] === palF)[1].toLowerCase()}. ${palF === 'all' ? 'Try a symptom, a diagnosis, a score, a ward or a drug.' : '<button type="button" class="sm" data-pf="all">Search everything</button>'}</div>`);
+    h = palFilt() + askBtn(q) + ocard + ai + wt + (r.length ? (utop ? ucard : '') + note + dcard + `<div class="grp">${r.length} result${r.length > 1 ? 's' : ''}${loose && !sm ? ' (partial matches)' : ''}</div><ul class="pal-res" id="gres" role="listbox" aria-label="Search results">` + palGrouped(r, e => palEntry(e, ts, loose, sm && sm.snip)) + '</ul>' + (utop ? '' : ucard) + kbc
+      : kw.nopage ? `<div class="pal-none" id="gnone"><b>The guide has no page on “${esc(kw.nopage)}”.</b> It is not a spelling fault: the topic is not in the guide yet. The <a href="#guidelines">national CPGs</a> may cover it.</div>`
+      : ucard + kbc + `<div class="pal-none">Nothing ${kbc || ucard ? 'else ' : ''}found for “${esc(q)}”${palF === 'all' ? '' : ' in ' + PAL_F.find(x => x[0] === palF)[1].toLowerCase()}. ${palF === 'all' ? 'Try a symptom, a diagnosis, a score, a ward or a drug.' : '<button type="button" class="sm" data-pf="all">Search everything</button>'}</div>`);
   }
-  if (askCtl && q){ askCtl.abort(); askCtl = null; }
+  if (askCtl){ askCtl.abort(); askCtl = null; }
   body.innerHTML = h; body.scrollTop = 0;
   palSel = 0; markSel(true);
 }
@@ -2677,7 +2790,7 @@ function renderPal(){
    the guide's own pages by design (13 Nov 2026), and the calculators get a head of their own only when the search put them
    together; otherwise they stay among the guide's pages under its head. One listbox, so the arrows and Enter walk it as before. */
 const PAL_G = {guide:'In the guide', calc:'Calculators', drug:'Drug lists', out:'Outside the guide'};
-const palGrp = e => /^(Drug|Dilution|Antimicrobial|Antidote)$/.test(e.kind) || e.po && !kidOf($('#gq').value) ? 'drug' : /^(National CPG|Link)$/.test(e.kind) ? 'out' : e.kind === 'Calculator' ? 'calc' : 'guide';
+const palGrp = e => /^(Drug|Dilution|Antimicrobial|Antidote)$/.test(e.kind) || e.po && !kidOf($('#gq').value) ? 'drug' : /^(National CPG|Link)$/.test(e.kind) ? 'out' : e.kind === 'Calculator' || e.kind === 'Drip' ? 'calc' : 'guide';
 const palRuns = ks => ks.reduce((a, k, i) => { if (!a.length || a[a.length - 1].k !== k) a.push({k, s:i, n:0}); a[a.length - 1].n++; return a; }, []);
 function palGrouped(r, draw){
   let ks = r.map(palGrp), runs = palRuns(ks);
@@ -2685,16 +2798,36 @@ function palGrouped(r, draw){
   if (runs.length < 2 || runs.length !== new Set(ks).size) return r.map(draw).join('');
   return runs.map(u => `<li role="group" class="pal-gr" aria-label="${PAL_G[u.k]}"><div class="pal-gh" aria-hidden="true">${PAL_G[u.k]}<span>${u.n}</span></div><ul class="pal-res" role="none">${r.slice(u.s, u.s + u.n).map(draw).join('')}</ul></li>`).join('');
 }
-function palLinks(){ return $$('#palbody a').filter(a => !a.closest('.drugc')); } /* the drug card is reached by Tab; arrows and Enter keep to the results */
+const palEnter = e => e.key === 'Enter' && !$('#pal').hidden && !(e.target.closest && e.target.closest('button,a[href],summary,select')); /* 27 Dec 2026: Enter on the drug card's link, the microphone or a filter opened the top result */
+function palLinks(){ return $$('#palbody .pal-res a').filter(a => !a.closest('.drugc')); } /* the drug card, and a link inside a note, are reached by Tab; arrows and Enter keep to the results
+   (27 Dec 2026: with a weak match the note's link to the national CPGs stood first, so Enter opened that and not the first result) */
 function markSel(still){ palLinks().forEach((a, i) => a.setAttribute('aria-selected', i === palSel ? 'true' : 'false')); const a = palLinks()[palSel]; if (a && !still) a.scrollIntoView({block:'nearest'}); } /* new results open at the top, the drug card in full; only the arrow keys scroll */
+/* ================= Windows on top (27 Dec 2026) =================
+   The phone's own Back left the page under an open window: with a dilution page open, it closed that page and went back in the guide as well, and in a
+   pathway it left the pathway. Where the browser has CloseWatcher (Chrome on Android among them), each window now asks for the next Back as it opens and
+   gives it up as it closes; elsewhere nothing changes. The Tab key also stays inside the window on top, as its aria-modal always said. */
+const ON_TOP = {};
+function offTop(k){ const w = ON_TOP[k]; if (w){ delete ON_TOP[k]; try { w.destroy(); } catch(e){} } }
+function onTop(k, close){
+  offTop(k); if (typeof CloseWatcher === 'undefined') return;
+  try { const w = new CloseWatcher(); w.onclose = () => { if (ON_TOP[k] === w){ delete ON_TOP[k]; close(); } }; ON_TOP[k] = w; } catch(e){}
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) return;
+  const box = ['#lb', '#ptq', '#flagdlg', '#settings', '#ptk', '#pmap', '#pal'].map(x => $(x)).find(el => el && !el.hidden) || ($('#side').classList.contains('open') ? $('#side') : null); if (!box) return;
+  const f = [...box.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex="0"]')].filter(el => el.getClientRects().length); if (!f.length) return;
+  const a = f[0], z = f[f.length - 1], at = document.activeElement;
+  if (!box.contains(at) || (e.shiftKey ? at === a : at === z)){ e.preventDefault(); (e.shiftKey ? z : a).focus(); }
+});
 function openPal(q){
   if (!$('#pal').hidden) return;
   palFrom = document.activeElement;
   closeDrawer(false);
+  if (KB.state === 'failed') KB.state = 'idle';
   if (AI.state === 'failed') aiTried = false; /* a download that failed is tried again on the next search */
   if (AIMS.state === 'failed') aiMsTried = false;
   palF = 'all';
-  $('#pal').hidden = false; document.documentElement.style.overflow = 'hidden';
+  $('#pal').hidden = false; document.documentElement.style.overflow = 'hidden'; onTop('pal', () => closePal(true));
   $('#gq').value = typeof q === 'string' ? q : ''; renderPal();
   if (typeof q !== 'string' || matchMedia('(hover:hover) and (pointer:fine)').matches) $('#gq').focus();
 }
@@ -2702,7 +2835,11 @@ function closePal(restore){
   if ($('#pal').hidden) return;
   if (typeof micStop === 'function' && micOn) micStop();
   if (!restore && $('#gq').value.trim()) navPal = {q:$('#gq').value.trim(), at:Date.now()};
-  $('#pal').hidden = true; document.documentElement.style.overflow = '';
+  $('#pal').hidden = true; document.documentElement.style.overflow = ''; offTop('pal');
+  /* the address goes back to the page underneath, so the home screen's Search shortcut works a second time */
+  if (restore && location.hash === '#search') try { history.replaceState(history.state, '', navHere && navHere.h && navHere.h !== '#search' ? navHere.h : '#home'); } catch(e){}
+  if (askCtl){ askCtl.abort(); askCtl = null; }
+  palWt = ''; /* the weight in a search is that search's only: the drug lists' cards showed it for the next patient (27 Dec 2026) */
   if (restore && palFrom && palFrom.focus) palFrom.focus();
 }
 
@@ -2723,7 +2860,7 @@ function drugIndex(){
   if (DRUGS) return DRUGS;
   const M = new Map(), add = (g0, kind, i) => { const g = drugName(g0), k = g.toLowerCase(); if (!M.has(k)) M.set(k, {g, k, rx:[], dg:[], ab:[], ax:[], po:[]}); if (!M.get(k)[kind].includes(i)) M.get(k)[kind].push(i); };
   if (typeof EDRX !== 'undefined') EDRX.items.forEach(i => add(rxGeneric(i[1]), 'rx', i));
-  if (typeof EDDG !== 'undefined') EDDG.items.forEach(i => add(dgGeneric(i[1]), 'dg', i));
+  if (typeof EDDG !== 'undefined') EDDG.items.forEach(i => { add(dgGeneric(i[1]), 'dg', i); const a = (EDDG.aka || {})[i[0]], d = M.get(drugName(dgGeneric(i[1])).toLowerCase()); if (a) d.aka = [...(d.aka || []), ...a.split(' ')]; });
   if (typeof AXIDX !== 'undefined') AXIDX.forEach(([i, n, f, g]) => add(g, 'ax', {n, f, g}));
   if (typeof ABX !== 'undefined'){ ABX.dose.renal.rows.forEach(r => add(r[6], 'ab', {n:r[0], g:r[6]})); ABX.dose.none.forEach(r => add(r[3], 'ab', {n:r[0], g:r[3]})); ABX.dil.rows.forEach(r => add(r[4], 'ab', {n:r[1], g:r[4]})); }
   if (typeof PO !== 'undefined') PO.forEach(d => { const own = typeof EDRX === 'undefined' ? [] : EDRX.items.filter(i => d.rx.includes(i[0])).map(i => rxGeneric(i[1])); (own.length ? own : [d.n]).forEach(g => add(g, 'po', d)); });
@@ -2740,12 +2877,45 @@ const wordIn = (q, t) => new RegExp('(^|[^a-z])' + reEsc(t) + '(?![a-z])').test(
 function drugsFor(qs){
   const out = [];
   qs.forEach(q0 => {
-    const q = String(q0 || '').toLowerCase().trim(); if (q.replace(/[^a-z]/g, '').length < 4) return;
-    const words = q.split(/[^a-z0-9-]+/).filter(Boolean), one = words.length === 1 && words[0].length >= 4 ? words[0] : '';
+    const q = String(q0 || '').toLowerCase().trim(); if (q.replace(/[^a-z]/g, '').length < 3) return;
+    /* a short name or a brand counts only as a whole word ("scoline 60kg", "norad", "gtn infusion") (27 Dec 2026) */
+    const all = q.split(/[^a-z0-9-]+/).filter(Boolean), words = all, one = words.length === 1 && words[0].length >= 4 ? words[0] : '';
     drugIndex().forEach(d => { if (out.includes(d)) return;
-      if (wordIn(q, d.k) || (!DRUG_WORD.test(d.f) && wordIn(q, d.f)) || (one && !DRUG_WORD.test(one) && d.k.startsWith(one))) out.push(d); });
+      if (wordIn(q, d.k) || (!DRUG_WORD.test(d.f) && wordIn(q, d.f)) || (one && !DRUG_WORD.test(one) && d.k.startsWith(one)) || (d.aka && all.some(w => d.aka.includes(w)))) out.push(d); });
   });
   return out;
+}
+/* ================= Drugs by what they are for (27 Dec 2026) =================
+   "vf", "rsi", "inotropes", "variceal bleed", "eclampsia": 30 of 56 resuscitation searches did not reach the department's own dosing guide,
+   because the guide was known by its drugs' names only. Each drug now carries the words its page prints under Indication (EDDG.uses,
+   checked word for word by edd.js), and a search that names a use gets one card: the drugs the dosing guide lists for it, each with its
+   printed words, its pages and the high-alert mark. It lists and never ranks or advises, and no dose leaves its page. The card stands above
+   the results when the search asks for drugs, or when no page of the guide has the words in its title or its own search words; after the
+   results otherwise, so "asthma" is still the asthma pathway first, and then only as a list: one drug alone is no answer to a complaint the guide has
+   its own page on ("chest pain" is not verapamil, which the dosing guide prints for cocaine). What a page says NOT to use a drug for is never matched. */
+const dgUses = i => (typeof EDDG !== 'undefined' && EDDG.uses && EDDG.uses[i[0]]) || [];
+const USE_ASK = /^(drugs?|medicines?|medications?|dos(?:e|es|ing|age)|infusions?|drips?|rates?|dilutions?|dilute|iv|im|sc|inj(?:ections?)?|agents?|start(?:ing)?|give|giving|ubat)$/;
+const USE_NOT = /\((?:avoid|use only|kindly)[^)]*\)|\bwithout \w+|\bnon-?\s?\w+/gi;
+let USE_IX = null;
+const useHas = (w, t) => w.length < 4 ? wholeIn(w, t) : termRe(w).test(t); /* "hi" is not "high" */
+const useIx = () => USE_IX || (USE_IX = EDDG.items.map(i => ({i, t:dgUses(i).map(u => u.replace(USE_NOT, ' ')).join(' ; ') + ' ; ' + ((EDDG.kw || {})[i[0]] || '')})));
+function usesFor(q){
+  if (typeof EDDG === 'undefined' || !EDDG.uses) return null;
+  /* a reading is not what a drug is for: "hr 180" listed atropine, whose page prints "HR < 50" (27 Dec 2026, from the second reading) */
+  let t = q; if (!/vit(amin)?\s+k\b/i.test(q)) READS.forEach(r => { t = t.replace(r.re, ' '); });
+  const all = terms(t.replace(KID_AGE, ' ').replace(/(^|\s)\d{1,3}\s?(?:y\/?o|m\/o|mo|[mfy])(?=\s|$)/gi, ' ')), ts = all.filter(w => !USE_ASK.test(w) && !NUM_T.test(w) && !/^\d/.test(w));
+  if (!ts.length || ts.join('').length < 2) return null;
+  const hits = useIx().filter(x => ts.every(w => useHas(w, x.t))).map(x => x.i);
+  return hits.length && hits.length <= 16 ? {hits, ts, ask:all.some(w => USE_ASK.test(w))} : null;
+}
+/* Where the card stands: above the results when drugs are asked for, or when no page has the words in its title or its own search words */
+const useTop = (u, r) => u.ask || !r.some(e => palGrp(e) !== 'drug' && u.ts.every(w => termRe(w).test(e.title) || wholeIn(w, e.kw)));
+/* the printed words that matched, or the row's first when only an everyday word did */
+const useWhy = (i, ts) => { const l = dgUses(i), m = l.filter(t => ts.some(w => useHas(w, t.replace(USE_NOT, ' ')))); return (m.length ? m.slice(0, 2) : l.slice(0, 1)).join('; '); };
+function useCard(q, u){
+  const pages = i => 'p' + i[4] + (i[5] !== i[4] ? '–' + i[5] : ''), n = u.hits.length;
+  const row = i => `<a class="dc-r use" href="#dilution" data-dg="${esc(dgGeneric(i[1]))}"><span class="v"><b>${esc(dgGeneric(i[1]))}${i[6] ? '<span class="tag hi" title="On the hospital\'s 2026 high-alert list">High alert</span>' : ''}</b><small>${esc(useWhy(i, u.ts))}</small></span><span class="k">${pages(i)}</span></a>`;
+  return `<section class="drugc usec" aria-label="Drugs the dosing guide lists for ${esc(u.ts.join(' '))}"><div class="dc-h"><span class="ic j t-indigo">${svg('syringe')}</span><span class="dc-ht"><b>${n} drug${n === 1 ? '' : 's'} listed for “${esc(u.ts.join(' '))}”</b><small>From the Indication rows of the ED dosing and dilution guide, Jan 2026. A list, not a choice: open a drug for its pages.</small></span></div><div class="dc-rows">${u.hits.slice(0, 6).map(row).join('')}</div>${n > 6 ? `<details class="dc-s"><summary>${n - 6} more</summary><div class="dc-rows">${u.hits.slice(6).map(row).join('')}</div></details>` : ''}</section>`;
 }
 function drugSteps(d){
   if (DSTEPS.has(d.k)) return DSTEPS.get(d.k);
@@ -2768,9 +2938,11 @@ function drugCard(d){
   const pages = i => 'p' + i[4] + (i[5] !== i[4] ? '–' + i[5] : '');
   const HI = '<span class="tag hi" title="On the hospital\'s 2026 high-alert list">High alert</span>';
   /* a child's dose by mouth: the first row when the search has a weight or a child in it, else after the pharmacy's */
-  const kid = !!palWt || KID_Q.test($('#gq').value), po = d.po.map(m => `<a class="dc-r" href="#calc-poral" data-po="${m.k}"><span class="k">Child's dose</span><span class="v">${esc(m.n)} by mouth, from the weight${palWt ? ': ' + esc(palWt) + ' kg' : ''}</span></a>`).join('');
+  const kid = !$('#pal').hidden && (!!palWt && +palWt < 50 || KID_Q.test($('#gq').value)), po = d.po.map(m => `<a class="dc-r" href="#calc-poral" data-po="${m.k}"><span class="k">Child's dose</span><span class="v">${esc(m.n)} by mouth, from the weight${palWt ? ': ' + esc(palWt) + ' kg' : ''}</span></a>`).join('');
   const rows = (kid ? po : '') + d.rx.slice(0, 3).map(i => `<a class="dc-r" href="#pharmacy" data-rx="${esc(rxGeneric(i[1]))}"><span class="k">ED pharmacy</span><span class="v">${esc(i[1])}</span><span class="tag">${esc(i[2] || 'Not in the formulary')}</span></a>`).join('')
     + (d.rx.length > 3 ? `<a class="dc-r more" href="#pharmacy" data-rx="${esc(rxGeneric(d.rx[0][1]))}"><span class="v">${d.rx.length - 3} more on the pharmacy list</span></a>` : '') + (kid ? '' : po)
+    + (pr => DRIP_().filter(x => pr(x.p[0])).map(x => `<a class="dc-r" href="#calc-drip-${x.k}"><span class="k">Drip</span><span class="v">${esc(x.n)}: the pump's rate, ml/h</span></a>`).join('')
+      + (typeof RESUS === 'undefined' ? [] : RESUS).filter(j => j.rows.some(x => pr(x.p))).map(j => `<a class="dc-r" href="#calc-resus-${j.k}"><span class="k">Draw up now</span><span class="v">${esc(j.t)}: doses in mg and ml</span></a>`).join(''))(p => d.dg.some(i => p >= i[4] && p <= i[5]))
     + d.dg.map(i => `<a class="dc-r" href="#dilution" data-dg="${esc(dgGeneric(i[1]))}"><span class="k">Dilution guide</span><span class="v">${esc(i[1])}, ${pages(i)}</span>${i[6] ? HI : ''}</a>`).join('')
     + (d.ab || []).slice(0, 2).map(i => `<a class="dc-r" href="#antibiotics" data-ab="${esc(i.g)}"><span class="k">Antimicrobial guide</span><span class="v">${esc(i.n)}</span></a>`).join('')
     + (d.ax || []).slice(0, 2).map(i => `<a class="dc-r" href="#antidotes" data-ax="${esc(i.g)}"><span class="k">Antidote guide</span><span class="v">${esc(i.n)}</span></a>`).join('');
@@ -2828,6 +3000,7 @@ async function asrDecode(buf){
 async function asrStart(){
   if (asrWork) return;
   asrWork = true;
+  const tok = ++micTok;
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1}}); }
   catch(e){ asrWork = false; toast('The microphone is blocked for the guide here'); micUI(false); return; }
@@ -2848,7 +3021,7 @@ async function asrStart(){
     if (!asr) throw new Error('model');
     const out = await asr(pcm, {max_new_tokens:Math.max(16, Math.ceil(pcm.length / 16000 * 8))});
     const t = String(out && out.text || '').trim().replace(/[.,!?]+$/, '');
-    if (t) micType(t); else toast('Nothing heard. Try again, closer to the phone.');
+    if (t) micType(t, tok); else toast('Nothing heard. Try again, closer to the phone.');
   } catch(e){ toast(asrState === 'failed' ? 'Voice on this phone could not download. Try again with a signal.' : 'That could not be heard. Try again.'); }
   asrBusy(false); asrWork = false;
 }
@@ -2866,24 +3039,25 @@ function micUI(on){
   const h = $('#gmhint'); h.hidden = !on; h.textContent = on ? MIC_HINT[micLang] : '';
   if (on) micHint();
 }
-function micType(text){ $('#gq').value = (micBase + ' ' + text).replace(/\s+/g, ' ').trim(); renderPal(); }
+let micDictTok = 0, micTok = 0; /* a transcript that comes after newer typing, or after the search has closed, is dropped (27 Dec 2026) */
+function micType(text, tok){ if ($('#pal').hidden || tok != null && tok !== micTok) return; $('#gq').value = (micBase + ' ' + text).replace(/\s+/g, ' ').trim(); renderPal(); }
 function micFail(hard){ micUI(false); if (hard){ micDead = true; micShow(); toast('Voice search is not available here'); } }
 function micStart(){
   if (micOn) return micStop();
   micBase = $('#gq').value.trim();
   if (asrLocal()){ asrStart(); return; }
   if (micDict){
-    micUI(true);
+    micDictTok = ++micTok; micUI(true);
     micDict.start({language: micLang === 'ms' ? 'ms' : 'en'}).catch(e => micFail(e && (e.code === 'not_granted' || e.code === 'unavailable')));
     return;
   }
   if (!SPEECH){ toast('Voice search in BM needs Chrome or Edge here'); return; }
   try {
-    const r = micRec = new SPEECH();
+    const r = micRec = new SPEECH(), tok = ++micTok;
     r.lang = micLang === 'ms' ? 'ms-MY' : 'en-GB'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
-    r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; micType(t); };
-    r.onerror = e => micFail(['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.error));
-    r.onend = () => { micRec = null; micUI(false); };
+    r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; micType(t, tok); };
+    r.onerror = e => { if (e.error === 'language-not-supported' && micLang === 'ms'){ micFail(false); toast('This phone\'s voice search has no Malay: switch to EN'); } else micFail(['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.error)); };
+    r.onend = () => { if (micRec === r){ micRec = null; micUI(false); } };
     micUI(true); r.start();
   } catch(e){ micFail(true); }
 }
@@ -2905,16 +3079,16 @@ micShow();
 if (window.claude && typeof window.claude.use === 'function') window.claude.use('dictation').then(d => {
   if (!d) return;
   micDict = d;
-  d.onPartial(({text}) => { if (!hfOn) micType(text); });
-  d.onFinal(({text}) => { if (hfOn){ micOn = false; hfHeard([text]); return; } micBase = (micBase + ' ' + text).trim(); micType(''); });
-  d.onState(({state, reason}) => { if (state === 'idle'){ micUI(false); if (reason === 'not_granted' || reason === 'unavailable'){ micDead = true; micShow(); }
+  d.onPartial(({text}) => { if (!hfOn) micType(text, micDictTok); });
+  d.onFinal(({text}) => { if (hfOn){ if (!micOn) return; micOn = false; hfHeard([text]); return; } if (micDictTok !== micTok) return; micBase = (micBase + ' ' + text).trim(); micType('', micDictTok); });
+  d.onState(({state, reason}) => { if (state === 'idle'){ const was = micOn; micUI(false); /* was: micUI clears micOn, so silence was never counted (27 Dec 2026) */ if (reason === 'not_granted' || reason === 'unavailable'){ micDead = true; micShow(); }
     /* hands-free listened and nothing settled: count it as silence (15 Dec 2026) */
-    if (hfOn && micOn){ const my = hfSay; setTimeout(() => { if (hfOn && micOn && my === hfSay){ micOn = false; hfSilent(); } }, 400); } } });
+    if (hfOn && was){ const my = hfSay; setTimeout(() => { if (hfOn && my === hfSay) hfSilent(); }, 400); } } });
   micShow();
 }).catch(() => {});
 
 /* ================= Views ================= */
-const VIEW_TITLE = {home:'', pathways:'Pathways', rules:'Rules and protocols', tools:'Shift tools', calc:'Calculators', numbers:'Numbers', learn:'Learn the Green Zone', new:'What\'s new', poster:'Wall poster', about:'Sources and about', intro:'First-shift intro', install:'Install the guide', pharmacy:'ED pharmacy', dilution:'Dilution guide', share:'Share the guide', links:'ED links', where:'Where next', antidotes:'Antidotes', abbreviations:'Abbreviations', antibiotics:'Antimicrobial guides'};
+const VIEW_TITLE = {home:'', arrest:'Arrest clock', pathways:'Pathways', rules:'Rules and protocols', tools:'Shift tools', calc:'Calculators', numbers:'Numbers', learn:'Learn the Green Zone', new:'What\'s new', poster:'Wall poster', about:'Sources and about', intro:'First-shift intro', install:'Install the guide', pharmacy:'ED pharmacy', dilution:'Dilution guide', share:'Share the guide', links:'ED links', where:'Where next', antidotes:'Antidotes', abbreviations:'Abbreviations', antibiotics:'Antimicrobial guides'};
 let curView = null, curSub = null, routed = false;
 const SCROLL = {};
 /* A topic or group tile filters the list under it. On a phone the tiles fill the screen, so the list comes up to meet the
@@ -2930,7 +3104,7 @@ function revealList(el){
   window.scrollTo({top:Math.max(0, window.scrollY + y - under - 12), behavior:REDUCED ? 'auto' : 'smooth'});
 }
 function showView(name, sub){
-  if (name === 'home'){ renderResume(); renderAlerts(); renderAutop(); }
+  if (name === 'home'){ renderResume(); renderAlerts(); renderAutop(); if (routed) alertsGet(); }
   ensureView(name);
   const from = curView, changed = name !== from;
   if (from && from !== 'run') SCROLL[from] = window.scrollY;
@@ -2942,6 +3116,7 @@ function showView(name, sub){
     if (!REDUCED && routed && !vtOn){ void el.offsetWidth; el.classList.add('enter'); }
   }
   curView = name; curSub = sub || null;
+  if (arrLog.length && changed) remDraw();
   markNav();
   closeDrawer(false);
   if (name !== 'run') setTopTitle(VIEW_TITLE[name] || '');
@@ -2958,11 +3133,12 @@ function setTopTitle(t){ $('#toptitle').textContent = t; $('#topbar').classList.
 function markNav(){
   let v = curView;
   if (v === 'run') v = state.id && P[state.id].grp === 'rules' ? 'rules' : 'pathways';
+  const own = /^#(calc-(?:drip|resus))(-|$)/.exec(location.hash), side = v === 'calc' && own ? own[1] : v; /* the two with a menu entry of their own */
   $$('#snav a').forEach(a => {
-    const on = a.dataset.v === v && (!a.dataset.sub || a.dataset.sub === curSub);
+    const on = a.dataset.v === side && (!a.dataset.sub || a.dataset.sub === curSub);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  const tab = curView === 'run' ? 'pathways' : /^(calc|where|install|share|pharmacy|dilution|antibiotics|antidotes|abbreviations)$/.test(v) ? 'tools' : v;
+  const tab = curView === 'run' ? 'pathways' : /^(calc|where|arrest|install|share|pharmacy|dilution|antibiotics|antidotes|abbreviations)$/.test(v) ? 'tools' : v;
   $$('#tabbar [data-tab]').forEach(t => { if (t.dataset.tab === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
 }
 function showLearn(sub){
@@ -2981,14 +3157,14 @@ let drawerFrom = null;
 function openDrawer(){
   const s = $('#side'); if (s.classList.contains('open')) return;
   drawerFrom = document.activeElement;
-  s.classList.add('open'); $('#scrim').hidden = false; $('#menubtn').setAttribute('aria-expanded', 'true');
+  s.classList.add('open'); onTop('side', () => closeDrawer(true)); $('#scrim').hidden = false; $('#menubtn').setAttribute('aria-expanded', 'true');
   document.documentElement.style.overflow = 'hidden';
   const a = $('#snav a[aria-current]') || $('#snav a');
   setTimeout(() => a.focus(), 40);
 }
 function closeDrawer(restore){
   const s = $('#side'); if (!s.classList.contains('open')) return;
-  s.classList.remove('open'); $('#scrim').hidden = true; $('#menubtn').setAttribute('aria-expanded', 'false');
+  s.classList.remove('open'); offTop('side'); $('#scrim').hidden = true; $('#menubtn').setAttribute('aria-expanded', 'false');
   document.documentElement.style.overflow = '';
   if (restore && drawerFrom && drawerFrom.focus) drawerFrom.focus();
 }
@@ -3089,7 +3265,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) $$('.
 function numTile(i){
   const n = NUMS[i], ext = /^ext\s/.test(n.val), v = n.val.replace(/^ext\s+/, '');
   const [title, rest] = n.lbl.split(/,\s*/), sub = rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : (n.note.match(/^[^.]{1,32}\./) || [''])[0].replace(/\.$/, '');
-  return `${i < 2 ? tileMedia(['codeblue', 'codestroke'][i]) : ''}<span class="lbl">${esc(title)}</span><div class="row"><span class="val" id="kn${i}">${ext ? '<small class="x">ext</small>' : ''}${esc(v)}</span>${n.copy ? `<button type="button" data-kcopy="${i}" data-quiet aria-label="Copy ${esc(n.lbl)}">${svg('copy')}</button>` : ''}</div>${n.href ? `<a class="tl nt-l" href="${n.href}" aria-label="${esc(n.link)}: ${esc(sub)}">${esc(sub)}${svg('chev')}</a>` : ''}`;
+  const go = n.href ? `<a class="tl nt-l" href="${n.href}" aria-label="${esc(n.link)}: ${esc(sub)}">${esc(sub)}${svg('chev')}</a>` : '';
+  return `${i < 2 ? tileMedia(['codeblue', 'codestroke'][i]) : ''}<span class="lbl">${esc(title)}</span>${i ? '' : go}<div class="row"><span class="val" id="kn${i}">${ext ? '<small class="x">ext</small>' : ''}${esc(v)}</span>${n.copy ? `<button type="button" data-kcopy="${i}" data-quiet aria-label="Copy ${esc(n.lbl)}">${svg('copy')}</button>` : ''}</div>${i ? go : `<a class="nt-k" href="#arrest">${svg('heart')}Arrest clock</a>`}`;
 }
 /* A number that is a place in words (Counter 10, MHKL level 2) is set in the body face: mono is for figures (25 Nov 2026) */
 const numWords = v => /[A-Za-z]{5,}/.test(v);
@@ -3116,12 +3293,16 @@ function renderQuick(){
     return `<a href="${h}"><b>${esc(t)}</b><small>${esc(meta)}</small>${dotsOf(kinds)}</a>`;
   }).join('');
 }
-function renderHome(){
+/* The greeting follows the clock: a guide left open kept yesterday's day (27 Dec 2026) */
+function renderGreet(){
   /* Malaysia time, like Open now, whatever the phone's own time zone (15 Dec 2026) */
   const d = new Date(Date.now() + 8 * 3600e3), hr = d.getUTCHours();
   const g = hr >= 5 && hr < 12 ? 'Good morning' : hr >= 12 && hr < 17 ? 'Good afternoon' : hr >= 17 && hr < 21 ? 'Good evening' : 'Night shift';
   let day = ''; try { day = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}); } catch(e){}
-  $('#greet').textContent = g + (day ? ' · ' + day : '');
+  const t = g + (day ? ' · ' + day : ''), el = $('#greet'); if (el.textContent !== t) el.textContent = t;
+}
+function renderHome(){
+  renderGreet();
   if (zSel < 0 && matchMedia('(min-width: 761px)').matches) zSel = 1;
   zoneMap(true);
   renderNow();
@@ -3150,7 +3331,7 @@ function pcard(id){
   return `<article class="pc"><div class="pc-b"><h3><a href="#${id}">${esc(p.title)}</a></h3><div class="meta"><span>${esc(metaOf(p))}</span>${badgeOf(p)}</div>${p.lead ? `<p class="ld">${esc(p.lead)}</p>` : ''}<div class="outs-dots">${outsOf(p).map(k => `<span class="od ${k}">${outLbl(p, k)}</span>`).join('')}</div></div><button type="button" class="pc-st" data-star="${id}" aria-pressed="${on}" aria-label="${(on ? 'Remove from saved: ' : 'Save: ') + esc(p.title)}">${svg('star', '', on)}</button></article>`;
 }
 function renderLib(){
-  const q = $('#libq').value.trim(), s = savedIds();
+  const q = tidyQ($('#libq').value), s = savedIds();
   let match = () => true, note = '', sq = q;
   if (q){ /* the same reading as the search palette: Malay and everyday words, spellings, all but one word (26 Dec 2026) */
     const kw = inIndex(IDX.filter(e => P[e.href.slice(1)]), () => findMore(q)), hit = new Set(kw.r.map(e => e.href.slice(1)));
@@ -3247,6 +3428,7 @@ function showPath(id, node){
   markNav();
   if (routed) $('#run-title').focus({preventScroll:true});
 }
+let goAt = {t:0, x:0, y:0};
 function go(label, to){ state.trail.push({node:state.cur, label}); state.cur = to; land = true; buzz(P[state.id].nodes[to] && P[state.id].nodes[to].end ? 'land' : 'tick'); draw(true); }
 function backTo(i){ state.cur = state.trail[i].node; state.trail = state.trail.slice(0, i); land = false; draw(true); }
 function restart(){ state.trail = []; state.cur = P[state.id].start; land = false; draw(true); }
@@ -3271,7 +3453,7 @@ function draw(focus){
   /* Every entry opens on a jewel banner: a guideline's own picture (hero), or its topic group's glass loop (a topic banner) */
   const hk = p.hero || (c && c.k && TILE_KEYS.has(c.k) ? c.k : '');
   /* On a phone the library link is the banner's first chip (25 Nov 2026): the top bar's back arrow already leads back */
-  const head = `<div class="run-cat"><a class="chip lib" href="${isRule ? '#rules' : '#pathways'}" aria-label="${isRule ? 'Rules and protocols' : 'All pathways'}">${svg(isRule ? 'rule' : 'path')}<span>${isRule ? 'Rules' : 'Pathways'}</span></a><span class="chip j ${c.j}">${svg(c.ic)}${esc(c.s)}</span><span class="chip${p.page ? ' mono' : ''}">${esc(metaOf(p))}</span>${badgeOf(p)}</div>
+  const head = `<div class="run-cat"><a class="chip lib" href="${isRule ? '#rules' : '#pathways'}" aria-label="${isRule ? 'Rules and protocols' : 'All pathways'}">${svg(isRule ? 'rule' : 'path')}<span>${isRule ? 'Rules' : 'Pathways'}</span></a><span class="chip j ${c.j}">${svg(c.ic)}${esc(c.s)}</span><span class="chip${p.page ? ' mono' : ''}">${p.page ? `<span><span class="ph-x">Ebook </span>p${esc(p.page)}</span>` : `<span class="cut">${esc(metaOf(p))}</span>`}</span>${badgeOf(p)}</div>
       <h1 id="run-title" tabindex="-1"${p.title.length > 26 ? ' class="long"' : ''}>${esc(p.title)}</h1>`;
   withTiles($('#run'), `<div class="run-h">
       <div class="run-top"><a class="back" href="${isRule ? '#rules' : '#pathways'}">${svg(isRule ? 'rule' : 'path')}<span class="bl-l">${isRule ? 'Rules and protocols' : 'All pathways'}</span><span class="bl-s">${isRule ? 'Rules' : 'Pathways'}</span></a>
@@ -3306,7 +3488,7 @@ function draw(focus){
           <button type="button" data-link aria-label="Link to this step: copy it, share it or show it as a QR code">${svg('link')}<span>Link</span></button>
           <button type="button" data-restart aria-label="Start again"${steps ? '' : ' disabled'}>${svg('restart')}<span>Again</span></button>
         </div>
-        <div class="flagrow">${sayBtn('cur', 'Read aloud')}${hfBtn()}<button type="button" class="flagb" data-flag>${svg('flag')}<span>Something wrong on this step?</span></button></div>
+        <div class="flagrow">${sayBtn('cur', 'Read aloud')}${hfBtn()}<button type="button" class="flagb" data-flag>${svg('flag')}<span>Something wrong<span class="ph-x"> on this step</span>?</span></button></div>
         ${n.check && !n.end ? '<button type="button" class="ansbar" id="ansbar" hidden></button>' : ''}
         ${about ? `<details class="about about-m"><summary>About this pathway</summary><div>${about}</div></details>` : ''}
       </div>
@@ -3327,6 +3509,15 @@ function draw(focus){
   $$('#cur .spin-parts').forEach(spinRegs); /* a step's 3D zones (18 Dec 2026) light from its checklist at once */
 }
 
+/* A way on from a step: a page of the guide, an outside page, or a printed page of the ED dosing guide ('dg:49', which opens as printed). The third value of a
+   link names the drug a list opens on: {dg:'Verapamil'} (27 Dec 2026) */
+const dgPage = (p, t) => DG_REMOTE ? `<a class="pill" href="${APP_URL}sp/c17-p${p + 8}.webp" target="_blank" rel="noopener noreferrer" aria-label="${esc(t + ', opens from the web app')}">${svg('poster')}${esc(t)}${svg('ext')}</a>`
+  : `<button type="button" class="pill" data-ppage="sp/c17-p${p + 8}" data-pname="ED dosing guide · page ${p}">${svg('poster')}${esc(t)}</button>`;
+const pillTo = ([href, t, d]) => /^dg:/.test(href) ? dgPage(+href.slice(3), t)
+  : /^https:/.test(href) ? `<a class="pill ext" href="${href}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>`
+  : `<a class="pill" href="${href}"${d && typeof d === 'object' ? Object.entries(d).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('') : ''}>${esc(t)}${svg('chev')}</a>`;
+/* What a step's own page leaves out, or what another document in this guide prints differently (pn), and the ways on (pl): data46.js */
+const besideHTML = n => n.pn || n.pl ? `<div class="beside">${n.pn ? `<p>${svg('info')}<span>${nbu(n.pn)}</span></p>` : ''}${n.pl ? `<div class="links">${n.pl.map(pillTo).join('')}</div>` : ''}</div>` : '';
 function card(n, p){
   /* a step whose answer is a sum opens its calculator (26 Dec 2026) */
   const ck = n.calc && CALCS[n.calc] ? `<a class="pill calcgo" href="#calc-${n.calc}"${n.po ? ` data-po="${n.po}"` : ''}>${svg('calc')}<span>${n.calcT || (n.po ? 'Work it out from the weight' : '') || (n.step ? 'Doses in the calculator' : 'Add it up in the calculator')}</span>${svg('chev')}</a>` : '';
@@ -3337,16 +3528,16 @@ function card(n, p){
   const tickList = items => items && items.length ? '<ul class="ticks">' + items.map(i => `<li><label><input type="checkbox"><span>${esc(i)}</span></label></li>`).join('') + '</ul>' : '';
   if (n.end){
     const ic = n.end === 'neutral' && p.grp === 'rules' ? 'rule' : OUT_IC[n.end], adv = (p.advice || p.leaflet) && n.end === 'discharge';
-    return `<article class="res ${n.end}${land ? ' land' : ''}"><div class="res-h"><span class="ic">${svg(ic)}</span><div><h2 id="${sq}">${esc(n.title)}</h2><div class="res-k">${kindLabel(p, n.end)}</div>${metaOf(p) ? `<div class="res-s">${esc(metaOf(p))}</div>` : ''}</div></div>
-      ${(n.items && n.items.length) || n.links || n.gap || n.pn ? `<div class="res-b">${n.figOnly ? '' : tickList(n.items)}
-        ${n.po ? ck : ''}${n.fig ? figHTML(n.fig) : ''}${n.links ? `<div class="links">${n.links.map(([href, t]) => /^https:/.test(href) ? `<a class="pill ext" href="${href}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>` : `<a class="pill" href="${href}">${esc(t)}${svg('chev')}</a>`).join('')}</div>` : ''}
-        ${n.gap || n.pn ? `<div class="gap">${svg('info')}<span>${esc([n.gap, n.pn].filter(Boolean).join(' '))}</span></div>` : ''}</div>` : ''}
+    return `<article class="res ${n.end}${land ? ' land' : ''}"><div class="res-h"><span class="ic">${svg(ic)}</span><div><h2 id="${sq}">${escT(n.title)}</h2><div class="res-k">${kindLabel(p, n.end)}</div>${metaOf(p) ? `<div class="res-s">${esc(metaOf(p))}</div>` : ''}</div></div>
+      ${(n.items && n.items.length) || n.links || n.gap || n.pn || n.pl ? `<div class="res-b">${n.figOnly ? '' : tickList(n.items)}
+        ${n.po ? ck : ''}${n.fig ? figHTML(n.fig) : ''}${n.links ? `<div class="links">${n.links.map(pillTo).join('')}</div>` : ''}
+        ${besideHTML(n)}${n.gap ? `<div class="gap">${svg('info')}<span>${esc(n.gap)}</span></div>` : ''}</div>` : ''}
       ${nextSteps(state.id, n)}
-      <div class="res-f">${state.trail.some(t => !t.auto) ? `<button type="button" data-copyroute>${svg('route')}<span class="bl">Copy route</span></button>` : ''}<button type="button" data-copyout>${svg('copy')}<span class="bl">Copy outcome</span></button>${adv ? ptqBtn(state.id, '') : ''}<button type="button" class="res-again" data-restart>${svg('restart')}Start again</button>${adv ? `<button type="button" class="primary" data-showadvice>${p.leaflet ? 'Home care advice' : 'Discharge advice'}</button>` : ''}</div></article>`;
+      <div class="res-f">${state.trail.some(t => !t.auto) ? `<button type="button" data-copyroute>${svg('route')}<span class="bl">Copy route</span></button>` : ''}<button type="button" data-copyout>${svg('copy')}<span class="bl">Copy outcome</span></button><button type="button" data-ptout>${svg('todo')}<span class="bl">Add to note</span></button>${adv ? ptqBtn(state.id, '') : ''}<button type="button" class="res-again" data-restart>${svg('restart')}Start again</button>${adv ? `<button type="button" class="primary" data-showadvice>${p.leaflet ? 'Home care advice' : 'Discharge advice'}</button>` : ''}</div></article>`;
   }
   if (n.step){
     const obs = n.kind === 'observe';
-    return `<div class="stack"><div class="qc step${obs ? ' obs' : ''}"><div class="qh"><span class="ic">${svg(obs ? 'clock' : 'todo')}</span><h2 id="${sq}"><span class="vh">${obs ? 'Observation: ' : 'Do this: '}</span>${esc(n.step)}</h2></div>${obs ? '<p class="hint">Observation</p>' : ''}${ck}${n.fig && !memoFig(n) && !/^spin-/.test(n.fig) ? figHTML(n.fig) : ''}${list(n.items)}${memoFig(n) || /^spin-/.test(n.fig || '') ? figHTML(n.fig) : ''}
+    return `<div class="stack"><div class="qc step${obs ? ' obs' : ''}"><div class="qh"><span class="ic">${svg(obs ? 'clock' : 'todo')}</span><h2 id="${sq}"><span class="vh">${obs ? 'Observation: ' : 'Do this: '}</span>${escT(n.step)}</h2></div>${obs ? '<p class="hint">Observation</p>' : ''}${ck}${n.fig && !memoFig(n) && !/^spin-/.test(n.fig) ? figHTML(n.fig) : ''}${list(n.items)}${besideHTML(n)}${memoFig(n) || /^spin-/.test(n.fig || '') ? figHTML(n.fig) : ''}
       <div class="opts"><button type="button" class="opt sugg" data-next><kbd>1</kbd><span>Done, continue</span>${svg('chev', 'gt')}</button></div></div></div>`;
   }
   const sc = n.check === 'score';
@@ -3354,8 +3545,8 @@ function card(n, p){
   const checks = n.check ? `<p class="hint">${sc ? 'Tick each item that applies. The score adds up as you go.' : n.check === 'all' ? 'Tick each criterion that is met. All must be met.' : 'Tick any that are present.'}</p><ul class="checks">` +
     n.items.map((i, k) => `<li><label><input type="checkbox" id="c${k}"><span>${sc ? esc(i[0]) + ` <b class="pts">(${pts(i[1])})</b>` : esc(i)}</span></label></li>`).join('') + '</ul>' + (sc ? '<p class="score">Score <b id="scv">0</b></p>' : '') : '';
   const info = n.info ? '<ul class="info">' + n.info.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : '';
-  return `<div class="stack"><div class="qc"><h2 id="${sq}">${esc(n.q)}</h2>
-    ${n.hint ? `<p class="hint">${esc(n.hint)}</p>` : ''}${n.pn ? `<p class="hint">${esc(n.pn)}</p>` : ''}${ck}${n.fig && !memoFig(n) && !figLate(n) ? figHTML(n.fig) : ''}${info}${checks}${figLate(n) ? figHTML(n.fig) : ''}
+  return `<div class="stack"><div class="qc"><h2 id="${sq}">${escT(n.q)}</h2>
+    ${n.hint ? `<p class="hint">${esc(n.hint)}</p>` : ''}${n.pn && !n.pl ? `<p class="hint">${esc(n.pn)}</p>` : ''}${ck}${n.fig && !memoFig(n) && !figLate(n) ? figHTML(n.fig) : ''}${info}${checks}${n.pl ? besideHTML(n) : ''}${figLate(n) ? figHTML(n.fig) : ''}
     <div class="opts">${n.opts.map(([l], k) => `<button type="button" class="opt" data-go="${k}">${k < 9 ? `<kbd>${k + 1}</kbd>` : ''}<span>${esc(l)}</span>${svg('chev', 'gt')}</button>`).join('')}</div>${memoFig(n) ? figHTML(n.fig) : ''}</div></div>`;
 }
 /* The suggested answer in thumb reach (13 Nov 2026): when the answer keys sit under the tab bar, a bar just above it carries the
@@ -3432,13 +3623,13 @@ function openMap(){
   if (!state.id || !$('#pmap').hidden) return;
   mapFrom = document.activeElement;
   renderMap();
-  $('#pmap').hidden = false; document.documentElement.style.overflow = 'hidden';
+  $('#pmap').hidden = false; document.documentElement.style.overflow = 'hidden'; onTop('map', () => closeMap(true));
   $('#pmclose').focus();
   const now = $('#pmbody li.now'); if (now) now.scrollIntoView({block:'center'});
 }
 function closeMap(restore){
   if ($('#pmap').hidden) return;
-  $('#pmap').hidden = true; document.documentElement.style.overflow = '';
+  $('#pmap').hidden = true; document.documentElement.style.overflow = ''; offTop('map');
   if (restore && mapFrom && mapFrom.focus) mapFrom.focus();
 }
 /* The reference under the card: discharge advice, concerns, department notes, tables and references, as tabs */
@@ -3447,13 +3638,13 @@ function tabsOf(p){
   const table = t => `<div class="tbl" tabindex="0" role="region" aria-label="${esc(t.title || t.h || 'Table')}: table"><table><thead><tr>${t.head.map(x => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   if (p.advice) T.push({k:'advice', l:'Discharge advice', cls:'t-advice', html:advHTML(p)});
   if (p.concerns) T.push({k:'concerns', l:'Practical concerns', cls:'t-concern', html:`<ul>${p.concerns.map(li).join('')}</ul><p class="hint">Consider admission if any are present.</p>`});
-  const note = d => `<div class="deptnote"${d.lang ? ` lang="${d.lang}"` : ''}><h3>${esc(d.h)}</h3><p class="src">${esc(d.src)}</p>${d.fig ? figHTML(d.fig) : ''}${d.items ? `<ul>${d.items.map(li).join('')}</ul>` : ''}${d.table ? table(d.table) : ''}${d.refs ? `<ol class="srcl">${d.refs.map(r => `<li>${esc(r[0])} ${r[1][0] === '#' ? `<a href="${r[1]}">Open in this guide</a>` : `<a href="${r[1]}" target="_blank" rel="noopener noreferrer">Open source${svg('ext')}</a>`}</li>`).join('')}</ol>` : ''}</div>`;
+  const note = d => `<div class="deptnote"${d.lang ? ` lang="${d.lang}"` : ''}><h3>${esc(d.h)}</h3><p class="src">${esc(d.src)}</p>${d.fig ? figHTML(d.fig) : ''}${d.items ? `<ul>${d.items.map(li).join('')}</ul>` : ''}${d.table ? table(d.table) : ''}${d.refs ? `<ol class="srcl">${d.refs.map(r => `<li>${esc(r[0])} ${r[1][0] === '#' ? `<a href="${r[1]}">Open in this guide</a>` : `<a href="${r[1]}" target="_blank" rel="noopener noreferrer">Open source${svg('ext')}</a>`}</li>`).join('')}</ol>` : ''}${besideHTML(d)}</div>`;
   if (p.leaflet) T.push({k:'leaflet', l:'Home care advice', cls:'t-advice', html:leafletHTML(p)});
   if (p.dept) T.push({k:'dept', l:'Department notes', cls:'t-dept', html:p.dept.map(note).join('') + '<p class="hint">Not in the ebook: supplementary notes from department documents, with their sources.</p>'});
   /* A national guideline's reference notes, several tabs of them, each note with its page */
   (p.notes || []).forEach((t, i) => T.push({k:'n' + i, l:t.l, cls:'t-cpg', html:t.notes.map(note).join('') + (t.foot ? `<p class="hint">${esc(t.foot)}</p>` : p.notesFoot ? `<p class="hint">${esc(p.notesFoot)}</p>` : p.own ? `<p class="hint">From the ${esc(p.src)}, with its page numbers, in the guide's own words: the CPG gives no permission to reproduce it, so nothing here is quoted.</p>` : `<p class="hint">From the ${esc(p.src)}, with its page numbers. Reproduced with acknowledgement to ${esc(p.ack || 'MaHTAS')}.</p>`)}));
   if (p.script) T.push({k:'script', l:'Malay script', cls:'t-advice', html:`<h3 class="tab-h">${esc(p.script.h)}</h3>` + (READ[p.script.read] ? listenBar(p.script.read, 'Dengar skrip ini') : '') + `<ol id="advlist" lang="ms">${p.script.lines.map(li).join('')}</ol><div class="pbar"><button type="button" class="sm" data-copyscript>${svg('copy')}<span class="bl">Copy script</span></button></div><p class="hint">${esc(p.script.note)}</p>`});
-  (p.tables || []).forEach((t, i) => T.push({k:'t' + i, l:t.title, html:table(t)}));
+  (p.tables || []).forEach((t, i) => T.push({k:'t' + i, l:t.title, html:table(t) + besideHTML(t)}));
   if (p.pages) T.push({k:'pages', l:'Printed pages', html:`<p class="hint">The ${esc(p.pages.name.toLowerCase())}'s own pages, as printed. A page loads when you tap it; tap the page to zoom.</p><div class="epg">${p.pages.list.map(([f, t]) => `<button type="button" class="pill" data-ppage="${p.pages.dir}/${f}" data-pname="${esc(p.pages.name + ' · ' + t)}">${svg('poster')}${esc(t)}</button>`).join('')}${p.pages.pdf.map(([h, t]) => `<a class="pill" href="${h}" target="_blank" rel="noopener">${esc(t)}${svg('ext')}</a>`).join('')}</div>`});
   const epg = ebookPages(p);
   if (epg.length) T.push({k:'pages', l:'Printed pages', html:`<p class="hint">The ebook's own ${epg.length === 1 ? 'page' : 'pages'} for this pathway, as printed. A page loads when you tap it; tap the page to zoom.</p><div class="epg">${epg.map(n => `<button type="button" class="pill" data-epage="${n}">${svg('poster')}Page ${n}</button>`).join('')}<a class="pill" href="${EBOOK_PDF}" target="_blank" rel="noopener">Full ebook (PDF)${svg('ext')}</a></div>`});
@@ -3470,6 +3661,7 @@ function refTabs(p){
 }
 function selectTab(k, focus){
   if (sayOn && sayOn.dataset.say === 'tab') sayStop();
+  if (k !== ptabSel){ stopReader(); pauseFilms(); } /* nothing plays on in the tab you left */
   ptabSel = k;
   $$('#ptab [role="tab"]').forEach(b => { const on = b.dataset.pt === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
   $$('#ptab [role="tabpanel"]').forEach(x => { x.hidden = x.id !== 'tp-' + k; });
@@ -3615,7 +3807,7 @@ function sayEl(el, b){
 const sayBtn = (k, label) => TTS ? `<button type="button" class="flagb sayb" data-say="${k}" data-label="${label}" aria-pressed="false">${svg('volume')}<span>${label}</span></button>` : '';
 function stopReader(){
   if (!readKey) return;
-  reader.pause();
+  reader.pause(); try { reader.currentTime = 0; } catch(e){} /* the bar shows 0:00, so Listen starts there (27 Dec 2026: it went on from 1:10) */
   const box = lsnBox(readKey);
   if (box){ box.classList.remove('on'); const b = box.querySelector('.lsn-b'); b.innerHTML = svg('play'); b.setAttribute('aria-pressed', 'false'); }
   document.querySelectorAll('.reading, .lsn-ch button.on, .rl-on').forEach(el => el.classList.remove('reading', 'on', 'rl-on'));
@@ -3710,8 +3902,8 @@ const leafletText = p => { const L = p.leaflet, d = L[leafLang]; return [d.title
 /* ================= Shift tools ================= */
 function renderDcheck(){
   const li = (it, i, stop) => `<li><label><input type="checkbox" data-dc="${stop ? 's' : 'a'}${i}"><span>${esc(it[0])}<small>${stop ? svg('chev') : ''}${esc(it[1])}</small></span></label></li>`;
-  withTiles($('#dcheck'), `<div class="tile t-teal tool-h">${tileMedia('dc')}<div class="row"><span class="ic">${svg('check')}</span><h2>Discharge safety check</h2></div><p>Tick through it before the patient leaves. It is not saved, and Clear resets it.</p><div class="dc-route" id="dcr" aria-hidden="true"><span class="fill"></span>${DC_ALL.map(() => '<i></i>').join('')}</div></div>
-    <div class="tool-b"><h3 class="dc-group">Every patient</h3><ul class="dc-list">${DC_ALL.map((it, i) => li(it, i)).join('')}</ul>
+  withTiles($('#dcheck'), `<div class="tile t-teal tool-h">${tileMedia('dc')}<div class="row"><span class="ic">${svg('check')}</span><h2>Discharge safety check</h2></div><p>Tick through it before the patient leaves. It is not saved: Clear or New patient resets it.</p><div class="dc-route" id="dcr" aria-hidden="true"><span class="fill"></span>${DC_ALL.map(() => '<i></i>').join('')}</div></div>
+    <div class="tool-b"><div id="dcheld"></div><h3 class="dc-group">Every patient</h3><ul class="dc-list">${DC_ALL.map((it, i) => li(it, i)).join('')}</ul>
     <h3 class="dc-group">${svg('stop')}Tick if it applies: stop and act</h3><ul class="dc-list stop">${DC_STOP.map((it, i) => li(it, i, true)).join('')}</ul>
     <div class="verdict" id="verdict" aria-live="polite"></div>
     <div class="foot"><span>From the reassessment memo (Jul 2024) and Million Ringgit Habits (ETD HKL)</span><button type="button" class="sm" id="dcclear">${svg('restart')}Clear</button></div></div>`);
@@ -3728,11 +3920,13 @@ function renderDcheck(){
   };
   $('#dcheck').addEventListener('change', e => {
     const was = $('#verdict').className; upd();
+    if (e.target.dataset.dc) HELD['dc.' + e.target.dataset.dc] = {t:Date.now(), from:'dc'};
+    heldDraw();
     if (e.target.dataset.dc && e.target.dataset.dc[0] === 's' && e.target.checked) buzz('stop');
     else if ($('#verdict').className !== was && $('#verdict').classList.contains('ok')) buzz('land');
   });
-  $('#dcclear').addEventListener('click', () => { $$('#dcheck input').forEach(i => { i.checked = false; }); upd(); });
-  upd();
+  $('#dcclear').addEventListener('click', () => { $$('#dcheck input').forEach(i => { i.checked = false; }); upd(); heldDraw(); });
+  upd(); dcUpd = upd;
 }
 
 /* ================= Calculators (9 Nov 2026) =================
@@ -3747,9 +3941,10 @@ function renderDcheck(){
    until then Doses, Scores and Kids held whatever was not dengue, heart or an injury). A calculator stands in every group a doctor
    would look in; its own group, g in CALCS, gives its jewel and is where the full list shows it. The pictures are the app's own. */
 const CALC_GROUPS = [
-  {k:'triage', t:'Triage and follow-up', pic:'flow', j:'t-emerald', ic:'route', ids:['pews', 'mtsv', 'news2', 'qsofa', 'gcs', 'pgcs', 'tca']},
+  {k:'triage', t:'Triage and follow-up', pic:'flow', j:'t-emerald', ic:'route', ids:['obs', 'mtsv', 'pews', 'news2', 'qsofa', 'gcs', 'pgcs', 'tca']},
+  {k:'resus', t:'Resuscitation and drips', pic:'dilute', j:'t-garnet', ic:'syringe', ids:['resus', 'drip', 'pino', 'anaph', 'panaph', 'lamax']},
   {k:'kids', t:'Children', j:'t-champagne', ic:'kid', subs:[
-    ['Medicines by weight', ['poral', 'ppcm', 'psed']],
+    ['Medicines by weight', ['poral', 'ppcm', 'psed', 'pino']],
     ['Triage and normal values', ['pews', 'mtsv', 'pvit', 'vitals', 'wtage', 'pcage']],
     ['Fever and infection', ['psepsis', 'pfinf', 'bms', 'kawa', 'mcisaac']],
     ['Breathing', ['pas', 'croup', 'bronch', 'ppneu']],
@@ -3760,11 +3955,11 @@ const CALC_GROUPS = [
     ['The department\'s posters', ['kids']]]},
   {k:'dengue', t:'Dengue and infection', j:'t-bronze', ic:'droplet', ids:['dassess', 'dvitals', 'dfluid', 'drdt', 'duo', 'dengue', 'weight', 'qsofa', 'mcisaac', 'curb', 'rabies', 'psepsis', 'pfinf', 'bms', 'kawa']},
   {k:'breath', t:'Breathing', j:'t-sapphire', ic:'lungs', ids:['curb', 'apred', 'apef', 'wellspe', 'perc', 'pas', 'croup', 'bronch', 'ppneu']},
-  {k:'cardio', t:'Heart and clots', j:'t-teal', ic:'heart', ids:['obsess', 'timi', 'heart', 'syncope', 'sfsr', 'csrs', 'svt', 'htn', 'wells', 'wellspe', 'perc', 'ddimer', 'anticoag', 'chads', 'hasbled']},
+  {k:'cardio', t:'Heart and clots', j:'t-teal', ic:'heart', ids:['obsess', 'timi', 'heart', 'syncope', 'sfsr', 'csrs', 'svt', 'htn', 'drip', 'resus', 'wells', 'wellspe', 'perc', 'ddimer', 'anticoag', 'chads', 'hasbled']},
   {k:'head', t:'Head and neck', j:'t-garnet', ic:'brain', ids:['head', 'gcs', 'cthr', 'cspine', 'nexus', 'abcd2', 'sah', 'pecarn', 'pgcs', 'pfit', 'pfeb', 'bms']},
   {k:'injury', t:'Injuries and wounds', j:'t-slate', ic:'bone', ids:['ottawa', 'burns', 'tetanus', 'lamax', 'mews', 'cspine', 'nexus', 'kocher']},
   {k:'abdo', t:'Abdomen and kidneys', j:'t-teal', ic:'abdomen', ids:['alvarado', 'twist', 'mews', 'crcl', 'pdehy', 'soap', 'pna', 'phyperk', 'pcamg']},
-  {k:'doses', t:'Doses and fluids', j:'t-indigo', ic:'syringe', ids:['analgesia', 'insulin', 'crcl', 'anticoag', 'apred', 'lamax', 'copioid', 'rabies', 'nac', 'dfluid', 'poral', 'ppcm', 'psed', 'kids', 'pfluid', 'pna', 'pfit', 'panaph']},
+  {k:'doses', t:'Doses and fluids', j:'t-indigo', ic:'syringe', ids:['analgesia', 'drip', 'resus', 'insulin', 'crcl', 'anticoag', 'apred', 'lamax', 'copioid', 'rabies', 'nac', 'dfluid', 'poral', 'ppcm', 'psed', 'kids', 'pfluid', 'pna', 'pfit', 'panaph']},
   {k:'tox', t:'Poisoning, bites and allergy', j:'t-obsidian', ic:'flask', ids:['paraod', 'nac', 'anaph', 'snake20', 'snakeav', 'rabies', 'ppod', 'panaph']},
   {k:'calm', t:'Pain and agitation', j:'t-plum', ic:'feather', ids:['pain', 'analgesia', 'copioid', 'calm', 'ciwa', 'alder', 'psed']}
 ];
@@ -3852,6 +4047,14 @@ const r1 = x => Math.round(x * 10) / 10;
 const fx = x => String(r1(x));
 const range = (w, a, b, unit = 'mg') => `${fx(a * w)}–${fx(b * w)} ${unit}`;
 const badWt = (w, lo = 2, hi = 300) => w < lo || w > hi ? [['Weight', `Enter ${lo} to ${hi} kg`, 'warn', '']] : null;
+/* The weight is shared, so a child's can arrive in an adult's calculator: at 12 kg anaphylaxis showed a child's bolus over an adult's 500 mcg of
+   adrenaline (27 Dec 2026). Under ADULT_KG, the guide's own line (CONFIRM), an adult's calculator works nothing out */
+const ADULT_KG = 30, adultWt = w => w < ADULT_KG ? [['Weight', fx(w) + ' kg: a child\'s?', 'bad', `These are adult doses, so nothing is worked out under ${ADULT_KG} kg`]] : badWt(w);
+/* A score says nothing until every part has been looked at: an untouched list is not "none", and an answer nobody pressed is no answer */
+const toAnswer = parts => { const l = parts.filter(x => !x[0]).map(x => x[1]); return l.length ? [['Still to answer', l.join(', '), 'warn', 'The score counts every part']] : null; };
+const LIST_ANS = 'the list (tick what is present, or None of these)';
+/* A figure rounded onto a printed limit contradicts its own words (0.50 ml/kg/hr beside "Under 0.5"): there it keeps another decimal */
+const nearLim = (x, n, ...lims) => { let k = n, t = x.toFixed(k); while (k < n + 3 && lims.some(l => +t === l && x !== l)) t = x.toFixed(++k); return t; };
 const PAIN_ROWS = {flacc:'FLACC', painad:'PAINAD', cpot:'CPOT'};
 const painRows = v => {
   const t = tableOf('pain', PAIN_ROWS[v.sc || 'flacc']).rows;
@@ -3906,7 +4109,9 @@ const CALCS = {
       if (v.hct){
         if (v.hct0){
           const r = (v.hct - v.hct0) / v.hct0 * 100;
-          out.push(['Haematocrit rise from baseline', (r > 0 ? '+' : '') + r.toFixed(0) + '%', r >= 20 ? 'bad' : 'good', r >= 20 ? '≥20% from baseline: a marker of plasma leakage (p17). Appendix 7 counts it as a warning sign with a rapidly falling platelet count' : 'Under 20% from the baseline', {min:-20, max:60, v:Math.max(-20, Math.min(60, r)), bands:[[-20, 20, 'good'], [20, 60, 'bad']]}]);
+          const rt = Math.abs(r - Math.round(r)) < .05 ? r.toFixed(0) : r.toFixed(1);
+          if (r < 0) out.push(['Haematocrit fall from baseline', rt + '%', r <= -20 ? 'bad' : 'warn', (r <= -20 ? 'Down 20% or more. ' : 'A fall, not the rise the CPG looks for. ') + 'The CPG\'s fluid notes in shock: “HCT down ≥20%: consider significant occult/overt bleed”']);
+          else out.push(['Haematocrit rise from baseline', (r > 0 ? '+' : '') + rt + '%', r >= 20 ? 'bad' : 'good', r >= 20 ? '≥20% from baseline: a marker of plasma leakage (p17). Appendix 7 counts it as a warning sign with a rapidly falling platelet count' : 'Under 20% from the baseline', {min:-20, max:60, v:Math.max(-20, Math.min(60, r)), bands:[[-20, 20, 'good'], [20, 60, 'bad']]}]);
         } else {
           const med = {m:['male ≤60 years', 46], mo:['male > 60 years', 42], f:['female (all age groups)', 40]}[v.sex];
           out.push(['Haematocrit', v.hct + '%', '', (med ? `Median normal HCT, ${med[0]}: ${med[1]}% (p17). ` : '') + 'The CPG measures a rise from the patient\'s own baseline: enter an earlier result to compare']);
@@ -3924,14 +4129,17 @@ const CALCS = {
   dengue:{t:'Shock index', g:'dengue', src:'Dengue SOP 2.0', path:'#dengue', kw:'pulse pressure heart rate discharge criteria shock',
     sub:'Shock index, pulse pressure and heart rate against the dengue discharge criteria.',
     fields:[['hr','Heart rate','/min'],['sbp','Systolic BP','mmHg'],['dbp','Diastolic BP','mmHg']],
-    note:'Dengue SOP 2.0 discharge criteria: pulse pressure over 20 and under 50 mmHg, HR under 90 (allow for temperature), shock index under 1. In the ebook pathway a shock index over 1 is a sign of shock.',
+    note:'Dengue SOP 2.0 discharge criteria: BP in the normal range (it prints no figure), pulse pressure over 20 and under 50 mmHg, HR under 90 (allow for temperature), shock index under 1. In the ebook pathway a shock index over 1 is a sign of shock.',
     run(v){
       if (v.sbp && v.dbp && v.dbp >= v.sbp) return [['Check the numbers', 'The diastolic should be below the systolic', 'warn', '']];
       const out = [];
+      /* a low BP stood over three green lines (27 Dec 2026): it is one of the SOP's own criteria */
+      if (v.sbp) out.push(['Blood pressure', v.sbp + (v.dbp ? '/' + v.dbp : '') + ' mmHg', v.sbp < 90 ? 'bad' : '', v.sbp < 90 ? 'Systolic under 90: not in the normal range, and unstable in the dengue CPG (Appendix 7: BP < 90/60 mmHg)' : 'The SOP also needs the BP in the normal range, and prints no figure for it']);
       if (v.hr && v.sbp){ const si = v.hr / v.sbp; out.push(['Shock index (HR ÷ SBP)', si.toFixed(2), si < 1 ? 'good' : si > 1 ? 'bad' : 'warn', si < 1 ? 'Under 1: meets the discharge criterion' : si > 1 ? 'Over 1: a sign of shock in the ebook pathway' : 'Exactly 1: not under 1, so the discharge criterion is not met', {min:0, max:2, v:si, bands:[[0, 1, 'good'], [1, 2, 'bad']]}]); }
-      if (v.sbp && v.dbp){ const pp = v.sbp - v.dbp; out.push(['Pulse pressure (SBP − DBP)', pp + ' mmHg', pp > 20 && pp < 50 ? 'good' : 'warn', pp <= 20 ? 'Narrow: 20 mmHg or less' : pp >= 50 ? 'Wide: 50 mmHg or more' : 'Between 20 and 50: meets the criterion', {min:0, max:80, v:pp, bands:[[0, 20, 'warn'], [20, 50, 'good'], [50, 80, 'warn']]}]); }
+      /* 21 to 29 stood in green here and in the Red Zone in the CPG's own calculator beside it (27 Dec 2026) */
+      if (v.sbp && v.dbp){ const pp = v.sbp - v.dbp; out.push(['Pulse pressure (SBP − DBP)', pp + ' mmHg', pp >= 30 && pp < 50 ? 'good' : 'warn', pp <= 20 ? 'Narrow: 20 mmHg or less' : pp < 30 ? 'Over 20 meets the SOP\'s discharge criterion, but under 30 the dengue CPG counts it as an unstable vital sign: Red Zone (Appendix 7, p108)' : pp >= 50 ? 'Wide: 50 mmHg or more' : '30 to under 50: meets the criterion', {min:0, max:80, v:pp, bands:[[0, 30, 'warn'], [30, 50, 'good'], [50, 80, 'warn']]}]); }
       if (v.hr) out.push(['Heart rate', v.hr + '/min', v.hr < 90 ? 'good' : 'warn', v.hr < 90 ? 'Under 90: meets the criterion' : '90 or more: allow for temperature, and reassess', {min:40, max:160, v:v.hr, bands:[[40, 90, 'good'], [90, 160, 'warn']]}]);
-      return out.length ? out : null;
+      return out.length ? {outs:out, links:[['#calc-dvitals', 'Triage vital signs: dengue CPG']]} : null;
     }},
   weight:{t:'Adjusted weight', g:'dengue', src:'Ebook p31–32', path:'#dengue', kw:'obese bmi ideal body weight dengue fluid',
     sub:'Ideal and adjusted body weight for an obese patient, for dengue fluid calculations.',
@@ -3941,11 +4149,11 @@ const CALCS = {
       if (!v.ht || !v.wt) return null;
       if (v.ht < 120 || v.ht > 220 || v.wt < 20 || v.wt > 300) return [['Check the numbers', 'Height 120–220 cm, weight 20–300 kg', 'warn', '']];
       const bmi = v.wt / Math.pow(v.ht / 100, 2), ibw = (v.sex === 'm' ? 50 : 45.5) + 0.91 * (v.ht - 152), adj = ibw + 0.4 * (v.wt - ibw);
-      return [
-        ['BMI', bmi.toFixed(1) + ' kg/m²', bmi > 27.5 ? 'warn' : 'good', bmi > 27.5 ? 'Over 27.5: use the adjusted body weight' : '27.5 or less: use the actual weight', {min:15, max:45, v:bmi, bands:[[15, 27.5, 'good'], [27.5, 45, 'warn']]}],
+      return {links:wtUse(bmi, ibw, adj), outs:[
+        ['BMI', nearLim(bmi, 1, 27.5) + ' kg/m²', bmi > 27.5 ? 'warn' : 'good', bmi > 27.5 ? 'Over 27.5: use the adjusted body weight' : '27.5 or less: use the actual weight', {min:15, max:45, v:bmi, bands:[[15, 27.5, 'good'], [27.5, 45, 'warn']]}],
         ['Ideal body weight', ibw.toFixed(1) + ' kg', 'good', ''],
         ['Adjusted body weight', adj.toFixed(1) + ' kg', bmi > 27.5 ? 'good' : 'warn', bmi > 27.5 ? 'Use this weight for dengue fluid calculations' : 'Not needed at this BMI']
-      ];
+      ]};
     }},
   /* Dengue, CPG 4th edition (MaHTAS 2026): each threshold is in P['dengue-cpg'] (see CALC_FACTS), and the tables are read from it */
   dvitals:{t:'Dengue triage vital signs', g:'dengue', src:'CPG 4th ed., Appendix 7', path:'#dengue-cpg--vit', kw:'dengue triage unstable vital signs blood pressure map mean arterial pulse pressure shock index heart rate respiratory rate spo2 red zone mts level 2 cpg',
@@ -3963,7 +4171,8 @@ const CALCS = {
         if (lowDia) out.push(['Blood pressure', `${v.sbp}/${v.dbp} mmHg`, 'warn', 'Diastolic under 60, systolic 90 or more: not counted on its own, so judge it']);
         else add('Blood pressure', `${v.sbp}/${v.dbp} mmHg`, v.sbp < 90, v.sbp < 90 ? 'Systolic under 90: below 90/60' : 'Not below 90/60', null, 'BP < 90/60 mmHg');
         add('Pulse pressure (SBP − DBP)', pp + ' mmHg', pp < 30, pp < 30 ? 'Under 30 mmHg' : '30 mmHg or more', {min:0, max:80, v:pp, bands:[[0, 30, 'bad'], [30, 80, 'good']]}, 'PP < 30 mmHg');
-      } else todo.push('blood pressure');
+      } else if (v.sbp && v.sbp < 90) add('Blood pressure', v.sbp + ' mmHg systolic', true, 'Systolic under 90: below 90/60', null, 'BP < 90/60 mmHg'); /* a palpated BP has no diastolic */
+      else todo.push(v.sbp ? 'the diastolic BP' : 'blood pressure');
       if (v.map) add('MAP, from the monitor', v.map + ' mmHg', v.map < 65, v.map < 65 ? 'Under 65 mmHg' : '65 mmHg or more', {min:30, max:130, v:v.map, bands:[[30, 65, 'bad'], [65, 130, 'good']]}, 'MAP < 65 mmHg'); else todo.push('MAP');
       if (v.hr && v.sbp){ const si = v.hr / v.sbp; add('Shock index (HR ÷ SBP)', si.toFixed(2), si > 1, si > 1 ? 'Over 1' : si === 1 ? 'Exactly 1: not over 1' : 'Under 1', {min:0, max:2, v:si, bands:[[0, 1, 'good'], [1, 2, 'bad']]}, 'Shock index > 1'); } else todo.push('shock index');
       if (v.hr) add('Heart rate', v.hr + '/min', v.hr > 100, v.hr > 100 ? 'Over 100/min' : '100/min or under', {min:40, max:180, v:v.hr, bands:[[40, 100, 'good'], [100, 180, 'bad']]}, 'HR > 100/min'); else todo.push('heart rate');
@@ -3988,7 +4197,7 @@ const CALCS = {
       let used = w, how = 'actual weight';
       if (v.ht){
         const bmi = w / Math.pow(v.ht / 100, 2), obese = bmi > 27.5;
-        out.push(['BMI', bmi.toFixed(1) + ' kg/m²', obese ? 'warn' : 'good', obese ? 'Over 27.5: Table 13 uses the adjusted body weight' : '27.5 or less: use the actual weight', {min:15, max:45, v:bmi, bands:[[15, 27.5, 'good'], [27.5, 45, 'warn']]}]);
+        out.push(['BMI', nearLim(bmi, 1, 27.5) + ' kg/m²', obese ? 'warn' : 'good', obese ? 'Over 27.5: Table 13 uses the adjusted body weight' : '27.5 or less: use the actual weight', {min:15, max:45, v:bmi, bands:[[15, 27.5, 'good'], [27.5, 45, 'warn']]}]);
         if (obese){
           if (!v.sex) return {outs:out, verdict:{cls:'next', h:'Choose the sex', p:'Over BMI 27.5 the CPG uses the adjusted body weight, which needs the ideal body weight for the sex (Table 13, p48).'}};
           const ibw = (v.sex === 'm' ? 50 : 45.5) + 0.91 * (v.ht - 152);
@@ -4047,7 +4256,7 @@ const CALCS = {
       if (!(v.vol || v.vol_in) || !v.hrs || !v.wt) return null; /* 0 ml passed is a reading, not an empty box */
       const bad = badWt(v.wt, 20, 300); if (bad) return bad;
       const u = v.vol / v.wt / v.hrs;
-      const out = [['Urine output', u.toFixed(2) + ' ml/kg/hr', u < 0.5 ? 'bad' : u <= 1.5 ? 'good' : 'warn',
+      const out = [['Urine output', nearLim(u, 2, .5, 1, 1.5) + ' ml/kg/hr', u < 0.5 ? 'bad' : u <= 1.5 ? 'good' : 'warn',
         u < 0.5 ? 'Under 0.5: below the minimum of 0.5 ml/kg/hour (p31)' : u <= 1 ? '0.5 to 1: optimal, adequate perfusion (p44)' : u <= 1.5 ? 'Over 1: within the discharge criterion of 0.5 to 1.5 (p84)' : 'Over 1.5: above the ranges the CPG gives',
         {min:0, max:2.5, v:u, bands:[[0, 0.5, 'bad'], [0.5, 1.5, 'good'], [1.5, 2.5, 'warn']]}]];
       if (v.hrs > 6) out.push(['Time since the last void', fx(v.hrs) + ' hours', 'warn', 'Over 6 hours: the CPG asks for urine at least once every 6 hours (p31)']);
@@ -4097,7 +4306,7 @@ const CALCS = {
       const out = [];
       if (w < 50) out.push(['Paracetamol (PO/IV), each dose', fx(15 * w) + ' mg', 'good', `15 mg/kg/dose, max ${fx(60 * w)} mg a day (60 mg/kg/day). Caution: hepatic impairment`]);
       else if (w > 50) out.push(['Paracetamol (PO/IV), each dose', '500 mg–1 g', 'good', '6–8 hourly, max 4 g a day. Caution: hepatic impairment']);
-      else out.push(['Paracetamol at exactly 50 kg', 'Not covered', 'warn', 'The ebook gives doses for over 50 kg and under 50 kg, but not for exactly 50 kg']);
+      else out.push(['Paracetamol at exactly 50 kg', 'Not covered', 'warn', 'The ebook gives doses for over 50 kg and under 50 kg, not for exactly 50 kg. The ED dosing guide\'s IV dose from 50 kg is 1 g (January 2026, p154)']);
       out.push(['Ketamine (IM/IV): analgesia', range(w, 0.1, 0.3), 'good', '0.1–0.3 mg/kg. Avoid in IHD']);
       out.push(['Ketamine: 0.2–0.5 mg/kg', range(w, 0.2, 0.5), 'good', 'The ebook labels this dose "recreational"']);
       out.push(['Ketamine: partial dissociation', range(w, 0.4, 0.8), 'warn', '0.4–0.8 mg/kg']);
@@ -4110,25 +4319,25 @@ const CALCS = {
     note:'From the ebook\'s DVT pathway, once a DVT is confirmed: SC fondaparinux (if creatinine clearance over 30): under 50 kg 5 mg, 50–100 kg 7.5 mg, over 100 kg 10 mg, once a day; or SC Clexane 1 mg/kg every 12 hours (creatinine clearance over 30) or once a day (under 30). Consult EP in an obese patient.',
     run(v){
       const w = v.wt; if (!w) return null;
-      const bad = badWt(w); if (bad) return bad;
-      if (!v.crcl) return [['Creatinine clearance', 'Choose over or under 30', 'warn', 'The ebook gives doses for over 30 and under 30, not for exactly 30']];
-      const out = [];
+      const bad = adultWt(w); if (bad) return bad;
+      if (!v.crcl) return [['Creatinine clearance', 'Choose over or under 30', 'warn', 'The ebook gives doses for over 30 and under 30, not for exactly 30; the ED dosing guide changes them only under 30 (January 2026, p50 and p66)']];
+      const out = [], cap = w > 120 ? 'Above HKL practice, 120 mg a dose at most. The ED dosing guide (January 2026, p49) "may cap the dose at maximum of 150mg per dose (HKL practice – max. 120mg per dose, to decide based on patient\'s bleeding risk)", and offers a lower dose, 0.7 to 1 mg/kg' + (v.crcl === 'over' ? ', or fondaparinux' : '') + '. This figure is the ebook\'s ' : '';
       if (v.crcl === 'over'){
         out.push(['SC fondaparinux', (w < 50 ? '5' : w <= 100 ? '7.5' : '10') + ' mg once a day', 'good', w < 50 ? 'Under 50 kg' : w <= 100 ? '50–100 kg' : 'Over 100 kg']);
-        out.push(['or SC Clexane', fx(w) + ' mg every 12 hours', 'good', '1 mg/kg every 12 hours']);
+        out.push(['or SC Clexane', fx(w) + ' mg every 12 hours', w > 120 ? 'warn' : 'good', cap + '1 mg/kg every 12 hours']);
       } else {
         out.push(['SC fondaparinux', 'Not given', 'warn', 'The ebook gives fondaparinux only for creatinine clearance over 30']);
-        out.push(['SC Clexane', fx(w) + ' mg once a day', 'good', '1 mg/kg once a day']);
+        out.push(['SC Clexane', fx(w) + ' mg once a day', w > 120 ? 'warn' : 'good', cap + '1 mg/kg once a day']);
       }
       out.push(['Obese patient', 'Consult EP', 'warn', '']);
-      return {outs:out, gap:'The ebook does not state the disposition after a confirmed DVT.', links:[['#calc-wells', 'Wells score'], ['#calc-crcl', 'Creatinine clearance (CKD CPG)'], [MDC + '43/creatinine-clearance-cockcroft-gault-equation', 'Creatinine clearance on MDCalc (outside site)', true]]};
+      return {outs:out, gap:'The ebook does not state the disposition after a confirmed DVT.', links:[['dg:49', 'Dosing guide p49: enoxaparin'], ['#calc-wells', 'Wells score'], ['#calc-crcl', 'Creatinine clearance (CKD CPG)'], [MDC + '43/creatinine-clearance-cockcroft-gault-equation', 'Creatinine clearance on MDCalc (outside site)', true]]};
     }},
   /* CKD CPG 2018: creatinine clearance by the CPG's own Cockcroft-Gault (p7), then the drug's printed Appendix 3 cell at that
      kidney function, from the Doses tab of P['ckd-cpg'] (see CALC_FACTS). Exactly 30 and 60 show both columns that meet there. */
   crcl:{t:'Kidney function and drug doses', g:'doses', src:'CKD CPG 2018, p7 and Appendix 3', path:'#ckd-cpg--rx', kw:'ckd chronic kidney disease creatinine clearance crcl cockcroft gault egfr renal impairment dose adjustment antibiotic metformin sglt2 diuretic appendix 3 discharge prescription cpg',
     sub:'Creatinine clearance by the CPG\'s Cockcroft-Gault, then a drug\'s dose at that kidney function, as Appendix 3 prints it.',
     fields:[['yrs','Age','years'], ['wt','Weight','kg'], ['scr','Serum creatinine','µmol/L'], {k:'sex', type:'seg', label:'Sex', opts:[['m','Male'], ['f','Female']], nodef:true},
-      {k:'drug', type:'pick', label:'Drug (Appendix 3, the rows kept in the guide)', opts:() => ckdRows().map(r => [r.name, r.dose, r.grp])}],
+      {k:'drug', type:'med', label:'Drug (Appendix 3, the rows kept in the guide)', chg:'the drug', next:() => '[data-medopen]', src:() => { const R = ckdRows(); return {L:R.map(r => ({k:r.name, n:r.name, g:r.grp, b:r.dose})), G:[...new Set(R.map(r => r.grp))].map(g => [g, g]), s:m => m.b}; }}],
     note:'CKD CPG, 2nd edition (MaHTAS, 2018). CrCl = (140 - age) x weight (kg) / SCr (µmol/L) x constant, 1.23 in a man and 1.04 in a woman (p7); the CPG prints the unit as ml/min/1.73 m². In the elderly (over 65) there is no accurate method to assess renal function. Appendix 3 columns: mild GFR 60 - 90, moderate 30 - 59, severe under 30 ml/min; a drug marked # is dosed by MDRD or CKD-EPI instead. Each cell is shown as printed: read any sub-band in it against the clearance. Nothing you enter is saved.',
     run(v){
       let cl = null;
@@ -4189,7 +4398,7 @@ const CALCS = {
   /* Sore throat CPG 2003, summarised in the guide's own words: the McIsaac score from the entry's own checklist (p12) */
   mcisaac:{t:'Sore throat: McIsaac score', g:'dengue', src:'Sore throat CPG 2003 (summarised), p12', path:'#sore-throat-cpg--ms', kw:'sore throat pharyngitis tonsillitis mcisaac centor score strep gabhs throat swab antibiotic cpg',
     sub:'One point each, as the CPG\'s algorithm scores them, and what each score leads to.',
-    fields:[{k:'ms', type:'check', label:'Tick each one present', pts:true, items:() => P['sore-throat-cpg'].nodes.ms.items}],
+    fields:[{k:'ms', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P['sore-throat-cpg'].nodes.ms.items}],
     note:'From the sore throat CPG (April 2003), summarised in the guide\'s own words: the CPG gives no permission to reproduce it. One point each (algorithm, p12): fever ≥ 38°C, no cough, tonsillar exudates, tender anterior cervical nodes, age <15. Score <2: a virus is likely; 2 - 3: throat swab; 4 or more: swab, or start an antibiotic. The CPG is from 2003. Nothing you tick is saved.',
     run(v){
       if (!v.ms_set) return null;
@@ -4203,7 +4412,7 @@ const CALCS = {
     note:'From the ebook\'s Table 1.0, total daily insulin dose: 0.2–0.3 unit/kg/day for the elderly, renal failure or risk of hypoglycaemia; otherwise 0.4 at BG 7.8–11.1 mmol/L and 0.5 at BG 11.2–22.2 mmol/L.',
     run(v){
       const w = v.wt; if (!w || !v.prof) return null;
-      const bad = badWt(w); if (bad) return bad;
+      const bad = adultWt(w); if (bad) return bad;
       const [a, b] = v.prof.split('–').map(Number);
       return {outs:[['Total daily dose', (b ? `${fx(a * w)}–${fx(b * w)}` : fx(a * w)) + ' units a day', 'good', v.prof + ' unit/kg/day']],
         lists:[{h:'Type 2 diabetes CPG (2020, summarised): what it gives on splitting', rows:P['t2dm-cpg'].nodes.isplit.items.map((x, i) => [String(i + 1), x])}],
@@ -4258,7 +4467,7 @@ const CALCS = {
       {k:'rt', type:'seg', label:'Route', re:true, opts:v.reg === 'short' ? [['im1', 'IM, 1 site'], ['id1', 'ID, 1 site'], ['id4', 'ID, 4 sites']] : [['im', 'IM, 1 site'], ['id', 'ID, 2 sites']]},
       {k:'slip', type:'seg', label:'Prescription', opts:[['opd', 'Outpatient: Malaysian'], ['fgn', 'Outpatient: foreigner'], ['ward', 'Ward chart']]},
       {k:'d0', type:'date', label:'Day 0: the date of the first dose'},
-      {k:'rig', type:'seg', label:'RIG (Category 3, eligible, urgent in the ED)', opts:[['no', 'No RIG'], ['yes', 'RIG in the ED']]}
+      ...(v.reg === 'short' ? [] : [{k:'rig', type:'seg', label:'RIG (Category 3, eligible, urgent in the ED)', opts:[['no', 'No RIG'], ['yes', 'RIG in the ED']]}])
     ],
     note:'Full course: no history of post-exposure prophylaxis. Shorter course: post-exposure prophylaxis 3 months ago or more. Less than 3 months ago, or a Category 1 wound, or no rabies risk: no vaccine and no RIG. The MO writes the prescription and the EP countersigns it; the SN or PPP indents from the A&E pharmacy.',
     run(v){
@@ -4280,9 +4489,9 @@ const CALCS = {
       else if (v.slip === 'fgn') rows = [['Site', '(Deltoid)'], ['D0', (im ? 'IM Rabies Vaccine 0.5 ml stat' : `Intradermal Rabies Vaccine 0.1 ml x ${sites} site${sites > 1 ? 's' : ''} stat`) + ` D0 (${on(0)})`], ['Signed', 'EP and MO: sign and stamp'], ['Later doses', 'One dose per visit: at each visit, write that day\'s dose the same way']];
       else rows = [['Site', im ? '(Deltoid)' : '(To inject at Deltoid) (Intradermal)'], ...days.map(n => ['D' + n, `${drug} D${n} (${on(n)})`]), ['Signed', 'EP and MO: sign and stamp']];
       const lists = [{h:v.slip === 'ward' ? 'Write on the ward chart (Day 0)' : v.slip === 'fgn' ? 'Write on the outpatient slip (foreigner: to prescribe ONE dose per visit)' : 'Write on the outpatient slip (Malaysian)', rows}];
-      if (v.rig === 'yes') lists.push({h:'RIG', rows:[['Before', 'Refer ID trainee/consultant (accept verbal consent)'], v.slip === 'ward' ? ['Ward chart', 'Rabies Immunoglobulin (to infiltrate around the wounds) · Dos: 1 vial (1000 iu) · Frekuensi: Stat · Case d/w ID Dr (name)'] : ['Outpatient slip', 'Rabies Immunoglobulin 1 vial (1000 units) stat'], ['Signed', v.slip === 'ward' ? 'MO, countersigned by the EP' : 'ID Trainee/Consultant (accept verbal consent) and MO'], ['Max. dose', '1 vial/patient'], ['Give', 'Infiltrate around the wounds. RIG MUST NOT be administered in the same syringe as the rabies vaccine. Equine RIG (Rabix IG / Equirab) can be further diluted with normal saline (2 – 3x Volume)']]});
+      if (!short && v.rig === 'yes') lists.push({h:'RIG', rows:[['Before', 'Refer ID trainee/consultant (accept verbal consent)'], v.slip === 'ward' ? ['Ward chart', 'Rabies Immunoglobulin (to infiltrate around the wounds) · Dos: 1 vial (1000 iu) · Frekuensi: Stat · Case d/w ID Dr (name)'] : ['Outpatient slip', 'Rabies Immunoglobulin 1 vial (1000 units) stat'], ['Signed', v.slip === 'ward' ? 'MO, countersigned by the EP' : 'ID Trainee/Consultant (accept verbal consent) and MO'], ['Max. dose', '1 vial/patient'], ['Give', 'Infiltrate around the wounds. RIG MUST NOT be administered in the same syringe as the rabies vaccine. Equine RIG (Rabix IG / Equirab) can be further diluted with normal saline (2 – 3x Volume)']]});
       const gaps = [];
-      if (short) gaps.push('The protocol\'s prescription examples show the full course; the shorter course is written here in the same format.');
+      if (short) gaps.push('The protocol\'s prescription examples show the full course; the shorter course is written here in the same format. No RIG goes with it: a history of post-exposure prophylaxis (Appendix 3).');
       if (rt === 'id4') gaps.push('It lists the ID sites as deltoid, suprascapular and anterolateral thigh, and does not say which four to use.');
       if (!d0) gaps.push('Enter Day 0 to put the dates in.');
       return {outs, lists, gap:gaps.join(' ') || null,
@@ -4294,7 +4503,7 @@ const CALCS = {
      (see CALC_FACTS). Nothing is saved, and there is no name or ID box. */
   curb:{t:'CURB-65', g:'breath', src:'Ebook p27', path:'#pneumonia--curb', kw:'pneumonia cap severity score',
     sub:'Severity score for community-acquired pneumonia, read the way the ebook reads it.',
-    fields:[{k:'c', type:'check', label:'Tick each one present', pts:true, items:() => P.pneumonia.nodes.curb.items}],
+    fields:[{k:'c', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P.pneumonia.nodes.curb.items}],
     note:'From the ebook\'s community-acquired pneumonia pathway: score 0–1, under 3% risk of death, then the Pneumonia Severity Index (PSI) class; 2 or more, over 10% risk of death: admit.',
     run(v){
       if (!v.c_set) return null;
@@ -4305,7 +4514,7 @@ const CALCS = {
     }},
   wells:{t:'Wells score (DVT)', g:'cardio', src:'Ebook p33–35', path:'#dvt--wells', kw:'dvt deep vein thrombosis d-dimer compression ultrasound',
     sub:'Pre-test risk of a DVT, with the next step from the ebook\'s pathway.',
-    fields:[{k:'w', type:'check', label:'Tick each one present', pts:true, items:() => P.dvt.nodes.wells.items}],
+    fields:[{k:'w', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P.dvt.nodes.wells.items}],
     note:'From the ebook\'s DVT pathway: low risk (−2 to 0), D-dimer; moderate risk (1 to 2), D-dimer and interim anticoagulant while waiting; high risk (3 or more), 2-point compression test and interim anticoagulant while waiting.',
     run(v){
       if (!v.w_set) return null;
@@ -4327,7 +4536,7 @@ const CALCS = {
       if (!n) return null;
       const s = a.reduce((t, x) => t + (x || 0), 0), max = rows.length * 2, name = PAIN_ROWS[v.sc || 'flacc'];
       const lad = tableOf('pain', 'ladder').rows, step = s >= 7 ? lad[2] : s >= 4 ? lad[1] : s >= 1 ? lad[0] : null;
-      const out = [[name + ' score', `${s} of ${max}`, s > 6 ? 'bad' : s >= 4 ? 'warn' : 'good', n < rows.length ? `${rows.length - n} more row${rows.length - n > 1 ? 's' : ''} to score` : step ? step[0] + ' on the MOH ladder' : 'Score 0', {min:-0.5, max:max + 0.5, v:s, bands:[[-0.5, 3.5, 'good'], [3.5, 6.5, 'warn'], [6.5, max + 0.5, 'bad']]}]];
+      const out = [[name + ' score' + (n < rows.length ? ', so far' : ''), `${s} of ${max}`, s > 6 ? 'bad' : s >= 4 ? 'warn' : n < rows.length ? '' : 'good', n < rows.length ? `${rows.length - n} more row${rows.length - n > 1 ? 's' : ''} to score` : step ? step[0] + ' on the MOH ladder' : 'Score 0', {min:-0.5, max:max + 0.5, v:s, bands:[[-0.5, 3.5, 'good'], [3.5, 6.5, 'warn'], [6.5, max + 0.5, 'bad']]}]];
       if (n < rows.length) return out;
       if (step) out.push(['MOH analgesic ladder', step[0].split(' ')[0], s > 6 ? 'bad' : s >= 4 ? 'warn' : 'good', step[1]]);
       return {outs:out, verdict:s > 6 ? {cls:'refer', h:'Over 6: consult EP for the morphine pain protocol', href:'#pain--mp', link:'Open the pathway step'}
@@ -4345,7 +4554,7 @@ const CALCS = {
       if (v.sc === 'rass'){
         if (!v.rass) return null;
         const r = tableOf('behavioural-disturbance', 'RASS').rows.find(x => x[0] === v.rass);
-        return {outs:[['RASS ' + r[0], r[1], 'good', r[2]]], gap:'The ebook lists the RASS levels without an action for each.'};
+        return {outs:[['RASS ' + r[0], r[1], '', r[2]]], gap:'The ebook lists the RASS levels without an action for each.'};
       }
       if (!v.bars) return null;
       const b = +v.bars, row = tableOf('behavioural-disturbance', 'BARS').rows[b - 1], out = [['BARS ' + b, row[1], b === 7 ? 'bad' : b === 4 ? 'good' : 'warn', '']];
@@ -4354,15 +4563,16 @@ const CALCS = {
       const w = v.wt, verdict = {cls:'stop', h:'BARS 7: choice of medication, control and restraint', p:'Monitor for restraint risks: suffocation (prone position), aspiration, injury, hyperthermia, lactic acidosis, raised CK, escape.', href:'#behavioural-disturbance--meds', link:'Open the pathway step'};
       if (!w) return {outs:[...out, ['Weight-based doses', 'Enter the weight', 'warn', 'The weight-based lines from the ebook\'s medication table appear here']], verdict};
       const bad = badWt(w); if (bad) return {outs:[...out, ...bad], verdict};
-      out.push(['Midazolam IM (adult)', range(w, 0.07, 0.1), 'warn', '0.07–0.1 mg/kg (usual 5 mg). Respiratory depression, cardiac arrest, paradoxical agitation']);
-      out.push(['Midazolam IM (paediatric)', range(w, 0.1, 0.2), 'warn', `0.1–0.2 mg/kg (max 0.5 mg/kg, ${fx(0.5 * w)} mg)`]);
+      out.push(w < ADULT_KG ? ['Midazolam IM (adult)', `Not under ${ADULT_KG} kg`, '', 'The ebook prints a paediatric dose, on the next line'] : ['Midazolam IM (adult)', range(w, 0.07, 0.1), 'warn', '0.07–0.1 mg/kg (usual 5 mg); the ED dosing guide prints 2.5 to 5 mg (January 2026, p125). Respiratory depression, cardiac arrest, paradoxical agitation']);
+      out.push(w >= KID_KG ? ['Midazolam IM (paediatric)', 'Not from 50 kg', '', '0.1–0.2 mg/kg would pass the adult line above, so no figure is worked out: use the adult dose']
+        : ['Midazolam IM (paediatric)', range(w, 0.1, 0.2), 'warn', `0.1–0.2 mg/kg (max 0.5 mg/kg, ${fx(0.5 * w)} mg)`]);
       out.push(['Ketamine IM', fx(4 * w) + ' mg', 'warn', '4 mg/kg. Hypertension, tachycardia, hypersalivation, laryngospasm, emergence phenomenon']);
       out.push(['Ketamine IV over 60 s', range(w, 0.5, 2), 'warn', '0.5–2 mg/kg']);
-      return {outs:out, verdict, gap:'The ebook\'s medication step does not name a first-line drug. These are the weight-based lines from its medication table; the full table has the other drugs and the reversal agents.', links:[['#behavioural-disturbance', 'Medication table']]};
+      return {outs:out, verdict, gap:'The ebook\'s medication step does not name a first-line drug. These are the weight-based lines from its medication table; the full table has the other drugs and the reversal agents.', links:[['#behavioural-disturbance', 'Medication table'], ['dg:125', 'Dosing guide p125: midazolam']]};
     }},
   head:{t:'Mild head injury: CT and discharge', g:'head', src:'Ebook p25–26', path:'#mild-tbi', kw:'tbi head injury ct brain pta a-wptas concussion discharge',
     sub:'The immediate CT criteria, then the safe discharge criteria, from the ebook\'s mild TBI pathway.',
-    fields:[{k:'ct', type:'check', label:'Any criteria for immediate CT brain?', stop:true, items:() => P['mild-tbi'].nodes.ct.items},
+    fields:[{k:'ct', type:'check', label:'Any criteria for immediate CT brain?', stop:true, none:true, items:() => P['mild-tbi'].nodes.ct.items},
       {k:'dc', type:'check', label:'Safe discharge criteria, after PTA charting for at least 6 hours since the injury', items:() => P['mild-tbi'].nodes.dc.items}],
     note:'From the ebook\'s mild TBI pathway. With no immediate CT criteria: observe and assess PTA (A-WPTAS); CT brain if more than 4 hours since the injury and under 18 points on PTA. Discharge only when every safe discharge criterion is fulfilled; if not, admit for extended observation.',
     run(v){
@@ -4370,8 +4580,9 @@ const CALCS = {
       const out = [], dcT = P['mild-tbi'].nodes.dc.items.length;
       if (v.ct_set) out.push(['Immediate CT brain', v.ct_n ? 'Indicated' : 'No criteria', v.ct_n ? 'bad' : 'good', v.ct_n ? `${v.ct_n} ${v.ct_n > 1 ? 'criteria' : 'criterion'} present` : 'Observe and assess PTA (A-WPTAS): CT if more than 4 hours since the injury and under 18 points on PTA']);
       if (v.dc_set) out.push(['Safe discharge criteria', `${v.dc_n} of ${dcT}`, v.dc_n === dcT ? 'good' : 'warn', v.dc_n === dcT ? 'All fulfilled' : 'If they cannot all be met: admit for extended observation']);
-      const verdict = v.dc_n === dcT ? {cls:'ok', h:'All fulfilled: discharge with head injury advice', href:'#mild-tbi--home', link:'Open the discharge step'}
-        : v.ct_n ? {cls:'stop', h:'Perform CT brain', href:'#mild-tbi--ct1', link:'Open the pathway step'}
+      const verdict = v.ct_n ? {cls:'stop', h:'Perform CT brain', p:v.dc_n === dcT ? 'A criterion for an immediate CT is ticked: discharge only once the CT has been done and is normal.' : '', href:'#mild-tbi--ct1', link:'Open the pathway step'}
+        : v.dc_n === dcT && !v.ct_none ? {cls:'next', h:'Still to do: the CT criteria', p:'Tick what is present in the first list, or None of these, before the discharge.', href:'#mild-tbi', link:'Open the pathway'}
+        : v.dc_n === dcT ? {cls:'ok', h:'All fulfilled: discharge with head injury advice', href:'#mild-tbi--home', link:'Open the discharge step'}
         : v.dc_set ? {cls:'next', h:'Not every criterion is fulfilled yet', p:'If they cannot all be met, admit for extended observation.', href:'#mild-tbi--extobs', link:'Open the pathway step'}
         : {cls:'next', h:'No immediate CT criteria: observe and assess PTA', href:'#mild-tbi--obs', link:'Open the pathway step'};
       return {outs:out, verdict, links:[[MDC + '64/glasgow-coma-scale-score-gcs', 'GCS on MDCalc (outside site)', true]]};
@@ -4394,7 +4605,7 @@ const CALCS = {
     }},
   obsess:{t:'Chest pain: Obsess protocol check', g:'cardio', src:'Ebook p12–14', path:'#acs--oc', kw:'acs chest pain obsess observation protocol troponin timi aspirin',
     sub:'Whether a patient with chest pain fits the department\'s Obsess observation protocol.',
-    fields:[{k:'o', type:'check', label:'Tick each criterion that is met', items:() => P.acs.nodes.oc.items}],
+    fields:[{k:'o', type:'check', none:true, label:'Tick each criterion that is met', items:() => P.acs.nodes.oc.items}],
     note:'From the ebook\'s ACS pathway: every criterion must be met for the Obsess protocol (aspirin 300 mg, serial ECG, hourly vital signs, pain score). The ebook does not show the branch where they are not all met, and does not list the TIMI items.',
     run(v){
       if (!v.o_set) return null;
@@ -4406,7 +4617,7 @@ const CALCS = {
     }},
   syncope:{t:'Syncope: dangerous causes and high-risk factors', g:'cardio', src:'Ebook p57–58', path:'#syncope--risk', kw:'syncope collapse faint blackout high risk admit ecg troponin',
     sub:'Any dangerous cause or high-risk factor means admission; none means observation and discharge.',
-    fields:[{k:'r', type:'check', label:'Tick each one present', stop:true, items:() => P.syncope.nodes.risk.items}],
+    fields:[{k:'r', type:'check', none:true, label:'Tick each one present', stop:true, items:() => P.syncope.nodes.risk.items}],
     note:'From the ebook\'s syncope pathway: any dangerous cause or high-risk factor, admit for evaluation and cardiac monitoring; none, observation and discharge, with follow-up at EMWATCH, EMACC or PC clinic.',
     run(v){
       if (!v.r_set) return null;
@@ -4418,7 +4629,7 @@ const CALCS = {
     }},
   svt:{t:'SVT: instability and drugs', g:'cardio', src:'Ebook p55–56', path:'#svt', kw:'svt supraventricular tachycardia adenosine verapamil amiodarone esmolol cardioversion valsalva',
     sub:'Signs of instability first, then the ebook\'s drugs to terminate SVT, with esmolol worked out by weight.',
-    fields:[{k:'u', type:'check', label:'Signs of instability? Tick each one present', stop:true, items:() => P.svt.nodes.unst.items}, ['wt','Weight','kg']],
+    fields:[{k:'u', type:'check', none:true, label:'Signs of instability? Tick each one present', stop:true, items:() => P.svt.nodes.unst.items}, ['wt','Weight','kg']],
     note:'From the ebook\'s SVT pathway: any sign of instability, consult EP for synchronised cardioversion, then admit; none, vagal manoeuvres first, then the drugs in its table.',
     run(v){
       const outs = [], w = v.wt;
@@ -4427,7 +4638,7 @@ const CALCS = {
         : {cls:'next', h:'Stable: vagal manoeuvres first', p:P.svt.nodes.vagal.items.join(' ') + '.', href:'#svt--vagal', link:'Open the pathway step'};
       if (!w) outs.push(['Esmolol by weight', 'Enter the weight', 'warn', 'The esmolol rates are given per kg']);
       else {
-        const bad = badWt(w);
+        const bad = adultWt(w);
         if (bad) outs.push(...bad);
         else {
           outs.push(['Esmolol loading, over 1 min', fx(0.5 * w) + ' mg/min', 'warn', '0.5 mg/kg/min']);
@@ -4436,11 +4647,12 @@ const CALCS = {
           outs.push(['Esmolol maximum', fx(0.3 * w) + ' mg/min', 'bad', '0.3 mg/kg/min']);
         }
       }
-      return {outs, verdict, lists:[{h:'Drugs used to terminate SVT, as the ebook gives them', rows:tableOf('svt', 'terminate SVT').rows.map(r => [r[0], r[1] + (r[2] ? '. Precautions: ' + r[2] : '')])}]};
+      return {outs, verdict, lists:w && w < ADULT_KG ? null : [{h:'Drugs used to terminate SVT, as the ebook gives them', rows:tableOf('svt', 'terminate SVT').rows.map(r => [r[0], r[1] + (r[2] ? '. Precautions: ' + r[2] : '')])}],
+        also:w && w < ADULT_KG ? null : tableOf('svt', 'terminate SVT')};
     }},
   htn:{t:'Hypertensive urgency', g:'cardio', src:'Ebook p38–40', path:'#hypertensive-urgency', kw:'hypertension blood pressure bp urgency emergency antihypertensive captopril perindopril amlodipine nifedipine',
     sub:'Target organ damage first, then any of the ebook\'s antihypertensives in the ED, with its contraindications.',
-    fields:[{k:'t', type:'check', label:'New or progressive target organ damage? Tick each one present', stop:true, items:() => P['hypertensive-urgency'].nodes.tod.items},
+    fields:[{k:'t', type:'check', none:true, label:'New or progressive target organ damage? Tick each one present', stop:true, items:() => P['hypertensive-urgency'].nodes.tod.items},
       ['drug', 'Antihypertensive in the ED (* preferred in the ebook)', '', [['', 'Choose a drug'], ...tableOf('hypertensive-urgency', 'antihypertensives').rows.map(r => [r[0], r[0] + ' (' + r[1] + ')'])]]],
     note:'From the ebook\'s hypertensive urgency pathway: any new or progressive target organ damage, manage as a hypertensive emergency; none, rest and recheck. Drugs from its Table 1.0, contraindications from its Table 1.1.',
     run(v){
@@ -4456,6 +4668,7 @@ const CALCS = {
         outs.push(['Maximum dose', row[4], 'warn', '']);
         outs.push(['Onset, then peak', `${row[3]} h, peak ${row[5]} h`, '', '']);
         if (ci) outs.push([`Contraindications: ${ci[0]}`, ci[1] ? 'Check these' : 'Possible only', 'bad', (ci[1] ? 'Compelling: ' + ci[1] + '. ' : '') + (ci[2] ? 'Possible: ' + ci[2] + '.' : '')]);
+        else outs.push(['Contraindications', 'Not in the ebook\'s table', 'warn', `Its table of contraindications has no row for this class (${row[1]})`]);
       }
       return outs.length || verdict ? {outs, verdict} : null;
     }},
@@ -4464,10 +4677,13 @@ const CALCS = {
     fields:[['h','Hours since ingestion','h'], {k:'at', type:'time', label:'Or the time it was taken'}],
     note:'From the ebook\'s paracetamol overdose pathway: under 2 hours, activated charcoal; 2 to 8 hours, serum paracetamol and LFT at 4–8 hours (the nomogram if the results are back within 8 hours of ingestion, otherwise N-acetylcysteine); 8 to 24 hours and over 24 hours, start N-acetylcysteine and measure the paracetamol level and LFT.',
     run(v){
-      let h = v.h > 0 ? v.h : null, from = '';
-      if (h == null && v.at){
-        const [hh, mm] = v.at.split(':').map(Number), now = new Date(), d = now.getHours() * 60 + now.getMinutes() - (hh * 60 + mm);
-        h = (d < 0 ? d + 1440 : d) / 60; from = `Taken at ${v.at}: about ${fx(h)} hours ago, if within the last 24 hours`;
+      let h = v.h_in ? v.h : null, from = '', shown = asTyped(v.h) + ' h';
+      if (h != null && h > 1000) return [['Hours since ingestion', 'Check the number', 'warn', '']];
+      const both = h != null && !!v.at;
+      if (v.at){
+        const [hh, mm] = v.at.split(':').map(Number), now = new Date(), d0 = now.getHours() * 60 + now.getMinutes() - (hh * 60 + mm), d = d0 < 0 ? d0 + 1440 : d0;
+        if (!both){ h = d / 60; shown = (d >= 60 ? Math.floor(d / 60) + ' h ' : '') + d % 60 + ' min'; from = `Taken at ${v.at}, if within the last 24 hours`; }
+        else from = `The hours you typed are used. By the clock it was ${Math.floor(d / 60)} h ${d % 60} min ago: clear one of the two`;
       }
       if (h == null) return null;
       const band = h < 2 ? 'u2' : h < 8 ? 'u8' : h === 8 ? 'e8' : h <= 24 ? 'u24' : 'o24';
@@ -4478,7 +4694,7 @@ const CALCS = {
         u24:{h:'8 to 24 hours: commence N-acetylcysteine infusion', p:'Measure serum paracetamol and LFT. Paracetamol above the nomogram line, or ALT 50 U/L or more: full-dose N-acetylcysteine and admit.', href:'#paracetamol-overdose--nac'},
         o24:{h:'Over 24 hours: commence N-acetylcysteine infusion', p:'Measure serum paracetamol and LFT. Paracetamol over 10 mg/L (66 µmol/L), or ALT 50 U/L or more: full-dose N-acetylcysteine and admit.', href:'#paracetamol-overdose--nac24'}
       };
-      return {outs:[['Time since ingestion', fx(h) + ' h', '', from || {u2:'Under 2 hours', u8:'2 to 8 hours', e8:'Exactly 8 hours', u24:'8 to 24 hours', o24:'Over 24 hours'}[band]]],
+      return {outs:[['Time since ingestion', shown, both ? 'warn' : '', from || {u2:'Under 2 hours', u8:'2 to 8 hours', e8:'Exactly 8 hours', u24:'8 to 24 hours', o24:'Over 24 hours'}[band]]],
         verdict:{cls:'next', link:'Open the pathway step', ...V[band]},
         gap:'The ebook does not give the activated charcoal dose, the N-acetylcysteine regimen or which nomogram treatment line to use.' + (band === 'e8' ? ' It does not say which band exactly 8 hours belongs to.' : '')};
     }},
@@ -4504,10 +4720,11 @@ const CALCS = {
     note:'From the ebook\'s anaphylaxis pathway: remove the allergen, give oxygen and IM adrenaline, and monitor the blood pressure, pulse oximetry and ECG; then the drugs in its table.',
     run(v){
       const w = v.wt, outs = [];
+      if (w && w < ADULT_KG) return {outs:adultWt(w), verdict:{cls:'refer', h:'A child: use the child\'s doses', p:'The ebook\'s table gives one adult dose for each drug and no child doses.', href:'#calc-panaph', link:'Child: anaphylaxis doses'}};
       if (!w) outs.push(['IV fluids: NS bolus', 'Enter the weight', 'warn', '10–20 ml/kg']);
       else { const bad = badWt(w); if (bad) outs.push(...bad); else outs.push(['IV fluids: NS bolus', `${Math.round(10 * w)}–${Math.round(20 * w)} ml`, 'good', '10–20 ml/kg']); }
       return {outs, lists:[{h:'Drugs in anaphylaxis, as the ebook gives them', rows:tableOf('anaphylaxis', 'Drugs').rows.map(r => [r[0], r[1]])}],
-        gap:'The ebook\'s table gives one dose for each drug and no child doses.'};
+        also:tableOf('anaphylaxis', 'Drugs'), gap:'The ebook\'s table gives one dose for each drug and no child doses.'};
     }},
   /* Snakebite (MOH Guideline: Management of Snakebite, 2017; spec in sources/snakebite/calc-spec.md). The 20-minute whole blood
      clotting test (4.5.9, p39; 7.5.3 and 7.6.1, p75): when to tip the tube, how to read it, when to recheck after antivenom. */
@@ -4533,22 +4750,22 @@ const CALCS = {
     sub:'The product and starting dose by snake and region, how to give it, when to repeat it, and the reaction doses, child doses by weight.',
     fields:v => {
       const bor = v.reg === 'bor', F = [
-        {k:'reg', type:'seg', label:'Where the bite happened', re:true, opts:[['pen', 'Peninsular Malaysia'], ['bor', 'Sabah and Sarawak']]},
-        {k:'grp', type:'seg', label:'The snake', nodef:true, re:true, opts:[['cobra', 'Cobra'], ['krait', 'Krait'], ['pv', 'Pit viper'], ['sea', 'Sea snake'], ['coral', 'Coral snake'], ['keel', 'Red-necked keelback'], ['unk', 'Not identified']]}];
+        {k:'reg', type:'seg', label:'Where the bite happened', re:true, clears:['sp', 'env'], opts:[['pen', 'Peninsular Malaysia'], ['bor', 'Sabah and Sarawak']]},
+        {k:'grp', type:'seg', label:'The snake', nodef:true, re:true, clears:['sp', 'env', 'syn'], opts:[['cobra', 'Cobra'], ['krait', 'Krait'], ['pv', 'Pit viper'], ['sea', 'Sea snake'], ['coral', 'Coral snake'], ['keel', 'Red-necked keelback'], ['unk', 'Not identified']]}];
       if (v.grp === 'cobra') F.push({k:'sp', type:'seg', label:'Which cobra', nodef:true, re:true, opts:[['mono', 'Monocled'], ['spit', 'Equatorial spitting'], ['king', 'King cobra']]});
       if (v.grp === 'cobra' && (v.sp === 'mono' || v.sp === 'spit')) F.push({k:'env', type:'seg', label:'Envenoming', nodef:true, opts:[['loc', 'Local'], ['sys', 'Systemic']]});
       if (v.grp === 'krait') F.push({k:'sp', type:'seg', label:'Which krait', nodef:true, opts:[['mk', 'Malayan'], ['bk', 'Banded'], ['rhk', 'Red-headed']]});
       if (v.grp === 'pv') F.push({k:'sp', type:'seg', label:'Which pit viper', nodef:true, opts:[['mpv', 'Malayan pit viper'], ['gpv', 'A green pit viper'], ['wag', bor ? 'Bornean keeled' : 'Wagler\'s (temple)'], ['blank', bor ? 'Sabah green' : 'Leaf-nose palm, Sumatran or mountain']]});
       if (v.grp === 'unk') F.push({k:'syn', type:'seg', label:'The main syndrome', nodef:true, opts:[['par', 'Paralysis'], ['bleed', 'Bleeding or not clotting'], ['myo', 'Muscle pain, dark urine'], ['loc', 'Local swelling only']]});
-      F.push({k:'age', type:'seg', label:'Patient', re:true, opts:[['ad', 'Adult'], ['ch', 'Child']]});
-      if (v.age === 'ch') F.push(['wt', 'Weight', 'kg']);
+      F.push({k:'pt', type:'seg', label:'Patient', re:true, opts:[['ad', 'Adult'], ['ch', 'Child']]}); /* its own key: the children's age band, shared until 27 Dec 2026, turned a child into an adult */
+      if (v.pt === 'ch') F.push(['wt', 'Weight', 'kg']);
       F.push({k:'end', type:'time', label:'The infusion ended at (optional)'});
       return F;
     },
     note:'The choice of antivenom is for a doctor trained in snakebite management (7.3.1, p69): confirm it with the EP. Stocks differ between hospitals: ask the pharmacist; RECS can help share stock (7.3, p67). Never the Indian polyvalent antivenom: it is not appropriate for Malaysian snakes (Table 14 note, p68). Nothing you enter is saved.',
     run(v){
       if (!v.grp) return null;
-      const bor = v.reg === 'bor', ch = v.age === 'ch', w = ch ? v.wt : null, gaps = [], outs = [];
+      const bor = v.reg === 'bor', kid = v.pt === 'ch', big = kid && v.wt >= KID_KG, ch = kid && !big, w = kid ? v.wt : null, /* from 50 kg a child has the adult doses, as in every children's calculator */ gaps = [], outs = [];
       const NPAV = 'QSMI Neuro Polyvalent Snake Antivenom (NPAV)', HPAV = 'QSMI Haemato Polyvalent Snake Antivenom (HPAV)';
       let first = null, second = null, dose = null, next = null, src = '', clot = false, notes = [];
       const sp = v.sp, notBorneo = bor && ['mono', 'mk', 'mpv'].includes(sp);
@@ -4568,7 +4785,7 @@ const CALCS = {
         notes.push(['Paralysis', 'Krait and sea snake paralysis may not respond to antivenom: if it is not halted, urgent intubation and ventilation (7.5.5, p75)']);
       } else if (v.grp === 'coral'){
         return {outs:[['Antivenom', 'None available', 'warn', 'No antivenom is known to work against coral snakes (p64; Table 15, p71)']],
-          lists:[{h:'If paralysis develops: consider an anticholinesterase (6.5.4, p56 to 57)', rows:[['First', 'Record the baseline signs'], ['Atropine IV', ch ? (w > 0 ? `${r1(0.05 * w)} mg (50 µg/kg)` : '50 µg/kg: enter the weight') : '0.6 mg'], ['Then neostigmine IM', ch ? (w > 0 ? `${r1(0.04 * w * 100) / 100} mg (0.04 mg/kg)` : '0.04 mg/kg') : '0.02 mg/kg'], ['Watch', '30-60 minutes for less ptosis and better ventilatory capacity'], ['A clear response', 'Neostigmine 0.5-2.5 mg every 1-3 hours, at most 10 mg in 24 hours (child 0.01-0.04 mg/kg every 2-4 hours), with atropine']]}],
+          lists:[{h:'If paralysis develops: consider an anticholinesterase (6.5.4, p56 to 57)', rows:[['First', 'Record the baseline signs'], ['Atropine IV', ch ? (w > 0 ? `${r1(0.05 * w)} mg (50 µg/kg)${0.05 * w > .6 ? ': more than the guideline\'s adult 0.6 mg, so ask the EP' : ''}` : '50 µg/kg: enter the weight') : '0.6 mg'], ['Then neostigmine IM', ch ? (w > 0 ? `${r1(0.04 * w * 100) / 100} mg (0.04 mg/kg)` : '0.04 mg/kg') : '0.02 mg/kg'], ['Watch', '30-60 minutes for less ptosis and better ventilatory capacity'], ['A clear response', 'Neostigmine 0.5-2.5 mg every 1-3 hours, at most 10 mg in 24 hours (child 0.01-0.04 mg/kg every 2-4 hours), with atropine']]}],
           verdict:{cls:'refer', h:'No antivenom: support breathing, and ask the EP', p:'Coral: consider neostigmine with atropine (Table 15, p71).', href:'#snakebite-moh--coral', link:'Coral snakes in the guideline'},
           gap:null};
       } else if (v.grp === 'keel'){
@@ -4580,7 +4797,7 @@ const CALCS = {
         if (!sp) return [['The snake', 'Choose the pit viper', 'warn', '']];
         if (sp === 'wag') return {outs:[['Antivenom', 'None available', 'warn', 'Usually not indicated: no antivenom, HPAV included, has been shown to neutralise its venom, and bites are generally not lethal (p65)']], verdict:{cls:'next', h:'No antivenom: observe and treat the bite', p:'Those pit vipers: usually not indicated (Tables 15 and 16).', href:'#snakebite-moh--wag', link:'In the guideline'}, gap:null};
         if (sp === 'blank') return {outs:[['Antivenom and dose', 'Blank in print', 'warn', bor ? 'Table 16 leaves the Sabah green pit viper blank (p73)' : 'Table 15 leaves the leaf-nose palm, Sumatran and mountain pit vipers blank (p71)']],
-          lists:[{h:'Facts beside it, not a dose', rows:[['Sabah and Sarawak', 'Table 16 gives the Sumatran pit viper the green pit viper antivenin, 3 vials (p74)'], ['Cross-cover', 'Green pit viper antivenom and HPAV are considered to cross-neutralise most Trimeresurus species (p65)']]}],
+          lists:[{h:'Facts beside it, not a dose', rows:[['Sabah and Sarawak', 'Table 16 gives the Sumatran pit viper the green pit viper antivenin, 3 vials (p74)'], ['Cross-cover', 'Green pit viper antivenom and HPAV are considered to cross-neutralise most of the Trimeresurus complex (p65)' + (bor ? '' : '. The mountain pit viper is not in it (Table 3, p10)')], ...(bor ? [] : [['At HKL', 'The dosing guide\'s first choice for these three is green pit viper antivenom, 3 vials to start (January 2026, p190): "Not available in HKL", so ask the Pharmacy to borrow it (p191). Its second choice is the haemato polyvalent, 3 vials to start, collected from the A&E Pharmacy with a PS signed by the EP (p192 to 193)']])]}], links:bor ? null : [['dg:190', 'Dosing guide p190: green pit viper'], ['dg:192', 'Dosing guide p192: haemato polyvalent']],
           verdict:{cls:'refer', h:'Ask the EP or an expert', p:'The guideline\'s cell is blank at the page break.', href:'#snakebite-moh--gpv', link:'Pit vipers in the guideline'}, gap:'Not in the guideline: the cell is blank. Ask the EP or an expert.'};
         clot = true;
         if (sp === 'mpv'){ first = 'QSMI Malayan Pit Viper Antivenin'; second = HPAV; dose = '4 vials'; next = 'At 6 hours'; src = 'Table 15, p71'; notes.push(['Cross-cover', 'Malayan pit viper antivenom does not cover the green pit vipers (p64)']); notes.push(['3 or 4 vials', 'The guide follows Table 15\'s 4 vials (p71), the guide owner\'s decision of 10 Nov 2026; the guideline\'s own case photo shows 3 vials (p37), and the MST book prints 3 (p47)']); }
@@ -4598,11 +4815,19 @@ const CALCS = {
       if (first){
         outs.push(['Antivenom', first, 'good', 'First choice · ' + src], ['Second choice', second, second === 'Nil' || second.startsWith('Blank') ? 'warn' : 'good', ''], ['Starting dose', dose, 'good', 'The same dose at every age, in pregnancy and with comorbidities; no contraindication (6.6, p58)'], ['Next dose', next, 'good', 'According to the clinical signs and symptoms (Tables 15 and 16)']);
       }
+      const PS = 'from the A&E Pharmacy with a PS signed by the EP', hk = v.grp === 'cobra' ? (sp === 'king' ? ['Held by the Pharmacy', 'King cobra antivenom: collect it ' + PS + ' (p194)', 194] : ['Held by the Pharmacy', 'Cobra antivenom: collect it ' + PS + ' (p189)', 189])
+        : v.grp === 'krait' ? (sp === 'rhk' ? ['Held by the Pharmacy', 'Neuro polyvalent: collect it ' + PS + ' (p195 to 196)', 195] : ['Neuro polyvalent, 5 vials', 'Neither krait antivenin is listed. This is its second choice for both kraits: collect it ' + PS + ' (p195 to 196)', 195])
+        : v.grp === 'sea' ? ['None listed', 'No sea snake antivenom is in the dosing guide or on the ED pharmacy list: ask the Pharmacy or RECS']
+        : sp === 'mpv' ? ['Haemato polyvalent, 4 vials', 'The Malayan pit viper antivenin is not listed. This is the second choice: collect it ' + PS + ' (p192 to 193)', 192]
+        : sp === 'gpv' ? ['Haemato polyvalent, 3 vials', 'Green pit viper antivenom is "Not available in HKL": the Pharmacy borrows it (p191). This is the second choice: collect it ' + PS + ' (p192 to 193)', 192]
+        : v.syn === 'myo' ? ['None listed', 'No sea snake antivenom is in the dosing guide or on the ED pharmacy list: ask the Pharmacy or RECS'] : v.syn === 'par' ? ['Held by the Pharmacy', 'Neuro polyvalent: collect it ' + PS + ' (p195 to 196)', 195] : v.syn === 'bleed' ? ['Held by the Pharmacy', 'Haemato polyvalent: collect it ' + PS + ' (p192 to 193)', 192] : null;
+      if (hk) outs.push(['At HKL', hk[0], hk[0] === 'None listed' ? 'warn' : '', hk[1] + '. ED dosing guide, January 2026']);
       if (notBorneo) notes.unshift(['Region', 'Not in Borneo: the Malayan pit viper, monocled cobra and Malayan krait (p74). The guideline gives no instruction for this case']);
       /* how to give it, with a child's doses by weight */
       const wOk = !ch || (w > 0 && w <= 100);
-      if (ch && !(w > 0)) outs.push(['Child', 'Enter the weight', 'warn', 'For the adrenaline and the dilution volume; the antivenom dose itself does not change']);
-      if (ch && w > 100) outs.push(['Weight', 'Enter 1 to 100 kg', 'warn', '']);
+      if (kid && !(w > 0)) outs.push(['Child', 'Enter the weight', 'warn', 'For the adrenaline and the dilution volume; the antivenom dose itself does not change']);
+      if (kid && w > 100) outs.push(['Weight', 'Enter 1 to 100 kg', 'warn', '']);
+      if (big) outs.push(['Doses', 'As for an adult', '', 'From 50 kg: by weight they would pass the guideline\'s adult doses']);
       outs.push(['Adrenaline ready before starting', ch ? (wOk && w ? r1(0.01 * w * 100) / 100 + ' mg' : '0.01 mg/kg') : '0.5 mg', 'good', ch ? '0.01 mg/kg of 1 mg/ml (1 in 1,000); the guideline gives no child maximum (adult 0.5 mg)' : '0.5 ml of 1 mg/ml (1 in 1,000) (p69)']);
       outs.push(['Dilute in', ch ? (wOk && w ? `${Math.round(5 * w)}-${Math.round(10 * w)} ml` : '5-10 ml/kg') : '250-500 ml', 'good', 'Normal saline or D5%' + (ch ? ', 5-10 ml/kg' : '') + '; with a volume concern, 5-10 ml/kg or undiluted (6.6.3 to 6.6.4, p58)']);
       if (v.end && clot){ const [h, mi] = v.end.split(':').map(Number), d = (h * 60 + mi + 360) % 1440; outs.push(['Recheck the clotting at', String(Math.floor(d / 60)).padStart(2, '0') + ':' + String(d % 60).padStart(2, '0'), 'good', '6 hours after the infusion ended (7.6.1, p75)']); }
@@ -4612,7 +4837,7 @@ const CALCS = {
       if (notes.length) lists.unshift({h:'Notes for this snake', rows:notes});
       if (!v.end && clot) gaps.push('Enter when the infusion ended to get the time to recheck the clotting.');
       if (ch && w > 0 && Math.round(4 * w) > 200) gaps.push('Hydrocortisone is capped at the child maximum of 200 mg.');
-      return {outs, lists, verdict:{cls:'refer', h:'Confirm with the EP before you give it', p:'The choice of antivenom is for a doctor trained in snakebite management (7.3.1, p69). Never the Indian polyvalent antivenom (p68).', href:'#snakebite-moh--which', link:'Antivenom in the guideline'}, gap:gaps.join(' ') || null};
+      return {outs, lists, verdict:{cls:'refer', h:'Confirm with the EP before you give it', p:'The choice of antivenom is for a doctor trained in snakebite management (7.3.1, p69). Never the Indian polyvalent antivenom (p68).', href:'#snakebite-moh--which', link:'Antivenom in the guideline'}, gap:gaps.join(' ') || null, links:hk && hk[2] ? [['dg:' + hk[2], 'Dosing guide p' + hk[2]]] : null};
     }},
   kids:{t:'Child doses', g:'kids', src:'Department posters', path:'#children', kw:'paediatric prednisolone salbutamol puffs ipratropium croup dexamethasone adrenaline ors',
     sub:'Asthma, croup and ORS doses by weight, from the department\'s posters and notes.',
@@ -4634,7 +4859,7 @@ const CALCS = {
     }}, /* the protocol's own scores and doses: pas, croup, pdehy, ppcm below */
   soap:{t:'Dehydration check (SOAP)', g:'kids', src:'Paediatrics 101 notes', path:'#children--dehyd', kw:'diarrhoea gastroenteritis child dehydration ors sunken eyes skin turgor',
     sub:'Count the four SOAP signs in a child with diarrhoea, with the ORS volumes by weight.',
-    fields:[['wt','Weight','kg'], {k:'s', type:'check', label:'Tick each sign you find', items:() => [['S: sunken eyes'], ['O: offer water (how the child drinks)'], ['A: activeness'], ['P: pinch (skin turgor)']]}],
+    fields:[['wt','Weight','kg'], {k:'s', type:'check', none:true, label:'Tick each sign you find', items:() => [['S: sunken eyes'], ['O: offer water (how the child drinks)'], ['A: activeness'], ['P: pinch (skin turgor)']]}],
     note:'From Paediatrics 101, Dr Alza\'s simple notes (department teaching notes): fewer than 2 signs, under 5% dehydrated; 2 or more signs, 5–10%; all 4 signs, over 10%. ORS 10 ml/kg after each loose stool; moderate dehydration, 75 ml/kg over 4 hours.',
     run(v){
       const out = [];
@@ -4661,7 +4886,7 @@ const CALCS = {
      2025. Group C: each score's own paper or owner (P['ed-scores']). Nothing is copied from MDCalc. Nothing is saved. */
   timi:{t:'TIMI risk score (UA/NSTEMI)', g:'cardio', src:'ACS CPG 2026, Appendix IV', path:'#acs-cpg--timi', kw:'timi unstable angina nstemi chest pain risk acs troponin obsess',
     sub:'The seven variables of Appendix IV, and where the CPG\'s rule-out takes the total.',
-    fields:[{k:'t', type:'check', label:'Tick each one present at admission', pts:true, items:() => P['acs-cpg'].nodes.timi.items}],
+    fields:[{k:'t', type:'check', none:true, label:'Tick each one present at admission', pts:true, items:() => P['acs-cpg'].nodes.timi.items}],
     note:'ACS CPG (1st edition, 2026), Appendix IV (p164): the sum of 7 variables at admission. Flowchart 6, only after the serial troponins and with the patient pain free: a TIMI for UA/NSTEMI score of 0 or 1 is discharged and 2 or more is the indeterminate group; Appendix IV and Table 7 call 2 or less low risk. The ebook\'s Obsess protocol asks for TIMI under 1.',
     run(v){
       if (!v.t_set) return null;
@@ -4724,7 +4949,7 @@ const CALCS = {
     }},
   wellspe:{t:'Wells score (PE)', g:'cardio', src:'VTE CPG 2013, Table 3.1.2', path:'#vte-cpg--pewells', kw:'wells pe pulmonary embolism ctpa lmwh vte',
     sub:'PE likely or unlikely, and the CPG\'s next step.',
-    fields:[{k:'w', type:'check', label:'Tick each one present', pts:true, items:() => P['vte-cpg'].nodes.pewells.items}],
+    fields:[{k:'w', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P['vte-cpg'].nodes.pewells.items}],
     note:'VTE CPG (2013), Table 3.1.2 (p45), in the guide\'s own words: PE likely above 4 points, PE unlikely at 4 points or fewer. Its algorithm (p47): PE likely, cover with LMWH and a CTPA the same day or within 24 hours, then a bilateral CUS if the CTPA is negative; PE unlikely, exclude PE. Tested in non-pregnant patients.',
     run(v){
       if (!v.w_set) return null;
@@ -4746,19 +4971,20 @@ const CALCS = {
     }},
   chads:{t:'CHA2DS2-VASc (AF)', g:'cardio', src:'AF CPG 2012, Table 12', path:'#ed-scores--chads', kw:'cha2ds2-vasc chads2 af atrial fibrillation stroke risk anticoagulation oac aspirin',
     sub:'Stroke risk in non-valvular AF, its yearly stroke rate, and the antithrombotic approach the CPG sets for it.',
-    fields:[{k:'ag', type:'seg', label:'Age', opts:[['0', 'Under 65'], ['65', '65 to 74'], ['75', '75 or over']]},
-      {k:'c', type:'check', label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.chads.items.filter(r => !/^Age /.test(r[0]))}],
+    fields:[{k:'ag', type:'seg', nodef:true, label:'Age', opts:[['0', 'Under 65'], ['65', '65 to 74'], ['75', '75 or over']]},
+      {k:'c', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.chads.items.filter(r => !/^Age /.test(r[0]))}],
     note:'Management of Atrial Fibrillation CPG (2012), Table 12 (p29), in the guide\'s own words: the risk factors with their points (maximum 9), the adjusted stroke rate by score, and the approach to thromboprophylaxis.',
     run(v){
-      if (!v.c_set && v.ag === '0') return null;
+      if (!v.c_set && !v.ag) return null;
+      const ask = toAnswer([[v.ag, 'the age'], [v.c_set, LIST_ANS]]); if (ask) return ask;
       const it = P['ed-scores'].nodes.chads.items, ap = v.ag === '75' ? it.find(r => /75 or over/.test(r[0]))[1] : v.ag === '65' ? it.find(r => /65 to 74/.test(r[0]))[1] : 0, s = v.c_sum + ap;
       const r = bandOut('ed-scores', 'chads', s, ['good', 'warn', 'bad'], 'CHA2DS2-VASc', s + ' of 9', {min:-0.5, max:9.5, v:s, bands:[[-0.5, 0.5, 'good'], [0.5, 1.5, 'warn'], [1.5, 9.5, 'bad']]}, [['#calc-hasbled', 'HAS-BLED']]);
-      r.outs.push(['Adjusted stroke rate', CHADS_RATE[s] + ' a year', 'good', 'Table 12c, by score']);
+      r.outs.push(['Adjusted stroke rate', CHADS_RATE[s] + ' a year', r.outs[0][2], 'Table 12c, by score']);
       return r;
     }},
   hasbled:{t:'HAS-BLED (AF)', g:'cardio', src:'AF CPG 2012, Table 14', path:'#ed-scores--hasbled', kw:'has-bled hasbled bleeding risk anticoagulation af warfarin',
     sub:'Bleeding risk on antithrombotic therapy in AF.',
-    fields:[{k:'b', type:'check', label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.hasbled.items}],
+    fields:[{k:'b', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.hasbled.items}],
     note:'AF CPG (2012), Table 14 and its keypoint (p42), in the guide\'s own words: a score of 3 or more indicates high risk, needing some caution and regular review once antithrombotic therapy starts. The step gives the footnote\'s definitions; a symbol is lost in its print (Still to confirm).',
     run(v){
       if (!v.b_set) return null;
@@ -4772,12 +4998,13 @@ const CALCS = {
     run(v){ return bandsRun(v, 'mw', MEWS_ROWS, s => s >= 5 ? 2 : s >= 3 ? 1 : 0, 'MEWS', ['good', 'warn', 'bad'], 'ed-scores', 'mews', 14); }},
   abcd2:{t:'ABCD2 score (TIA)', g:'head', src:'Johnston et al., Lancet 2007', path:'#ed-scores--abcd2', kw:'abcd2 abcd tia transient ischaemic attack stroke risk',
     sub:'Early stroke risk after a TIA, and where the ebook\'s TIA route takes it.',
-    fields:[{k:'a', type:'check', label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.abcd2.items.filter(r => !/^(Clinical feature|Duration)/.test(r[0]))},
-      {k:'cf', type:'seg', label:'Clinical features', opts:[['none', 'Neither'], ['speech', 'Speech impairment without weakness'], ['weak', 'Unilateral weakness']]},
-      {k:'du', type:'seg', label:'Duration', opts:[['0', 'Under 10 min'], ['10', '10 to 59 min'], ['60', '60 min or longer']]}],
+    fields:[{k:'a', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.abcd2.items.filter(r => !/^(Clinical feature|Duration)/.test(r[0]))},
+      {k:'cf', type:'seg', nodef:true, label:'Clinical features', opts:[['none', 'Neither'], ['speech', 'Speech impairment without weakness'], ['weak', 'Unilateral weakness']]},
+      {k:'du', type:'seg', nodef:true, label:'Duration', opts:[['0', 'Under 10 min'], ['10', '10 to 59 min'], ['60', '60 min or longer']]}],
     note:'Johnston SC et al. Lancet 2007;369:283-92 (abstract), in the guide\'s own words: score 0 to 3 low risk (2-day stroke risk 1.0%), 4 to 5 moderate (4.1%), 6 to 7 high (8.1%). The ebook\'s TIA route calls over 3 high.',
     run(v){
-      if (!v.a_set && v.cf === 'none' && v.du === '0') return null;
+      if (!v.a_set && !v.cf && !v.du) return null;
+      const ask = toAnswer([[v.a_set, LIST_ANS], [v.cf, 'the clinical features'], [v.du, 'the duration']]); if (ask) return ask;
       const it = P['ed-scores'].nodes.abcd2.items, pt = re => it.find(r => re.test(r[0]))[1];
       const s = v.a_sum + (v.cf === 'weak' ? pt(/unilateral weakness/) : v.cf === 'speech' ? pt(/speech impairment/) : 0) + (v.du === '60' ? pt(/60 min or longer/) : v.du === '10' ? pt(/10 to 59 min/) : 0);
       const r = bandOut('ed-scores', 'abcd2', s, ['good', 'bad'], 'ABCD2', s + ' of 7', {min:-0.5, max:7.5, v:s, bands:[[-0.5, 3.5, 'good'], [3.5, 5.5, 'warn'], [5.5, 7.5, 'bad']]}, [['#stroke-tia', 'Ebook: stroke and TIA']]);
@@ -4812,7 +5039,7 @@ const CALCS = {
       if (v.yrs < 18 || v.yrs > 120) return [['Age', 'Enter 18 to 120 years', 'warn', '']];
       const cut = v.yrs >= 50 ? v.yrs * 10 : 500, out = [['Cut-off', cut + ' \u00b5g/L', 'good', v.yrs >= 50 ? 'Age \u00d7 10, from age 50' : 'Under 50: the conventional 500 \u00b5g/L']];
       if (v.dd && v.dd < 50) return {outs:out.concat([['D-dimer ' + v.dd, 'Check the unit', 'warn', 'Enter \u00b5g/L: 500 \u00b5g/L is 0.5 mg/L']])};
-      if (v.dd) out.push(['D-dimer ' + v.dd + ' \u00b5g/L', v.dd < cut ? 'Below the cut-off' : 'At or above the cut-off', v.dd < cut ? 'good' : 'bad', v.dd < cut ? 'ADJUST-PE: 1 of 331 untreated between 500 and the cut-off had an event in 3 months' : 'Not ruled out by D-dimer']);
+      if (v.dd) out.push(['D-dimer ' + v.dd + ' \u00b5g/L', v.dd < cut ? 'Below the cut-off' : 'At or above the cut-off', v.dd < cut ? 'good' : 'bad', v.dd >= cut ? 'Not ruled out by D-dimer' : v.dd >= 500 ? 'ADJUST-PE: 1 of 331 untreated between 500 and the cut-off had an event in 3 months' : 'Below the conventional 500 \u00b5g/L as well']);
       return {outs:out, gap:'Only with a highly sensitive assay: check which D-dimer your laboratory runs (VTE CPG, p46; Still to confirm).', links:[['#calc-wellspe', 'Wells score (PE)'], ['#ed-scores--ddimer', 'The step and its source']]};
     }},
   sfsr:{t:'San Francisco Syncope Rule', g:'cardio', src:'Quinn et al., Ann Emerg Med 2004, 2006', path:'#ed-scores--sfsr', kw:'san francisco syncope rule chess faint collapse syncope serious outcome',
@@ -4822,28 +5049,31 @@ const CALCS = {
     run(v){ return anyRun(v, 'f', 'ed-scores', 'sfsr', 'San Francisco Syncope Rule', ['Not low risk', 'Low risk by the rule'], [['#calc-syncope', 'The ebook\'s syncope risk check'], ['#calc-csrs', 'Canadian Syncope Risk Score']]); }},
   csrs:{t:'Canadian Syncope Risk Score', g:'cardio', src:'Thiruganasambandamoorthy et al., CMAJ 2016', path:'#ed-scores--csrs', kw:'canadian syncope risk score csrs faint collapse syncope troponin qtc vasovagal',
     sub:'The 30-day risk of a serious adverse event after syncope, from Figure 2.',
-    fields:[{k:'c', type:'check', label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.csrs.items.filter(r => !/^Diagnosis in emergency/.test(r[0]))},
-      {k:'dx', type:'seg', label:'Diagnosis in the emergency department', opts:[['none', 'Neither'], ['vv', 'Vasovagal syncope'], ['card', 'Cardiac syncope']]}],
+    fields:[{k:'c', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.csrs.items.filter(r => !/^Diagnosis in emergency/.test(r[0]))},
+      {k:'dx', type:'seg', nodef:true, label:'Diagnosis in the emergency department', opts:[['none', 'Neither'], ['vv', 'Vasovagal syncope'], ['card', 'Cardiac syncope']]}],
     note:'Thiruganasambandamoorthy V et al. CMAJ 2016;188:E289-98, Figure 2, in the guide\'s own words: adults with syncope within 24 hours, score \u22123 to 11. The paper derived the score; its later validation was not read here.',
     run(v){
-      if (!v.c_set && v.dx === 'none') return null;
+      if (!v.c_set && !v.dx) return null;
+      const ask = toAnswer([[v.c_set, LIST_ANS], [v.dx, 'the diagnosis in the emergency department']]); if (ask) return ask;
       const it = P['ed-scores'].nodes.csrs.items, dp = re => it.find(r => re.test(r[0]))[1];
       const s = v.c_sum + (v.dx === 'vv' ? dp(/vasovagal syncope$/) : v.dx === 'card' ? dp(/cardiac syncope$/) : 0), risk = CSRS_RISK.find(r => r[0] === s);
       const r = bandOut('ed-scores', 'csrs', s, ['good', 'good', 'warn', 'bad', 'bad'], 'Canadian Syncope Risk Score', String(s), {min:-3.5, max:11.5, v:s, bands:[[-3.5, 0.5, 'good'], [0.5, 3.5, 'warn'], [3.5, 11.5, 'bad']]}, [['#syncope', 'Ebook: syncope'], ['#calc-sfsr', 'San Francisco Syncope Rule']]);
-      if (risk) r.outs.push(['30-day risk', risk[1] + '%', 'good', risk[2] + ' (Figure 2)']);
+      if (risk) r.outs.push(['30-day risk', risk[1] + '%', r.outs[0][2], risk[2] + ' (Figure 2)']); /* in the band's own colour: 65% stood in green */
       return r;
     }},
   alvarado:{t:'Alvarado score', g:'abdo', src:'Alvarado 1986; Ohle et al., BMC Med 2011', path:'#ed-scores--alvarado', kw:'alvarado mantrels appendicitis right iliac fossa rif abdominal pain score',
     sub:'The 10-point appendicitis score, with the strata of a systematic review.',
-    fields:[{k:'a', type:'check', label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.alvarado.items}],
+    fields:[{k:'a', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.alvarado.items}],
     note:'Ohle R et al. BMC Med 2011;9:139 (Figure 1, CC BY): Alvarado\'s score (1986), strata 1 to 4 (predicted appendicitis 30%), 5 to 6 (66%) and 7 to 10 (93%). A cut point of 5 rules out well in all groups; the score over-predicts appendicitis in women at every level. The ebook\'s abdominal pain pathway stays the department\'s route.',
     run(v){
       if (!v.a_set) return null;
-      return bandOut('ed-scores', 'alvarado', v.a_sum, ['good', 'warn', 'bad'], 'Alvarado score', v.a_sum + ' of 10', {min:-0.5, max:10.5, v:v.a_sum, bands:[[-0.5, 4.5, 'good'], [4.5, 6.5, 'warn'], [6.5, 10.5, 'bad']]}, [['#abdominal-pain', 'Ebook: abdominal pain']]);
+      const r = bandOut('ed-scores', 'alvarado', v.a_sum, ['good', 'warn', 'bad'], 'Alvarado score', v.a_sum + ' of 10', {min:-0.5, max:10.5, v:v.a_sum, bands:[[-0.5, 4.5, 'good'], [4.5, 6.5, 'warn'], [6.5, 10.5, 'bad']]}, [['#abdominal-pain', 'Ebook: abdominal pain']]);
+      if (!v.a_sum) r.outs[0][3] = 'Counted with 1 to 4: the review prints no stratum for 0';
+      return r;
     }},
   twist:{t:'TWIST score (acute scrotum)', g:'abdo', src:'Barbosa et al., J Urol 2013; bands as printed by Manohar et al., Urol Ann 2018', path:'#testicular-torsion--twist', kw:'twist score cremasteric high riding swelling',
     sub:'Five findings, 0 to 7: a band of risk, never a rule-out.',
-    fields:[{k:'t', type:'check', label:'Tick each one present', pts:true, items:() => P['testicular-torsion'].nodes.twist.items}],
+    fields:[{k:'t', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P['testicular-torsion'].nodes.twist.items}],
     note:'Barbosa et al., J Urol 2013 (derived in children, examined by urologists; abstract read; its 2014 erratum not read); the bands 0 to 2, 3 to 4 and 5 to 7 as printed in the full text of Manohar et al., Urol Ann 2018. Other studies set other cut-offs (Sheth 2016: 0 and 6; Frohlich 2017: 7), and some found torsion in the low band (Manohar 2018; Hisamatsu 2022). No band is green: the ebook\'s Acute scrotal pain pathway stays the department\'s route, and no acute testicular pain goes home before an Emergency Physician, urologist or paediatric surgeon has seen it (p63).',
     run(v){
       if (!v.t_set) return null;
@@ -4851,7 +5081,7 @@ const CALCS = {
     }},
   qsofa:{t:'qSOFA (suspected infection)', g:'dengue', src:'Sepsis-3, JAMA 2016', path:'#ed-scores--qsofa', kw:'qsofa quick sofa sepsis infection septic poor outcome',
     sub:'Three bedside criteria for an adult with suspected infection.',
-    fields:[{k:'q', type:'check', label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.qsofa.items}],
+    fields:[{k:'q', type:'check', none:true, label:'Tick each one present', pts:true, items:() => P['ed-scores'].nodes.qsofa.items}],
     note:'Singer M et al. and Seymour CW et al., JAMA 2016 (abstracts), in the guide\'s own words: at least 2 of the 3 marks an adult with suspected infection as more likely to have poor outcomes typical of sepsis. The abstracts describe a score of 2 or more only.',
     run(v){
       if (!v.q_set) return null;
@@ -4860,12 +5090,12 @@ const CALCS = {
   news2:{t:'NEWS2 (adults)', g:'triage', src:'Royal College of Physicians, 2017', path:'#ed-scores--news2', kw:'news2 news national early warning score deterioration escalation observations vital signs',
     sub:'Type the observations: each scores by the RCP\'s Chart 1, and the total sets the response.',
     fields:[{k:'sc', type:'seg', label:'SpO2 scale', opts:[['1', 'Scale 1'], ['2', 'Scale 2 (hypercapnic, target 88\u201392%)']]},
-      ['rr', 'Respiration rate', 'per minute'], ['sp', 'SpO2', '%'], {k:'o2', type:'seg', label:'Air or oxygen?', opts:[['Air', 'Air'], ['Oxygen', 'Oxygen']]},
-      ['sbp', 'Systolic blood pressure', 'mmHg'], ['pr', 'Pulse', 'per minute'], {k:'cn', type:'seg', label:'Consciousness (ACVPU)', opts:[['Alert', 'Alert'], ['CVPU', 'New confusion, voice, pain or unresponsive']]}, ['tp', 'Temperature', '\u00b0C']],
+      ['rr', 'Respiration rate', 'per minute'], ['sp', 'SpO2', '%'], {k:'o2', type:'seg', nodef:true, label:'Air or oxygen?', opts:[['Air', 'Air'], ['Oxygen', 'Oxygen']]},
+      ['sbp', 'Systolic blood pressure', 'mmHg'], ['pr', 'Pulse', 'per minute'], {k:'cn', type:'seg', nodef:true, label:'Consciousness (ACVPU)', opts:[['Alert', 'Alert'], ['CVPU', 'New confusion, voice, pain or unresponsive']]}, ['tp', 'Temperature', '\u00b0C']],
     note:'Royal College of Physicians, National Early Warning Score (NEWS) 2, 2017 (Charts 1, 2 and 4), in the guide\'s own layout and words: not the RCP\'s chart. Not for children (under 16) or women who are pregnant. Scale 2 only for confirmed hypercapnic respiratory failure with a prescribed target of 88 to 92%.',
     run(v){
-      const need = [['rr', 'respiration rate'], ['sp', 'SpO2'], ['sbp', 'systolic pressure'], ['pr', 'pulse'], ['tp', 'temperature']].filter(([k]) => !v[k]);
-      if (need.length === 5) return null;
+      const need = [['rr', 'respiration rate'], ['sp', 'SpO2'], ['sbp', 'systolic pressure'], ['pr', 'pulse'], ['tp', 'temperature'], ['o2', 'air or oxygen'], ['cn', 'consciousness']].filter(([k]) => !v[k]); /* oxygen and consciousness were taken as air and alert until 27 Dec 2026: together up to 5 points nobody had looked at */
+      if (need.length === 7) return null;
       if (need.length) return [['Still to enter', need.map(n => n[1]).join(', '), 'warn', 'NEWS2 adds all seven parameters']];
       const odd = [['rr', 'Respiration rate', 1, 80], ['sp', 'SpO2', 30, 100], ['sbp', 'Systolic pressure', 30, 300], ['pr', 'Pulse', 10, 300], ['tp', 'Temperature', 20, 45]].filter(([k, , a, b]) => v[k] < a || v[k] > b); /* typing slips only, not clinical limits */
       if (odd.length) return [['Check the numbers', odd.map(o => o[1]).join(', '), 'warn', 'Outside what can be measured: ' + odd.map(o => fx(v[o[0]])).join(', ')]];
@@ -4886,7 +5116,7 @@ const CALCS = {
       const got = CIWA_ROWS.map((r, i) => v['cw' + i]);
       if (got.every(x => !x)) return null;
       const s = got.reduce((a, x) => a + (x ? +x : 0), 0), left = got.filter(x => !x).length, i = s < 10 ? 0 : 1, o = P['ed-scores'].nodes.ciwa.opts[i], e = P['ed-scores'].nodes[o[1]];
-      const out = [['CIWA-Ar', s + ' of 67', i ? 'warn' : 'good', o[0], {min:-0.5, max:67.5, v:s, bands:[[-0.5, 9.5, 'good'], [9.5, 67.5, 'warn']]}]];
+      const out = [['CIWA-Ar' + (left ? ', so far' : ''), s + ' of 67', i ? 'warn' : left ? '' : 'good', left && !i ? 'It can still rise' : o[0], {min:-0.5, max:67.5, v:s, bands:[[-0.5, 9.5, 'good'], [9.5, 67.5, 'warn']]}]];
       if (left) out.push(['Still to rate', left + ' of 10 items', 'warn', 'The total so far counts only the items rated']);
       return {outs:out, verdict:left ? null : {cls:i ? 'next' : 'ok', h:e.title, p:e.items[0], href:'#ed-scores--' + o[1], link:'Open the step'}, gap:e.gap};
     }},
@@ -4906,13 +5136,16 @@ const CALCS = {
       if (!over) return {outs:out, verdict:{cls:'next', h:'Below the fluid threshold: check when to call the burns team', href:'#ed-scores--bmin', link:'Open the step'}};
       if (!v.wt) return {outs:out.concat([['Weight', 'Enter the weight', 'warn', 'for the Parkland volume']])};
       const bad = badWt(v.wt, 2, 300); if (bad) return bad;
-      const vol = +v.co * tb * v.wt, half = vol / 2, hrs = v.hrs || 0, h = Math.min(hrs, 7), left = 8 - h, first = half - (v.given || 0);
+      const vol = +v.co * tb * v.wt, half = vol / 2, hrs = v.hrs || 0, h = Math.min(hrs, 7), left = 8 - h, first = half - (v.given || 0), outs2 = [];
+      if (!adult) outs2.push(['Maintenance fluids as well', 'A separate line', 'warn', 'Children also get maintenance fluids through a separate line (RCH)']);
       out.push(['First 24 hours', Math.round(vol) + ' ml', 'bad', v.co + ' \u00d7 ' + fx(tb) + '% \u00d7 ' + fx(v.wt) + ' kg, from the time of the burn']);
-      if (hrs >= 8) out.push(['Starting rate', 'Not worked out', 'warn', `The first 8 hours have passed (${fx(hrs)} hours since the burn), and the steps count no more than 7. ${first > 0 ? Math.round(first) + ' ml of the first half is still owed: set' : 'Set'} the rate with the burns team and titrate by urine output`]);
+      if (!v.hrs_in) out.push(['Starting rate', 'Enter the hours', 'warn', `The first ${Math.round(half)} ml go in by 8 hours from the burn, not from now: the rate needs the hours since then`]); /* an empty box was read as 0 hours: 394 ml/hr where 4 hours needs 788 */
+      else if (hrs >= 8) out.push(['Starting rate', 'Not worked out', 'warn', `The first 8 hours have passed (${fx(hrs)} hours since the burn), and the steps count no more than 7. ${first > 0 ? Math.round(first) + ' ml of the first half is still owed: set' : 'Set'} the rate with the burns team and titrate by urine output`]);
       else out.push(['Starting rate', first > 0 ? Math.round(first / left) + ' ml/hr' : 'Already given', first > 0 ? 'bad' : 'warn', first > 0 ? `(${Math.round(half)} \u2212 ${Math.round(v.given || 0)} ml) over ${left === 1 ? '1 hour' : fx(left) + ' hours'}${hrs > 7 ? ': RCH counts no more than 7 hours since the burn' : ', what is left of the first 8'}` : 'More than the first-8-hour half is in: titrate by urine output']);
       out.push(['Next 16 hours', Math.round(half / 16) + ' ml/hr', 'warn', Math.round(half) + ' ml']);
       out.push(['Urine output target', adult ? fx(0.5 * v.wt) + '\u2013' + fx(v.wt) + ' ml/hr' : fx(v.wt) + ' ml/hr', 'good', adult ? '0.5 to 1 ml/kg/hr (or 30 to 50 ml/hr)' : '1 ml/kg/hr']);
-      return {outs:out, verdict:{cls:'stop', h:'Above the threshold: IV fluids and the burns team', p:'Hartmann\'s solution; titrate the rate by urine output, by 10 to 20% at a time (RCH).', href:'#ed-scores--bfx', link:'Open the step'}, gap:'The formulas set the starting rate; the urine output and fluid status set the rest (RCH).'};
+      out.push(...outs2);
+      return {outs:out, verdict:{cls:'stop', h:'Above the threshold: IV fluids and the burns team', p:'Hartmann\'s solution; titrate the rate by urine output, by 10 to 20% at a time (RCH).', href:'#ed-scores--bfx', link:'Open the step'}, gap:'The formulas set the starting rate; the urine output and fluid status set the rest (RCH).', links:adult ? null : [['#calc-pfluid', 'Child: maintenance by weight']]};
     }},
   /* The 26 Nov 2026 round (data35.js, wounds): every figure is on the wounds entry's own steps, from the source named there.
      Where the sources differ the calculator shows each, labelled, and chooses none (the department's choice is under Still to confirm). */
@@ -4929,15 +5162,15 @@ const CALCS = {
       const lido = (v.drug || 'lido') === 'lido', adr = v.adr === 'yes', per = lido ? +(v.lc || 10) : 5;
       const S = lido ? (adr ? [['WikEM', 7, 500], ['RCEM, wounds', 7], ['RCEM, LA module', 7]] : [['WikEM', 5, 300], ['RCEM, wounds', 3], ['RCEM, LA module', 4.5]])
         : (adr ? [['WikEM', 3, 225], ['RCEM, LA module', 2]] : [['WikEM', 2.5, 175], ['RCEM, LA module', 2]]);
-      const outs = S.map(([s, k, cap]) => { const mg = cap ? Math.min(k * v.wt, cap) : k * v.wt, ml = mg / per;
-        return [s, Math.round(mg) + ' mg = ' + fx(Math.round(ml * 10) / 10) + ' ml', 'warn', k + ' mg/kg' + (cap ? ', max ' + cap + ' mg' + (k * v.wt > cap ? ' (the cap applies)' : '') : '') + ' · ' + (lido ? (per === 10 ? '1%' : '2%') : '0.5%') + ' ' + (lido ? 'lignocaine' : 'bupivacaine') + (adr ? ' with adrenaline' : '')]; });
+      const outs = S.map(([s, k, cap]) => { const mg = cap ? Math.min(k * v.wt, cap) : k * v.wt, ml = mg / per, dn = x => Math.floor(x + 1e-9); /* a maximum is rounded down */
+        return [s, dn(mg) + ' mg = ' + fx(dn(ml * 10) / 10) + ' ml', 'warn', k + ' mg/kg' + (cap ? ', max ' + cap + ' mg' + (k * v.wt > cap ? ' (the cap applies)' : '') : '') + ' · ' + (lido ? (per === 10 ? '1%' : '2%') : '0.5%') + ' ' + (lido ? 'lignocaine' : 'bupivacaine') + (adr ? ' with adrenaline' : '')]; });
       return {outs, gap:'The Malaysian guideline gives the principle, not a figure: the maximum by milligrams per kilogram of lean body weight, and consider dose reductions of 10 to 20% at the extremes of age, in decompensated heart failure, in parturients, in uraemia or acidosis, and in liver disease with heart or kidney disease. No more than 0.5 mg of adrenaline at any one time (RCEM). Which figure the department uses is under Still to confirm.',
         links:[['#wounds--last', 'Toxicity (LAST)'], ['#antidotes', 'Antidotes: lipid emulsion']]};
     }},
   tetanus:{t:'Tetanus after a wound', g:'injury', src:'RCEMLearning; LITFL; WikEM', path:'#wounds--tet', kw:'tetanus att tig sero-tet immunoglobulin toxoid vaccine booster wound prone',
     sub:'The UK rule RCEM gives, from the immunisation history and the wound, with WikEM\'s US rule beside it.',
-    fields:[{k:'hx', type:'pick', label:'Immunisation history', opts:[['in10', 'Adequately primed, last dose within 10 years'], ['over10', 'Adequately primed, last dose more than 10 years ago'], ['no', 'Not adequately primed, or not sure']]},
-      {k:'wd', type:'pick', label:'The wound', opts:[['clean', 'Clean'], ['prone', 'Tetanus-prone', 'For example a puncture in a contaminated setting, a foreign body, a compound fracture, sepsis, certain bites and scratches; surgery delayed over 6 hours (LITFL)'], ['high', 'High risk', 'Heavy contamination with material likely to hold spores, and/or extensive devitalised tissue (LITFL)']]}],
+    fields:[{k:'hx', type:'pick', label:'Immunisation history', opts:[['in10', 'Adequately primed, last dose within 10 years', '', ''], ['over10', 'Adequately primed, last dose more than 10 years ago', '', ''], ['no', 'Not adequately primed, or not sure', '', '']]},
+      {k:'wd', type:'pick', label:'The wound', opts:[['clean', 'Clean', '', ''], ['prone', 'Tetanus-prone', 'For example a puncture in a contaminated setting, a foreign body, a compound fracture, sepsis, certain bites and scratches; surgery delayed over 6 hours (LITFL)', ''], ['high', 'High risk', 'Heavy contamination with material likely to hold spores, and/or extensive devitalised tissue (LITFL)', '']]}],
     note:'RCEMLearning, Surgical Management of Acute Wounds in the ED (its table, adapted from the UK guidance); LITFL, Tetanus Immunoglobulin; WikEM, Tetanus prophylaxis and Laceration repair; in the guide\'s own words. The MOH AMO emergency guideline (2023, Appendix 15) lists tetanus status and tetanus for prophylaxis, with no schedule.',
     run(v){
       if (!v.hx || !v.wd) return null;
@@ -4972,10 +5205,10 @@ const CALCS = {
       if (rr){ out.push(flemRow('Breathing rate', rr)); if (v.vrr) out.push(flemAt('Breathing rate ' + v.vrr, v.vrr, rr)); }
       else out.push(['Breathing rate', 'No row for birth', 'warn', 'Web Table 4 starts at 0 to 3 months']);
       return {outs:out, verdict:{cls:'next', h:'Where the rate sits among healthy children', p:'The paper does not say which centile makes a rate abnormal. Read the rate with the whole child: heart rate may be higher with fever or anxiety, and a manual count may underestimate it.', href:'#children', link:'Children in the ED'},
-        gap:'blood pressure and SpO2, and which centile makes a rate abnormal (Fleming et al., Lancet 2011, Web Tables 4 and 5). The department\'s own paediatric ranges are under Still to confirm.', links:[['#ed-scores--vitals', 'The source and its limits'], ['#calc-pvit', 'Normal values, Paediatric Protocols 2025']]};
+        gap:'blood pressure and SpO2, and which centile makes a rate abnormal (Fleming et al., Lancet 2011, Web Tables 4 and 5). The department\'s own chart for a sick child is PEWS+.', links:[['#calc-pews', 'PEWS+: the department\'s chart'], ['#ed-scores--vitals', 'The source and its limits'], ['#calc-pvit', 'Normal values, Paediatric Protocols 2025']]};
     }},
   /* ---- 26 Dec 2026: triage. The department's PEWS+ chart and the Malaysian Triage Scale 2022 (data43.js) ---- */
-  pews:{t:'PEWS+ score (children)', g:'triage', src:'PEWS+ chart, given 26 Dec 2026', path:'#children--pews', kw:'pews pews+ paediatric pediatric early warning score child children baby infant triage zone critical semi-critical deterioration sick child',
+  pews:{t:'PEWS+ score (children)', g:'triage', src:'PEWS+ chart, given 26 Dec 2026', path:'#children--pews', kw:'pews pews+ paediatric pediatric early warning score child children baby infant triage zone critical semi-critical deterioration sick child not feeding',
     sub:'Pick the age and type the numbers: the score adds up, names the zone, and lights the child\'s cells on the printed chart.',
     fields:[
       {k:'pb', type:'seg', re:true, nodef:true, label:'Age', opts:() => PEWS.bands.map((b, i) => [String(i), pewsAge(b[0])])},
@@ -5007,6 +5240,56 @@ const CALCS = {
       } else if (r.s >= 4) verdict = {cls, h:'Already PEWS ' + r.s + ': ' + words, p:'The signs still to enter can only add to the score.', href:'#children--' + z, link:'Open the step'};
       return {outs, verdict, lists, fig:chart, gap:'Who issued the chart and when, a zone for a total of 0 or over 8, and what to do when a sign could not be measured.', links:[['#calc-mtsv', 'MTS 2022: level from vital signs'], ['#children--ped', 'PED HTA'], ['#calc-pvit', 'Normal values by age']]};
     }},
+  /* One set of vital signs, read by every scale the guide holds (27 Dec 2026). It has no limit of its own (rule 8): it hands the numbers to the
+     calculators below and shows what each of them says, so they can never differ from it */
+  obs:{t:'Vital signs: typed once', g:'triage', src:'MTS 2022, NEWS2, qSOFA, PEWS+', path:'#mts-2022', lead:true, kw:'vital signs observations obs vitals bp blood pressure heart rate pulse respiratory rate spo2 saturation temperature glucose dxt triage level score all scores sick unwell deteriorating one set',
+    sub:'Type one set. Every scale in the guide that fits the age reads it, and opens with your numbers in.',
+    fields:v => [
+      {k:'oa', type:'seg', re:true, label:'Patient', opts:[['a', '16 and over'], ['t', '12 to 15'], ['c', 'Under 12']]},
+      ...(v.oa === 'c' ? [{k:'om', type:'seg', re:true, nodef:true, label:'Age', opts:OBS_AGE.map((a, i) => [String(i), a[0]])}] : []),
+      ['osb', 'Systolic BP', 'mmHg'], ['odb', 'Diastolic BP', 'mmHg'], ['ohr', 'Heart rate', '/min'], ['orr', 'Breathing rate', '/min'], ['osp', 'SpO2', '%'], ['otp', 'Temperature', '°C'],
+      {k:'oo2', type:'seg', nodef:true, label:'On air or oxygen?', opts:v.oa === 'a' ? [['n', 'Air'], ['y', 'Oxygen']] : [['n', 'Air'], ['l', '2 L or less'], ['h', 'Over 2 L']]},
+      {k:'ocn', type:'seg', nodef:true, label:'Conscious level', opts:[['A', 'Alert'], ['C', 'New confusion'], ['V', 'To voice'], ['P', 'Pain or none']]},
+      ['ogl', 'Glucose', 'mmol/L'], ...(v.oa === 'c' ? [] : [['ogc', 'GCS', 'of 15']]),
+      ...(v.oa === 'c' ? (+v.om >= 4 ? [{k:'opc', type:'seg', nodef:true, label:'Pain (over 5 years)', opts:[['n', 'None'], ['l', 'A little'], ['4', 'Over 4'], ['7', 'Over 7']]}] : [])
+        : [{k:'opn', type:'seg', nodef:true, label:'Pain score', opts:[['0', 'None'], ['1', '1 to 3'], ['4', '4 to 7'], ['8', '8 to 10']]}, {k:'osx', type:'seg', nodef:true, label:'Symptoms from a high BP or an abnormal sugar', opts:[['n', 'None'], ['m', 'Mild'], ['y', 'Clear']]}])],
+    note:'Each answer is the scale\'s own: the Malaysian Triage Scale 2022 (p6, and p13 for a child), NEWS2 (RCP 2017, 16 and over, not in pregnancy, SpO2 scale 1), qSOFA (Sepsis-3, for a suspected infection), the PEWS+ chart (under 16) and the dengue CPG\'s unstable signs (Appendix 7, for a suspected dengue). Tap a row to open that scale with your numbers in it. They judge numbers only: the first look and the complaint can still raise the level. Nothing you type is saved.',
+    run(v){
+      const kid = v.oa === 'c', ad = v.oa === 'a', any = ['osb', 'odb', 'ohr', 'orr', 'osp', 'otp', 'ogl', 'ogc'].some(k => v[k + '_in']) || v.ocn && v.ocn !== 'A' || v.opn || v.opc;
+      if (!any) return null;
+      if (kid && !v.om) return [['Age', 'Pick the age first', 'warn', 'The children\'s tables are by age']];
+      const outs = [], links = [], M = obsRun('mtsv', v), odd = M && M.outs[0][0] === 'Check the numbers';
+      if (odd) return [M.outs[0]];
+      const dull = v.ocn && v.ocn !== 'A';
+      if (M) outs.push([dull ? 'MTS 2022 level, by the numbers' : 'MTS 2022 level', M.outs[0][1], M.outs[0][2], M.outs[0][3], null, 'mtsv']);
+      /* the table has no row for AVPU; the scale's first look does (p4), and it is quoted, never chosen. It leads the answer: numbers alone would read "Level 4 or 5" over a new confusion */
+      const dv = dull ? {cls:'stop', h:'Not fully alert: the first look decides', p:'MTS 2022, p4: “confused, agitated or disoriented” is Level 2, “unresponsive, airway unprotected” Level 1 and “not fully conscious” Level 3, whatever the numbers say.', href:'#mts-2022--look', link:'Open the first look'}
+        : !kid && v.osp_in && v.osp < 90 && v.osp >= 30 && v.oo2 === 'n' ? {cls:'stop', h:'SpO2 under 90% on air: Level 1', p:'MTS 2022 puts it at Level 1 at the first look (p3); its vital signs table (p6) stops at Level 2 for anything under 92%. The higher level is taken.', href:'#mts-2022--look', link:'Open the first look'} : null;
+      const lost = !P['ed-scores'] || typeof NEWS2_ROWS === 'undefined' || !P['dengue-cpg'];
+      if (ad && lost) outs.push(['NEWS2, qSOFA and dengue', 'Not loaded', 'warn', 'That part of the guide did not arrive: reload when there is a signal']);
+      else if (ad){
+        const N = obsRun('news2', v); if (N) outs.push(N.outs[0][0] === 'NEWS2' ? ['NEWS2', N.outs[0][1], N.outs[0][2], N.verdict.h + (N.outs[1][3] === 'None' ? '' : ': ' + N.outs[1][3]), null, 'news2'] : ['NEWS2', 'Not yet', '', N.outs[0][0] + ': ' + N.outs[0][1], null, 'news2']);
+        const Q = obsRun('qsofa', v), left = [!v.orr_in && 'breathing rate', !cnOf(v) && 'conscious level', !v.osb_in && 'systolic BP'].filter(Boolean);
+        if (left.length < 3){ const n = Q ? +Q.outs[0][1][0] : 0; outs.push(['qSOFA, if an infection is suspected', n + ' of 3' + (left.length && n < 2 ? ' so far' : ''), n >= 2 ? 'bad' : '', n >= 2 ? Q.verdict.h + ': ' + P['ed-scores'].nodes.qs2.items[0].toLowerCase().replace('sepsis-3', 'Sepsis-3') : left.length ? 'Still to enter: ' + left.join(', ') : 'Under 2 does not rule sepsis out', null, 'qsofa']); }
+        const D = obsRun('dvitals', v); if (D && D.verdict && D.verdict.cls === 'stop') outs.push(['If this may be dengue', 'Unstable', 'bad', D.verdict.p.split('. ')[0] + '. ' + D.verdict.h.replace('Unstable vital signs: ', ''), null, 'dvitals']);
+      } else {
+        const E = obsRun('pews', v); if (E && E.outs.length) outs.push([E.outs[0][0] === 'PEWS' ? 'PEWS+' : E.outs[0][0] === 'PEWS so far' ? 'PEWS+ so far' : E.outs[0][0], E.outs[0][1], E.outs[0][2], E.outs[0][3], null, 'pews']);
+      }
+      /* the pages whose own printed limit a number crosses, from the search's table (READS), adults' limits for adults only */
+      const see = (i, x, d) => { const r = READS[i], to = x && r.to(x, d || 0, !ad); if (!to) return; const a = r.at.find(q => q[0] === to.replace(/ /g, '-')) || (i === 2 && to === 'supraventricular tachycardia' ? r.at[0] : null); if (a) links.push(['#' + a[0], `${P[a[0]].title}: ${a[1].replace(/^random /, '')}`]); };
+      see(0, v.ogl); if (ad){ see(1, v.osb, v.odb); see(2, v.ohr); }
+      if (kid && +v.om === 0 && v.otp >= 38) links.push(['#calc-pfinf', 'Fever in the first 60 days: three rules']);
+      return {outs, verdict:dv || M && M.verdict, fig:M && M.fig, lists:M && M.lists, gap:M && M.gap, links:[...links, ['#gz-rules--uphow', 'Uptriage: who to tell']]};
+    },
+    /* one line for the notes */
+    line(v){
+      const o = {n:' on air', y:' on oxygen', l:' on 2 L or less', h:' on over 2 L'}[v.oo2] || '', x = [];
+      if (v.osb_in || v.odb_in) x.push(`BP ${v.osb_in ? String(v.osb) : '–'}/${v.odb_in ? String(v.odb) : '–'} mmHg`);
+      if (v.ohr_in) x.push(`HR ${String(v.ohr)}/min`); if (v.orr_in) x.push(`RR ${String(v.orr)}/min`); if (v.osp_in) x.push(`SpO2 ${String(v.osp)}%${o}`); if (v.otp_in) x.push(`T ${String(v.otp)} °C`);
+      if (v.ocn) x.push({A:'alert', C:'new confusion', V:'responds to voice', P:'responds to pain or not at all'}[v.ocn]); if (v.ogc_in) x.push(`GCS ${String(v.ogc)}`); if (v.ogl_in) x.push(`glucose ${String(v.ogl)} mmol/L`);
+      if (v.opn) x.push('pain ' + {0:'none', 1:'1 to 3', 4:'4 to 7', 8:'8 to 10'}[v.opn]); if (v.opc) x.push('pain ' + {n:'none', l:'a little', 4:'over 4', 7:'over 7'}[v.opc]);
+      return x.join(', ');
+    }},
   mtsv:{t:'MTS 2022: level from vital signs', g:'triage', src:'Malaysian Triage Scale 2022, p6 and p13', path:'#mts-2022', kw:'mts triage level malaysian triage scale 2022 zone red yellow green uptriage downtriage vital signs level 1 2 3 4 5 resuscitation emergency urgent early care routine child adult blood pressure spo2',
     sub:'Type what you have: each sign lands on its level, and the most urgent one leads.',
     fields:v => [
@@ -5021,14 +5304,15 @@ const CALCS = {
       if (kid && !v.mage) return ['mhr', 'mrr', 'msb', 'msp', 'mtp'].some(k => v[k]) ? [['Age', 'Pick the age first', 'warn', 'The children\'s table is by age']] : null;
       if (!list.length) return null;
       const odd = list.filter(x => x.odd); if (odd.length) return [['Check the numbers', odd.map(x => x.n).join(', '), 'warn', 'Outside what can be measured']];
-      const top = Math.min(...list.map(x => x.l)), lv = Math.min(5, Math.floor(top)), [L, name, t] = MTS_TIME[lv - 1], lead = list.filter(x => x.l === top), both = top === 4.5;
+      const top = Math.min(...list.map(x => x.l)), lv = Math.min(5, Math.floor(top)), [L, name, t] = MTS_TIME[lv - 1], lead = list.filter(x => x.l === top), both = top === 4.5, low = both && list.find(x => x.low === 3), sat = !kid && v.msp && v.msp < 90;
       const gaps = list.filter(x => x.gap).map(x => x.n + ' ' + x.v + ': ' + x.gap + '.');
-      return {outs:[['Most urgent level on these signs', both ? '4 or 5' : String(lv), top <= 2 ? 'bad' : top === 3 ? 'warn' : '', both ? 'No sign crosses a printed limit' : 'Set by ' + lead.map(x => x.n + ' ' + x.v).join(', ')]],
-        verdict:{cls:top <= 2 ? 'stop' : top === 3 ? 'refer' : 'next', h:both ? 'Level 4 or 5: the complaint decides' : `${L}, ${name}: seen ${t === '0 minutes' ? 'at once' : t.replace('under', 'in under')}`,
-          p:(top <= 3 ? 'Not a Green Zone level: the Green Zone takes Levels 4 and 5. ' : both ? 'Level 4 is seen in under 60 minutes and Level 5 in under 90. ' : '') + (kid ? 'A child under 8 should generally not be Level 5, and an infant under 1 year is Level 4 or higher (p12). ' : '') + 'The first look, the complaint and the first tests can still raise it.',
+      return {outs:[['Most urgent level on these signs', low ? 'Not printed' : both ? '4 or 5' : String(lv), top <= 2 ? 'bad' : top === 3 || low ? 'warn' : '', low ? 'No level is printed for a ' + low.n.toLowerCase() + ' of ' + low.v : both ? 'No sign crosses a printed limit' : 'Set by ' + lead.map(x => x.n + ' ' + x.v).join(', ')]],
+        verdict:low ? {cls:'refer', h:`${low.n} ${low.v}: ask the EP now`, p:'The scale prints no level for a rate this slow, so the numbers cannot place this patient. NEWS2 gives it 3 points, its highest for one sign.', href:'#gz-rules--uphow', link:'Uptriage: who to tell'}
+          : {cls:top <= 2 ? 'stop' : top === 3 ? 'refer' : 'next', h:both ? 'Level 4 or 5: the complaint decides' : `${L}, ${name}: seen ${t === '0 minutes' ? 'at once' : t.replace('under', 'in under')}`,
+          p:(sat ? 'Under 90% on air is Level 1 at the first look (p3). ' : '') + (top <= 3 ? 'Not a Green Zone level: the Green Zone takes Levels 4 and 5. ' : both ? 'Level 4 is seen in under 60 minutes and Level 5 in under 90. ' : '') + (kid ? 'A child under 8 should generally not be Level 5, and an infant under 1 year is Level 4 or higher (p12). ' : '') + 'The first look, the complaint and the first tests can still raise it.',
           href:top <= 3 ? '#gz-rules--uphow' : '#mts-2022--levels', link:top <= 3 ? 'Uptriage: who to tell' : 'The five levels'},
         fig:mtsLadder(list, top), lists:[{h:'Each sign', two:true, rows:list.map(x => [x.n + ' ' + x.v, (x.l === 4.5 ? 'Level 4 or 5' : 'Level ' + x.l) + ': ' + x.why])}],
-        gap:gaps.length ? gaps.join(' ') : 'MTS 2022, ' + (kid ? 'p13' : 'p6') + '. An SpO2 under 90% on air is Level 1 at the first look (p3).', links:[['#mts-2022--look', 'First look: Level 1, 2 or 3'], ...(kid ? [['#calc-pews', 'PEWS+ score']] : [['#calc-news2', 'NEWS2']])]};
+        gap:(gaps.length ? gaps.join(' ') + ' Source: ' : '') + 'MTS 2022, ' + (kid ? 'p13' : 'p6') + '. An SpO2 under 90% on air is Level 1 at the first look (p3).', links:[['#mts-2022--look', 'First look: Level 1, 2 or 3'], ...(kid ? [['#calc-pews', 'PEWS+ score']] : [['#calc-news2', 'NEWS2']])]};
     }},
   /* ---- 26 Dec 2026: children's tools from the MOH Paediatric Protocols, 5th edition (2025), and the scores' own papers (data44.js) ---- */
   pvit:{t:'Child: normal values by age', g:'kids', src:'Paediatric Protocols 2025, p2, p7 and p85', path:'#paeds-scores--pvit', kw:'normal vital signs range heart rate respiratory rate blood pressure weight age paediatric pediatric infant baby toddler hypotension 5th centile bp',
@@ -5045,6 +5329,7 @@ const CALCS = {
       /* p2: 65 + 2 × age from 1 year. p85: under 60 in a term neonate, under 70 at 1 to 12 months, 70 + 2 × age over 1 year, under 90/50 from 10 years */
       const p85 = r[0] === 'Birth' ? [60, 'term neonate'] : /month/.test(r[0]) ? [70, '1 to 12 months'] : yrs >= 10 ? [90, '90/50 from 10 years'] : [70 + 2 * yrs, `70 + 2 × ${yrs}`], p2 = yrs ? 65 + 2 * yrs : p85[0], low = [Math.min(p2, p85[0]), Math.max(p2, p85[0])];
       outs.push(['Systolic BP: low below', low[0] === low[1] ? low[0] + ' mmHg' : low[0] + ' or ' + low[1] + ' mmHg', '', yrs ? `${p2} on p2 (65 + 2 × ${yrs}); ${p85[0]} on p85 (${p85[1]})` : `p85, ${p85[1]}`]);
+      if (v.pvs >= low[1]) outs.push(['This child\'s systolic BP, ' + dz(v.pvs), 'Not low', '', low[0] === low[1] ? 'At or above the printed limit' : 'At or above both printed limits']);
       outs.push(['Guide weight', r[1] + ' kg', '', 'Weigh the child whenever you can']);
       let verdict = null;
       if (v.pvs) verdict = v.pvs < low[0] ? {cls:'stop', h:'Low blood pressure: a danger sign', p:`${dz(v.pvs)} mmHg is under ${low[0]}. A low blood pressure comes late in shock (p80).`, href:'#paeds-scores--pvit', link:'Open the step'}
@@ -5076,6 +5361,46 @@ const CALCS = {
       return {outs:w ? [] : [['Weight', 'Type it for the dose in mg', 'warn', 'Until then the doses below are in mg/kg']], html:poCards(d, w, a), lines:poText(d, w, a),
         links:[...(d.see || []), ...(d.g === 'ot' ? [] : [[PO_NAG, 'Which one to choose: the National Antimicrobial Guideline, children', 1]]), [PEM_ORAL, 'This tool on PEMCalc', 1]]};
     }},
+  /* 27 Dec 2026, at Krishna's "Build everything": drips and resuscitation drugs from the department's own dosing guide (data47.js) */
+  resus:{t:'Resuscitation drugs by weight', g:'resus', wtk:true, src:'ED dosing guide, Jan 2026', path:'#dilution', pathT:'The dosing guide\'s pages', kw:'resus resuscitation emergency drug doses cardiac arrest cpr acls adrenaline amiodarone rsi rapid sequence intubation induction suxamethonium scoline rocuronium ketamine propofol status epilepticus fitting seizure phenytoin levetiracetam keppra valproate epilim phenobarbital mannitol thrombolysis tenecteplase alteplase streptokinase hyperkalaemia lytic cocktail calcium gluconate svt adenosine atropine antidote naloxone tranexamic acid',
+    sub:'What to draw up now, in mg and ml: arrest, intubation, fits, a fast or slow heart, high potassium, clots, bleeding and poisoning.',
+    fields:v => { const j = rsOf(v.rj); return [{k:'rj', type:'med', label:'What is happening?', re:true, ic:'heart', chg:'the emergency', src:() => ({L:(typeof RESUS === 'undefined' ? [] : RESUS).map(x => ({k:x.k, n:x.t, b:x.s, ic:x.ic})), G:[[undefined, '']], s:m => m.b}), next:() => calcMem.wt ? '[data-medopen]' : '#cf-wt'},
+      ...(j ? wtFields([...new Set(j.rows.filter(x => !x.f).map(x => x.w))], v) : [])]; },
+    note:'For adults, from the ED dosing and dilution guide, 3rd edition (January 2026), Pharmacy Department HKL with the department\'s emergency physicians; each row has its printed page. It gives the dose of a drug you have already chosen, and chooses none. Doses are IV unless the row names another route, and are held at the page\'s most. Check the drug, the dose, the volume and the ampoule in your hand with a second person before you give it.',
+    line:v => (rsOf(v.rj) || {t:''}).t + ': drugs' + (v.wt ? ', ' + sig3(v.wt) + ' kg' : ''),
+    run(v){ const j = rsOf(v.rj); return j ? rsOut(j, v) : null; }},
+  drip:{t:'Drips: the pump\'s rate', g:'resus', wtk:true, src:'ED dosing guide, Jan 2026', path:'#dilution', pathT:'The dosing guide\'s pages', kw:'drip drips infusion syringe pump rate ml/h ml/hr mls per hour mcg/kg/min inotrope inotropes vasopressor pressor noradrenaline norepinephrine levophed norad adrenaline epinephrine dobutamine dopamine vasopressin phenylephrine amiodarone gtn glyceryl trinitrate nitroglycerin labetalol nicardipine isoket esmolol insulin sliding midazolam morphine fentanyl propofol ketamine ketofol salbutamol aminophylline frusemide octreotide magnesium naloxone glucagon dilution titrate',
+    sub:'Choose the drug and what is in the syringe, tap a dose, and read ml/h. Or type the rate a pump is running at and read the dose.',
+    fields:v => {
+      const d = dripOf(v.dk), out = [{k:'dk', type:'med', label:'Drug', re:true, ic:'syringe', chg:'the drug', clears:['sk', 'by', 'dose', 'pump', 'ofd'], src:() => ({L:DRIP_(), G:typeof DRIP_G === 'undefined' ? [] : DRIP_G, s:m => m.b}),
+        next:() => { const x = dripOf(cGet('drip', 'dk')), k = x && (dripU(x.u).kg ? doseWt(x.w, calcVals('drip').v).k : ''); return k && !cGet('drip', k) ? '#cf-' + k : x && x.s.length > 1 ? '.pick button' : '[data-medopen]'; }}];
+      if (!d) return out;
+      const abs = d.alt && v.by === 'abs', K = abs ? d.alt : d;
+      if (d.alt) out.push({k:'by', type:'seg', re:true, label:'The dose is ordered in', clears:['dose', 'pump'], opts:[['kg', d.u], ['abs', d.alt.u]]});
+      if (dripU(K.u).kg || (d.ld || []).some(l => l.length > 2)) out.push(...wtFields([d.w], v));
+      if (d.s.length > 1) out.push({k:'sk', type:'pick', label:'What is in the syringe', opts:d.s.map(s => [s[0], s[1], s[4] + ((s[5] || {}).line ? '. ' + s[5].line : ''), ''])});
+      if (d.of) out.push(['ofd', d.of.l, d.of.u]);
+      else if (!d.fix) out.push(['dose', 'Dose wanted', K.u], ['pump', 'Or the pump is running at', 'ml/h']);
+      return out; },
+    note:'For adults, from the ED dosing and dilution guide, 3rd edition (January 2026), Pharmacy Department HKL with the department\'s emergency physicians. Rate = dose × weight × 60 (for a dose a minute) ÷ strength, the sum behind the guide\'s printed tables, to one decimal. It chooses neither the drug nor the dose. Check the drug, the strength on the label, the dose and the rate with a second person before you start or change a pump.',
+    line:v => { const d = dripOf(v.dk), s = d && (d.s.length === 1 ? d.s[0] : d.s.find(z => z[0] === v.sk)), W = d && dripU(d.u).kg && v.by !== 'abs' ? doseWt(d.w, v) : null; return d ? d.n + ' drip' + (s ? ', ' + s[1].toLowerCase().replace(/ mg\b/g, ' mg') + ' (' + concT(s[2], dripU(d.u).m) + ')' : '') + (W && W.w ? ', ' + sig3(W.w) + ' kg ' + W.t : '') : 'Drips'; },
+    run(v){ const d = dripOf(v.dk); return d ? dripOut(d, v) : null; }},
+  pino:{t:'Child: inotrope drips', g:'kids', src:'Paediatric Protocols 2025, p81', path:'#paeds-scores--psep', kw:'child inotrope inotropes vasopressor drip infusion adrenaline noradrenaline dobutamine dopamine septic shock paediatric mcg/kg/min ml/hr rule of six picu',
+    sub:'The mg to make up to 50 ml for this child\'s weight, so that 1 ml/h is always the same dose, and the rate for a dose.',
+    fields:v => [{k:'ik', type:'seg', nodef:true, re:true, clears:['idose', 'ipump'], label:'Drug', opts:(typeof PINO === 'undefined' ? [] : PINO).map(p => [p.k, p.n])}, ['wt', 'Weight', 'kg'], ...(v.ik ? [['idose', 'Dose wanted', 'mcg/kg/min'], ['ipump', 'Or the pump is running at', 'ml/h']] : [])],
+    note:'MOH Paediatric Protocols, 5th edition (2025), p81: dilutions for a central line. By a peripheral line the page wants adrenaline and noradrenaline more dilute, for example 1 ml/h = 0.01 mcg/kg/min. Adrenaline or noradrenaline comes first in septic shock; dopamine is no longer recommended, but may be used if neither is there. A child on an inotrope belongs with the paediatric team and the intensivist. Check the drug, the mg, the dose and the rate with a second person.',
+    run(v){
+      const p = (typeof PINO === 'undefined' ? [] : PINO).find(x => x.k === v.ik), w = v.wt; if (!p) return null;
+      if (!w) return {outs:[['Weight', 'Type it for the mg', 'warn', p.s.map(s => sig3(s[1]) + ' mg/kg in 50 ml' + (p.s.length > 1 ? s[0] ? ' over 30 kg' : ' under 30 kg' : '')).join('; ')]], links:[['#paeds-scores--psep', 'Sepsis in a child']]};
+      const bad = badWt(w, 2, 80); if (bad) return bad;
+      if (w >= KID_KG){ const k = {adr:'adr', nor:'norad', dob:'dobu', dop:'dopa'}[p.k]; return {outs:[['From 50 kg', 'The adult drip', 'warn', 'The child\'s recipe grows with the weight and the page prints no most for the mg, so none is worked out here. HKL\'s adult drip has its own strengths: ask the paediatric team which to use']], links:[['#calc-drip-' + k, 'Adult drip: ' + p.n.toLowerCase()], ['#calc-psepsis', 'Child: sepsis check']]}; }
+      if (p.s.length > 1 && w === 30) return {outs:[['Exactly 30 kg', 'The page prints neither', 'warn', '30 mg/kg in 50 ml is for under 30 kg, 7.5 mg/kg for over 30 kg: ask which']]};
+      const s = p.s.length > 1 && w > 30 ? p.s[1] : p.s[0], mg = s[1] * w, per = s[2], outs = [['Make up to 50 ml', mgN(mg) + ' mg', '', sig3(s[1]) + ' mg/kg of ' + p.n.toLowerCase() + ' in 50 ml of ' + p.dil + ': 1 ml/h is ' + sig3(per) + ' mcg/kg/min']], U = ' mcg/kg/min';
+      if (v.idose_in) outs.push(v.idose > p.r[1] + 1e-9 ? [sig3(v.idose) + U, 'Over the page\'s range', 'bad', 'It prints ' + p.r.map(sig3).join(' to ') + U + ', so no rate is worked out'] : v.idose <= 0 ? ['Check the dose', sig3(v.idose) + U, 'bad', ''] : ['Set the pump to', mlh(v.idose / per) + ' ml/h', '', sig3(v.idose) + U + (v.idose < p.r[0] ? '. Under the page\'s range, ' + p.r.map(sig3).join(' to ') : '')]);
+      if (v.ipump_in && v.ipump > 0) outs.push(['A pump at ' + sig3(v.ipump) + ' ml/h gives', sig3(v.ipump * per) + U, v.ipump * per > p.r[1] * 1.005 ? 'bad' : '', 'The page\'s range is ' + p.r.map(sig3).join(' to ') + U]);
+      return {outs, lists:[{h:'The page\'s range', two:true, rows:[...new Set([p.r[0], per, ...(p.r[1] > 5 ? [7.5, 10, 15] : [.1, .2, .3, .5, 1]), p.r[1]].filter(x => x >= p.r[0] && x <= p.r[1]))].sort((a, b) => a - b).map(x => [sig3(x) + U, mlh(x / per) + ' ml/h'])}],
+        gap:'Not in the source: how many ampoules that is, since strengths differ, and which weight to use in an obese child.', links:[['#calc-psepsis', 'Child: sepsis check'], ['#calc-pvit', 'Normal values by age']]};
+    }},
   pas:{t:'Child: asthma score (PAS) and doses', g:'kids', src:'Paediatric Protocols 2025, p184 to p187', path:'#paeds-scores--pas', kw:'asthma wheeze wheezing paediatric asthma score pas pram severity salbutamol ipratropium prednisolone magnesium nebuliser mdi spacer child',
     sub:'The Paediatric Asthma Score for 2 to 18 years, the pathway it opens, and the doses by weight and age.',
     fields:() => [{k:'pag', type:'seg', nodef:true, label:'Age', opts:PD_PAS_RR.map((r, i) => [String(i), ['2–3 y', '4–5 y', '6–12 y', 'Over 12'][i]])}, ['pasr', 'Breathing rate', '/min'], ['wt', 'Weight', 'kg'],
@@ -5093,7 +5418,7 @@ const CALCS = {
       const young = a < 2, predMax = ['20', '20', '30–40', '40–50'][a], pB = wOk ? 2 * w : 0, pM = [20, 20, 40, 50][a], pred = wOk ? dRange(Math.min(w, pM), Math.min(pB, pM), 'mg') + ' a day' : '1–2 mg/kg/day';
       /* p186: puffs or a nebuliser in a mild or moderate attack, the nebuliser with oxygen in a severe one, and magnesium only when the score has not come down */
       const mdi = young ? '4 to 6 puffs' : a === 2 ? '8 to 10 puffs (4 to 6 at 6 years)' : '8 to 10 puffs', neb = young ? '2.5 mg' : '5 mg', soon = ['', '. As soon as possible after the first salbutamol, within 60 minutes of triage', '. As soon as possible after the first nebuliser, within 20 minutes of triage'][i];
-      const ste = ['Prednisolone by mouth', pred + `, for ${a === 3 ? '5 to 7' : '3 to 7'} days; the most for this age is ${predMax} mg a day` + soon];
+      const ste = ['Prednisolone by mouth', pred + `, for ${a === 3 ? '5 to 7' : '3 to 7'} days; the most for this age is ${predMax} mg a day${a === 2 ? ' (40–50 mg at 12 years)' : ''}` + soon];
       const rows = i < 2 ? [['Salbutamol, MDI and spacer', mdi + (i ? ' a dose: 3 doses, 20 minutes apart, the first now' : ' now, then every 60 minutes as needed')], ['Or salbutamol, nebulised', neb + (i ? ', with oxygen' : '')], ste]
         : [['Salbutamol, nebulised with oxygen', neb + ' a dose: 3 doses, 20 minutes apart, the first now'], ['Ipratropium, nebulised with it', (young ? '125 to 250 mcg' : '250 to 500 mcg') + ' a dose: 3 doses, 20 minutes apart, in the first hour; it can be repeated in the second hour, then every 6 hours'], ['Budesonide, nebulised', '0.5 mg a dose for 3 doses in the first hour, at most 2 mg a day'], ste,
           ['Hydrocortisone IV, if not by mouth', per(4, 5, 'mg', 100) + ' every 6 hours'],
@@ -5138,25 +5463,26 @@ const CALCS = {
     run(v){
       const outs = [], lim = {0:60, 1:50, 2:40}[v.pna], fast = lim && v.pnr ? v.pnr > lim : null;
       if (v.pnr && v.pna !== '') outs.push(lim ? ['Breathing rate ' + dz(v.pnr), fast ? 'Fast for the age' : 'Not fast', fast ? 'warn' : '', 'Fast is over ' + lim + ' a minute'] : ['Breathing rate ' + dz(v.pnr), 'No limit printed', 'warn', 'The protocol prints none over 5 years']);
-      const seen = v.pns_n || v.pns_none, adm = v.pnd_n || fast;
+      const seen = v.pns_n || v.pns_none, young = v.pna === '0', adm = v.pnd_n || fast || young; /* "Aged 3 months or under, whatever the severity" (p197) */
       let verdict = null;
-      if (v.pns_n) verdict = pdV('ppsev', 'stop'); else if (adm) verdict = pdV('ppadm', 'refer', (fast ? 'Fast breathing for the age' : '') + (fast && v.pnd_n ? ', and ' : '') + (v.pnd_n ? 'a reason ticked from the list' : '') + '. The protocol lists it as a sign of severity to guide admission (p197).');
-      else if (seen && v.pnd_none) verdict = pdV('pphome', 'ok');
+      if (v.pns_n) verdict = pdV('ppsev', 'stop'); else if (adm) verdict = pdV('ppadm', 'refer', [fast && 'Fast breathing for the age', young && 'Aged 3 months or under, whatever the severity', v.pnd_n && 'a reason ticked from the list'].filter(Boolean).join(', and ') + '. The protocol lists it as a sign of severity to guide admission (p197).');
+      else if (seen && v.pnd_none){ const need = [v.pna === '' && 'the age', v.pna !== '3' && !v.pnr && 'the breathing rate'].filter(Boolean); if (need.length) outs.push(['Still to enter', need.join(' and '), 'warn', 'Fast breathing for the age is itself a reason to admit (p197)']); else verdict = pdV('pphome', 'ok'); }
       if (!outs.length && !verdict) return seen || v.pnd_none ? [['Still to do', 'Both lists', 'warn', 'Tick what is present, or None of these, in each']] : null;
       return {outs, verdict, gap:'Paediatric Protocols 2025, p195 to p197. Antibiotics follow the National Antimicrobial Guideline.', links:[['#calc-pvit', 'Normal values by age'], ['#calc-psepsis', 'Sepsis check']]};
     }},
   pdehy:{t:'Child: dehydration and ORS volumes', g:'kids', src:'Paediatric Protocols 2025, p72 to p77; MPA 2026', path:'#paeds-scores--dehy', kw:'dehydration dehydrated gastroenteritis diarrhoea vomiting ors oral rehydration plan a b c ondansetron nasogastric deficit child baby',
     sub:'Four signs choose Plan A, B or C, with the ORS, bolus and ondansetron worked out by weight.',
     fields:() => [{k:'dsh', type:'seg', nodef:true, label:'In shock? Fast heart rate, weak pulses, capillary refill over 2 seconds, cold hands and feet, a depressed mental state', opts:[['n', 'No'], ['y', 'Yes']]},
-      ...PD_DEHY.map(([h, ...o], i) => ({k:'dg' + i, type:'seg', nodef:true, label:h, opts:o.map((t, j) => [String(j), t]).filter(x => x[1])})), ['wt', 'Weight', 'kg'], {k:'dgm', type:'seg', label:'Age', opts:[['1', '6 months and over'], ['0', 'Under 6 months']]}],
+      ...PD_DEHY.map(([h, ...o], i) => ({k:'dg' + i, type:'seg', nodef:true, label:h, opts:o.map((t, j) => [String(j), t]).filter(x => x[1])})), ['wt', 'Weight', 'kg'], {k:'dgm', type:'seg', nodef:true, label:'Age', opts:[['1', '6 months and over'], ['0', 'Under 6 months']]}],
     note:'MOH Paediatric Protocols, 5th edition (2025), p72 to p77: two or more signs in a column set it. A sign from the severe column also counts towards the moderate one, and sunken eyes stand in both. Shock is for you to judge: the protocol lists the signs and prints no number. The 2026 guideline of the Malaysian Paediatric Association (MPA) uses the same table without the drink, and adds ondansetron (p34).',
     run(v){
       const g = PD_DEHY.map((r, i) => v['dg' + i]), n = g.filter(x => x !== '').length, w = v.wt, bad = w ? badWt(w, 2, 60) : null, ok = w && !bad;
-      const shock = v.dsh === 'y'; if (!n && !shock && !w && v.dgm === '1') return null;
+      const shock = v.dsh === 'y'; if (!n && !shock && !w && v.dgm !== '0') return null;
       const sev = g.filter((x, i) => x === '2' || (i === 1 && x === '1')).length, mod = g.filter(x => x === '1' || x === '2').length, outs = [], rows = [];
       const k = shock ? 2 : sev >= 2 && g.some(x => x === '2') ? 2 : mod >= 2 ? 1 : n === 4 ? 0 : -1;
       if (shock) outs.push(['Shock', 'Yes', 'bad', 'Any child in shock goes straight to Plan C (p72)']);
       if (n){ const d = sev >= 2 && g.some(x => x === '2') ? 2 : mod >= 2 ? 1 : n === 4 ? 0 : -1; outs.push(['Dehydration', ['Under 5%', 'Moderate, 5 to 10%', 'Severe, over 10%'][d] || 'Pick all four signs', d === 2 ? 'bad' : d ? 'warn' : '', d < 0 ? 'Still to pick: ' + PD_DEHY.filter((r, i) => g[i] === '').map(r => r[0].toLowerCase()).join(', ') : `Signs in the severe column ${sev}, in the moderate column or worse ${mod}`]); }
+      const askS = !v.dsh && k >= 0 && k < 2; if (askS) outs.unshift(['Still to answer', 'Is the child in shock?', 'warn', 'Look for it first: any child in shock goes straight to Plan C (p72)']);
       if (v.dgm === '0') outs.push(['Under 6 months', 'A reason to admit', 'warn', 'One of the protocol\'s red flags (p77); give fluid more carefully (p76)']);
       if (bad) outs.push(...bad);
       if (ok){
@@ -5164,9 +5490,10 @@ const CALCS = {
         if (k === 2 || k < 0) rows.push(['Plan C, shock: bolus', ml(10 * w) + ' of 0.9% saline or Hartmann\'s, rapidly; repeat as needed (10 ml/kg)'], ['Then the deficit at 10%', ml(100 * w) + ' over 12 to 24 hours, with maintenance ' + ml(m24) + ' a day'], ['No IV or IO access', 'ORS ' + ml(20 * w) + ' an hour for 6 hours by mouth or tube (20 ml/kg)']);
         if (k === 1 || k < 0) rows.push(['Plan B: ORS over 4 hours', ml(75 * w) + ' (75 ml/kg), about ' + ml(75 * w / 4) + ' an hour' + (b.length ? '; the weight table prints ' + b.map(r => r[2] + ' to ' + r[3].toLocaleString('en-GB') + ' ml').join(' or ') : '')], ['The same, MPA 2026', ml(50 * w) + ' to ' + ml(100 * w) + ' (50 to 100 ml/kg)'], ['By nasogastric tube instead', ml(40 * w) + ' to ' + ml(50 * w) + ' over 3 to 6 hours (40 to 50 ml/kg)']);
         if (k !== 2) rows.push(['After each loose stool: ORS', ml(10 * w) + ' (10 ml/kg)']);
+        if (k !== 2 && !v.dgm) rows.push(['Vomiting will not stop: ondansetron', 'Pick the age: the guideline gives it from 6 months (MPA 2026, p34)']);
         if (k !== 2 && v.dgm === '1'){ const od = w < 8 ? null : w < 15 ? '2 mg' : w === 15 ? '2 or 4 mg (15 kg is in both rows)' : w < 30 ? '4 mg' : w === 30 ? '4 mg (over 30 kg, 6 to 8 mg)' : '6 to 8 mg'; rows.push(['Vomiting will not stop: ondansetron', dz(Math.min(0.15 * w, 8)) + ' mg by mouth, once (0.15 mg/kg' + (0.15 * w > 8 ? ', held at the simple table\'s most, 8 mg)' : ')') + (od ? '; the simple table gives ' + od : '; the simple table starts at 8 kg') + '. It may be considered (MPA 2026, p34)']); }
       }
-      return {outs, verdict:k < 0 ? null : pdV(['plana', 'planb', 'planc'][k], ['next', 'refer', 'stop'][k], k === 0 ? 'Admit whatever the signs for bilious vomiting, vomiting without diarrhoea, an infant under 6 months, failed ORS or no safe care at home (p77).' : null),
+      return {outs, verdict:k < 0 || askS ? null : k < 2 && v.dgm === '0' ? pdV('dehy', 'refer', 'The protocol admits an infant under 6 months whatever the signs (p77), and asks for more care with the fluid (p76). ' + ['Fewer than two signs of dehydration.', 'Moderate, 5 to 10%: Plan B volumes below.'][k], 'Under 6 months: admit') : pdV(['plana', 'planb', 'planc'][k], ['next', 'refer', 'stop'][k], k === 0 ? 'Admit whatever the signs for bilious vomiting, vomiting without diarrhoea, an infant under 6 months, failed ORS or no safe care at home (p77).' : null),
         lists:rows.length ? [{h:'Volumes for ' + dz(w) + ' kg', rows}] : null, gap:'Paediatric Protocols 2025, p72 to p77, and the MPA guideline, 2026', links:[['#calc-pfluid', 'Fluids by weight'], ['#children--dehyd', 'The department\'s SOAP check']]};
     }},
   pfluid:{t:'Child: fluids by weight', g:'kids', src:'Paediatric Protocols 2025, p62 to p65', path:'#paeds-scores--fluid', kw:'fluid fluids iv drip maintenance holliday segar 4-2-1 421 deficit bolus shock dextrose d10 hypoglycaemia low sugar rate ml/hr child baby',
@@ -5178,8 +5505,10 @@ const CALCS = {
       const bad = badWt(w, 1, 100); if (bad) return bad;
       if (v.fdd > 15) return [['Dehydration', 'Enter 0 to 15%', 'warn', 'The protocol grades up to over 10%']];
       const raw = holli(w), cap = v.fsx === 'm' ? 2500 : v.fsx === 'f' ? 2000 : 0, m = cap ? Math.min(raw, cap) : raw, n = x => Math.round(x).toLocaleString('en-GB'), def = v.fdd * w * 10;
-      const outs = [['Maintenance', Math.round(m / 24) + ' ml/hr', 'good', n(m) + ' ml a day' + (cap && raw > cap ? ', the daily limit' : !cap && raw > 2000 ? '. Pick the sex: the limit is 2,500 ml for a male, 2,000 ml for a female' : '')], ['At risk of holding water: 50 to 80%', Math.round(m * .5 / 24) + '–' + Math.round(m * .8 / 24) + ' ml/hr', '', 'Excess antidiuretic hormone']];
-      if (v.fdd) outs.push([`Deficit at ${dz(v.fdd)}%`, Math.round(def / 24) + ' ml/hr', 'warn', n(def) + ' ml over 24 hours, on top of maintenance'], ['Both together', Math.round((m + def) / 24) + ' ml/hr', 'warn', 'For 24 hours; assess and weigh the child at 4 to 6 hours']);
+      const open = !cap && raw > 2000; /* over a limit that depends on the sex: 113 ml/hr stood in green where a girl's most is 83 */
+      const outs = open ? [['Maintenance', 'Pick the sex', 'warn', n(raw) + ' ml a day by weight, over the daily limit: 2,500 ml for a male, 2,000 ml for a female (p64)']]
+        : [['Maintenance', Math.round(m / 24) + ' ml/hr', 'good', n(m) + ' ml a day' + (cap && raw > cap ? ', the daily limit' : '')], ['At risk of holding water: 50 to 80%', Math.round(m * .5 / 24) + '–' + Math.round(m * .8 / 24) + ' ml/hr', '', 'Excess antidiuretic hormone']];
+      if (v.fdd) outs.push([`Deficit at ${dz(v.fdd)}%`, Math.round(def / 24) + ' ml/hr', 'warn', n(def) + ' ml over 24 hours, on top of maintenance'], ...(open ? [] : [['Both together', Math.round((m + def) / 24) + ' ml/hr', 'warn', 'For 24 hours; assess and weigh the child at 4 to 6 hours']]));
       outs.push(['Shock: one bolus', n(10 * w) + '–' + n(20 * w) + ' ml', 'bad', '10 to 20 ml/kg over 10 to 20 minutes; 10 ml/kg in gastroenteritis and sepsis; 5 ml/kg (' + n(5 * w) + ' ml) in heart disease'], ['Low sugar: 10% dextrose', dRange(2 * w, 3 * w, 'ml'), 'warn', '2 to 3 ml/kg as a bolus, then 5 to 10% dextrose in the maintenance fluid']);
       return {outs, lists:[{h:'Which fluid', rows:[['Maintenance', 'Isotonic: sodium 131 to 154 mmol/L; electrolytes and glucose at the start and at 24 hours'], ['Bolus', '0.9% saline, Hartmann\'s, Sterofundin or Plasmalyte; never a hypotonic, glucose-containing or starch fluid'], ['Slower', 'Diabetic ketoacidosis and dengue shock: the bolus over 30 minutes to 1 hour. Sodium 150 or more: the deficit over 48 to 72 hours']]}],
         gap:'Paediatric Protocols 2025, p62 to p65 and p75', links:[['#calc-pdehy', 'Dehydration check'], ['#hypoglycaemia', 'Low sugar in an adult']]};
@@ -5191,7 +5520,7 @@ const CALCS = {
     run(v){
       if (!v.ps_n && !v.ps_none) return null;
       const n = v.ps_n, y = n >= 2, w = v.wt, ok = w && !badWt(w, 1, 80);
-      return {outs:[['Signs', n + ' of 5', y ? 'bad' : '', y ? 'Two or more: treat as sepsis or septic shock' : 'Fewer than two', {min:-.5, max:5.5, v:n, bands:[[-.5, 1.5, 'good'], [1.5, 5.5, 'bad']]}], ...(y && ok ? [['If in shock: one bolus', Math.round(10 * w) + ' ml', 'bad', '10 ml/kg of a balanced crystalloid, or 0.9% saline; inotropes if shock persists after ' + Math.round(40 * w) + ' ml (40 ml/kg)']] : [])],
+      return {outs:[['Signs', n + ' of 5', y ? 'bad' : '', y ? 'Two or more: treat as sepsis or septic shock' : 'Fewer than two', {min:-.5, max:5.5, v:n, bands:[[-.5, 1.5, 'good'], [1.5, 5.5, 'bad']]}], ...(y && ok ? [['If in shock: one bolus', Math.round(10 * w) + ' ml', 'bad', '10 ml/kg of a balanced crystalloid, or 0.9% saline; inotropes if shock persists after ' + Math.round(40 * w) + ' ml (40 ml/kg)']] : y && w ? badWt(w, 1, 80) : [])],
         verdict:y ? pdV('psepy', 'stop') : pdV('psepn', 'next'), gap:'Paediatric Protocols 2025, p80', links:[['#gz-rules--sepsis', 'Sepsis in the Green Zone'], ['#calc-pews', 'PEWS+ score']]};
     }},
   pfeb:{t:'Child: febrile seizure check', g:'kids', src:'Paediatric Protocols 2025, p278 and p279', path:'#paeds-scores--feb', kw:'febrile seizure febrile fit febrile convulsion simple complex lumbar puncture recurrence risk fever child',
@@ -5206,7 +5535,8 @@ const CALCS = {
       if (v.fl_n || v.fl_none){ const must = v.fl[0] || v.fl[1]; outs.push(['Lumbar puncture', must ? 'Must be done' : v.fl_n ? 'Consider it' : 'Not called for', must ? 'bad' : v.fl_n ? 'warn' : '', must ? 'Unless contraindicated' : v.fl[2] ? 'Under 12 months, above all without Hib and pneumococcal vaccines' : v.fl_n ? 'After antibiotics' : 'None of the protocol\'s four reasons']); }
       if (v.fr_n || v.fr_none) outs.push(['Chance of another one', ['Under 15%', 'Not printed', 'Over 30%', 'Over 60%', 'Over 60%'][v.fr_n], '', v.fr_n + ' risk factor' + (v.fr_n === 1 ? '' : 's') + (v.fr_n === 1 ? ': the protocol prints none, 2 or more, and 3 or more' : '')]);
       if (!outs.length) return null;
-      return {outs, verdict:v.fx_n ? pdV('febc', 'refer', 'Not every child needs admission; the reasons are on the step.') : v.fx_none ? pdV('febs', 'next', 'Not every child needs admission; the reasons are on the step.') : null, gap:'Paediatric Protocols 2025, p278 and p279', links:[['#calc-pfit', 'Still fitting: drug doses'], ['#calc-ppcm', 'Paracetamol by weight']]};
+      const must = v.fl[0] || v.fl[1];
+      return {outs, verdict:must ? pdV(v.fx_n ? 'febc' : 'febs', 'stop', 'Any sign of a brain infection, or a child who stays lethargic and does not interact fully: it must be done unless contraindicated (p278).', 'Lumbar puncture first') : v.fx_n ? pdV('febc', 'refer', 'Not every child needs admission; the reasons are on the step.') : v.fx_none ? pdV('febs', 'next', 'Not every child needs admission; the reasons are on the step.') : null, gap:'Paediatric Protocols 2025, p278 and p279', links:[['#calc-pfit', 'Still fitting: drug doses'], ['#calc-ppcm', 'Paracetamol by weight']]};
     }},
   pfit:{t:'Child: seizure drug doses', g:'kids', src:'Paediatric Protocols 2025, p276 and p277', path:'#paeds-scores--fit1', kw:'seizure fitting fits convulsion status epilepticus midazolam diazepam rectal buccal intranasal intramuscular levetiracetam phenytoin phenobarbitone valproate dose child baby',
     sub:'From 5 minutes of fitting: the first drug by route, the second dose, then the second-line drugs, by weight.',
@@ -5298,7 +5628,8 @@ const CALCS = {
     run(v){
       const w = v.wt, bad = w ? badWt(w, 2, 80) : null; if (bad) return bad; if (!w && !v.oth) return null;
       const outs = [], lists = [];
-      if (w && v.ota){ const k = v.ota / w; outs.push(['Dose taken', dz(k) + ' mg/kg', k > 150 ? 'bad' : '', k > 150 ? 'Over 150 mg/kg: can be toxic' : 'Not over 150 mg/kg as a single dose']); }
+      if (v.ota > 30000) outs.push(['Taken: ' + (v.ota / 1000).toFixed(v.ota % 1000 ? 1 : 0) + ' g', 'Over 30 g', 'bad', 'Talk to a toxicologist (p697)']);
+      if (w && v.ota){ const k = v.ota / w; outs.push(['Dose taken', nearLim(k, k >= 100 ? 0 : 1, 150).replace(/\.0$/, '') + ' mg/kg', k > 150 ? 'bad' : '', k > 150 ? 'Over 150 mg/kg: can be toxic' : 'Not over 150 mg/kg as a single dose']); }
       if (w){
         const lo = 200 * w, mt = 100 * w, V = w >= 40 ? [500, 1000] : w >= 20 ? [250, 500] : [7 * w, 14 * w];
         lists.push({h:'IV NAC for ' + dz(w) + ' kg, in 5% dextrose', rows:[['First bag, 200 mg/kg', `${dz(lo)} mg (${dz(lo / 200)} ml) in ${dz(V[0])} ml over 4 hours: ${dz(V[0] / 4)} ml/hr`], ['Second bag, 100 mg/kg', `${dz(mt)} mg (${dz(mt / 200)} ml) in ${dz(V[1])} ml over 16 hours or more: ${dz(V[1] / 16)} ml/hr`]]});
@@ -5315,13 +5646,13 @@ const CALCS = {
     run(v){
       const w = v.wt, bad = w ? badWt(w, 2, 80) : null; if (bad) return bad; if (!w && !v.kk) return null;
       if (v.kk && (v.kk < 2 || v.kk > 12)) return [['Potassium', 'Check the number', 'warn', 'In mmol/L']];
-      const outs = [], k = v.kk, t = !k ? -1 : v.ku === 'y' && k >= 5.5 || k > 7 ? 0 : k > 6 ? 1 : k >= 5.5 ? 2 : 3;
-      if (k) outs.push(['Potassium ' + dz(k), ['Treat all of it now', 'Shift it', 'Consider treatment', 'Under 5.5'][t], ['bad', 'warn', 'warn', ''][t], ['Unstable, symptomatic, an abnormal ECG or over 7.0: discuss dialysis', 'Stable, normal ECG, over 6 and up to 7', 'Stable, normal ECG, 5.5 to 6.0', 'The protocol starts at 5.5 mmol/L'][t]]);
+      const outs = [], k = v.kk, t = !k ? -1 : v.ku === 'y' && k >= 5.5 || k > 7 ? 0 : k >= 5.5 && !v.ku ? 4 : k > 6 ? 1 : k >= 5.5 ? 2 : 3;
+      if (k) outs.push(['Potassium ' + dz(k), ['Treat all of it now', 'Shift it', 'Consider treatment', 'Under 5.5', 'Look at the ECG'][t], ['bad', 'warn', 'warn', '', 'warn'][t], ['Unstable, symptomatic, an abnormal ECG or over 7.0: discuss dialysis', 'Stable, normal ECG, over 6 and up to 7', 'Stable, normal ECG, 5.5 to 6.0', 'The protocol starts at 5.5 mmol/L', 'Answer the question above: unstable, symptoms or an abnormal ECG means all of it, calcium first'][t]]);
       const d = (x, max, u) => w ? dz(Math.min(x * w, max || 1e9)) + ' ' + u + (max ? x * w > max ? ' (the most)' : ' (at most ' + max + ' ' + u + ')' : '') : x + ' ' + u + '/kg' + (max ? ', at most ' + max + ' ' + u : '');
       const all = [['Calcium gluconate 10% IV', d(.5, 20, 'ml') + ' over 2 to 5 minutes if unstable, 15 to 20 if stable, on a cardiac monitor'], ['Or calcium chloride IV', d(.2, 10, 'ml') + ', at the same speed and on the monitor. The page prints no strength, only that it is 0.1 mmol/kg'], ['Salbutamol, nebulised', '2.5 to 5 mg, repeated as needed'], ['Glucose 10% IV', d(5, 0, 'ml') + ' an hour (or 20% at ' + d(2.5, 0, 'ml') + ' an hour)'],
         ['Then insulin IV', d(.05, 0, 'units') + ' an hour, once the sugar is over 10 mmol/L and the potassium is not falling, then adjusted to the sugar'], ['Sodium bicarbonate IV', w >= KID_KG ? '1 to 2 mmol/kg' + (t === 0 ? ' over 5 minutes' : ', for acidosis, over 30 minutes') + ', with no maximum printed, so no figure from 50 kg. ED dosing guide, p197: 150 mEq in 1 L of 5% dextrose over 2 to 4 hours with acidosis; 50 mEq over 5 minutes only in cardiac arrest' : (w ? dRange(w, 2 * w, 'mmol') : '1 to 2 mmol/kg') + (t === 0 ? ' over 5 minutes' : ', for acidosis, over 30 minutes') + (t === 0 && 2 * w > 50 ? '. The ED dosing guide gives 50 mEq over 5 minutes in cardiac arrest (p197)' : '')], ['Calcium resonium, optional', (w ? dRange(Math.min(.3 * w, 15), Math.min(.6 * w, 30), 'g') + (w >= KID_KG ? ' (the adult dose)' : '') : '0.3 to 0.6 g/kg, adult 15 to 30 g,') + ' every 6 hours, by mouth or rectum']];
       const rows = t === 1 ? all.slice(2) : t === 2 ? [all[2], ...all.slice(5)] : all;
-      return {outs:outs.length ? outs : [['Potassium', 'Type the result', 'warn', 'All the doses are below']], verdict:t === 0 ? pdV('hyperk', 'stop', 'Stop potassium and drugs that raise it, cardiac monitor, calcium first, and discuss dialysis.', 'High potassium: an emergency') : t === 1 || t === 2 ? pdV('hyperk', 'refer', 'Stop potassium and drugs that raise it, cardiac monitor, and repeat it on a venous sample.', 'High potassium') : null,
+      return {outs:outs.length ? outs : [['Potassium', 'Type the result', 'warn', 'All the doses are below']], verdict:t === 0 ? pdV('hyperk', 'stop', 'Stop potassium and drugs that raise it, cardiac monitor, calcium first, and discuss dialysis.', 'High potassium: an emergency') : t === 4 ? pdV('hyperk', 'refer', 'Stop potassium and drugs that raise it, cardiac monitor, and an ECG now. The doses below are all of them, until the question is answered.', 'High potassium: ECG first') : t === 1 || t === 2 ? pdV('hyperk', 'refer', 'Stop potassium and drugs that raise it, cardiac monitor, and repeat it on a venous sample.', 'High potassium') : null,
         lists:t === 3 ? null : [{h:'Doses' + (w ? ' for ' + dz(w) + ' kg' : ': type the weight'), rows}], gap:'Paediatric Protocols 2025, p70', links:[['#electrolytes', 'High potassium in an adult']]};
     }},
   /* ---- 27 Dec 2026: PEMCalc's other tools for the Green Zone (PD_ tables in data45.js) ---- */
@@ -5338,7 +5669,7 @@ const CALCS = {
         return {outs:[['Sodium ' + dz(na), 'Low', y ? 'bad' : 'warn', 'Under 135 mmol/L'], ...(y ? [['Consider 3% saline, over 10 to 15 minutes', w ? dz(Math.min(2 * w, 100)) + ' ml' : '2 ml/kg', 'bad', 'With expert advice, after checking the fluid status. At most 100 ml; the same again if symptoms are still there, then check the sodium and consider a third (p67)' + (na < 125 ? '. The status epilepticus chapter prints 3 ml/kg under 125 mmol/L, with no maximum or time (p275): ask the paediatric team' : '')]] : []),
             ['24 hours from now, no higher than', dz(top(12)) + ' mmol/L', 'warn', 'The protocol: a rise of at most 12 once symptoms settle (p67). PEMCalc: at most 8, so ' + dz(top(8)) + ' mmol/L'],
             ...(w ? [['Sodium needed to reach 135', dz(need) + ' mmol', '', dz(need / .513) + ' ml of 3% saline or ' + dz(need / .154) + ' ml of 0.9% saline holds it: an estimate, not a rate']] : [])],
-          verdict:y ? pdV('nalo', 'stop', 'Expert help now, such as the paediatric intensive care team. Check the sodium at least every hour.', 'Acute low sodium with symptoms: an emergency') : v.ns === 'n' ? pdV('nalo', 'refer', 'If dehydrated, fluids by mouth or 0.9% saline by vein. If not, half to two thirds of maintenance.', 'No symptoms: no 3% saline') : null, links};
+          verdict:y ? pdV('nalo', 'stop', 'Expert help now, such as the paediatric intensive care team. Check the sodium at least every hour.', 'Acute low sodium with symptoms: an emergency') : !v.ns ? pdV('nalo', 'refer', 'Headache, vomiting, confusion, drowsiness, a fit or apnoea makes it an emergency: answer the question above.', 'Low sodium: any acute symptoms?') : v.ns === 'n' ? pdV('nalo', 'refer', 'If dehydrated, fluids by mouth or 0.9% saline by vein. If not, half to two thirds of maintenance.', 'No symptoms: no 3% saline') : null, links};
       }
       if (na <= 150) return {outs:[['Sodium ' + dz(na), na <= 145 ? 'Normal' : 'Above normal', na <= 145 ? '' : 'warn', na <= 145 ? 'Normal is 135 to 145 mmol/L (p66)' : 'The protocol counts hypernatraemia as over 150 mmol/L (p66), and gives no treatment for 146 to 150']], links};
       const hs = w ? (w <= 10 ? 100 * w : w <= 20 ? 1000 + 50 * (w - 10) : Math.min(1500 + 20 * (w - 20), 2400)) : 0, fwd = .6 * w * (na / 145 - 1) * 1000;
@@ -5365,13 +5696,13 @@ const CALCS = {
       if (d < 7) return {outs:[['Under 7 days old', 'These rules do not apply', 'warn', 'PEMCalc leaves out the first week of life']], verdict:pdV('finf', 'stop', 'The rules leave out the first week of life, so there is no low-risk result to look for: the paediatric team decides.', 'Under 7 days old: straight to the paediatric team')};
       if (d > 90) return [['Over 90 days', 'These rules stop here', 'warn', 'Use the sepsis check']];
       if (!v.fi) return [['Does the baby look ill?', 'Answer this first', 'warn', 'All three rules are for a baby who looks well']];
-      const why = l => l.filter(Boolean).join(', '), pe = d > 60 ? ['Stops at 60 days', '', ''] : ill ? ['For a well baby only', '', ''] : !/[np]/.test(ua) || !A || !Q ? ['Needs more results', '', 'The urine test, neutrophils and procalcitonin'] : ua === 'n' && v.fa <= 4.09 && v.fp <= 1.71 ? ['Low risk', '', 'Negative urine, neutrophils 4.09 or less, procalcitonin 1.71 or less'] : ['Not low risk', 'bad', why([ua === 'p' && 'positive urine test', v.fa > 4.09 && 'neutrophils over 4.09', v.fp > 1.71 && 'procalcitonin over 1.71']).replace(/^./, c => c.toUpperCase())];
-      const st = ill ? ['High risk', 'bad', 'Looks ill'] : d <= 21 ? ['High risk', 'bad', '21 days old or under'] : ua === 'p' ? ['High risk', 'bad', 'White cells in the urine'] : ua !== 'n' || !Q ? ['Needs more results', '', 'The urine test and procalcitonin come next'] : v.fp >= .5 ? ['High risk', 'bad', 'Procalcitonin 0.5 or more'] : !C || !A ? ['Needs more results', '', 'CRP and neutrophils come next'] : v.fc > 20 || v.fa > 10 ? ['Intermediate risk', 'warn', why([v.fc > 20 && 'CRP over 20', v.fa > 10 && 'neutrophils over 10']).replace(/^./, c => c.toUpperCase())] : ['Low risk', '', 'Every step clear'];
+      const why = l => l.filter(Boolean).join(', '), pe = d > 60 ? ['Stops at 60 days', '', ''] : ill ? ['For a well baby only', '', ''] : ua === 'p' || v.fa > 4.09 || v.fp > 1.71 ? ['Not low risk', 'bad', why([ua === 'p' && 'positive urine test', v.fa > 4.09 && 'neutrophils over 4.09', v.fp > 1.71 && 'procalcitonin over 1.71']).replace(/^./, c => c.toUpperCase())] : ua !== 'n' || !A || !Q ? ['Needs more results', '', 'The urine test, neutrophils and procalcitonin'] : ['Low risk', '', 'Negative urine, neutrophils 4.09 or less, procalcitonin 1.71 or less']; /* one abnormal result is enough to leave the low-risk group, whatever is still to come */
+      const st = ill ? ['High risk', 'bad', 'Looks ill'] : d <= 21 ? ['High risk', 'bad', '21 days old or under'] : ua === 'p' ? ['High risk', 'bad', 'White cells in the urine'] : Q && v.fp >= .5 ? ['High risk', 'bad', 'Procalcitonin 0.5 or more'] : ua !== 'n' || !Q ? ['Needs more results', '', 'The urine test and procalcitonin come next'] : !C || !A ? ['Needs more results', '', 'CRP and neutrophils come next'] : v.fc > 20 || v.fa > 10 ? ['Intermediate risk', 'warn', why([v.fc > 20 && 'CRP over 20', v.fa > 10 && 'neutrophils over 10']).replace(/^./, c => c.toUpperCase())] : ['Low risk', '', 'Every step clear'];
       const ab = v.ft > 38.5 || Q && v.fp > .5 || C && v.fc > 20 || A && v.fa > 4, kn = Q || C && A;
-      const aa = ill || d < 8 || d > 60 ? ['For a well baby of 8 to 60 days', '', ''] : d <= 21 ? ['Lumbar puncture, admit, treat', 'bad', 'At 8 to 21 days, with urine, blood culture and blood markers'] : !kn && !ab ? ['Needs the blood markers', '', 'Procalcitonin, or CRP with neutrophils'] : d <= 28 ? (ab ? ['Lumbar puncture, admit, treat', 'bad', 'At 22 to 28 days with an abnormal marker'] : ['Lumbar puncture by shared decision', 'warn', ua === 'n' ? 'At 22 to 28 days with normal markers. If the CSF is normal or not done, watched in hospital, or at home with close follow-up' : 'At 22 to 28 days with normal markers. The urine test decides the rest'])
+      const aa = ill || d < 8 || d > 60 ? ['For a well baby of 8 to 60 days', '', ''] : d <= 21 ? ['Lumbar puncture, admit, treat', 'bad', 'At 8 to 21 days, with urine, blood culture and blood markers'] : !ab && (!kn || !v.ft_in) ? ['Needs ' + (!kn ? 'the blood markers' : 'the temperature'), '', !kn ? 'Procalcitonin, or CRP with neutrophils' + (v.ft_in ? '' : ', and the highest temperature') : 'Above 38.5°C counts as an abnormal marker'] : d <= 28 ? (ab ? ['Lumbar puncture, admit, treat', 'bad', 'At 22 to 28 days with an abnormal marker'] : ['Lumbar puncture by shared decision', 'warn', ua === 'n' ? 'At 22 to 28 days with normal markers. If the CSF is normal or not done, watched in hospital, or at home with close follow-up' : 'At 22 to 28 days with normal markers. The urine test decides the rest'])
         : ab ? ['Lumbar puncture may be done', 'warn', 'At 29 to 60 days with an abnormal marker: if not done or normal, an antibiotic and a check again in 24 to 36 hours'] : ua === 'p' ? ['Treat the urine infection', 'warn', 'At 29 to 60 days with normal markers, no lumbar puncture is needed'] : ua === 'n' ? ['No lumbar puncture or antibiotic', '', 'At 29 to 60 days with normal markers and urine: check again in 24 to 36 hours'] : ['Needs the urine test', '', 'At 29 to 60 days with normal markers'];
       return {outs:[['PECARN, 60 days and under', pe[0], pe[1], pe[2]], ['Step-by-Step, 90 days and under', st[0], st[1], st[2]], ['American guideline, 8 to 60 days', aa[0], aa[1], aa[2]]],
-        verdict:ill ? pdV('finf', 'stop', 'Blood, urine and CSF cultures, IV antibiotics and admission, whatever the rules say.', 'Looks ill: treat as sepsis') : pdV('finf', 'refer', 'Show the paediatric team these results. A rule supports their decision and never replaces it, even where it allows care at home.', 'Every one of these babies: paediatric review'), links:[['#calc-psepsis', 'Sepsis check'], ['#children--pat', 'Where to send a child']]};
+        verdict:ill ? pdV('finf', 'stop', 'Blood, urine and CSF cultures, IV antibiotics and admission, whatever the rules say.', 'Looks ill: treat as sepsis') : pdV('finf', 'refer', 'Show the paediatric team these results. A rule supports their decision and never replaces it, even where it allows care at home. The department\'s own rule: "Admit any febrile infant under 3 months" (Safe practice).', 'Every one of these babies: paediatric review'), links:[['#safe-practice--subtle', 'The department\'s rule'], ['#calc-psepsis', 'Sepsis check'], ['#children--pat', 'Where to send a child']]};
     }},
   bms:{t:'Bacterial Meningitis Score', g:'kids', src:'Nigrovic 2002, 2007 and 2012', path:'#paeds-scores--bms', kw:'meningitis csf lumbar puncture pleocytosis nigrovic gram stain neutrophils protein child bacterial viral aseptic',
     sub:'For a child of 2 months or more with white cells in the CSF: who is at very low risk of bacterial meningitis.',
@@ -5389,11 +5720,13 @@ const CALCS = {
     run(v){
       const w = v.wt, bad = w ? badWt(w, 3, 120) : null; if (bad) return bad; if (typeof PD_CAMG === 'undefined' || !w && !v.cca && !v.cmg) return null;
       if (v.cca && (v.cca < .5 || v.cca > 4)) return [['Calcium', 'Check the number', 'warn', 'In mmol/L']]; if (v.cmg && (v.cmg < .1 || v.cmg > 4)) return [['Magnesium', 'Check the number', 'warn', 'In mmol/L']]; if (v.calb && (v.calb < 5 || v.calb > 70)) return [['Albumin', 'Check the number', 'warn', 'In g/L']];
-      const c = v.cca ? v.cca + (v.calb ? .02 * (40 - v.calb) : 0) : 0, sy = v.cs === 'y', iv = sy || c && c < 1.8 || v.cmg && v.cmg < .5, outs = [];
+      const c = v.cca ? Math.round((v.cca + (v.calb ? .02 * (40 - v.calb) : 0)) * 100) / 100 : 0, sy = v.cs === 'y', any = c || v.cmg, low = c && c < 2.2 || v.cmg && v.cmg < .7,
+        iv = c && c < 1.8 || v.cmg && v.cmg < .5 || sy && (!any || low), not = any && !low, outs = []; /* a calcium of 3.6 with a fit read "treat by vein" and gave the volume of calcium */
       if (c) outs.push([v.calb ? 'Corrected calcium' : 'Calcium, not corrected', c.toFixed(2) + ' mmol/L', c < 1.8 ? 'bad' : c < 2.2 ? 'warn' : '', c < 1.8 ? 'Under 1.8: symptoms usually start here' : c < 2.2 ? 'Low: under 2.2' : 'Not low: 2.2 or more']);
       if (v.cmg) outs.push(['Magnesium', v.cmg.toFixed(2) + ' mmol/L', v.cmg < .5 ? 'bad' : v.cmg < .7 ? 'warn' : '', v.cmg < .5 ? 'Under 0.5: treat by vein' : v.cmg < .7 ? 'Low: under 0.7' : 'Not low: 0.7 or more']);
       const rows = PD_CAMG.filter(r => !r.a || r.a === v.ca12).map(r => pdRow(r, w, true)); if (v.ca12 === 'o') rows.splice(1, 0, {l:'Calcium by mouth, 12 years and over', how:'1 to 2 g of elemental calcium a day, in 3 or 4 doses', v:'1–2', u:'g of elemental calcium a day'});
       const gs = [{k:'pem', rows, notes:w > PEMC_KG ? ['Worked out on ' + PEMC_KG + ' kg, the most PEMCalc counts.'] : []}];
+      if (not) return {outs, verdict:pdV('camg', sy ? 'stop' : 'next', (c && v.cmg ? 'Neither is low, so neither is replaced' : c ? 'The calcium is not low: type the magnesium too' : 'The magnesium is not low: type the calcium too') + (sy ? '. Symptoms like these need another cause found now, with senior help.' : '.'), c && v.cmg ? 'Not low: look for another cause' : 'Not low so far'), links:[['#calc-phyperk', 'High potassium doses']]};
       return {outs, verdict:iv ? pdV('camg', 'stop', 'On an ECG monitor, with senior help.', 'Treat by vein') : c && c < 2.2 || v.cmg && v.cmg < .7 ? pdV('camg', 'refer', v.cs ? 'Check both: a low magnesium makes a low calcium resist treatment.' : 'Look for tetany, a fit, laryngospasm, a long QT or an arrhythmia first: any of them needs treatment by vein.', 'Low: find the cause and replace it') : null, html:dsHTML(gs), lines:dsLines(gs), links:[['#calc-phyperk', 'High potassium doses']]};
     }},
   pcage:{t:'Corrected age (born early)', g:'kids', src:'PEMCalc, read 27 Dec 2026', path:'#paeds-scores--cage', kw:'corrected age adjusted age premature preterm prem baby gestation postmenstrual age pma weeks',
@@ -5403,10 +5736,12 @@ const CALCS = {
     run(v){
       const now = new Date(Date.now() + 8 * 3600e3), at = s => Date.parse(s + 'T00:00:00Z'), b = v.cb ? at(v.cb) : NaN, t = v.ct ? at(v.ct) : Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
       if (!isFinite(b) || !v.cw) return null; if (!isFinite(t)) return null;
+      if (v.cw % 1) return [['Weeks at birth', 'Whole weeks only', 'warn', 'The days go in the next box: 31 weeks and 3 days, not 31.5']];
       if (v.cw < 22 || v.cw > 43 || v.cd > 6) return [['Weeks at birth', 'Check the numbers', 'warn', '22 to 43 weeks, and 0 to 6 days']];
       const D = 864e5, age = Math.round((t - b) / D); if (age < 0) return [['Dates', 'Check them', 'warn', 'The baby is not born yet on that date']]; if (age > 365 * 6) return [['Over 6 years', 'No longer used', 'warn', 'Corrected age is used until about 2 years']];
       const early = 280 - (Math.floor(v.cw) * 7 + v.cd), cor = age - early, wd = n => { const w = Math.floor(n / 7), d = n % 7; return w + ' week' + (w === 1 ? '' : 's') + (d ? ' ' + d + ' day' + (d === 1 ? '' : 's') : ''); };
-      const ym = (a, z) => { const x = new Date(a), y = new Date(z); let m = (y.getUTCFullYear() - x.getUTCFullYear()) * 12 + y.getUTCMonth() - x.getUTCMonth(), d = y.getUTCDate() - x.getUTCDate(); if (d < 0){ m--; d += new Date(Date.UTC(y.getUTCFullYear(), y.getUTCMonth(), 0)).getUTCDate(); } return [m >= 24 ? Math.floor(m / 12) + ' years ' + m % 12 + ' months' : m ? m + ' month' + (m === 1 ? '' : 's') : '', d ? d + ' day' + (d === 1 ? '' : 's') : ''].filter(Boolean).join(' ') || '0 days'; };
+      /* whole months from the birth date, a birth on the 31st counting to the last day of a shorter month: 31 Jan to 1 Mar read "1 month -2 days" */
+      const ym = (a, z) => { const x = new Date(a), y = new Date(z), on = n => { const yy = x.getUTCFullYear(), mm = x.getUTCMonth() + n; return Date.UTC(yy, mm, Math.min(x.getUTCDate(), new Date(Date.UTC(yy, mm + 1, 0)).getUTCDate())); }; let m = (y.getUTCFullYear() - x.getUTCFullYear()) * 12 + y.getUTCMonth() - x.getUTCMonth(); if (on(m) > z) m--; const d = Math.round((z - on(m)) / D); return [m >= 24 ? Math.floor(m / 12) + ' years ' + m % 12 + ' months' : m ? m + ' month' + (m === 1 ? '' : 's') : '', d ? d + ' day' + (d === 1 ? '' : 's') : ''].filter(Boolean).join(' ') || '0 days'; };
       if (early <= 0) return {outs:[['Age from birth', ym(b, t), '', wd(age)], ['Born at 40 weeks or later', 'No correction', '', 'Nothing to take off']]};
       return {outs:cor < 0 ? [['Not yet at term', wd(280 + cor), 'warn', 'Weeks at birth plus the age from birth. Use this until 40 weeks'], ['Age from birth', ym(b, t), '', wd(age)]]
         : [['Corrected age', ym(b + early * D, t), '', wd(cor) + ', counted from ' + new Date(b + early * D).getUTCDate() + ' ' + MON[new Date(b + early * D).getUTCMonth()] + ' ' + new Date(b + early * D).getUTCFullYear()], ['Age from birth', ym(b, t), '', wd(age) + '. Vaccines go by this one, except hepatitis B'], ['Born early by', wd(early), '', '']]};
@@ -5431,7 +5766,7 @@ const mgN = x => { const s = dz(x); return +s >= 1000 ? poN(s) : s; };
    Fluids, infusions set by the response and NAC, which adults have by weight too, keep theirs. The test runs every children's calculator at 50 and 60 kg for a line that breaks it */
 const KID_KG = 50, noMax = pem => (pem ? 'PEMCalc prints no maximum for a dose, only a top weight of 80 kg' : 'The page prints no maximum') + ', so no figure is worked out from 50 kg: use the adult dose';
 /* A number is never parted from its unit at the end of a line: by style, not by a special space, so what a doctor copies stays plain */
-const nbu = s => esc(s).replace(/([\d.,–]*\d) (mg|ml|g|mcg|micrograms?|mmol|mEq|kg|units|puffs|L)\b/g, '<span class="nb">$1 $2</span>');
+const nbu = s => esc(s).replace(/((?:\d[\d.,]{0,4} to )?[\d.,–]*\d) (mg|ml|g|mcg|micrograms?|mmol|mEq|kg|IU|units|puffs|L)\b/g, '<span class="nb">$1 $2</span>');
 const passes = (a, lim, s) => (a > lim + 1e-9 ? 'More than ' : 'The top of this range is more than ') + s;
 /* The figure of a row: mg a dose for this weight, or mg/kg a dose until there is one */
 function poFig(r, w, pem, d){
@@ -5442,10 +5777,10 @@ function poFig(r, w, pem, d){
   return [A === B ? A : A + (r.by ? ' or ' : '–') + B, (d.u || 'mg') + (r.pd ? ' a dose' : r.ad ? ' a day' : ', ' + (r.t || PO_T[r.n])), held]; /* the figure and its times read as one prescription */
 }
 /* Dose cards for any children's calculator: groups by source, each row what it is for, its rule, its limits and the figure (dsLines is the same for Copy) */
-const DS_H = {moh:['MOH protocol', 'Paediatric Protocols, 5th edition, 2025'], pem:['PEMCalc', 'pemcalc.com, read 27 Dec 2026']};
-const dsRow = r => `<div class="ds"><div class="ds-t"><b>${esc(r.l)}</b>${r.how ? `<span>${nbu(r.how)}</span>` : ''}${r.sub ? `<small>${nbu(r.sub)}</small>` : ''}${r.note ? `<small>${nbu(r.note)}</small>` : ''}${r.warn ? `<small class="ds-w">${svg('info')}<span>${nbu(r.warn)}</span></small>` : ''}</div><div class="ds-v"><b${/\d/.test(r.v) ? '' : ' class="w"'}>${esc(r.v)}</b>${r.u ? `<span>${esc(r.u)}</span>` : ''}${r.held ? '<i>Held at the maximum</i>' : ''}</div></div>`;
+const DS_H = {moh:['MOH protocol', 'Paediatric Protocols, 5th edition, 2025'], pem:['PEMCalc', 'pemcalc.com, read 27 Dec 2026'], dg:['ED dosing guide', '3rd edition, January 2026']};
+const dsRow = r => `${r.s ? `<h5 class="ds-h">${esc(r.s)}</h5>` : ''}<div class="ds"><div class="ds-t"><b>${esc(r.l)}</b>${r.how ? `<span>${nbu(r.how)}</span>` : ''}${r.sub ? `<small>${nbu(r.sub)}</small>` : ''}</div><div class="ds-v"><b${/\d/.test(r.v) ? '' : ' class="w"'}>${esc(r.v)}</b>${r.u ? `<span>${esc(r.u)}</span>` : ''}${r.held ? '<i>Held at the maximum</i>' : ''}</div>${r.note || r.warn || r.who || r.stock || r.eb ? `<div class="ds-m">${r.who || r.stock ? `<small class="ds-c">${r.who ? `<i class="ap">${esc(r.who)}</i>` : ''}${r.stock ? `<i>${esc(r.stock)}</i>` : ''}</small>` : ''}${r.warn ? `<small class="ds-w">${svg('info')}<span>${nbu(r.warn)}</span></small>` : ''}${r.note ? `<small>${nbu(r.note)}</small>` : ''}${r.eb ? `<small class="ds-eb">${nbu(r.eb)}</small>` : ''}</div>` : ''}</div>`;
 const dsHTML = (gs, tips) => `<div class="dsx">${gs.filter(g => g.rows.length || g.first).map(g => `<section class="dsg"><h4><span class="ds-k ${g.k}">${DS_H[g.k][0]}</span><small>${g.s || DS_H[g.k][1]}</small></h4>${g.first ? `<p class="ds-n">${esc(g.first)}</p>` : ''}${g.rows.map(dsRow).join('')}${[...(g.notes || []), ...(g.k === 'pem' ? ['For reference only: check it against your hospital\'s own protocol before you prescribe.'] : [])].map(t => `<p class="ds-n">${esc(t)}</p>`).join('')}</section>`).join('')}${(tips || []).length ? `<ul class="ds-s">${tips.map(t => `<li>${svg('info')}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}</div>`;
-const dsLines = (gs, tips) => [...gs.filter(g => g.rows.length).flatMap(g => [DS_H[g.k][0] + ':', ...g.rows.map(r => '  ' + r.l + ': ' + r.v + (r.u ? ' ' + r.u : '') + (r.held ? ', held at the maximum' : '') + (r.how || r.sub ? ' (' + [r.how, r.sub].filter(Boolean).join('; ') + ')' : '') + (r.warn ? '. ' + r.warn : '') + (r.note ? '. ' + r.note : ''))]), ...(tips || [])];
+const dsLines = (gs, tips) => [...gs.filter(g => g.rows.length).flatMap(g => [DS_H[g.k][0] + ':', ...g.rows.flatMap(r => [...(r.s ? [r.s + ':'] : []), '  ' + r.l + ': ' + r.v + (r.u ? (/^[\d.,–-]/.test(r.u) ? ', ' : ' ') + r.u : '') + (r.held ? ', held at the maximum' : '') + (r.how || r.sub ? ' (' + [r.how, r.sub].filter(Boolean).join('; ') + ')' : '') + (r.warn ? '. ' + r.warn : '') + (r.note ? '. ' + r.note : '') + (r.who ? '. ' + r.who : '') + (r.stock ? '. ' + r.stock : '') + (r.eb ? '. ' + r.eb : '')])]), ...(tips || [])];
 /* a row by weight (PD_SED, PD_CAMG): the dose in its unit and, where the row names a strength, in ml */
 function pdRow(r, w, pem){
   const big = !r.max && w >= KID_KG;
@@ -5467,6 +5802,148 @@ const poCards = (d, w, a) => dsHTML(poGroups(d, w, a), [...(d.say || []), poStoc
 const poText = (d, w, a) => [d.n + (d.b ? ' (' + d.b + ')' : '') + ' by mouth', ...dsLines(poGroups(d, w, a), [...(d.say || []), poStock(d)])];
 const poFigs = () => { if (typeof PO !== 'undefined') PO.forEach(d => { FIGS['po-' + d.k] = () => poCards(d, 0, ''); }); };
 poFigs(); MORE_DO.push(poFigs);
+/* ================= Drips and resuscitation drugs by weight (27 Dec 2026) =================
+   data47.js holds the ED dosing guide's figures (DRIP, RESUS, the child's PINO); these only work them out and draw them. The pump's rate is
+   dose x weight x 60 (a dose a minute) / strength, and the test works every cell of the guide's printed tables through dripRate. A dose over
+   the page's most gives no rate, so a slip of the finger (5 for 0.5) cannot; a rate typed from a running pump always gives its dose, with
+   the most beside it. The guide defines no ideal, adjusted or lean weight, so the doctor types the one the page names. */
+const DRIP_ = () => typeof DRIP === 'undefined' ? [] : DRIP, dripOf = k => DRIP_().find(d => d.k === k), rsOf = k => typeof RESUS === 'undefined' ? null : RESUS.find(j => j.k === k);
+const dripU = u => ({m:u.split('/')[0], kg:/\/kg/.test(u), min:/\/min$/.test(u)});
+const dripRate = (x, u, c, w) => { const q = dripU(u); return x * (q.kg ? w : 1) * (q.min ? 60 : 1) / c; };
+const dripDose = (ml, u, c, w) => { const q = dripU(u); return ml * c / ((q.kg ? w : 1) * (q.min ? 60 : 1)); };
+const mlh = x => String(x < 1 ? Math.round(x * 100) / 100 : r1(x)), sig3 = x => String(+(+x).toPrecision(3)), span2 = (a, b, f) => f(a) === f(b) ? f(a) : f(a) + '–' + f(b);
+const concT = (c, m) => m === 'mcg' && c >= 1000 ? sig3(c / 1000) + ' mg/ml' : m === 'mg' && c < .1 ? sig3(c * 1000) + ' mcg/ml' : sig3(c) + ' ' + m + (m === 'unit' && c !== 1 ? 's' : '') + '/ml';
+const lasts = h => { const m = Math.round(h * 60); return m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; };
+/* The weight a page doses on, from what is typed: the box it stands in, its name, and its value (0 when it is not typed yet) */
+const WT_N = {wt:'weight', iw:'ideal body weight', aw:'adjusted body weight', lw:'lean body weight'};
+function doseWt(wk, v){
+  const B = v.bm || 0, k = wk === 'ideal' ? 'iw' : wk === 'lean' ? 'lw' : /^oi/.test(wk) && B >= 30 ? 'iw' : (/^oa/.test(wk) || wk === 'acta') && B >= 30 ? 'aw'
+    : wk === 'ket' && B >= 40 ? 'aw' : wk === 'roc' && B >= 50 ? 'aw' : wk === 'roc' && B >= 30 ? 'iw' : wk === 'sux' && B > 60 ? 'aw' : 'wt';
+  return {k, w:v[k] || 0, t:k === 'wt' && /^(act|sux)/.test(wk) ? 'actual weight' : k === 'aw' && wk === 'ket' ? 'adjusted or ideal body weight' : WT_N[k]};
+}
+/* the boxes a set of those rules needs: the weight, the BMI where it can change the rule, then the weight the rule names */
+function wtFields(wks, v){
+  const by = wks.filter(k => DRIP_W[k][1]), ks = [...new Set(wks.map(k => doseWt(k, v).k))], out = [];
+  if (by.length || ks.includes('wt')) out.push(['wt', wks.every(k => /^(act|sux)/.test(k)) ? 'Actual weight' : 'Weight', 'kg']);
+  if (by.length) out.push(['bm', 'BMI, if 30 or more', 'kg/m²', null, 'Leave it empty if not.', WT_LINK]);
+  [['iw', 'Ideal body weight'], ['aw', wks.length === 1 && wks[0] === 'ket' ? 'Adjusted or ideal body weight' : 'Adjusted body weight'], ['lw', 'Lean body weight']].forEach(([k, l]) => { if (ks.includes(k)) out.push([k, l, 'kg', null, k === 'lw' ? 'The page prints no formula for it' : 'Not known?', k === 'lw' ? null : WT_LINK]); });
+  return out;
+}
+const bmBad = v => v.bm_in && (v.bm < 10 || v.bm > 100) ? [['Check the BMI', sig3(v.bm), 'warn', 'Enter 10 to 100, or leave it empty']] : null;
+/* The page names a weight the guide does not define: the weight calculator works it out from the height by its own named formula, and one tap
+   brings it back. wtBack: who asked, for which boxes; in memory only (rule 4) */
+const WT_LINK = ['#calc-weight', 'From the height', {wtfor:1}];
+let wtBack = null;
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-wtfor],a[data-put]'); if (!a) return;
+  if (a.dataset.wtfor){ const S = CX_SUB[calcTab], x = S && S[1](cGet(calcTab, S[0])); wtBack = x ? {id:calcTab, h:'#calc-' + calcTab + '-' + x.k, n:x.n ? x.n.toLowerCase() + ' drip' : x.t.toLowerCase() + ' doses', ks:$$('#calcbox .field input').map(i => i.dataset.k)} : null; }
+  else { const [id, k, x] = a.dataset.put.split('|'); cPut(id, k, x); wtBack = null; } }, true);
+const wtUse = (bmi, ibw, adj) => !wtBack ? [] : [['iw', 'ideal weight', ibw], ['aw', 'adjusted weight', adj], ['bm', 'BMI', bmi]].filter(([k, , x]) => wtBack.ks.includes(k) && (k !== 'bm' || x >= 30)).map(([k, t, x]) => [wtBack.h, `Use ${t} ${r1(x)}${k === 'bm' ? '' : ' kg'}: ${wtBack.n}`, {put:`${wtBack.id}|${k}|${r1(x)}`}]);
+/* one dose of a drip, in ml/h, held at the page's most for a day or an hour where it prints one */
+function dripAt(d, K, s, x, w, row){
+  const q = dripU(K.u), o = row && row[3], most = o ? o.day ? o.day / 24 : o.h : d.cap || 0, a = x * (q.kg ? w : 1);
+  return most && a > most + 1e-9 ? {ml:most * (q.min ? 60 : 1) / s[2], held:true, most} : {ml:dripRate(x, K.u, s[2], w), held:false, most};
+}
+/* a dose given before the drip: [label, text], or [label, from, to, unit for each kg, text, {c, max}] */
+function dripLoad(l, w){
+  if (l.length === 2) return [l[0], l[1]];
+  const [t, a, b, u, how, o] = l, m = u.split('/')[0], cap = o.max || Infinity, A = Math.min(a * w, cap), B = Math.min(b * w, cap), un = m === 'unit' ? ' units' : ' ' + m, rule = (a === b ? sig3(a) : sig3(a) + ' to ' + sig3(b)) + ' ' + u;
+  return [t, (w ? span2(A, B, mgN) + un + (o.c && m !== 'ml' ? ' (' + span2(A / o.c, B / o.c, mlh) + ' ml of ' + concT(o.c, m) + ')' : '') + (b * w > cap ? ', the most' : '') + ': ' : '') + rule + (/^(IV|bolus|undiluted)$/.test(how) ? ' ' + how : how ? ', ' + how : '')];
+}
+const dripWhere = (x, K) => { const m = K.d.filter(r => r[1] != null && x >= r[1] - 1e-9 && x <= r[2] + 1e-9).map(r => r[0]); const lo = Math.min(...K.d.filter(r => r[1] != null).map(r => r[1]));
+  const up = K.d.find(r => r[1] == null && x <= r[2] + 1e-9);
+  return m.length ? 'Printed for: ' + m.map((t, i) => i ? t.charAt(0).toLowerCase() + t.slice(1) : t).join('; ') : x < lo ? (K.mn && x >= K.mn ? 'Under the doses the page gives, though its table prints a rate for it' : 'Under every dose the page prints') : up && !/most$/i.test(up[0]) ? 'Printed under: ' + up[0].charAt(0).toLowerCase() + up[0].slice(1) + ', up to ' + sig3(up[2]) + ' ' + K.u : K.mx && x <= K.mx ? 'Over the usual doses; the page\'s most is ' + sig3(K.mx) + ' ' + K.u : ''; };
+const dripHA = d => { const i = typeof EDDG === 'undefined' ? null : EDDG.items.find(i => i[4] <= d.p[0] && d.p[0] <= i[5]); return !!(i && i[6]); }; /* on the hospital's 2026 high alert list, as the dilution guide's rows say */
+/* The panel under the figures: who may order it and where it goes, the doses to tap, what the page prints, how to make it up */
+function dripPanel(d, K, s, w, v, ok){
+  const o = s ? s[5] || {} : {}, m = dripU(K.u).m, line = o.line || d.line, sel = v.dose_in ? v.dose : null;
+  const st = d.fix || d.of ? [] : (K.st || []).filter(x => !(s && o.lo && x < o.lo) && !(s && o.below && x >= o.below));
+  const who = [dripHA(d) ? 'High alert: a second person checks the drug, the strength and the rate' : '', d.who, o.who].filter(Boolean).map((t, i) => `<li class="ap${i || !dripHA(d) ? '' : ' ha'}">${svg(i || !dripHA(d) ? 'info' : 'warn')}<span>${esc(t)}</span></li>`).join(''), chips = (line ? `<li>${svg('syringe')}<span>${esc(line)}</span></li>` : '') + (d.stock ? `<li>${svg('pill')}<span>${esc(/^(Not|In) /.test(d.stock) ? d.stock : 'In ED: ' + d.stock.charAt(0).toLowerCase() + d.stock.slice(1))}</span></li>` : '');
+  const row = (a, b) => `<div><dt>${esc(a)}</dt><dd>${nbu(b)}</dd></div>`;
+  const rng = r => (r[1] == null ? 'up to ' : '') + span2(r[1] == null ? r[2] : r[1], r[2], sig3) + ' ' + K.u;
+  const ml = r => ok ? ': ' + (r[1] == null ? 'up to ' + mlh(dripAt(d, K, s, r[2], w, r).ml) : span2(dripAt(d, K, s, r[1], w, r).ml, dripAt(d, K, s, r[2], w, r).ml, mlh)) + ' ml/h' : '';
+  return `<div class="drx">${who ? `<ul class="drx-c">${who}</ul>` : ''}`
+    + (d.ld ? `<div class="cx-list"><h4>Before the drip</h4><dl>${d.ld.map(l => row(...dripLoad(l, w))).join('')}</dl></div>` : '')
+    + (s ? `<div class="drx-s"><div class="drx-lab${s[3] > 60 ? ' bag' : ''}" aria-hidden="true"><i></i><span><b>${esc(d.n)}</b><small>${esc(s[1].replace(/^(Single|Double|Quadruple|Low|High): /, ''))}</small></span><em>${esc(concT(s[2], m))}</em></div>${d.s.length === 1 ? `<p>${nbu(s[4] + '.')}</p>` : ''}</div>` : '')
+    + (st.length ? `<div class="drx-t"><h4>${ok ? 'Tap a dose for its rate' : 'Doses'}<small>${esc(K.u)}</small></h4><div class="drx-g">${st.map(x => `<button type="button" data-ddose="${x}" aria-pressed="${sel === x}"><b>${sig3(x)}</b>${ok ? `<span>${mlh(dripAt(d, K, s, x, w).ml)}<i> ml/h</i></span>` : ''}</button>`).join('')}</div></div>` : '')
+    + (chips ? `<ul class="drx-c">${chips}</ul>` : '')
+    + (d.d && !d.fix ? `<div class="cx-list"><h4>What the page prints</h4><dl>${[...K.d, ...(K.mx && !K.rg && !K.d.some(r => r[2] >= K.mx) ? [['Most', null, K.mx]] : [])].map(r => row(r[0], rng(r) + ml(r))).join('')}</dl></div>` : '')
+    + (d.say || dripU(K.u).kg ? `<ul class="ds-s">${[dripU(K.u).kg || (d.ld || []).some(l => l.length > 2) ? DRIP_W[d.w][0] : '', ...(d.say || [])].filter(Boolean).map(t => `<li>${svg('info')}<span>${nbu(t)}</span></li>`).join('')}</ul>` : '')
+    + (d.mix || d.leak ? `<dl class="drx-x">${d.mix ? `<div><dt>${svg('x')}Not in the same line</dt><dd>${nbu(d.mix)}${/^any other/.test(d.mix) ? '' : '. Among others: the page has the whole list'}</dd></div>` : ''}${d.leak ? `<div><dt>${svg('droplet')}If it leaks</dt><dd>${nbu(DRIP_LEAK[d.leak].replace(/^If it leaks: /, '').replace(/^./, c => c.toUpperCase()))}</dd></div>` : ''}</dl>` : '') + '</div>';
+}
+/* A dose the page's own limits rule out, said before a weight is typed too: a slip of the unit shows at once */
+const dripNo = (x, K) => x <= 0 ? ['Check the dose', sig3(x) + ' ' + K.u, 'bad', 'Nothing is worked out from it']
+  : K.mx && x > K.mx + 1e-9 ? [sig3(x) + ' ' + K.u, K.rg ? 'Over the page\'s range' : 'Over the page\'s most', 'bad', (K.rg ? 'The range it prints ends at ' : 'The page prints at most ') + sig3(K.mx) + ' ' + K.u + ', so no rate is worked out. Check the dose and its unit, and ask the EP']
+  : K.chk && x > K.chk ? [sig3(x) + ' ' + K.u, 'Check the dose', 'bad', 'Far over anything the page prints, so no rate is worked out. Check the number and its unit'] : null;
+function dripOut(d, v){
+  const K = d.alt && v.by === 'abs' ? d.alt : d, q = dripU(K.u), s = d.s.length === 1 ? d.s[0] : d.s.find(z => z[0] === v.sk) || null, o = s ? s[5] || {} : {}, kgs = q.kg || (d.ld || []).some(l => l.length > 2);
+  const W = kgs ? doseWt(d.w, v) : {w:0}, outs = [], bad = kgs ? bmBad(v) || (W.w ? adultWt(W.w) : null) : null, w = bad ? 0 : W.w, ok = !!s && (!q.kg || !!w), U = K.u;
+  const lines = [], done = r => { if (v.dose_in) r.bar = 'at ' + sig3(v.dose); else if (v.pump_in) r.bar = 'at ' + sig3(v.pump) + ' ml/h'; if (s) lines.push('How to make it up: ' + s[4] + ' (' + concT(s[2], q.m) + ')'); [dripHA(d) ? 'High alert: a second person checks the drug, the strength and the rate' : '', d.who, o.who, o.line || d.line, d.mix ? 'Not in the same line' + (/^any other/.test(d.mix) ? ': ' : ', among others: ') + d.mix : '', d.leak ? DRIP_LEAK[d.leak] : ''].filter(Boolean).forEach(t => lines.push(t));
+    return {...r, lines:[...lines, ...(r.lines || [])], links:[...[...new Set([...d.p, ...(s && tp ? [tp] : []), ...(d.leak === 'v' ? [209] : [])])].map(p => ['dg:' + p, 'p' + p + (d.tb && s && p === tp ? ': its printed table' : p === 209 && d.k !== 'terb' ? ': terbutaline for a leak' : '')])], also:d.eb ? {pn:d.eb[0], pl:d.eb[1]} : null}; };
+  const tp = o.pt ? (o.pt.find(z => (v.dose || 0) <= z[0]) || o.pt[o.pt.length - 1])[1] : o.p; /* the page of the printed table this dose is in */
+  if (bad) return done({outs:bad, html:dripPanel(d, K, s, 0, v, false)});
+  if (q.kg && !w) outs.push([W.t.charAt(0).toUpperCase() + W.t.slice(1), 'Type it for the rate', 'warn', DRIP_W[d.w][0]]);
+  if (!s) outs.push(['The strength', 'Choose what is in the syringe', 'warn', 'The same dose is a different rate in each']);
+  const on = q.kg ? ' for ' + sig3(w) + ' kg' + (W.k === 'wt' ? '' : ', ' + W.t) : '';
+  if (!ok && v.dose_in && !d.of && !d.fix && dripNo(v.dose, K)) outs.push(dripNo(v.dose, K));
+  if (ok){
+    const last = ml => s[3] && ml > 0 ? (s[3] > 60 ? 'A ' + s[3] + ' ml bag' : s[3] + ' ml') + ' lasts ' + lasts(s[3] / ml) : '';
+    if (d.of){
+      const F = d.of, D = v.ofd;
+      if (!v.ofd_in) outs.push([F.l, 'Type it in ' + F.u, 'warn', 'The page gives ' + F.t]);
+      else if (D <= 0 || D > F.chk) outs.push(['Check the dose', sig3(D) + ' ' + F.u, 'bad', 'Nothing is worked out from it']);
+      else { const a = F.f[0] * D, b = F.f[1] * D; outs.push(['Set the pump to', span2(dripRate(a, U, s[2]), dripRate(b, U, s[2]), mlh) + ' ml/h', '', span2(a, b, sig3) + ' ' + U + ': ' + F.t]); }
+    } else if (d.fix) d.d.forEach(r => { const x = dripAt(d, K, s, r[1], w, r), hr = r[1] * (q.kg ? w : 1); outs.push([r[0], mlh(x.ml) + ' ml/h', '', sig3(r[1]) + ' ' + U + on + (x.held ? ': ' + sig3(hr) + ' mg/h would pass the page\'s ' + poN(r[3].day) + ' mg a day, so it is held there' : '') + (r[3] && r[3].day && !x.held ? ' (at most ' + poN(r[3].day) + ' mg a day)' : '') + (last(x.ml) ? '. ' + last(x.ml) : '')]); });
+    else {
+      if (v.dose_in){
+        const x = v.dose, no = dripNo(x, K);
+        if (no) outs.push(no);
+        else if (o.lo && x < o.lo || o.below && x >= o.below) outs.push([sig3(x) + ' ' + U, 'Another strength', 'warn', o.lo ? 'Under ' + o.lo + ' ' + U + ' the page uses the weaker dilution' : 'From ' + o.below + ' ' + U + ' the page uses it undiluted']);
+        else { const R = dripAt(d, K, s, x, w), odd = o.odd && o.odd[w + '|' + x];
+          outs.push([d.drop ? 'Set the rate to' : 'Set the pump to', mlh(R.ml) + ' ml/h', K.open && x > Math.max(...K.d.map(r => r[2])) || (K.over && x > K.over[0]) ? 'warn' : '', [sig3(x) + ' ' + U + on, R.held ? 'held at ' + sig3(R.most) + ' ' + q.m + ' an hour, the page\'s most' : '', dripWhere(x, K), K.over && x > K.over[0] ? K.over[1] : '', K.open && x > Math.max(...K.d.map(r => r[2])) ? K.open : '', o.top && x > o.top ? 'The printed table for this strength stops at ' + sig3(o.top) : '', last(R.ml)].filter(Boolean).join('. ')]);
+          if (odd) outs.push(['The printed table', odd + ' ml/h', 'warn', 'p' + tp + ' prints ' + odd + ' for this weight and dose. Dose × weight ÷ strength is ' + mlh(R.ml) + ': under Still to confirm with the Pharmacy']); }
+      }
+      if (v.pump_in){
+        const x = v.pump, y = x > 0 ? dripDose(x, U, s[2], w) : 0, hi = K.mx && y > K.mx * 1.005 || K.chk && y > K.chk;
+        outs.push(y ? ['A pump at ' + sig3(x) + ' ml/h gives', sig3(y) + ' ' + U, hi ? 'bad' : K.over && y > K.over[0] ? 'warn' : '', [hi ? (K.mx ? (K.rg ? 'Over the range the page prints, which ends at ' : 'Over the most the page prints, ') + sig3(K.mx) + ' ' + U : 'Far over anything the page prints') : dripWhere(+sig3(y), K), K.over && y > K.over[0] ? K.over[1] : '', q.kg ? 'Worked out' + on : ''].filter(Boolean).join('. ')] : ['Check the pump\'s rate', sig3(x) + ' ml/h', 'bad', '']);
+      }
+      if (!v.dose_in && !v.pump_in) outs.push(['Pump rate', 'Tap or type a dose', '', q.kg ? 'Worked out' + on : 'This one does not depend on the weight']);
+    }
+    if (q.kg && d.tb && (w < d.tb[0] || w > d.tb[1])) outs.push(['Outside the printed table', sig3(w) + ' kg', 'warn', 'It runs from ' + d.tb[0] + ' to ' + d.tb[1] + ' kg. This is worked out the same way, with nothing printed to compare']);
+  }
+  return done({outs, html:dripPanel(d, K, s, w, v, ok)});
+}
+/* The page's other way to dose a drug it prints in bands, never past the table's own last dose */
+const rsAlt = (r, w, un) => { const top = r.band[r.band.length - 1][1], x = r.alt * w; return 'Or ' + r.alt + ' ' + r.u + '/kg' + (w && x <= top ? ': ' + sig3(x) + un + ' (' + sig3(x / r.c) + ' ml)' : '; the table stops at ' + sig3(top) + un); };
+/* One row of what to draw up now, as a dose card's row */
+function rsRow(r, v){
+  const pg = 'p' + r.p + (r.p2 ? ', p' + r.p2 : ''), base = {s:r.s, l:r.l, how:r.h, note:r.n || '', warn:r.q || '', who:r.who, stock:r.stock, eb:r.eb};
+  if (r.f) return {...base, v:r.f, u:r.ml || '', sub:pg};
+  const W = doseWt(r.w, v), w = W.w, un = r.u === 'mEq' ? ' mEq' : ' ' + r.u, nm = {wt:'', iw:' of ideal body weight', aw:' of ' + W.t, lw:' of lean body weight'}[W.k];
+  if (r.band){ const i = w ? r.band.findIndex(b => w < b[0]) : -1, b = i >= 0 ? r.band[i] : null;
+    return {...base, v:b ? sig3(b[1]) + un : 'By weight', u:b ? sig3(b[1] / r.c) + ' ml' : '', sub:(b ? (i ? sig3(r.band[i - 1][0]) + ' kg ' : '') + (b[0] === Infinity ? 'or more' : (i ? 'to ' : '') + 'under ' + b[0] + ' kg') : 'In bands of 10 kg of actual weight') + ' · ' + pg, note:b && r.half ? `${r.half} years or over: half, ${sig3(b[1] / 2)} mg (${sig3(b[1] / 2 / r.c)} ml)` : r.alt ? rsAlt(r, w, un) : r.n || ''}; }
+  const rule = (r.lo === r.hi ? sig3(r.lo) : sig3(r.lo) + ' to ' + sig3(r.hi)) + ' ' + r.u + '/kg' + nm + (r.mx ? ', ' + (r.mxt || 'at most ' + poN(r.mx) + un) : r.top ? '' : '');
+  if (!w) return {...base, v:span2(r.lo, r.hi, sig3), u:r.u + '/kg', sub:rule + ' · ' + pg, note:[W.k !== 'wt' ? 'Type the ' + W.t + ' for the dose' : '', base.note].filter(Boolean).join('. ')};
+  const x = r.top ? Math.min(w, r.top) : w, cap = r.mx || Infinity, A = Math.min(r.lo * x, cap), B = Math.min(r.hi * x, cap), ml = r.c && r.u !== 'ml' ? span2(A / r.c, B / r.c, x => x < 2 ? sig3(x) : mlh(x)) + ' ml' + (r.ct ? ' ' + r.ct : '') : '';
+  const more = r.split ? `Bolus ${sig3(A * r.split)} mg, then ${sig3(A * (1 - r.split))} mg over 60 minutes` : r.pm ? `At ${r.pm} mg a minute that is at least ${span2(A / r.pm, B / r.pm, y => String(Math.ceil(y)))} minutes` : '';
+  return {...base, v:span2(A, B, mgN) + un, u:ml, sub:rule + ' · ' + pg, note:[more, base.note].filter(Boolean).join('. '), held:r.hi * x > cap + 1e-9};
+}
+function rsOut(j, v){
+  const wks = [...new Set(j.rows.filter(r => !r.f).map(r => r.w))], bad = bmBad(v) || ['wt', 'iw', 'aw', 'lw'].map(k => v[k] ? adultWt(v[k]) : null).find(Boolean) || null;
+  if (bad) return {outs:bad, links:[['#calc-pino', 'A child\'s inotropes'], ['https://pemcalc.com/resuscitation.html', 'A child\'s resuscitation doses: PEMCalc']]};
+  const g = [{k:'dg', rows:j.rows.map(r => rsRow(r, v))}], need = wks.length && !v.wt && !(wks.length === 1 && doseWt(wks[0], v).k !== 'wt'), rules = wks.filter(k => DRIP_W[k][1]).map(k => [...new Set(j.rows.filter(r => !r.f && r.w === k).map(r => r.l.split(/[,:]/)[0].replace(/ (IM|IV|1%|again)$/, '')))].map((n, i) => i ? n.toLowerCase() : n).join(' and ') + ': ' + DRIP_W[k][0].charAt(0).toLowerCase() + DRIP_W[k][0].slice(1));
+  const ha = [...new Set(j.rows.filter(r => dripHA({p:[r.p]})).map(r => r.l.split(/[,:]/)[0].replace(/ (IM|IV|SC|by nebuliser|again|[\d.]+%)$/, '')))].map((n, i) => i ? n.charAt(0).toLowerCase() + n.slice(1) : n);
+  const tips = [...(ha.length ? ['High alert, so a second person checks each one: ' + ha.join(', ')] : []), ...(j.say || []), ...(j.mix ? ['Not in the same line, among others: ' + j.mix] : []), ...(v.bm >= 30 ? [] : rules)];
+  const hs = j.rows.map(r => r.s).filter(Boolean), jump = hs.length > 3 ? `<div class="rs-j" role="group" aria-label="Go to">${hs.map((h, i) => `<button type="button" class="sm" data-rsj="${i}">${esc(h.split(/[:,]/)[0])}</button>`).join('')}</div>` : '';
+  return {outs:need ? [['Weight', 'Type it for the doses', 'warn', 'Until then the rows by weight are for each kg']] : [], html:jump + dsHTML(g, tips), lines:dsLines(g, tips),
+    links:[...(j.d || []).filter(dripOf).map(k => ['#calc-drip-' + k, 'Drip: ' + dripOf(k).n.toLowerCase()]), ...(j.see || []), ...(j.more || []).map(([n, p]) => ['dg:' + p, n + ': p' + p])]};
+}
+/* A drip or an emergency named in the address or a link (#calc-drip-norad, #calc-resus-rsi) opens on it */
+const CX_SUB = {drip:['dk', dripOf, ['sk', 'by', 'dose', 'pump', 'ofd']], resus:['rj', rsOf, []]};
+function cxSub(id, k){
+  const S = CX_SUB[id]; if (!S || !k || !S[1](k)) return false;
+  if (cGet(id, S[0]) !== k) S[2].forEach(z => { if (cGet(id, z)) cPut(id, z, ''); });
+  cPut(id, S[0], k); cPut(id, 'md_open', false); return true;
+}
 /* Holliday-Segar, ml a day: 100, 50 and 20 ml/kg (Paediatric Protocols 2025, p63) */
 const holli = w => 100 * Math.min(w, 10) + 50 * Math.max(0, Math.min(w, 20) - 10) + 20 * Math.max(0, w - 20);
 /* The PEWS+ chart (data43.js): which of the seven printed columns a number falls in, the outer cell first (a heart rate of 195 is
@@ -5515,6 +5992,115 @@ FIGS.pewschart = () => `<div class="fig figpw">${pewsFigIn()}</div>`;
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pwb]'); if (!b) return; pewsBand = +b.dataset.pwb; const f = b.closest('.figpw'); f.innerHTML = pewsFigIn(); f.querySelector(`[data-pwb="${pewsBand}"]`).focus(); });
 /* The Malaysian Triage Scale 2022: the children's ages by the rows they fall in (breathing and heart rate, then systolic BP) */
 const MTS_AGE = [['<\u00a03\u00a0m', 0, 0], ['3–11\u00a0m', 1, 0], ['1–4\u00a0y', 2, 1], ['5–7\u00a0y', 2, 2], ['8–11\u00a0y', 3, 2]];
+/* The children's ages that serve all the scales at once: [label, the MTS table's age, the PEWS+ chart's band]. Three months stands on its own because
+   the scale's row starts at 3 months and the chart's first band ends there */
+const OBS_AGE = [['<\u00a03\u00a0m', 0, 0], ['3\u00a0m', 1, 0], ['4–11\u00a0m', 1, 1], ['1–4\u00a0y', 2, 2], ['5–7\u00a0y', 3, 3], ['8–11\u00a0y', 4, 3]];
+const OBS_N = {mtsv:'the triage scale', news2:'NEWS2', qsofa:'qSOFA', dvitals:'the dengue signs', pews:'PEWS+'};
+/* What each calculator is handed from the one set, in its own boxes; a sign nobody gave stays empty there too */
+const cnOf = v => v.ocn || (+v.ogc === 15 ? 'A' : ''); /* a GCS of 15 is alert; a lower one is not turned into a letter */
+const OBS_TO = {
+  mtsv:v => { const k = v.oa === 'c', b = {mhr:v.ohr, mrr:v.orr, msb:v.osb, msp:v.osp, mtp:v.otp}; return k ? {mw:'c', mage:String(OBS_AGE[+v.om][1]), ...b, mpc:v.opc} : {mw:'a', ...b, mdb:v.odb, mgc:v.ogc, mgl:v.ogl, mpn:v.opn, msx:v.osx}; },
+  news2:v => ({rr:v.orr, sp:v.osp, o2:{n:'Air', y:'Oxygen'}[v.oo2], sbp:v.osb, pr:v.ohr, cn:cnOf(v) ? (cnOf(v) === 'A' ? 'Alert' : 'CVPU') : '', tp:v.otp}),
+  qsofa:v => { const q = [+v.orr >= 22, !!cnOf(v) && cnOf(v) !== 'A', v.osb !== '' && v.osb != null && +v.osb > 0 && +v.osb <= 100]; return {q, q_none:v.orr !== '' && v.osb !== '' && !!cnOf(v) && !q.some(Boolean) || null}; }, /* the step's own words: 22/min or greater, altered mentation, 100 mm Hg or less */
+  dvitals:v => ({sbp:v.osb, dbp:v.odb, hr:v.ohr, rr:v.orr, spo2:v.osp}),
+  pews:v => ({pb:v.oa === 't' ? '4' : String(OBS_AGE[+v.om][2]), prr:v.orr, psp:v.osp, phr:v.ohr, psb:v.osb, po2:{n:'none', l:'≤2L', h:'>2L'}[v.oo2], pav:{A:'A', V:'V', P:'P/U'}[cnOf(v)]})
+};
+const obsRaw = v => ({...v, ...Object.fromEntries(['osb', 'odb', 'ohr', 'orr', 'osp', 'otp', 'ogl', 'ogc'].map(k => [k, v[k + '_in'] ? String(v[k]) : '']))}); /* as typed: a box nobody filled is empty, not 0 */
+const obsState = (to, v) => Object.fromEntries(Object.entries(OBS_TO[to](obsRaw(v))).filter(([, x]) => x != null && x !== ''));
+/* The other calculator's own fields and rules, run on the set, its own entries left as they are */
+function obsRun(to, v){
+  const keep = cState[to]; cState[to] = obsState(to, v);
+  try { const r = CALCS[to].run(calcVals(to).v); return Array.isArray(r) ? {outs:r} : r; }
+  finally { if (keep) cState[to] = keep; else delete cState[to]; }
+}
+/* A tap on a row opens that scale with the numbers in it, each still as old as when it was typed */
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-obs]'); if (!a || !OBS_TO[a.dataset.obs]) return;
+  const to = a.dataset.obs, h = heldIn('obs'); cState[to] = obsState(to, calcVals('obs').v);
+  Object.keys(cState[to]).forEach(k => { HELD[to + '.' + k] = {t:h ? h.t : Date.now(), ok:h ? h.at : 0, from:'obs'}; });
+  if (calcTab === to) renderCalc();
+}, true);
+/* The same set from a search: "bp 85/50 hr 120 rr 24 spo2 93 t 38.9". Two signs or more; the marks between them were cleaned off already.
+   Rewritten the same day, from a second reading: "gcs 15/15" hid the blood pressure after it, "cough 2 months" and "dialysis 3 yrs" were taken for a
+   child's age (Level 4 in place of 2), "no confusion" counted as confusion and "not alert" as alert. Each sign is now lifted out of the text in turn, an
+   age counts only where it can be nothing else, and the card says whose scales it used and names what it left out (_left, _who: shown, never entered) */
+const OBS_IS = '\\s*(?:is|was|of|=|at)?\\s*', OBS_PAIR = '(\\d{2,3})\\s*(?:\\/|over|per|atas)\\s*(\\d{2,3})(?:\\s*mmhg)?', bpOk = m => +m[1] >= 40 && +m[1] <= 300 && +m[2] >= 20 && +m[2] <= 200 && +m[2] < +m[1];
+const OBS_Q = [
+  [['osb', 'odb'], '(?:bp|blood pressure|tekanan darah)' + OBS_IS + OBS_PAIR, bpOk],
+  [['osb', 'odb'], OBS_PAIR, bpOk],
+  [['osb'], '(?:bp|sbp|systolic(?: bp)?)' + OBS_IS + '(\\d{2,3})(?:\\s*mmhg)?(?!\\s*(?:\\/|over|per|atas))', m => +m[1] >= 40 && +m[1] <= 300],
+  [['ohr'], '(?:hr|heart ?rate|pulse(?: rate)?|pr|nadi)' + OBS_IS + '(\\d{2,3})(?:\\s*(?:bpm|\\/min))?'],
+  [['orr'], '(?:rr|resp(?:iratory|iration)?(?: rate)?|breathing rate)' + OBS_IS + '(\\d{1,3})(?:\\s*\\/min)?'],
+  [['osp'], '(?:spo2|o2 ?sats?|sats?|(?:oxygen |o2 )?saturation)' + OBS_IS + '(\\d{2,3})\\s*%?'],
+  [['otp'], '(?:temp(?:erature)?|suhu|t)' + OBS_IS + '(\\d{2}(?:\\.\\d+)?)\\s*(?:°?c)?'],
+  [['ogl'], '(?:(?:random )?(?:blood )?(?:sugar|glucose)|bg|cbg|cbs|rbs|dxt|reflo|gula)' + OBS_IS + '(\\d{1,2}(?:\\.\\d+)?)(?:\\s*mmol(?:\\/l)?)?'],
+  [['ogc'], 'gcs' + OBS_IS + '(\\d{1,2})(?:\\s*\\/\\s*15)?', m => +m[1] >= 3 && +m[1] <= 15]
+];
+const OBS_NOT = '(?:no|not|denies|denied|nil|without|never|tiada|tak|tidak|bukan)\\s+(?:new\\s+|any\\s+|fully\\s+)*';
+const OBS_SAID = ['under 3 months', '3 months', '4 to 11 months', '1 to 4 years', '5 to 7 years', '8 to 11 years'];
+/* An age in months, or null. "5yo", "8 months old", "8mo", "aged 5", "60F" and "45M" are ages wherever they stand; "5y" and "5 years" are, on their own or first with what a
+   small child is brought for; "2 months" after a complaint is how long it has lasted. half: the wrong reading of an unclear one would matter, so it is said and not used */
+const AGE_X = '(\\d{1,3}(?:\\.\\d)?|\\d{1,2}\\s+1\\/2)', AGE_YR = '(?:y|yrs?|years?|tahun)', AGE_MO = '(?:mo|mths?|months?|bulan)', ageNo = x => /\s/.test(x) ? parseFloat(x) + .5 : parseFloat(x);
+function obsAge(t){
+  const at = src => new RegExp('(?:^|\\s)(?:' + src + ')(?=\\s|$)', 'i').exec(t), kid = '(?:child|bab(?:y|ies)|infant|toddler|kid|boy|girl|son|daughter|budak|bayi|anak|kanak-?kanak)'; let m;
+  if ((m = at(AGE_X + '\\s?-?(?:y\\/?o|' + AGE_YR + '[\\s-]olds?)')) || (m = at('(?:aged?|umur|berumur|usia)\\s+' + AGE_X + '(?:\\s?' + AGE_YR + ')?(?!\\s?' + AGE_MO + ')'))) return {m:ageNo(m[1]) * 12, w:m[0]};
+  if ((m = at(AGE_X + '\\s?' + AGE_YR + '(?:\\s+and)?\\s?(\\d{1,2})\\s?(?:m|' + AGE_MO + ')(?:[\\s-]olds?)?'))) return {m:ageNo(m[1]) * 12 + +m[2], w:m[0]};
+  if ((m = at(AGE_X + '(?:\\s?-?(?:m\\/o|(?:m|' + AGE_MO + ')[\\s-]olds?)|mo)')) || (m = at('(?:aged?|umur|berumur|usia)\\s+' + AGE_X + '\\s?' + AGE_MO))) return {m:ageNo(m[1]), w:m[0]};
+  if ((m = at('(\\d{1,2})\\s?-?(?:weeks?|wks?|w|minggu)[\\s-]old')) ) return {m:+m[1] / 4.35, w:m[0]};
+  if ((m = at('(\\d{1,3})\\s?-?(?:days?|d|hari)[\\s-]old|day (\\d{1,2}) of life|(?:neonate|newborn)'))) return {m:m[1] ? +m[1] / 30.4 : 0, w:m[0]};
+  if ((m = at('(\\d{1,3})\\s?(?:f|female|male|woman|lady|man|gentleman|lelaki|perempuan|boy|girl)')) || (m = at('(\\d{2,3})\\s?m')) && +m[1] > 24) return {m:+m[1] * 12, w:m[0]};
+  if ((m = at('(\\d{1,2})\\s?m'))) return +m[1] < 16 ? {kid:true, w:m[0], say:`“${m[0].trim()}” may be months or years: pick the age`} : {w:m[0], say:`“${m[0].trim()}” may be months: read as an adult`};
+  /* the forms that can also be how long: on their own, beside a child's word, or first with what only a small child is brought for */
+  const bare = at(AGE_X + '\\s?(?:' + AGE_YR + '|' + AGE_MO + ')'); if (!bare) return null;
+  const w = bare[0], mo = new RegExp(AGE_MO + '\\s*$', 'i').test(w), near = at(kid + '\\s+' + AGE_X + '\\s?(?:' + AGE_YR + '|' + AGE_MO + ')') || at(AGE_X + '\\s?(?:' + AGE_YR + '|' + AGE_MO + ')\\s+' + kid);
+  const rest = t.replace(w, ' ').split(/\s+/).filter(x => x && !x.startsWith('¦') && !KID_Q.test(x) && !/^(?:old|and|with|a|an|the|on|now)$/i.test(x)), first = !t.slice(0, bare.index).replace(/¦\w+/g, '').trim();
+  const small = mo ? null : /\d(?:y|yrs?)\s*$/i.test(w) ? /^(?:fever|demam|cough\w*|batuk|wheez\w*|vomit\w*|muntah|diarrh\w*|cirit|rash|ruam|fits?|seizures?|sawan|stridor|cry\w*|menangis|limp\w*)$/i : /^(?:fever|demam|vomit\w*|muntah|diarrh\w*|cirit|stridor|cry\w*|menangis)$/i;
+  if (near || !rest.length || first && small && rest.every(x => small.test(x))) return {m:ageNo(bare[1]) * (mo ? 1 : 12), w};
+  return {w, say:`“${w.trim()}” was read as how long, not an age. For a child, type ${mo ? '8mo' : '5yo'}`};
+}
+function obsOf(q0){
+  let t = ' ' + q0 + ' ', n = 0; const o = {}, left = [];
+  const lift = (src, ok, as) => { const re = new RegExp('(?:^|\\s)(?:' + src + ')(?=\\s|$)', 'gi'); let m;
+    while ((m = re.exec(t))){ if (ok && !ok(m)){ re.lastIndex = m.index + 1; continue; } t = t.slice(0, m.index) + ' ' + (as || '') + ' ' + t.slice(m.index + m[0].length); return m; } return null; };
+  for (const [ks, src, ok] of OBS_Q){ if (o[ks[0]] != null) continue; const m = lift(src, ok, '¦' + ks[0]); if (m){ ks.forEach((k, i) => { o[k] = m[i + 1]; }); n++; } }
+  if (o.ogc == null){ const m = lift('(?:gcs\\s*)?e\\s?([1-4])\\s?v\\s?([1-5])\\s?m\\s?([1-6])', null, '¦ogc'); if (m) o.ogc = String(+m[1] + +m[2] + +m[3]); else if (lift('gcs' + OBS_IS + 'full', null, '¦ogc')) o.ogc = '15'; if (o.ogc != null) n++; }
+  if (n < 2) return null;
+  const pain = lift('pain(?: score)?' + OBS_IS + '(\\d{1,2})\\s*\\/\\s*10', m => +m[1] <= 10) || lift('(\\d{1,2})\\s*\\/\\s*10\\s+pain', m => +m[1] <= 10) || lift('pain score' + OBS_IS + '(\\d{1,2})', m => +m[1] <= 10);
+  /* on air or oxygen: "ra" is room air only after the SpO2 or "on", since it is also rheumatoid arthritis */
+  const ra = lift(OBS_NOT + '(?:on\\s+)?(?:o2|oxygen)') || lift('off (?:o2|oxygen)') || lift('(?:(?:on|under|in)\\s+)?room air|(?:on|under|in)\\s+(?:air|ra)|udara bilik') || lift('¦osp\\s+ra', null, '¦osp');
+  const LIT = '(\\d{1,2})\\s?l(?:\\s?\\/\\s?min|pm)?', ox = !ra && (lift('(?:(?:on|with|under)\\s+)?(?:o2|oxygen|nasal prongs?|npo2|hfm(?:o2)?|hfnc|nrm|face ?mask|venturi(?: mask)?)(?:\\s+(?:at\\s+)?' + LIT + ')?') || lift('(?:np|nc|fm|vm|on|at)\\s+' + LIT) || lift('¦osp\\s+(?:on\\s+)?' + LIT, null, '¦osp') || lift('on (?:np|nc|fm|vm)'));
+  /* the conscious level: only a word that names one is entered; the rest is handed back to the doctor */
+  if (!lift(OBS_NOT + '(?:confus\\w*|keliru)') && lift('(?:newly\\s+|new\\s+)?(?:confus(?:ed|ion)|keliru)')) o.ocn = 'C';
+  const dim = lift(OBS_NOT + '(?:alert|conscious|orientated|oriented|sedar)|drowsy|lethargic|obtunded|stupor\\w*|mengantuk');
+  if (!o.ocn && lift('unresponsive|unconscious')) o.ocn = 'P';
+  if (!dim && !o.ocn && (lift('alert') || +o.ogc === 15)) o.ocn = 'A';
+  const g = obsAge(t), kid = KID_Q.test(t);
+  if (g) t = t.replace(g.w, ' ');
+  if (g && g.m != null){ if (g.m >= 192) o.oa = 'a'; else if (g.m >= 144) o.oa = 't'; else { o.oa = 'c'; o.om = String(g.m < 3 ? 0 : g.m < 4 ? 1 : g.m < 12 ? 2 : g.m < 60 ? 3 : g.m < 96 ? 4 : 5); } }
+  else o.oa = g && g.kid || kid ? 'c' : 'a';
+  if (g && g.say) left.push(g.say);
+  if (ra) o.oo2 = 'n'; else if (ox){ const l = ox[1] && +ox[1]; if (o.oa === 'a') o.oo2 = 'y'; else if (l) o.oo2 = l <= 2 ? 'l' : 'h'; else left.push(`“${ox[0].trim()}”: choose the flow, 2 L or less or over 2 L`); }
+  if (dim) left.push(`“${dim[0].trim()}”: choose the conscious level. Not fully alert goes by the first look, whatever the numbers say`);
+  if (pain){ const x = +pain[1]; if (o.oa === 'c') left.push(`“${pain[0].trim()}”: the children's pain bands are on the page`); else o.opn = x === 0 ? '0' : x < 4 ? '1' : x < 8 ? '4' : '8'; }
+  if (o.oa === 'c' && o.ogc != null){ if (+o.ogc < 15) left.push(`“GCS ${o.ogc}”: the children's table prints none. Choose the conscious level`); delete o.ogc; }
+  if (o.oa === 'a' && /(?:^|\s)(?:pregnan\w*|hamil|gravid\w*|trimester|post\W?partum|\d{1,2}\/40)(?=\s|$)/i.test(t)) left.push('NEWS2 is not for pregnancy');
+  const more = new RegExp('(?:^|\\s)((?:bp|sbp|hr|pr|pulse|rr|spo2|sats?|temp|gcs|pain score|crt|cap(?:illary)? refill(?: time)?|sugar|glucose|dxt|cbg|reflo)' + OBS_IS + '\\d[\\d./]*)', 'gi'), un = []; let m;
+  while ((m = more.exec(t))) un.push(`“${m[1].trim()}”`);
+  if (un.length) left.push('Not used: ' + un.join(', '));
+  Object.defineProperties(o, {_left:{value:left}, _who:{value:o.oa === 'a' ? 'Adult, 16 and over' : o.oa === 't' ? 'Aged 12 to 15' : o.om != null ? 'Child, ' + OBS_SAID[+o.om] : 'Child, age not given'}});
+  return o;
+}
+function obsCard(o){
+  const keep = cState.obs; cState.obs = o; let r, line;
+  try { const v = calcVals('obs').v; r = CALCS.obs.run(v); line = CALCS.obs.line(v); } finally { if (keep) cState.obs = keep; else delete cState.obs; }
+  if (Array.isArray(r)) r = {outs:r};
+  const top = r.outs.slice(0, 4), left = o._left || [];
+  return `<section class="drugc obsc" aria-label="Vital signs you typed"><div class="dc-h"><span class="ic j t-emerald">${svg('heart')}</span><span class="dc-ht"><b>Vital signs <i>${esc(o._who || '')}</i></b><small>${esc(line)}</small></span></div>${left.length ? `<p class="dc-lasa obs-n">${svg('info')}<span>${left.map(esc).join('. ')}.</span></p>` : ''}
+    <ul class="obs-l">${top.map(([l, val, cls, em]) => `<li class="${cls || ''}"><span>${esc(l)}</span><b>${esc(val)}</b><small>${esc(em)}</small></li>`).join('')}</ul>
+    <a class="btn obs-go" href="#calc-obs" data-obsq>Open with these numbers${svg('chev')}</a></section>`;
+}
+let obsQ = null;
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-obsq]'); if (!a || !obsQ) return; cState.obs = {...obsQ}; Object.keys(obsQ).forEach(k => { HELD['obs.' + k] = {t:Date.now(), from:'search'}; }); if (calcTab === 'obs') renderCalc(); }, true);
 const mtsIn = (c, x) => { let m; return (m = c.match(/^>([\d.]+)$/)) ? x > +m[1] : (m = c.match(/^<([\d.]+)$/)) ? x < +m[1] : (m = c.match(/^([\d.]+)–([\d.]+)$/)) ? x >= +m[1] && x <= +m[2] : false; };
 /* The most urgent printed cell that holds the number. A number no cell holds takes the more urgent of its two neighbours, as the
    scale says for two levels that cannot be told apart (p6), and the calculator says so */
@@ -5525,24 +6111,29 @@ function mtsCell(row, x){
   return {l:t.l, why:`not printed: between ${dn.c} (Level ${dn.l}) and ${up.c} (Level ${up.l})`, gap:`the table prints ${dn.c} for Level ${dn.l} and ${up.c} for Level ${up.l}, so the higher level is taken`};
 }
 const MTS_LIM = {hr:[10, 320], rr:[1, 150], sb:[20, 300], db:[10, 200], sp:[30, 100], tp:[25, 44], gc:[3, 15], gl:[.5, 60]}; /* a slip of the finger, not clinical limits */
+const asTyped = x => String(Math.round(x * 100) / 100); /* a reading is shown as it was typed: 37.45 rounded to 37.5 read "no fever now" */
 const mtsOdd = (n, x, k) => x < MTS_LIM[k][0] || x > MTS_LIM[k][1] ? {n, v:dz(x), l:9, odd:true} : null;
 function mtsKid(v){
-  const a = MTS_AGE[+v.mage], out = [], add = (n, x, k, row) => { if (x) out.push(mtsOdd(n, x, k) || {n, v:dz(x), ...mtsCell(row, x)}); };
+  const a = MTS_AGE[+v.mage], out = [], add = (n, x, k, row) => { if (x) out.push(mtsOdd(n, x, k) || {n, v:asTyped(x), ...mtsCell(row, x)}); };
   add('Heart rate', v.mhr, 'hr', MTS_CHILD.HR[a[1]]); add('Breathing rate', v.mrr, 'rr', MTS_CHILD.RR[a[1]]); add('Systolic BP', v.msb, 'sb', MTS_CHILD.SBP[a[2]]); add('SpO2', v.msp, 'sp', MTS_CHILD.SpO2[0]); add('Temperature', v.mtp, 'tp', MTS_CHILD.Temp[0]);
   if (+v.mage >= 3 && v.mpc) out.push({n:'Pain', v:{n:'none', l:'a little', 4:'over 4', 7:'over 7'}[v.mpc], l:{7:1, 4:2, l:3, n:4}[v.mpc], why:{7:'a score over 7', 4:'a score over 4', l:'little pain', n:'no pain'}[v.mpc]});
   return out;
 }
 function mtsAdult(v){
-  const out = [], sx = v.msx || 'n', ok = 'no printed limit crossed', add = (n, x, k, l, why, gap) => out.push(mtsOdd(n, x, k) || {n, v:dz(x), l, why, gap});
+  const out = [], sx = v.msx || 'n', ok = 'no printed limit crossed';
+  /* The table prints no lower limit for either rate but a bradycardia under 40, so a breathing rate of 6 read "4 or 5" with nothing said (27 Dec 2026).
+     NEWS2's chart does score a slow rate: its score is named, and at 3 no level is offered */
+  const slow = (row, x, below) => { const n = x < below && typeof NEWS2_ROWS !== 'undefined' ? bandScore(NEWS2_ROWS.find(r => r[0].startsWith(row))[1], x) : 0; return n ? {low:n, gap:`the table prints no lower limit for it (p6), and NEWS2 gives it ${n} (RCP 2017)`} : {}; };
+  const add = (n, x, k, l, why, gap, low) => out.push(mtsOdd(n, x, k) || {n, v:asTyped(x), l, why, gap, low});
   const bp = [v.msb ? dz(v.msb) : '–', v.mdb ? dz(v.mdb) : '–'].join('/');
   if (v.msb || v.mdb){
     const bad = (v.msb && mtsOdd('Blood pressure', v.msb, 'sb')) || (v.mdb && mtsOdd('Blood pressure', v.mdb, 'db')), vh = v.msb > 220 || v.mdb > 130, h = v.msb > 180 || v.mdb > 110;
     const [l, why, gap] = v.msb && v.msb < 90 ? [2, 'systolic under 90'] : vh ? (sx === 'n' ? [3, 'over 220/130 without symptoms'] : [2, 'over 220/130 with symptoms']) : h ? (sx === 'n' ? [4, 'over 180/110 without symptoms'] : sx === 'm' ? [3, 'over 180/110 with mild symptoms'] : [3, 'over 180/110; the table prints mild symptoms only', 'over 180/110 is printed for mild symptoms (Level 3) and none (Level 4): with clear symptoms, ask the EP']) : [4.5, ok];
     out.push(bad || {n:'Blood pressure', v:bp, l, why, gap});
   }
-  if (v.mhr) add('Heart rate', v.mhr, 'hr', ...(v.mhr > 120 ? [2, 'over 120'] : v.mhr >= 100 ? [3, '100 to 120'] : v.mhr < 40 ? [2, 'under 40, bradycardia in the ECG row'] : [4.5, ok]));
-  if (v.mrr) add('Breathing rate', v.mrr, 'rr', ...(v.mrr > 30 ? [2, 'over 30'] : v.mrr >= 20 ? [3, '20 to 30'] : [4.5, ok]));
-  if (v.msp) add('SpO2', v.msp, 'sp', ...(v.msp < 92 ? [2, 'under 92%'] : v.msp <= 94 ? [3, '92 to 94%'] : [4.5, ok]));
+  if (v.mhr){ const q = slow('Pulse', v.mhr, 51); add('Heart rate', v.mhr, 'hr', ...(v.mhr > 120 ? [2, 'over 120'] : v.mhr >= 100 ? [3, '100 to 120'] : v.mhr < 40 ? [2, 'under 40, bradycardia in the ECG row'] : [4.5, ok, q.gap, q.low])); }
+  if (v.mrr){ const q = slow('Respiration', v.mrr, 12); add('Breathing rate', v.mrr, 'rr', ...(v.mrr > 30 ? [2, 'over 30'] : v.mrr >= 20 ? [3, '20 to 30'] : [4.5, ok, q.gap, q.low])); }
+  if (v.msp) add('SpO2', v.msp, 'sp', ...(v.msp < 90 ? [2, 'under 92%; under 90% on air is Level 1 at the first look (p3)'] : v.msp < 92 ? [2, 'under 92%'] : v.msp <= 94 ? [3, '92 to 94%'] : [4.5, ok]));
   if (v.mtp) add('Temperature', v.mtp, 'tp', ...(v.mtp > 39 ? [2, 'over 39'] : v.mtp < 36 ? [2, 'under 36'] : v.mtp >= 37.5 ? [3, '37.5 to 39'] : [4.5, 'no fever now; a history of fever is Level 4']));
   if (v.mgc) add('GCS', v.mgc, 'gc', ...(v.mgc < 13 ? [2, 'under 13'] : v.mgc < 15 ? [3, 'altered mental state, Level 3 at the first look (p3)', 'the vital signs table prints no level for 13 or 14; an altered mental state is Level 3 at the first look (p3), and a drop of more than 2 is Level 2'] : [4.5, ok]));
   if (v.mgl) add('Glucose', v.mgl, 'gl', ...(v.mgl < 2.5 ? (sx === 'n' ? [3, 'under 2.5 without symptoms'] : [2, 'under 2.5 with symptoms']) : v.mgl <= 4 ? [4, '2.5 to 4.0'] : v.mgl > 18 ? (sx === 'n' ? [3, 'over 18 without symptoms'] : [2, 'over 18 with symptoms']) : v.mgl >= 12 ? [4, '12 to 18'] : [4.5, ok]));
@@ -5693,7 +6284,8 @@ const CALC_FACTS = [
   ['ed-scores', '["Diagnosis in emergency department: vasovagal syncope",-2]'],
   ['ed-scores', '["Tenderness in right lower quadrant",2]'],
   ['ed-scores', '["Leucocytosis",2]'],
-  ['ed-scores', '["Respiratory rate 22/min or greater",1]'],
+  ['ed-scores', '["Respiratory rate 22/min or greater",1]'], ['ed-scores', '["Systolic blood pressure 100 mm Hg or less",1]'], ['ed-scores', '["Altered mentation",1]'],
+  ['mts-2022', 'Consciousness. Level 1: unresponsive, airway unprotected. Level 2: confused, agitated or disoriented'], ['mts-2022', 'Level 3: not fully conscious, cannot sit unsupported'], ['mts-2022', 'needs assisted breathing, SpO2 under 90% on air'],
   ['ed-scores', '["Systolic blood pressure 100 mm Hg or less",1]'],
   ['ed-scores', 'Respiration rate (per minute): ≤8 scores 3; 9–11 scores 1; 12–20 scores 0; 21–24 scores 2; ≥25 scores 3'],
   ['ed-scores', 'Temperature (°C): ≤35.0 scores 3; 35.1–36.0 scores 1; 36.1–38.0 scores 0; 38.1–39.0 scores 1; ≥39.1 scores 2'],
@@ -5732,7 +6324,7 @@ const CALC_FACTS = [
     'total under 2.2 mmol/L', 'Symptoms usually start under 1.8 mmol/L', '0.02 × (40 − albumin in g/L)', 'under 0.7 mmol/L; IV under 0.5 mmol/L', '1 to 2 g of elemental calcium a day, in 3 or 4 doses', 'counted to 40 weeks'].map(x => ['paeds-scores', x])
 ];
 const calcFactsMissing = () => CALC_FACTS.filter(([id, s]) => !JSON.stringify(P[id]).includes(s));
-const CALC_SEE = {'scrotal-pain':[['#calc-twist', 'TWIST score']], 'testicular-torsion':[['#calc-twist', 'TWIST calculator']], emacc:[['#calc-tca', 'Work out the date']], 'em-watch':[['#calc-tca', 'Work out the date']], 'ckd-cpg':[['#calc-crcl', 'Kidney function and drug doses']], 'cancer-pain-cpg':[['#calc-copioid', 'Rescue dose and titration'], ['#calc-pain', 'Pain scales'], ['#calc-analgesia', 'Analgesia by weight']], 'sore-throat-cpg':[['#calc-mcisaac', 'McIsaac score'], ['#calc-kids', 'Child doses'], ['#calc-analgesia', 'Analgesia by weight']],
+const CALC_SEE = {hfmd:[['#calc-pews', 'PEWS+ score'], ['#calc-ppcm', 'Paracetamol by weight, in ml'], ['#calc-pdehy', 'Dehydration check']], 'scrotal-pain':[['#calc-twist', 'TWIST score']], 'testicular-torsion':[['#calc-twist', 'TWIST calculator']], emacc:[['#calc-tca', 'Work out the date']], 'em-watch':[['#calc-tca', 'Work out the date']], 'ckd-cpg':[['#calc-crcl', 'Kidney function and drug doses']], 'cancer-pain-cpg':[['#calc-copioid', 'Rescue dose and titration'], ['#calc-pain', 'Pain scales'], ['#calc-analgesia', 'Analgesia by weight']], 'sore-throat-cpg':[['#calc-mcisaac', 'McIsaac score'], ['#calc-kids', 'Child doses'], ['#calc-analgesia', 'Analgesia by weight']],
   't2dm-cpg':[['#calc-insulin', 'Total daily insulin dose']], 'vte-cpg':[['#calc-anticoag', 'Anticoagulant for a confirmed DVT'], ['#calc-wells', 'Wells score (DVT)'], ['#calc-crcl', 'Kidney function']], 'copd-cpg':[['#calc-curb', 'CURB-65']], 'sinusitis-cpg':[['#calc-analgesia', 'Analgesia by weight']],
   'hip-fracture-cpg':[['#calc-analgesia', 'Analgesia by weight'], ['#calc-pain', 'Pain scales (PAINAD)']], 'avulsed-tooth-cpg':[['#calc-analgesia', 'Analgesia by weight']],
   'asthma-cpg':[['#calc-apred', 'Prednisolone by weight'], ['#calc-apef', 'Action plan PEF zones']], 'head-injury-cpg':[['#calc-gcs', 'Glasgow Coma Scale calculator']], 'acs-cpg':[['#calc-obsess', 'Obsess protocol check']], pneumonia:[['#calc-curb', 'CURB-65 calculator']], dvt:[['#calc-wells', 'Wells score calculator'], ['#calc-anticoag', 'Anticoagulant doses']],
@@ -5756,36 +6348,116 @@ const poIdx = () => {
   const at = IDX.findIndex(e => e.href === '#calc-poral'), low = t => t.charAt(0).toLowerCase() + t.slice(1);
   IDX.splice(at + 1, 0, ...PO.filter(d => d.k !== 'pcm').map(d => ({href:'#calc-poral', po:d.k, pn:d.n + ' ' + (d.b || ''), title:`Child's ${low(d.n)} by mouth` + (d.b ? ` (${d.b.split(',')[0]})` : ''), kind:'Calculator', meta:d.m.length ? 'MOH protocol 2025 and PEMCalc' : 'PEMCalc', body:['Child: medicines by mouth', d.n, d.b || '', ...d.m.map(poLine), ...d.p.map(poLine)].filter(Boolean).join(' · '), ckw:[d.n, d.b || '', 'child dose syrup oral'].join(' '), ic:'pill', c:'c-breath', j:CALC_G.kids.j})));
 };
+/* Each drip and each emergency, found when its drug or a drip is named (27 Dec 2026) */
+const dripIdx = () => {
+  if (!DRIP_().length || IDX.some(e => e.dk)) return;
+  const at = IDX.findIndex(e => e.href === '#calc-drip'), low = t => t.charAt(0).toLowerCase() + t.slice(1);
+  const pe = IDX.find(e => e.href === '#calc-pino'); if (pe) Object.assign(pe, {dk:'c-pino', pn:'inotrope inotropes vasopressor vasopressors septic shock ' + PINO.map(p => p.n).join(' ')});
+  IDX.splice(at + 1, 0, ...DRIP_().map(d => ({href:'#calc-drip-' + d.k, dk:d.k, pn:d.n + ' ' + d.b, title:d.n + ' drip: ml/h', kind:'Drip', meta:'ED dosing guide, p' + d.p[0], body:[d.b, d.s.map(s => s[1]).join(' · '), 'drip infusion syringe pump rate ml/h dilution strength', d.u, d.alt ? d.alt.u : '', (d.st || []).join(' ')].join(' · '), ckw:d.n, ic:'syringe', c:'c-breath', j:CALC_G.resus.j})),
+    ...RESUS.map(j => ({href:'#calc-resus-' + j.k, dk:'r-' + j.k, pn:j.kw + ' ' + j.rows.map(x => (x.s || '') + ' ' + x.l).join(' '), kw:j.kw, title:j.t + ': drugs by weight', kind:'Drip', meta:'ED dosing guide, Jan 2026', body:[j.s, ...j.rows.map(x => x.l), 'resus resuscitation emergency drug dose'].join(' · '), ckw:j.t, ic:'syringe', c:'c-breath', j:CALC_G.resus.j})));
+};
 CALC_LINKS.forEach(l => IDX.push({href:'#calc', cg:l.g, title:l.t + ' (' + l.site + ', outside site)', kind:'Link', meta:l.href.split('/')[2], body:l.d + ' · ' + l.site + (l.g === 'kids' ? ' · child children paediatric' : ''), ic:'ext', c:'c-breath', j:CALC_G[l.g].j}));
 const SHELF_IX = [];
 CPG_SHELF.filter(shelfOut).forEach(c => { const it = {href:'#guidelines', title:c.t + ' (' + c.y + ')', kind:'National CPG', meta:'Academy of Medicine, outside site', body:[c.s, c.kw, 'clinical practice guideline cpg'].join(' · '), ic:'ext', c:'c-prot'}; SHELF_IX.push([c, it]); IDX.push(it); });
 /* A shelf CPG whose entry has now arrived is the guide's own page, not an outside link */
 MORE_DO.push(() => SHELF_IX.forEach(([c, it]) => { const i = IDX.indexOf(it); if (!shelfOut(c) && i >= 0) IDX.splice(i, 1); }));
 
-poIdx(); MORE_DO.push(poIdx, () => { DRUGS = null; DSTEPS.clear(); }); /* the drug finder card gains the child's doses when they arrive */
+bare(); MORE_DO.push(bare); /* once the calculators exist, and again when the second part has added its entries */
+poIdx(); MORE_DO.push(poIdx, dripIdx, () => { DRUGS = null; DSTEPS.clear(); }); /* the drug finder card gains the child's doses when they arrive */
 /* A link that names a medicine opens the calculator on it, with the weight typed in the search if there was one */
 const poFrom = a => { if (!a || !a.dataset.po) return; if (!$('#pal').hidden) palWtGo(a); cPut('poral', 'md', a.dataset.po); cPut('poral', 'md_open', false); if (calcTab === 'poral') renderCalc(); };
 document.addEventListener('click', e => { if (e.target.closest) poFrom(e.target.closest('a[data-po]')); }, true);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) poFrom(palLinks()[palSel]); }, true);
+document.addEventListener('keydown', e => { if (palEnter(e)) poFrom(palLinks()[palSel]); }, true);
 
 /* The open calculator. Entries live in memory only: the weight and age band are shared, the rest is per calculator */
 let calcTab = 'dengue', cxOpen = false, cxGroup = 'all', cxQ = '';
-const calcMem = {wt:'', age:'u6'}, cState = {};
+const calcMem = {wt:'', age:'u6'};
+let cState = {};
 const SHARED = new Set(['wt', 'age']);
 const cGet = (id, k) => SHARED.has(k) ? calcMem[k] : (cState[id] || {})[k];
-const cPut = (id, k, val) => { if (SHARED.has(k)) calcMem[k] = val; else (cState[id] = cState[id] || {})[k] = val; };
+const cPut = (id, k, val) => { if (SHARED.has(k)) calcMem[k] = val; else (cState[id] = cState[id] || {})[k] = val; HELD[SHARED.has(k) ? k : id + '.' + k] = {t:Date.now(), from:id, wt:calcMem.wt};
+  if (k === 'wt') Object.keys(HELD).forEach(x => { if (x.startsWith(id + '.')) HELD[x].wt = val; }); /* a weight typed here goes with what is typed here, whichever came first */ };
+/* ---- The next patient (27 Dec 2026) ----
+   What is typed stays in memory, so that one weight serves every dose calculator; but it also stayed for the next patient, and a weight typed
+   twenty minutes ago stood in every dose box with nothing to say so. Each entry now knows when it was typed. A calculator, the discharge check or
+   the antimicrobial guide opened on anything HELD_MIN minutes old asks "Same patient?", and New patient clears all of it at once. In memory only
+   (rule 4). Nothing is cleared by itself: an overdose's clock is read again hours later. */
+const HELD_MIN = 10;
+/* "Same patient" is said for the entries it was asked about: until the second reading of the same day it silenced the question everywhere, so the last
+   patient's burn size met the next one's weight with nothing asked */
+let HELD = {}, dcUpd = null;
+const heldAt = h => h ? Math.max(h.t, h.ok || 0) : Date.now();
+const hasVal = x => Array.isArray(x) ? x.some(y => y != null && y !== false) : x != null && x !== '' && x !== false;
+const usesKey = (id, k) => { const f = CALCS[id] && CALCS[id].fields; return !!f && k === 'wt' && CALCS[id].wtk ? true : !!f && new RegExp("'" + k + "'").test(typeof f === 'function' ? String(f) : JSON.stringify(f).replace(/"/g, "'")); };
+/* What a calculator holds, and the age of the oldest of it */
+function heldIn(id){
+  const own = Object.keys(cState[id] || {}).filter(k => !/^md(_open)?$/.test(k) && hasVal(cState[id][k])), ks = own.map(k => id + '.' + k);
+  const wt = calcMem.wt !== '' && usesKey(id, 'wt'), age = !!HELD.age && usesKey(id, 'age');
+  if (wt) ks.push('wt');
+  if (age) ks.push('age');
+  if (!ks.length) return null;
+  /* a weight changed or cleared in another calculator, or named in a search, since these entries were typed: asked at once, whatever the time.
+     A weight corrected in this same calculator is not asked about, since its entries are on the screen beside it */
+  const W = HELD.wt, moved = W && W.from !== id ? own.map(k => HELD[id + '.' + k]).filter(h => h && heldAt(h) < W.t && (W.from === 'search' || h.wt && h.wt !== calcMem.wt)) : [];
+  return {n:own.length + (age ? 1 : 0), wt:wt ? calcMem.wt : '', t:Math.min(...ks.map(k => HELD[k] ? HELD[k].t : Date.now())), at:Math.min(...ks.map(k => heldAt(HELD[k]))), moved:moved.length, ks};
+}
+const heldDue = h => !!h && (h.moved > 0 || Date.now() - h.at >= HELD_MIN * 60000);
+const heldHTML = (h, what, keep) => `<div class="chg-n held" role="status">${svg('bed')}<span><b>Same patient?</b> ${what}${keep ? '' : ` <span class="ago" aria-live="off">${agoText(Date.now() - h.t)}</span>`}.</span><span class="held-b"><button type="button" class="sm" data-held="same">Same patient</button><button type="button" class="sm" data-held="new"${keep ? ' data-keep' : ''}>New patient</button></span></div>`;
+/* redrawn only when its words change, so a button under the thumb, or with the keyboard's focus, is never replaced for nothing: the minutes alone change in place,
+   and a screen reader is not told them every minute */
+const AGO = /(<span class="ago"[^>]*>)([^<]*)/;
+const setIf = (el, h) => { const k = h.replace(AGO, '$1'), m = AGO.exec(h), a = el._h === k && el.querySelector('.ago'); if (a && m) a.textContent = m[2]; if (el._h === k) return; el._h = k; el.innerHTML = h; };
+function heldDraw(){
+  const c = $('#cxheld'), h = c && heldIn(calcTab);
+  if (c){
+    const own = h && h.n ? `${h.n} ${h.n === 1 ? 'entry' : 'entries'} here` : '';
+    if (h && h.moved) setIf(c, heldHTML(h, `${calcMem.wt ? `The weight is now ${esc(calcMem.wt)} kg` : 'The weight has been cleared'}, and ${h.moved} ${h.moved === 1 ? 'entry here was' : 'entries here were'} typed before that`, true));
+    else setIf(c, heldDue(h) ? heldHTML(h, (h.wt ? `The weight, ${esc(h.wt)} kg,` : '') + (h.wt && own ? ' and ' : '') + own + (h.wt && own || h.n > 1 ? ' were' : ' was') + ' typed') : '');
+  }
+  const d = $('#dcheld'), dt = $$('#dcheck input:checked').map(i => HELD['dc.' + i.dataset.dc] || {t:Date.now()}), dh = dt.length ? {t:Math.min(...dt.map(x => x.t)), at:Math.min(...dt.map(heldAt))} : null;
+  if (d) setIf(d, heldDue(dh) ? heldHTML(dh, `${dt.length} of these ${dt.length === 1 ? 'was' : 'were'} ticked`) : '');
+  const a = $('#abheld'), av = $('#abcr') && $('#abcr').value.trim(), ac = HELD.crcl || {t:Date.now()}, ah = av ? {t:ac.t, at:heldAt(ac)} : null;
+  if (a) setIf(a, heldDue(ah) ? heldHTML(ah, `The CrCl, ${esc(av)} ml/min, was typed`) : '');
+}
+function newPatient(keep){ /* keep: the weight just typed is the new patient's */
+  const w = keep ? calcMem.wt : '', hw = HELD.wt;
+  cState = {}; HELD = w && hw ? {wt:hw} : {};
+  /* and the searches Back would reopen, where they hold a number: "bp 88/54 55kg" came back as if it had just been typed */
+  [...NAV, ...NAV_SNAPS.values(), navHere || {}].forEach(x => { if (x.pal && /\d/.test(x.pal)){ Object.assign(x, x.was); delete x.pal; } }); obsQ = null; navPal = null; if ($('#pal').hidden) $('#gq').value = ''; navDraw(false);
+  calcMem.wt = w; calcMem.age = 'u6'; palWt = ''; cxUsed = null;
+  $$('#dcheck input').forEach(i => { i.checked = false; });
+  if (dcUpd) dcUpd();
+  if ($('#abcr') && $('#abcr').value){ $('#abcr').value = ''; renderAb(); }
+  const noted = ptk.length; ptNew();
+  renderCalc(); heldDraw(); buzz('ok');
+  toast('Cleared for the next patient' + (rems.some(r => !r.auto) ? '. Your reminders keep running' : noted ? '. The note can be brought back' : ''));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-held]'); if (!b) return;
+  const at = b.closest('#cx,#dcheck,#v-antibiotics');
+  if (b.dataset.held === 'new') newPatient(b.dataset.keep != null); else { const ks = at && at.id === 'dcheck' ? $$('#dcheck input:checked').map(i => 'dc.' + i.dataset.dc) : at && at.id === 'v-antibiotics' ? ['crcl'] : (heldIn(calcTab) || {ks:[]}).ks; ks.forEach(k => { if (HELD[k]) HELD[k].ok = Date.now(); }); heldDraw(); }
+  /* from a keyboard, go on at the first box; a tap never opens the phone's keyboard */
+  if (e.detail === 0 && at){ const f = at.querySelector('input,select'); if (f) f.focus(); }
+});
 const optsOf = f => typeof f.opts === 'function' ? f.opts() : f.opts;
+/* A choice left from an earlier question is no answer to this one (27 Dec 2026, from the review: cobra, monocled, then krait gave the banded
+   krait's antivenom with nothing pressed). The sum and the screen read a choice through here, so they cannot differ */
+const choice = (f, x) => { const o = optsOf(f); return o.some(z => z[0] === x) ? x : f.type === 'seg' && !f.nodef ? o[0][0] : ''; };
 const itemsOf = f => (typeof f.items === 'function' ? f.items() : f.items).map(x => Array.isArray(x) ? x : [x]);
+/* A typed minus is a slip (27 Dec 2026: a fluid deficit of -5% gave -21 ml/hr): the box counts as empty and the result says so. Only the base excess may be below 0 */
+const NEG_OK = new Set(['be']);
 function calcVals(id){
   const c = CALCS[id], v = {};
   const read = list => list.forEach(f => {
     if (f.type === 'h' || f.type === 'fig') return;
-    if (Array.isArray(f)){ const [k, , , ch] = f, x = cGet(id, k); v[k] = ch ? (x || ch[0][0]) : (x === '' || x == null ? 0 : parseFloat(x) || 0); v[k + '_in'] = x !== '' && x != null; return; }
+    if (Array.isArray(f)){ const [k, , , ch] = f, x = cGet(id, k); const y = parseFloat(x), bad = !ch && !NEG_OK.has(k) && y < 0; v[k] = ch ? (ch.some(z => z[0] === x) ? x : ch[0][0]) : bad ? 0 : y || 0; v[k + '_in'] = x !== '' && x != null && !bad; if (bad) v._neg = f[1]; return; }
     const x = cGet(id, f.k);
-    if (f.type === 'check'){ const a = x || [], it = itemsOf(f); v[f.k] = a; v[f.k + '_set'] = !!x; v[f.k + '_n'] = a.filter(Boolean).length; v[f.k + '_sum'] = it.reduce((s, row, i) => s + (a[i] ? (row[1] != null ? row[1] : 1) : 0), 0); if (f.none) v[f.k + '_none'] = !!cGet(id, f.k + '_none') && !v[f.k + '_n']; }
+    if (f.type === 'check'){ const a = x || [], it = itemsOf(f); v[f.k] = a; v[f.k + '_n'] = a.filter(Boolean).length; v[f.k + '_sum'] = it.reduce((s, row, i) => s + (a[i] ? (row[1] != null ? row[1] : 1) : 0), 0); if (f.none) v[f.k + '_none'] = !!cGet(id, f.k + '_none') && !v[f.k + '_n']; v[f.k + '_set'] = v[f.k + '_n'] > 0 || !!v[f.k + '_none']; } /* a tick taken back is no answer: only None of these is (27 Dec 2026) */
     else if (f.type === 'rate') v[f.k] = x || [];
-    else if (f.type === 'time' || f.type === 'date') v[f.k] = x || '';
-    else v[f.k] = x || (f.type === 'seg' && !f.nodef ? optsOf(f)[0][0] : '');
+    else if (f.type === 'time') v[f.k] = x || '';
+    else if (f.type === 'date') v[f.k] = x && +String(x).slice(0, 4) >= 1900 ? x : ''; /* a year still being typed (0026) is no date yet */
+    else if (f.type === 'med') v[f.k] = x || '';
+    else v[f.k] = choice(f, x);
   });
   /* Fields can depend on earlier choices (the pain scale, BARS 7): read until they settle */
   let list = typeof c.fields === 'function' ? c.fields(v) : c.fields;
@@ -5793,43 +6465,48 @@ function calcVals(id){
   if (typeof c.fields === 'function') for (let i = 0; i < 3; i++){ list = c.fields(v); read(list); }
   return {v, list};
 }
+/* A weight carried in from somewhere else says where it was typed, and when */
+const wtFrom = id => { const h = HELD.wt; return calcMem.wt !== '' && h && h.from !== id ? `Typed ${agoText(Date.now() - h.t)} in ${h.from === 'search' ? 'search' : esc(CALCS[h.from].t)}. ` : ''; };
 function fieldHTML(id, f){
   if (Array.isArray(f)){
-    const [k, l, unit, ch] = f, x = cGet(id, k);
+    const [k, l, unit, ch, sm, lk] = f, x = cGet(id, k);
     if (ch) return `<div class="field"><label for="cf-${k}">${l}</label><select id="cf-${k}" data-k="${k}">${ch.map(([val, t]) => `<option value="${val}"${x === val ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`;
     const inp = `<input id="cf-${k}" data-k="${k}" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" value="${esc(x == null ? '' : String(x))}">`;
     const suf = unit && unit.length <= 6; /* a short unit sits inside the field; a long one ("per minute") stays in the label */
-    return `<div class="field${k === 'wt' ? ' wt' : ''}"><label for="cf-${k}">${l}${unit ? (suf ? `<span class="vh"> (${unit})</span>` : ' (' + unit + ')') : ''}</label>${suf ? `<span class="fin" style="--u:${unit.length}">${inp}<i class="fu" aria-hidden="true">${unit}</i></span>` : inp}${k === 'wt' ? '<small>Shared with the other dose calculators. Not saved.</small>' : ''}</div>`;
+    return `<div class="field${k === 'wt' ? ' wt' : ''}"><label for="cf-${k}">${l}${unit ? (suf ? `<span class="vh"> (${unit})</span>` : ' (' + unit + ')') : ''}</label>${suf ? `<span class="fin" style="--u:${unit.length}">${inp}<i class="fu" aria-hidden="true">${unit}</i></span>` : inp}${k === 'wt' ? `<small>${wtFrom(id)}Shared with the other dose calculators. Not saved.</small>` : sm || lk ? `<small>${esc(sm || '')}${lk ? ` <a class="flk" href="${lk[0]}"${Object.entries(lk[2] || {}).map(([a, b]) => ` data-${a}="${esc(b)}"`).join('')}>${esc(lk[1])}</a>` : ''}</small>` : ''}</div>`;
   }
   if (f.type === 'fig') return `<div class="cf-full cf-fig">${f.html()}</div>`;
   if (f.type === 'h') return `<h3 class="cf-full cf-h">${f.n ? `<b>${esc(f.n)}</b>` : ''}${esc(f.label)}</h3>`;
   const x = cGet(id, f.k);
   if (f.type === 'time') return `<div class="field"><label for="cf-${f.k}">${esc(f.label)}</label><input id="cf-${f.k}" data-k="${f.k}" type="time" autocomplete="off" value="${esc(x || '')}"></div>`;
   if (f.type === 'date') return `<div class="field"><label for="cf-${f.k}">${esc(f.label)}</label><input id="cf-${f.k}" data-k="${f.k}" type="date" autocomplete="off" value="${esc(x || '')}"></div>`;
-  if (f.type === 'seg'){ const o = optsOf(f), cur = x || (f.nodef ? '' : o[0][0]);
+  if (f.type === 'seg'){ const o = optsOf(f), cur = choice(f, x);
     return `<div class="cf-full cf-seg"><span class="cf-l" id="cl-${f.k}">${esc(f.label)}</span><div class="seg" role="group" aria-labelledby="cl-${f.k}" style="--n:${o.length}">${o.map(([val, t]) => `<button type="button" data-k="${f.k}" data-sv="${val}" aria-pressed="${cur === val}">${esc(t)}</button>`).join('')}</div></div>`; }
   if (f.type === 'check'){ const a = x || [];
     return `<fieldset class="cf-full"><legend>${esc(f.label)}</legend><ul class="dc-list${f.stop ? ' stop' : ''}">${itemsOf(f).map((row, i) => `<li><label><input type="checkbox" data-k="${f.k}" data-i="${i}"${a[i] ? ' checked' : ''}><span>${esc(row[0])}</span>${f.pts ? `<b class="pts">${(row[1] != null ? row[1] : 1) > 0 ? '+' : ''}${String(row[1] != null ? row[1] : 1).replace('-', '−')}</b>` : ''}</label></li>`).join('')}${f.none ? `<li class="none"><label><input type="checkbox" data-none="${f.k}"${cGet(id, f.k + '_none') && !a.some(Boolean) ? ' checked' : ''}><span>None of these</span></label></li>` : ''}</ul></fieldset>`; }
   if (f.type === 'rate'){ const a = x || [];
     return `<fieldset class="cf-full"><legend>${esc(f.label)}</legend>${f.rows.map((row, r) => `<div class="rate"><span class="rn" id="rn-${r}">${esc(row[0])}</span><div class="ro" role="radiogroup" aria-labelledby="rn-${r}">${[1, 2, 3].map(s => `<button type="button" role="radio" data-k="${f.k}" data-r="${r}" data-s="${s - 1}" aria-checked="${a[r] === s - 1}"><b>${s - 1}</b><span>${esc(row[s] || '')}</span></button>`).join('')}</div></div>`).join('')}</fieldset>`; }
-  if (f.type === 'med'){ const L = typeof PO === 'undefined' ? [] : PO, d = L.find(m => m.k === x), open = !d || cGet(id, 'md_open'), sm = m => m.b ? `<small>${esc(m.b.split(',')[0])}</small>` : '';
-    return `<fieldset class="cf-full med"><legend>${esc(f.label)}</legend>${open ? (L.length ? PO_G : []).map(([g, t]) => `<p class="med-h" id="md-${g}">${esc(t)}</p><div class="med-g" role="radiogroup" aria-labelledby="md-${g}">${L.filter(m => m.g === g).map(m => `<button type="button" role="radio" data-k="${f.k}" data-pv="${m.k}" aria-checked="${x === m.k}"><span>${esc(m.n)}${sm(m)}</span></button>`).join('')}</div>`).join('')
-      : `<div class="med-on"><span class="ic j t-teal">${svg('pill')}</span><b>${esc(d.n)}${sm(d)}</b><button type="button" class="sm" data-medopen>Change<span class="vh"> the medicine</span></button></div>`}</fieldset>`; }
+  /* a list to pick from, folded once picked: the children's medicines, or any list f.src gives (the drips, the emergencies; 27 Dec 2026) */
+  if (f.type === 'med'){ const S = f.src ? f.src() : {L:typeof PO === 'undefined' ? [] : PO, G:PO_G, s:m => m.b ? m.b.split(',')[0] : ''}, d = S.L.find(m => m.k === x), open = !d || cGet(id, 'md_open'), sm = m => S.s(m) ? `<small>${esc(S.s(m))}</small>` : '';
+    return `<fieldset class="cf-full med${f.src ? ' g2' : ''}"><legend>${esc(f.label)}</legend>${open ? (S.L.length ? S.G : []).map(([g, t], gi) => `${t ? `<p class="med-h" id="md-${gi}">${esc(t)}</p>` : ''}<div class="med-g" role="radiogroup" ${t ? `aria-labelledby="md-${gi}"` : `aria-label="${esc(f.label)}"`}>${S.L.filter(m => m.g === g).map(m => `<button type="button" role="radio" data-k="${f.k}" data-pv="${esc(m.k)}" aria-checked="${x === m.k}">${m.ic ? svg(m.ic) : ''}<span>${esc(m.n)}${sm(m)}</span></button>`).join('')}</div>`).join('')
+      : `<div class="med-on"><span class="ic j t-teal">${svg(d.ic || f.ic || 'pill')}</span><b>${esc(d.n)}${sm(d)}</b><button type="button" class="sm" data-medopen>Change<span class="vh"> ${esc(f.chg || 'the medicine')}</span></button></div>`}</fieldset>`; }
   if (f.type === 'pick'){
-    return `<fieldset class="cf-full"><legend>${esc(f.label)}</legend><div class="pick" role="radiogroup">${optsOf(f).map(([val, t, d, badge]) => `<button type="button" role="radio" data-k="${f.k}" data-pv="${esc(val)}" aria-checked="${x === val}"><b>${esc(badge != null ? badge : val)}</b><span>${esc(t)}${d ? `<small>${esc(d)}</small>` : ''}</span></button>`).join('')}</div></fieldset>`; }
+    return `<fieldset class="cf-full"><legend>${esc(f.label)}</legend><div class="pick" role="radiogroup">${optsOf(f).map(([val, t, d, badge]) => `<button type="button" role="radio" data-k="${f.k}" data-pv="${esc(val)}" aria-checked="${x === val}">${badge === '' ? '' : `<b>${esc(badge != null ? badge : val)}</b>`}<span>${esc(t)}${d ? `<small>${esc(d)}</small>` : ''}</span></button>`).join('')}</div></fieldset>`; }
   return '';
 }
 function renderCalc(){
   const c = CALCS[calcTab], g = CALC_G[c.g], box = $('#calcbox'), {list} = calcVals(calcTab);
+  calcKeys = list.map(fKey);
   const oldBar = $('#topbar .cxbar'); if (oldBar) box.append(oldBar); /* back into the card, which is redrawn next */
   withTiles(box, `<div class="tile ${g.j} tool-h cx-h">${tileMedia(g.pic || g.k)}<div class="row"><span class="ic">${svg(g.ic)}</span><h2>${esc(c.t)}</h2></div><p>${esc(c.sub)}</p><div class="tags"><span class="tag">${esc(c.src)}</span><span class="tag">${esc(g.t)}</span></div></div>
-    <div class="tool-b"><div class="fields">${list.map(f => fieldHTML(calcTab, f)).join('')}</div>${c.sticky ? '<button type="button" class="cx-sticky" id="cxsticky" hidden></button>' : '<button type="button" class="cxbar" id="cxbar" hidden></button>'}<div class="outs" id="couts" aria-live="polite"></div>
+    <div class="tool-b"><div id="cxheld"></div><div class="fields">${list.map(f => fieldHTML(calcTab, f)).join('')}</div>${c.sticky ? '<button type="button" class="cx-sticky" id="cxsticky" hidden></button>' : '<button type="button" class="cxbar" id="cxbar" hidden></button>'}<div class="outs" id="couts" aria-live="polite"></div>
     <p class="calc-note">${esc(c.note)}</p>
-    <div class="foot cx-foot">${c.path ? `<a class="pill" href="${c.path}">Open the pathway${svg('chev')}</a>` : ''}<span class="sp"></span>${pinBtnHTML('#calc-' + calcTab, 'sm', true)}<button type="button" class="sm" id="cxcopy">${svg('copy')}<span class="bl">Copy</span></button><button type="button" class="sm" id="cxclear">${svg('restart')}<span class="bl">Clear</span></button></div></div>`);
+    <div class="foot cx-foot">${c.path ? `<a class="pill" href="${c.path}">${c.pathT || 'Open the pathway'}${svg('chev')}</a>` : ''}<span class="sp"></span>${pinBtnHTML('#calc-' + calcTab + (CX_SUB[calcTab] && cGet(calcTab, CX_SUB[calcTab][0]) ? '-' + cGet(calcTab, CX_SUB[calcTab][0]) : ''), 'sm', true)}<button type="button" class="sm" id="cxnote">${svg('todo')}<span class="bl">Add to note</span></button><button type="button" class="sm" id="cxcopy">${svg('copy')}<span class="bl">Copy</span></button><button type="button" class="sm" id="cxclear">${svg('restart')}<span class="bl">Clear</span></button><button type="button" class="sm" data-held="new" title="Clears every calculator, the weight, the discharge check and the CrCl">${svg('bed')}<span class="bl">New patient</span></button></div></div>`);
   if (cxIO){ cxIO.disconnect(); cxIO = null; }
   cxSeen = true; /* until the observer says otherwise; without one the bar never shows */
   if ($('#cxbar') && 'IntersectionObserver' in window){ cxIO = new IntersectionObserver(es => { es.forEach(en => { cxSeen = en.isIntersecting; }); cxBarDraw(); }, {rootMargin:`-60px 0px -${innerWidth <= 760 ? 112 : 24}px 0px`}); cxIO.observe($('#couts')); }
   calcOut();
+  heldDraw();
   markCxCurrent();
   $$('#calcbox .spin-parts').forEach(spinRegs);
 }
@@ -5849,7 +6526,7 @@ function cxBarDraw(){
   const on = cxUsed === calcTab && !cxSeen && !!(vd || o);
   if (on){
     bar.className = 'cxbar ' + (vd ? 'k-' + (CXB[vd.cls] || 'neutral') : 'k-none');
-    bar.innerHTML = `${o ? `<b>${esc(o[1])}</b>` : ''}<span>${esc(vd ? vd.h : o[0])}</span><small><i>Result</i>${svg('chev')}</small>`;
+    bar.innerHTML = `${o ? `<b>${esc(o[1])}</b>` : ''}<span>${esc(vd ? vd.h : r.bar || o[0])}</span><small><i>Result</i>${svg('chev')}</small>`;
     bar.setAttribute('aria-label', 'Result: ' + (o ? o[0] + ' ' + o[1] + '. ' : '') + (vd ? vd.h : '') + '. Tap to see it');
   }
   bar.hidden = !on;
@@ -5859,7 +6536,7 @@ let calcLast = null;
 let cxVd = '';
 function calcOut(){
   const c = CALCS[calcTab], {v, list} = calcVals(calcTab);
-  let r = c.run(v);
+  let r = v._neg ? [['Check the numbers', v._neg, 'warn', 'It cannot be below 0']] : c.run(v);
   if (Array.isArray(r)) r = {outs:r};
   calcLast = r;
   /* a buzz when this calculator's verdict turns to stop (not when a calculator first opens) */
@@ -5872,12 +6549,14 @@ function calcOut(){
   if (!r){ cxBarDraw(); box.innerHTML = `<div class="out"><span>${list.some(f => !Array.isArray(f)) ? 'Choose or tick to see the result' : 'Fill in the boxes to see the result'}</span></div>`; return; }
   const vd = r.verdict;
   /* A figure is set in mono; an answer in words (Indicated, Not covered, a BARS level) is set in the display face */
-  box.innerHTML = r.outs.map(([l, val, cls, em, sc]) => `<div class="out ${cls}"><span>${esc(l)}</span><b${/\d/.test(val) ? '' : ` class="w${val.length > 22 ? ' long' : ''}"`}>${esc(val)}</b>${em ? `<em>${esc(em)}</em>` : ''}${scaleOf(sc)}</div>`).join('')
-    + (vd ? `<div class="verdict ${vd.cls}"><span>${esc(vd.h)}</span>${vd.p ? `<p>${esc(vd.p)}</p>` : ''}${vd.href ? `<a class="pill" href="${vd.href}">${esc(vd.link || 'Open the pathway step')}${svg('chev')}</a>` : ''}</div>` : '')
+  const row = ([l, val, cls, em, sc, go]) => { const T = go ? 'a' : 'div'; return `<${T} class="out ${cls}${go ? ' out-go' : ''}"${go ? ` href="${go[0] === '#' ? go : '#calc-' + go}"${go[0] === '#' ? '' : ` data-obs="${go}"`}` : ''}><span>${esc(l)}</span><b${/\d/.test(val) ? '' : ` class="w${val.length > 22 ? ' long' : ''}"`}>${esc(val)}</b>${em ? `<em>${nbu(em)}</em>` : ''}${scaleOf(sc)}${go ? `<i class="og">${go[0] === '#' ? 'Open the first look' : 'Open ' + OBS_N[go] + ' with these numbers'}${svg('chev')}</i>` : ''}</${T}>`; };
+  const vdH = vd ? `<div class="verdict ${vd.cls}"><span>${esc(vd.h)}</span>${vd.p ? `<p>${esc(vd.p)}</p>` : ''}${vd.href ? `<a class="pill" href="${vd.href}">${esc(vd.link || 'Open the pathway step')}${svg('chev')}</a>` : ''}</div>` : '';
+  box.innerHTML = (c.lead ? vdH : '') + r.outs.map(row).join('') + (c.lead ? '' : vdH)
     + (r.html || '') + (r.fig ? `<div class="cx-fig">${r.fig}</div>` : '')
     + (r.lists ? r.lists.map(L => `<div class="cx-list${L.two ? ' two' : ''}"><h4>${esc(L.h)}</h4><dl>${L.rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${nbu(b)}</dd></div>`).join('')}</dl></div>`).join('') : '')
+    + (r.also ? besideHTML(r.also) : '') /* the note under the ebook's own table, when a calculator shows that table: what the dosing guide prints */
     + (r.gap ? gapHTML(r.gap) : '')
-    + (r.links ? `<div class="cx-links">${r.links.map(([h, t, ext]) => ext ? `<a class="pill ext" href="${h}" target="_blank" rel="noopener noreferrer">${esc(t)}${svg('ext')}</a>` : `<a class="pill" href="${h}">${esc(t)}${svg('chev')}</a>`).join('')}</div>` : '');
+    + (r.links ? `<div class="cx-links">${r.links.map(pillTo).join('')}</div>` : '');
   cxBarDraw();
 }
 /* The 25 Nov 2026 round: a calculator's gap line that opens on its source (an author, "Kline JA et al.", or a source with its
@@ -5886,7 +6565,7 @@ function calcOut(){
    Source, so a caveat the source itself prints is never labelled as missing from it. test.js pins every literal gap's kind. */
 const CITE_RE = /^(?:[A-Z][a-z'-]+ [A-Z]{1,2}(?: et al\b|, [A-Z][a-z'-]+ [A-Z]{1,2}\b)|[A-Z][^.:;]{0,58}\b(?:19|20)\d\d(?=[,;)]| \()|Royal College of |Victorian Adult Burns)/;
 const gapCite = g => CITE_RE.test(String(g || ''));
-const gapHTML = g => gapCite(g) ? `<p class="cx-cite"><b>Source:</b> ${esc(g)}</p>` : `<p class="cx-gap">${svg('info')}<span><b>Not in the source:</b> ${esc(g)}</span></p>`;
+const gapHTML = g => gapCite(g) ? `<p class="cx-cite"><b>Source:</b> ${nbu(g)}</p>` : `<p class="cx-gap">${svg('info')}<span>${/^Not in the \w+:/.test(g) ? nbu(g).replace(/^Not in the \w+:/, '<b>$&</b>') : '<b>Not in the source:</b> ' + nbu(g)}</span></p>`; /* a line that says it itself is not told twice */
 /* A scale under a result: the bands are the thresholds already given in the note above */
 const scaleOf = s => {
   if (!s) return '';
@@ -5901,10 +6580,18 @@ const scaleOf = s => {
 };
 function calcText(){
   const c = CALCS[calcTab], r = calcLast, {v, list} = calcVals(calcTab);
-  const ins = list.filter(f => Array.isArray(f) && v[f[0]]).map(f => `${f[1]}: ${f[3] ? (f[3].find(o => o[0] === v[f[0]]) || [, v[f[0]]])[1] : v[f[0]] + (f[2] ? ' ' + f[2] : '')}`);
-  list.filter(f => !Array.isArray(f) && (f.type === 'seg' || f.type === 'pick') && v[f.k]).forEach(f => { const o = optsOf(f).find(x => x[0] === v[f.k]); if (o) ins.push(`${f.label}: ${f.type === 'pick' ? (f.copyVal ? o[0] : o[0] + ' ' + o[1]) : o[1]}`); });
-  const lines = [c.t, ...ins];
-  if (r){ r.outs.forEach(([l, val, , em]) => lines.push(`${l}: ${val}${em ? ' (' + em + ')' : ''}`)); if (r.verdict) lines.push(r.verdict.h + (r.verdict.p ? ' ' + r.verdict.p : '')); if (r.lines) lines.push(...r.lines); if (r.lists) r.lists.forEach(L => { lines.push(L.h + ':'); L.rows.forEach(([a, b]) => lines.push('  ' + a + ': ' + b)); }); if (r.gap) lines.push((gapCite(r.gap) ? 'Source: ' : 'Not in the source: ') + r.gap); }
+  const ins = list.filter(f => Array.isArray(f) && (f[3] ? v[f[0]] : v[f[0] + '_in'])).map(f => `${f[1]}: ${f[3] ? (f[3].find(o => o[0] === v[f[0]]) || [, v[f[0]]])[1] : v[f[0]] + (f[2] ? ' ' + f[2] : '')}`);
+  /* every entry, as the doctor would write it: a pick by its words, with its points where the screen shows them; the boxes ticked, or none; dates day first */
+  list.filter(f => !Array.isArray(f) && f.k).forEach(f => {
+    const x = v[f.k];
+    if ((f.type === 'seg' || f.type === 'pick') && x){ const o = optsOf(f).find(z => z[0] === x); if (o) ins.push(`${f.label}: ${f.type === 'seg' ? o[1] : f.copyVal ? o[0] : o[3] != null ? o[1] + (o[3] === '' ? '' : ` (${o[3]})`) : o[0] + ' ' + o[1]}`); }
+    else if (f.type === 'check' && (v[f.k + '_n'] || v[f.k + '_none'])) ins.push(`${f.label.replace(/[:?]?\s*(tick each .*)?$/i, '') || 'Ticked'}: ${v[f.k + '_n'] ? itemsOf(f).filter((r, i) => x[i]).map(r => r[0]).join('; ') : 'none of these'}`);
+    else if (f.type === 'rate' && x.some(z => z != null)) f.rows.forEach((r, i) => { if (x[i] != null) ins.push(`${r[0]}: ${x[i]}`); });
+    else if (f.type === 'date' && x) ins.push(`${f.label.replace(/ \(empty: today\)/, '')}: ${x.split('-').reverse().join('/')}`);
+    else if (f.type === 'time' && x) ins.push(`${f.label}: ${x}`);
+  });
+  const lines = c.line ? [c.line(v)] : [c.t, ...ins];
+  if (r){ r.outs.forEach(([l, val, , em]) => lines.push(`${l}: ${val}${em ? ' (' + em + ')' : ''}`)); if (r.verdict) lines.push(r.verdict.h + (r.verdict.p ? ' ' + r.verdict.p : '')); if (r.lines) lines.push(...r.lines); if (r.lists) r.lists.forEach(L => { lines.push(L.h + ':'); L.rows.forEach(([a, b]) => lines.push('  ' + a + ': ' + b)); }); if (r.also && r.also.pn) lines.push(r.also.pn); if (r.gap) lines.push((gapCite(r.gap) ? 'Source: ' : /^Not in the \w+:/.test(r.gap) ? '' : 'Not in the source: ') + r.gap); }
   lines.push('Source: ' + c.src + ' (Green Zone MO Guide). Check against the patient and local protocols.');
   return lines.join('\n');
 }
@@ -5912,7 +6599,18 @@ function fieldOf(k){ return calcVals(calcTab).list.find(f => (Array.isArray(f) ?
 const cxGo = () => $('#couts').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 $('#topbar').addEventListener('click', e => { if (e.target.closest('#cxbar')) cxGo(); });
 function calcRefocus(sel){ if (!sel) return; const el = $('#calcbox ' + sel); if (el) el.focus(); }
-$('#calcbox').addEventListener('input', e => { const el = e.target.closest('input[type="number"][data-k], input[type="time"][data-k], input[type="date"][data-k]'); if (!el) return; cxUsed = calcTab; cPut(calcTab, el.dataset.k, el.value); calcOut(); });
+$('#calcbox').addEventListener('input', e => { const el = e.target.closest('input[type="number"][data-k], input[type="time"][data-k], input[type="date"][data-k]'); if (!el) return; cxUsed = calcTab; cPut(calcTab, el.dataset.k, el.value); fieldsSync(); calcOut(); heldDraw(); });
+/* A number that changes which boxes are needed (a BMI in the drips) adds or removes them where they stand: the box being typed in stays put */
+const fKey = f => Array.isArray(f) ? f[0] + '|' + f[1] : (f.k || '') + '|' + f.type + '|' + (f.label || '');
+let calcKeys = [];
+function fieldsSync(){
+  const c = CALCS[calcTab], box = $('#calcbox .fields'); if (!box || typeof c.fields !== 'function') return;
+  const {list} = calcVals(calcTab), now = list.map(fKey); if (now.join() === calcKeys.join() || calcKeys.length !== box.children.length) return;
+  const M = new Map(calcKeys.map((k, i) => [k, box.children[i]]));
+  now.forEach((k, i) => { let el = M.get(k); if (!el){ const t = document.createElement('template'); t.innerHTML = fieldHTML(calcTab, list[i]).trim(); el = t.content.firstElementChild; } if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null); });
+  while (box.children.length > now.length) box.lastElementChild.remove();
+  calcKeys = now;
+}
 $('#calcbox').addEventListener('change', e => {
   const el = e.target; if (el.matches('select[data-k], input[type="checkbox"]')) cxUsed = calcTab;
   if (el.matches('select[data-k]')){ cPut(calcTab, el.dataset.k, el.value); calcOut(); }
@@ -5923,14 +6621,16 @@ $('#calcbox').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'cxcopy') return copyText(calcText(), {btn:b, el:$('#couts')});
   if (b.id === 'cxsticky' || b.id === 'cxbar') return cxGo();
-  if (b.id === 'cxclear'){ cxUsed = null; delete cState[calcTab]; calcMem.wt = ''; calcMem.age = 'u6'; renderCalc(); return calcRefocus('#cxclear'); }
+  if (b.id === 'cxclear'){ cxUsed = null; delete cState[calcTab]; calcMem.wt = ''; calcMem.age = 'u6'; HELD = Object.fromEntries(Object.entries(HELD).filter(([k]) => k !== 'age' && !k.startsWith(calcTab + '.'))); HELD.wt = {t:Date.now(), from:calcTab, wt:''}; renderCalc(); return calcRefocus('#cxclear'); }
   if (b.dataset.medopen != null){ cPut(calcTab, 'md_open', true); renderCalc(); return calcRefocus('.med-g [aria-checked="true"]'); }
+  if (b.dataset.rsj != null){ const h = $$('#couts .ds-h')[+b.dataset.rsj]; if (h){ h.tabIndex = -1; h.focus({preventScroll:true}); h.scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } return; }
+  if (b.dataset.ddose != null){ const x = cGet(calcTab, 'dose') === b.dataset.ddose ? '' : b.dataset.ddose; cPut(calcTab, 'dose', x); cxUsed = calcTab; const i = $('#cf-dose'); if (i) i.value = x; calcOut(); heldDraw(); return calcRefocus(`[data-ddose="${b.dataset.ddose}"]`); }
   const k = b.dataset.k; if (!k) return;
   cxUsed = calcTab;
   const f = fieldOf(k);
-  if (b.dataset.sv != null){ cPut(calcTab, k, b.dataset.sv); if (f && f.re){ renderCalc(); return calcRefocus(`[data-k="${k}"][data-sv="${b.dataset.sv}"]`); } b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); calcOut(); }
+  if (b.dataset.sv != null){ if (f && f.clears && cGet(calcTab, k) !== b.dataset.sv) f.clears.forEach(z => cPut(calcTab, z, '')); /* a new first answer empties the ones that hung on it */ cPut(calcTab, k, b.dataset.sv); if (f && f.re){ renderCalc(); return calcRefocus(`[data-k="${k}"][data-sv="${b.dataset.sv}"]`); } b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); calcOut(); }
   else if (b.dataset.r != null){ const a = (cGet(calcTab, k) || []).slice(); a[+b.dataset.r] = +b.dataset.s; cPut(calcTab, k, a); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); calcOut(); }
-  else if (b.dataset.pv != null){ cPut(calcTab, k, b.dataset.pv); if (f && f.type === 'med'){ cPut(calcTab, 'md_open', false); renderCalc(); return calcRefocus(calcMem.wt ? '[data-medopen]' : '#cf-wt'); } if (f && f.re){ renderCalc(); return calcRefocus(`[data-k="${k}"][data-pv="${b.dataset.pv}"]`); } b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); calcOut(); }
+  else if (b.dataset.pv != null){ if (f && f.clears && cGet(calcTab, k) !== b.dataset.pv) f.clears.forEach(z => cPut(calcTab, z, '')); cPut(calcTab, k, b.dataset.pv); if (f && f.type === 'med'){ cPut(calcTab, 'md_open', false); renderCalc(); return calcRefocus(f.next ? f.next() : calcMem.wt ? '[data-medopen]' : '#cf-wt'); } if (f && f.re){ renderCalc(); return calcRefocus(`[data-k="${k}"][data-pv="${b.dataset.pv}"]`); } b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); calcOut(); }
 });
 
 /* The hub: a find box, the group tiles and the groups. Since 26 Dec 2026 a calculator stands in every group a doctor would look in
@@ -5979,10 +6679,11 @@ $('#cxlist').addEventListener('click', e => {
 function markCxCurrent(){ $$('#cxlist .cxc').forEach(r => { const on = cxOpen && r.dataset.id === calcTab; r.classList.toggle('cur', on); const a = r.querySelector('a'); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
 function setCxOpen(on){ cxOpen = on; $('#cx').classList.toggle('open', on); $('#calcbox').hidden = !on; markCxCurrent(); }
 $('#cxcats').addEventListener('click', e => { const b = e.target.closest('[data-cg]'); if (!b) return; cxGroup = b.dataset.cg; applyCxFilter(); revealList(firstShown('#cxlist .cxsec') || $('#cxempty')); });
-$('#cxq').addEventListener('input', e => { cxQ = e.target.value; applyCxFilter(); });
+$('#cxq').addEventListener('input', e => { cxQ = tidyQ(e.target.value); applyCxFilter(); });
 FOLD_MQ.addEventListener('change', () => { if ($('#cxcats').firstChild) applyCxFilter(); });
 /* The Shift tools card that leads to the hub */
 function renderToolsCalc(){
+  withTiles($('#tar'), `${tileMedia('codeblue')}<div class="row"><span class="ic">${svg('heart')}</span><h2>Cardiac arrest clock</h2></div><p>Two-minute cycles, shocks and adrenaline timed with a tap, and a log to copy. The drug doses are one tap away.</p><span class="go-l">Open the clock${svg('chev')}</span>`);
   withTiles($('#tcx'), `${tileMedia('calc')}<div class="row"><span class="ic">${svg('calc')}</span><h2>Calculators</h2><span class="tag">${Object.keys(CALCS).length}</span></div><p>Doses, scores and checks from the ebook and department notes, each with its source.</p><ul class="gl">${CALC_GROUPS.map(g => `<li><span>${esc(g.t)}</span><b>${new Set(cxIds(g)).size}</b></li>`).join('')}</ul><span class="go-l">Open the calculators${svg('chev')}</span>`);
 }
 
@@ -6000,7 +6701,6 @@ function renderNums(){
    From the department's link page (https://sites.google.com/moh.gov.my/etdhkl-linktree), read 10 Nov 2026. The hospital systems are
    on the hospital network only (Krishna asked for them, 10 Nov 2026): they open from a hospital computer, and each has Copy for its
    address. The page's response registers (Google Sheets that may hold patients' details) are left out: open them from the link page. */
-const LINKTREE = 'https://sites.google.com/moh.gov.my/etdhkl-linktree';
 const GFORM = id => 'https://docs.google.com/forms/d/e/' + id + '/viewform';
 const LINKS = [
   {k:'net', h:'Hospital systems', s:'On the hospital network only: open them from a hospital computer. Copy an address to type it in there.', ic:'grid', j:'t-obsidian', items:[
@@ -6063,7 +6763,7 @@ const rxGeneric = t => t.split(/\s(?=\d)|,\s|\s&\s|\s\(/)[0].trim();
 let rxF = 'all';
 function renderRx(){
   if (typeof EDRX === 'undefined') return;
-  const q = ($('#rxq').value || '').trim().toLowerCase(), all = EDRX.items, cnt = t => all.filter(i => RX_TIER(i[2]) === t).length;
+  const q = tidyQ($('#rxq').value).toLowerCase(), all = EDRX.items, cnt = t => all.filter(i => RX_TIER(i[2]) === t).length;
   $('#rxf').innerHTML = [['all', 'All'], ['mo', 'MO may start'], ['sp', 'Specialist categories'], ['no', 'Not in the formulary']].map(([k, t]) => `<button type="button" data-rf="${k}" aria-pressed="${rxF === k}">${t} <span class="n">${k === 'all' ? all.length : cnt(k)}</span></button>`).join('');
   const hits = all.filter(i => (rxF === 'all' || RX_TIER(i[2]) === rxF) && (!q || i[1].toLowerCase().includes(q)));
   const L0 = i => i[1][0].toUpperCase(), letters = [...new Set(hits.map(L0))];
@@ -6143,12 +6843,14 @@ const DG_TILE = () => TILE_KEYS.has('dilute') || STILL_KEYS.has('dilute') ? 'dil
 let DG_REMOTE = /(^|\.)claude\.ai$|claudeusercontent\.com$/.test(location.hostname);
 function renderDg(){
   if (typeof EDDG === 'undefined') return;
-  const q = ($('#dgq').value || '').trim().toLowerCase(), all = EDDG.items;
+  const q = tidyQ($('#dgq').value).toLowerCase(), all = EDDG.items;
   $('#dgf').innerHTML = [['all', 'All', all.length], ['ham', 'High alert', all.filter(i => i[6]).length]].map(([k, t, n]) => `<button type="button" data-df="${k}" aria-pressed="${dgF === k}">${t} <span class="n">${n}</span></button>`).join('');
-  const hits = all.filter(i => (dgF === 'all' || i[6]) && (!q || i[1].toLowerCase().includes(q)));
+  /* a name, a short name or a brand first; when none matches, what a drug is for ("vf", "eclampsia"), by its own Indication row (27 Dec 2026) */
+  const named = all.filter(i => !q || i[1].toLowerCase().includes(q) || ((EDDG.aka || {})[i[0]] || '').split(' ').includes(q)), use = q && !named.length ? usesFor(q) : null;
+  const hits = (use ? use.hits : named).filter(i => dgF === 'all' || i[6]);
   const L0 = i => i[1].replace(/^[^A-Za-z]+/, '')[0].toUpperCase(), letters = [...new Set(hits.map(L0))];
   $('#dgaz').innerHTML = hits.length > 12 ? letters.map(L => `<button type="button" data-dl="${L}" aria-label="Drugs starting with ${L}">${L}</button>`).join('') : '';
-  $('#dgn').textContent = q || dgF !== 'all' ? `${hits.length} of ${all.length} drugs` : `${all.length} drugs, in the guide's own order`;
+  $('#dgn').textContent = use ? `${hits.length} drug${hits.length === 1 ? '' : 's'} listed for “${q}” in the guide's Indication rows` : q || dgF !== 'all' ? `${hits.length} of ${all.length} drugs` : `${all.length} drugs, in the guide's own order`;
   const re = q ? new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig') : null;
   const hl = s => re ? s.split(re).map((x, k) => k % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join('') : esc(s);
   const pills = ([n, t, a, b, pa, pb]) => Array.from({length:b - a + 1}, (_, k) => a + k).map((pg, k) => DG_REMOTE
@@ -6156,14 +6858,14 @@ function renderDg(){
     : `<button type="button" class="pill" data-ppage="sp/c17-p${pg}" data-pname="${esc(t + ' · page ' + (pg - 8))}">${svg('poster')}p ${pg - 8}</button>`).join('');
   /* 7 Dec 2026: the name opens the drug in place (where the guide names it, the pharmacy list, look-alikes); its pages stay on the row */
   $('#dgl').innerHTML = hits.length ? letters.map(L => `<section class="phx-g" id="dg-${L}"><h2>${L}</h2><ul class="phx-l">${hits.filter(i => L0(i) === L).map(i => { const o = dgOpen.has(i[0]);
-      return `<li class="phx dg${o ? ' open' : ''}" data-dgn="${i[0]}"><button type="button" class="phx-o" aria-expanded="${o}" aria-controls="dgd-${i[0]}"><span class="phx-t"><b>${hl(i[1])}</b>${i[6] ? `<small class="phx-lasa phx-hi">${svg('flag')}<span>High alert<span class="phx-lx">: on the hospital's high alert list (2026)</span></span></small>` : ''}</span><span class="phx-chev" aria-hidden="true">${svg('chev')}</span></button>${EDDG.notes && EDDG.notes[i[0]] ? `<small class="phx-lasa dg-note">${svg('info')}${esc(EDDG.notes[i[0]])}</small>` : ''}<span class="dg-p" role="group" aria-label="${esc(i[1])}: its pages">${pills(i)}</span><div class="phx-d" id="dgd-${i[0]}" role="region" aria-label="${esc(i[1])}"${o ? '' : ' hidden'}>${o ? dgDetail(i[0]) : ''}</div></li>`; }).join('')}</ul></section>`).join('')
-    : `<div class="phx-none"><p class="empty">No drug in the guide matches "${esc(q)}". Try its generic name.</p><button type="button" class="sm" data-dgall>${svg('search')}Search the whole guide for "${esc(q)}"</button></div>`;
+      return `<li class="phx dg${o ? ' open' : ''}" data-dgn="${i[0]}"><button type="button" class="phx-o" aria-expanded="${o}" aria-controls="dgd-${i[0]}"><span class="phx-t"><b>${hl(i[1])}</b>${i[6] ? `<small class="phx-lasa phx-hi">${svg('flag')}<span>High alert<span class="phx-lx">: on the hospital's high alert list (2026)</span></span></small>` : ''}${use ? `<small class="dg-use">${esc(useWhy(i, use.ts))}</small>` : ''}</span><span class="phx-chev" aria-hidden="true">${svg('chev')}</span></button>${EDDG.notes && EDDG.notes[i[0]] ? `<small class="phx-lasa dg-note">${svg('info')}${esc(EDDG.notes[i[0]])}</small>` : ''}<span class="dg-p" role="group" aria-label="${esc(i[1])}: its pages">${pills(i)}</span><div class="phx-d" id="dgd-${i[0]}" role="region" aria-label="${esc(i[1])}"${o ? '' : ' hidden'}>${o ? dgDetail(i[0]) : ''}</div></li>`; }).join('')}</ul></section>`).join('')
+    : `<div class="phx-none"><p class="empty">No drug in the guide matches "${esc(q)}". Try its generic name, or what it is for.</p><button type="button" class="sm" data-dgall>${svg('search')}Search the whole guide for "${esc(q)}"</button></div>`;
   azSpy();
 }
 function dgDetail(n){
   const i = EDDG.items.find(x => x[0] === n); if (!i) return '';
-  const g = drugName(dgGeneric(i[1])).toLowerCase(), d = drugIndex().find(x => x.k === g);
-  return d ? drugCard(d) : '';
+  const g = drugName(dgGeneric(i[1])).toLowerCase(), d = drugIndex().find(x => x.k === g), u = dgUses(i);
+  return (u.length ? `<p class="dg-for"><b>Listed for</b>${esc(u.join('; '))}<small>Its Indication row, as printed (p${i[4]}). Doses are on its pages above.</small></p>` : '') + (d ? drugCard(d) : '');
 }
 function dgToggle(li, on){
   if (!li) return; const n = +li.dataset.dgn, o = li.querySelector('.phx-o'), d = li.querySelector('.phx-d'); if (!o || !d) return;
@@ -6182,12 +6884,15 @@ function renderDgStatic(){
     <li>The guide above is the department's own, for the ED. The GICU guide opens only with an MOH sign-in, from the Farmasi HKL page.</li></ul>${memoHTML('c16')}`;
   $('#dgsrc').innerHTML = `Source: ${esc(EDDG.src)}, Pharmacy Department HKL, reviewed by the department's emergency physicians; shared on the Farmasi HKL page. In the guide with the department's authorisation (12 Nov 2026). Its pages are shown as printed, with the names and contact numbers of two pharmacists (pages 69, 123, 211 and 223) and the names on the NAC forms (pages 133 and 134) covered. "High alert" marks a drug on the hospital's List of High Alert Medications (2026); the guide's own red badge on its pages differs in places (it marks dextrose 20%, diazepam and phenobarbital, which the list does not name, and not potassium dihydrogen phosphate or sodium bicarbonate 8.4%, which the list does). The guide's own disclaimer: it is for trained staff of the department; check the dose before you give it.${DG_REMOTE ? ' In this copy each page opens from the web app, in a new tab.' : ''}`;
 }
-/* The four drug lists, one tap away (7 Dec 2026): the home tile #dnav-home and the switcher [data-dsw] on each drug page */
+/* The four drug lists, one tap away (7 Dec 2026), and the two calculators from the dosing guide (27 Dec 2026): the home tile #dnav-home and
+   the switcher [data-dsw] on each drug page */
 const DRUG_PAGES = [
   ['dilution', 'Dosing and dilution', 'syringe', 't-indigo', () => typeof EDDG === 'undefined' ? '' : `${EDDG.items.length} injectables`],
   ['pharmacy', 'ED pharmacy list', 'pill', 't-emerald', () => typeof EDRX === 'undefined' ? '' : `${EDRX.items.length} drugs`],
+  ['calc-drip', 'Drips', 'droplet', 't-garnet', () => 'The pump\'s rate, ml/h'],
+  ['calc-resus', 'Resus drugs', 'heart', 't-plum', () => 'By weight, mg and ml'],
   ['antibiotics', 'Antimicrobials', 'virus', 't-teal', () => 'By kidney function'],
-  ['antidotes', 'Antidotes', 'prot', 't-garnet', () => typeof AXIDX === 'undefined' ? '' : `${AXIDX.length} antidotes`]];
+  ['antidotes', 'Antidotes', 'prot', 't-bronze', () => typeof AXIDX === 'undefined' ? '' : `${AXIDX.length} antidotes`]];
 function renderDrugNav(){
   const home = $('#dnav-home');
   if (home) home.innerHTML = DRUG_PAGES.map(([v, t, ic, j, sub]) => `<a href="#${v}"><span class="ic j ${j}" aria-hidden="true">${svg(ic)}</span><span><b>${esc(t)}</b><small>${esc(sub())}</small></span></a>`).join('');
@@ -6217,7 +6922,7 @@ const abLines = s => esc(s).replace(/\n/g, ' <br>');
 function abCr(){ const v = parseFloat(($('#abcr') && $('#abcr').value || '').replace(',', '.')); return isFinite(v) && v >= 0 && v <= 400 ? v : null; }
 function renderAb(){
   if (typeof ABX === 'undefined' || !$('#abl')) return;
-  const q = ($('#abq').value || '').trim().toLowerCase(), x = abCr(), D = ABX.dose;
+  const q = tidyQ($('#abq').value).toLowerCase(), x = abCr(), D = ABX.dose;
   const hit = (...s) => !q || s.some(v => String(v).toLowerCase().includes(q));
   const re = q ? new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig') : null;
   const hl = s => re ? String(s).split(re).map((v, k) => k % 2 ? `<mark>${esc(v)}</mark>` : esc(v)).join('') : esc(s);
@@ -6232,7 +6937,7 @@ function renderAb(){
     if (rows.length || g || v) S.push(`<section class="phx-g ab-sec" id="ab-renal"><h2>Dose by kidney function</h2><ul class="phx-l">` + rows.map(r => {
       const own = /^Piperacillin/i.test(r[6]), heads = own ? [r[2], r[3], r[4]].map(c => c.split('\n')[0]) : D.renal.head.slice(1);
       const vals = own ? [r[2], r[3], r[4]].map(c => c.split('\n').slice(1).join('\n')) : [r[2], r[3], r[4]];
-      return `<li class="ab-r" data-abn="${esc(r[6])}"><b class="ab-n">${hl(r[0])}</b> <dl class="ab-bands">${band('Usual dose', r[1], false, 'usual')}${heads.map((h, k) => band(h + (own ? '' : ''), vals[k], x !== null && abIn(h, x))).join('')}</dl>`
+      return `<li class="ab-r" data-abn="${esc(r[6])}"><b class="ab-n">${hl(r[0])}</b> <dl class="ab-bands">${band('Usual dose', r[1], false, 'usual')}${heads.map((h, k) => band(h, vals[k], x !== null && abIn(h, x))).join('')}</dl>`
         + (r[7] ? `<p class="ab-note">${esc(r[7])}</p>` : '') + (/merged cell/.test(r[5]) ? `<p class="ab-note">As printed: ${esc(r[5].replace(/ are one merged cell| is one merged cell/, ' share one cell').replace(/all three renal columns share one cell/, 'the three bands share one cell'))}.</p>` : '') + gapMsg(heads, true) + '</li> ';
     }).join('')
       + (g ? `<li class="ab-r" data-abn="Gentamicin"><b class="ab-n">${esc(g.title)}</b> <dl class="ab-bands">${g.rows.map(([h, d]) => band('CrCl ' + h, d, x !== null && abIn(h, x))).join('')}</dl><p class="ab-note">${esc(g.foot)}</p><ul class="ab-tdm">${g.tdm.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${x !== null && g.rows.filter(([h]) => abIn(h, x)).length > 1 ? `<p class="ab-gap">${svg('info')}<span>The printed bands share their ends: ${x} ml/min sits in two of them.</span></p>` : gapMsg(g.rows.map(r => r[0]))}</li>` : '')
@@ -6308,7 +7013,7 @@ const WHERE = [
       how:['referral-rules--iprok', 'Call the IPR specialist on call', 'Follow the ED HKL approach to respiratory cases for IPR referral'], kw:'institut perubatan respiratori lung copd asthma tb pneumonia'},
     {k:'ivab', t:'IV antibiotics, no ward bed yet', s:'The treatment room, then the tent', at:'#gz-rules--ivab', atl:'The IV antibiotic memo',
       take:[['gz-rules--ivab', 'Make sure every patient on an IV antibiotic plan has a plan for admission to the ward'], ['gz-rules--ivtent|The tent', 'A Green Zone patient', 'Stable, and needs no clinical monitoring', 'Not 85 or over with a diagnosis of sepsis, there for antibiotics', 'One of the patients the list names: on an IV drip from the Green Zone; on antibiotics from the Green Zone; waiting for admission to the ward; or discharged and waiting for family to collect them', 'Not on an IV antibiotic, or on one that Lampiran A allows in the tent: IV Augmentin, IV Rocephin, IV Cefuroxime or IV Unasyn'], ['gz-rules--tentok|In the tent', 'The patient stays no more than 6 hours']],
-      how:['gz-rules--ivab', 'Write the in-patient prescription slip, and make sure the IV antibiotic is one that is allowed and the dose is correct', 'The PPP watches the patient for 30 minutes in the treatment room', 'After 30 minutes with no allergic reaction, the patient is placed in the tent', 'The antibiotics allowed for a patient placed in the tent are IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn'], also:[['#gz-rules--ivtent', 'The tent: who may wait there'], ['#gz-rules--ivcca', 'The CCA chair (30 Jun 2026)'], ['#antibiotics', 'Antimicrobial guides']], kw:'nba no bed available iso ward yellow observation treatment room bilik rawatan tent khemah chair cca'},
+      how:['gz-rules--ivab', 'Write the in-patient prescription slip, and make sure the IV antibiotic is one that is allowed and the dose is correct', 'The PPP watches the patient for 30 minutes in the treatment room', 'After 30 minutes with no allergic reaction, the patient is placed in the tent', 'The antibiotics allowed for a patient placed in the tent are IV Augmentin, IV Rocephin (ceftriaxone), IV Cefuroxime and IV Unasyn'], also:[['#gz-rules--sepsis', 'Sepsis: uptriage (memo, 2024)'], ['#gz-rules--ivtent', 'The tent: who may wait there'], ['#gz-rules--ivcca', 'The CCA chair (30 Jun 2026)'], ['#antibiotics', 'Antimicrobial guides']], kw:'nba no bed available iso ward yellow observation treatment room bilik rawatan tent khemah chair cca'},
     {k:'eot', t:'Waiting for emergency surgery', s:'A named MO, who tells the team and the OT at once', at:'#gz-rules--eot', atl:'The memo, step by step',
       take:['gz-rules--eot', 'Waiting for emergency surgery'],
       how:[['gz-rules--eot|Tell the primary team and the OT at once', 'if the patient becomes unstable', 'if anything will stop the patient reaching OT within 30 minutes of the time set'], ['gz-rules--eot', 'The zone\'s Team Leader makes sure each patient has a named MO in charge', 'write that MO\'s name clearly in the clinical notes']], kw:'operation theatre ot surgery waiting'}]},
@@ -6320,11 +7025,11 @@ const WHERE = [
       take:['referral-rules--gi', 'GI bleed with a surgical cause (for example cancer or trauma): refer to General Surgery', 'Cholecystitis without jaundice, gallbladder empyema or perforation: refer to and admit under General Surgery'], kw:'gi bleed cholecystitis abdomen'},
     {k:'gastro', t:'Gastroenterology', s:'Jaundice, or a non-variceal bleed, medical cause', at:'#referral-rules--gi', atl:'GI bleed, cholecystitis and jaundice', clk:'gz-rules--ptrev',
       take:['referral-rules--gi', 'Non-variceal upper or lower GI bleed with a medical cause: refer to Gastroenterology', 'Painful or painless jaundice: refer to Gastroenterology, admit to a medical ward'], kw:'gi bleed melaena haematemesis jaundice endoscopy scope'},
-    {k:'neuros', t:'Neurosurgery', s:'Mild TBI with an abnormal CT brain, or a stroke over 9 hours with an ICB', at:'#mild-tbi', atl:'Mild TBI pathway',
-      take:[['mild-tbi--neuro|Mild TBI, abnormal CT brain', 'Refer neurosurgical team'], ['stroke-tia--ns|Stroke symptoms over 9 hours, evidence of ICB on the CT brain', 'Refer neurosurgical']], also:[['#stroke-tia', 'CVA and TIA pathway'], ['#ct-brain', 'Reading a CT brain']], kw:'head injury bleed intracranial haemorrhage subdural extradural ct brain'},
+    {k:'neuros', t:'Neurosurgery', s:'Mild TBI with an abnormal CT brain, or a stroke with an ICB on the CT', at:'#mild-tbi', atl:'Mild TBI pathway',
+      take:[['mild-tbi--neuro|Mild TBI, abnormal CT brain', 'Refer neurosurgical team'], ['stroke-tia--ns|Stroke, evidence of ICB on the CT brain (the ebook asks it on its over-9-hours route)', 'Refer neurosurgical']], also:[['#stroke-tia', 'CVA and TIA pathway'], ['#ct-brain', 'Reading a CT brain']], kw:'head injury bleed intracranial haemorrhage subdural extradural ct brain'},
     {k:'neurom', t:'Neuromedical', s:'Stroke or TIA: under 9 hours, the Acute Stroke Protocol', at:'#stroke-tia', atl:'CVA and TIA pathway', call:['Code Stroke, onset under 9 hours', 'ext 5999', 'ext 5999'],
       take:['stroke-tia', 'Stroke symptoms or BEFAST positive'],
-      how:[['stroke-tia--asp|Under 9 hours', 'Activate the Acute Stroke Protocol'], ['stroke-tia--cva|Not for thrombolysis, or over 9 hours with no ICB', 'CVA: start aspirin and statin, neuromedical review'], ['stroke-tia--tiahi|Resolved within 24 hours (TIA), ABCD2 high (over 3)', 'TIA, high score: start aspirin and statin, neuromedical review']], kw:'stroke tia cva weakness facial droop speech befast neurology'},
+      how:[['stroke-tia--asp|Under 9 hours', 'Activate the Acute Stroke Protocol'], ['stroke-tia--cva|No ICB on the CT brain, and over 9 hours or not for thrombolysis', 'CVA: start aspirin and statin, neuromedical review'], ['stroke-tia--tiahi|Resolved within 24 hours (TIA), ABCD2 high (over 3)', 'TIA, high score: start aspirin and statin, neuromedical review']], kw:'stroke tia cva weakness facial droop speech befast neurology'},
     {k:'psy', t:'Psychiatry', s:'An MO examines the patient first', at:'#referral-rules--psy', atl:'Psychiatry referral', clk:'referral-rules--psy',
       take:['referral-rules--psy', 'Known psychiatric history with a relapse and no other medical problem: refer directly to the Psychiatry MO on call, without bloods or CT first', 'No psychiatric history but mental symptoms: refer to the on-call MO, who sees the patient without asking for bloods first'],
       how:['referral-rules--psy', 'Psychiatry asks that an MO, not only an HO, examines the patient before referral', 'CT brain only for: unknown history or no information, new illness at an unusual age, neurological symptoms, or a suspected organic cause (bleed, tumour, infection)'], also:[['#referral-rules--psydc', 'Psychiatry has discharged the patient']], kw:'suicide psychosis depression mental'},
@@ -6333,7 +7038,7 @@ const WHERE = [
       how:[['scrotal-pain--urgent|Torsion, pain under 6 hours', 'Seen by on-call specialist or MO within 30 minutes of referral', 'Emergency operation within 1 hour of review, and ward admission'], ['scrotal-pain--semi|Torsion, pain not under 6 hours', 'Seen by the on-call specialist or MO from urology or paediatric surgery within 1–2 hours of referral']], kw:'testis testicular torsion scrotal scrotum'},
     {k:'colic', t:'Urology, for renal colic', s:'An urgent indication, hydronephrosis on POCUS, or symptoms not resolved', at:'#renal-colic', atl:'Renal colic pathway', clk:'gz-rules--ptrev',
       take:[['renal-colic--urgent|Any urgent indication', 'Fever, urosepsis or pyelonephritis', 'Frank haematuria or anuria', 'Pregnant', 'Comorbidities: single kidney, transplanted kidney, autoimmune disease, heart disease, diabetes mellitus'], ['renal-colic--kub|Hydronephrosis on POCUS', 'Urgent KUB ultrasound by the radiology team'], ['renal-colic--uro|No hydronephrosis, symptoms not resolved', 'Refer urology team']],
-      how:['renal-colic--uro', 'Refer urology team'], kw:'kidney stone ureteric loin pain hydronephrosis'},
+      how:['renal-colic--uro', 'Refer urology team'], also:[['#renal-colic--urgent', 'Pregnant: O&G first, by the department\'s pathway']], kw:'kidney stone ureteric loin pain hydronephrosis'},
     {k:'paeds', t:'Paediatric Surgery, swallowed object', s:'A high-risk object, or one stuck in the oesophagus', at:'#children--fb', atl:'Swallowed foreign body',
       take:[['children--fb', 'High risk: button battery; long over 6 cm or wide over 2.5 cm; magnet; sharp object; super-absorbent gel ball; or a child with a GI abnormality or previous oesophageal surgery']],
       how:[['children--fb', 'A button battery needs an X-ray at once'], ['children--bboes', 'A button battery in the oesophagus needs urgent removal'], ['children--fbhi', 'High-risk object: urgent Paediatric Surgery referral'], ['children--fboes', 'An object in the oesophagus needs early removal: refer Paediatric Surgery'], ['children--bbhome|Not an on-call referral: button battery in the stomach or beyond, no symptoms', 'Home with advice, and Paediatric Surgery clinic']], also:[['#children--pat', 'Where to triage a child']], kw:'child coin magnet foreign body ingestion'},
@@ -6380,7 +7085,7 @@ const whGrp = a => !a ? [] : (Array.isArray(a[0]) ? a : [a]).map(([ad, ...ph]) =
 const whText = a => { const [id, k] = a.split('--'), p = P[id]; if (!p) return ''; if (!k) return [p.lead, ...(p.tables || []).flatMap(x => x.rows.flat())].filter(Boolean).join(' \n '); const n = p.nodes[k]; return n ? [n.q, n.step, n.title, n.hint, ...(n.items || []), ...(n.info || [])].map(x => Array.isArray(x) ? x[0] : x).filter(Boolean).join(' \n ') : ''; };
 const whCap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const whAll = () => WHERE.flatMap(l => l.stops.map(s => [l, s]));
-let whLine = 'all', whOpen = null, whJust = null;
+let whLine = 'all', whOpen = null;
 const whKey = (l, s) => [l.t, l.c, s.t, s.s, s.kw, ...whGrp(s.take).concat(whGrp(s.how)).flatMap(g => [g.lb, ...g.ph])].join(' ').toLowerCase();
 const whRow = s => HOURS.find(h => h.k === s.hrs);
 /* Only a clinic whose source prints its days carries the In session badge (the MAU FAST slide prints hours only): a team on call, MAU and the Observation Ward take patients outside the hours
@@ -6413,17 +7118,16 @@ function whDetail(l, s){
 }
 function renderWhere(){
   const box = $('#whl'); if (!box) return;
-  const q = ($('#whq').value || '').trim().toLowerCase(), ws = q.split(/\s+/).filter(Boolean);
+  const q = tidyQ($('#whq').value).toLowerCase(), ws = q.split(/\s+/).filter(Boolean);
   let n = 0;
   const secs = WHERE.filter(l => whLine === 'all' || l.k === whLine || q).map(l => {
     const ss = l.stops.filter(s => !ws.length || ws.every(w => whKey(l, s).includes(w))); if (!ss.length) return '';
     n += ss.length;
     return `<section class="wl wl-${l.k}" data-wl="${l.k}" aria-labelledby="wh-${l.k}"><header><span class="wf-i">${svg(l.ic)}</span><div><h2 id="wh-${l.k}">${esc(l.t)}</h2><p>${esc(l.d)}${l.at ? ` · <a href="${l.at[0]}">${esc(l.at[1])}</a>` : ''}</p></div></header>
       <div class="wsts">${(ss.length > 8 ? [ss.slice(0, Math.ceil(ss.length / 2)), ss.slice(Math.ceil(ss.length / 2))] : [ss]).map(part => `<div class="wst"><span class="ws-r" aria-hidden="true"></span><ol>${part.map((s, i) => { const on = whOn(s), op = whOpen === l.k + '.' + s.k;
-        return `<li class="ws${on === true ? ' on' : on === false ? ' off' : ''}${op ? ' open' : ''}" data-ws="${l.k}.${s.k}" style="--i:${i}"><i class="ws-p" aria-hidden="true"></i><button type="button" class="ws-o" data-who="${l.k}.${s.k}" aria-expanded="${op}" aria-controls="wd-${l.k}-${s.k}"><span><b>${esc(s.t)}</b><small>${esc(s.s)}</small></span>${on === null ? '' : `<em class="ws-e" data-whe="${s.hrs}">${WH_ON[on ? 0 : 1]}</em>`}<span class="phx-chev" aria-hidden="true">${svg('chev')}</span></button><div class="ws-d${whJust === l.k + '.' + s.k ? ' glide' : ''}" id="wd-${l.k}-${s.k}"${op ? '' : ' hidden'}>${op ? whDetail(l, s) : ''}</div></li>`; }).join('')}</ol></div>`).join('')}</div></section>`; }).filter(Boolean);
+        return `<li class="ws${on === true ? ' on' : on === false ? ' off' : ''}${op ? ' open' : ''}" data-ws="${l.k}.${s.k}" style="--i:${i}"><i class="ws-p" aria-hidden="true"></i><button type="button" class="ws-o" data-who="${l.k}.${s.k}" aria-expanded="${op}" aria-controls="wd-${l.k}-${s.k}"><span><b>${esc(s.t)}</b><small>${esc(s.s)}</small></span>${on === null ? '' : `<em class="ws-e" data-whe="${s.hrs}">${WH_ON[on ? 0 : 1]}</em>`}<span class="phx-chev" aria-hidden="true">${svg('chev')}</span></button><div class="ws-d" id="wd-${l.k}-${s.k}"${op ? '' : ' hidden'}>${op ? whDetail(l, s) : ''}</div></li>`; }).join('')}</ol></div>`).join('')}</div></section>`; }).filter(Boolean);
   box.innerHTML = secs.join('')
     || `<div class="phx-none"><p>No destination here matches “${esc(q)}”.</p><button type="button" data-whall>${svg('search')}Search the whole guide</button></div>`;
-  whJust = null;
   $('#whn').textContent = q ? (n === 1 ? '1 destination' : n + ' destinations') : '';
   $$('#wfan [data-whl]').forEach(b => b.setAttribute('aria-pressed', !q && whLine === b.dataset.whl));
   $$('#wfan [data-wf]').forEach(g => g.classList.toggle('sel', !q && whLine === g.dataset.wf));
@@ -6760,6 +7464,13 @@ function introSay(){
 function introStop(){ introTok++; clearTimeout(introGuard); if (introAud) introAud.pause(); if (introPlay){ introPlay = false; if (curView === 'intro') renderIntro(false); } }
 
 /* ================= What's new from the drives ================= */
+/* A Still to confirm item with numbered points, (1) (2) (3) in that order, reads as a list: one point a line. The words are the item's own */
+function cfPoints(c){
+  const at = []; let i = 0;
+  for (let n = 1; ; n++){ const j = c.indexOf(' (' + n + ') ', i); if (j < 0) break; at.push(j); i = j + 3; }
+  if (at.length < 3) return `<p>${nbu(c)}</p>`;
+  return `<p>${nbu(c.slice(0, at[0]))}</p><ul class="cf-pts">${at.map((j, k) => { const t = c.slice(j + 1, at[k + 1]); return `<li><b>${t.slice(1, t.indexOf(')'))}</b><span>${nbu(t.slice(t.indexOf(')') + 2))}</span></li>`; }).join('')}</ul>`;
+}
 function renderDrive(){
   const count = s => DRIVE.filter(d => d[1] === s).length;
   const newIds = Object.keys(P).filter(id => P[id].isnew).length, upd = Object.keys(P).filter(id => P[id].dept || P[id].upd).length;
@@ -6776,7 +7487,7 @@ function renderDrive(){
   }).join('');
   /* the question's own first words as its line: to the first bracket, colon or full stop, or a whole word near 90 characters */
   const ch = c => { const m = c.match(/^.{14,96}?(?= \(|: |\. |; )/), t = m ? m[0] : c.length > 96 ? c.slice(0, c.lastIndexOf(' ', 92)) + '…' : c; return t.replace(/^From the /, 'The '); };
-  h += `<div class="confirm tile t-champagne"><h2>Still to confirm <small>${CONFIRM.length}</small></h2><p>What the sources leave open, or where they differ, for the department to settle. Tap one to read it.</p><div class="nws">${CONFIRM.map(c => `<details class="nw"><summary><span>${esc(ch(c))}</span>${svg('chev')}</summary><p>${esc(c)}</p></details>`).join('')}</div></div>`;
+  h += `<div class="confirm tile t-champagne"><h2>Still to confirm <small>${CONFIRM.length}</small></h2><p>What the sources leave open, or where they differ, for the department to settle. Tap one to read it.</p><div class="nws">${CONFIRM.map(c => `<details class="nw"><summary><span>${esc(ch(c))}</span>${svg('chev')}</summary>${cfPoints(c)}</details>`).join('')}</div></div>`;
   $('#drive').innerHTML = filmCard('whatsnew', 'en') + h;
 }
 
@@ -6810,40 +7521,31 @@ function renderAbout(){
 let lbFrom = null, lbI = 0;
 /* Sheet i, full size or thumbnail, in the colours on screen (night sheets when the guide is dark) */
 const sheetSrc = (i, thumb) => `poster/sheet${i}${night() ? '-night' : ''}${thumb ? '-thumb' : ''}.webp`;
-function openSheet(i){
-  lbFrom = document.activeElement; lbI = i;
-  $('#lb').setAttribute('aria-label', 'Poster sheet');
-  $('#lbimg').src = sheetSrc(i, false);
-  $('#lbimg').alt = i === 1 ? 'Poster sheet 1: patient flow, three rules to keep, four more rules and numbers to know' : 'Poster sheet 2: the 23 pathways, EMACC follow-up, Asthma Zone flow and referrals';
-  $('#lbt').textContent = i === 1 ? 'Sheet 1 · Patient flow (A3)' : 'Sheet 2 · Pathways and referrals (A3)';
+/* One viewer for the poster sheets, the ebook's pages and every printed page. A page not yet on the phone opened as a title over nothing when there was no
+   signal (27 Dec 2026): it now says what it needs, and an earlier page is taken out as it closes, so it never stands under another title */
+function lbOpen(src, alt, title, label, sheet){
+  lbFrom = document.activeElement; lbI = sheet || 0;
+  $('#lbmsg').hidden = true; $('#lbimg').hidden = false;
+  $('#lbimg').src = src; $('#lbimg').alt = alt;
+  $('#lbt').textContent = title; $('#lb').setAttribute('aria-label', label);
   $('#lbs').classList.remove('zoom'); $('#lbzoom').textContent = 'Zoom in';
-  $('#lb').hidden = false; document.documentElement.style.overflow = 'hidden';
+  $('#lb').hidden = false; document.documentElement.style.overflow = 'hidden'; onTop('lb', closeSheet);
   $('#lbs').scrollTo(0, 0); $('#lbclose').focus();
 }
+$('#lbimg').addEventListener('error', () => {
+  if (!$('#lbimg').getAttribute('src')) return;
+  $('#lbimg').hidden = true; $('#lbmsg').hidden = false;
+  $('#lbmsg').textContent = window.GZ_PWA ? 'This page is not on this phone yet, so it needs a signal the first time. Settings, Save everything keeps every printed page for later.' : 'This page did not load. Check the connection, then open it again.';
+});
+const openSheet = i => lbOpen(sheetSrc(i, false), i === 1 ? 'Poster sheet 1: patient flow, three rules to keep, four more rules and numbers to know' : 'Poster sheet 2: the 23 pathways, EMACC follow-up, Asthma Zone flow and referrals', i === 1 ? 'Sheet 1 · Patient flow (A3)' : 'Sheet 2 · Pathways and referrals (A3)', 'Poster sheet', i);
 /* The ebook's own pages, as printed (12 Nov 2026, at Krishna's request): each ebook pathway has a Printed pages tab whose
    buttons open that page in the same full-size viewer. The images (ebook/pNN.webp, pages 5 to 63) load only on a tap. */
 const ebookPages = p => { if (p.grp || !p.page) return []; const m = String(p.page).match(/^(\d+)(?:\D+(\d+))?$/); if (!m) return []; const a = +m[1], b = +(m[2] || m[1]); return Array.from({length:b - a + 1}, (_, i) => a + i); };
-function openEbookPage(n){
-  lbFrom = document.activeElement; lbI = 0;
-  $('#lbimg').src = `ebook/p${String(n).padStart(2, '0')}.webp`;
-  $('#lbimg').alt = `Page ${n} of the ebook, as printed`;
-  $('#lbt').textContent = `Ebook · page ${n}`;
-  $('#lb').setAttribute('aria-label', 'Ebook page');
-  $('#lbs').classList.remove('zoom'); $('#lbzoom').textContent = 'Zoom in';
-  $('#lb').hidden = false; document.documentElement.style.overflow = 'hidden';
-  $('#lbs').scrollTo(0, 0); $('#lbclose').focus();
-}
+const openEbookPage = n => lbOpen(`ebook/p${String(n).padStart(2, '0')}.webp`, `Page ${n} of the ebook, as printed`, `Ebook · page ${n}`, 'Ebook page');
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-epage]'); if (b) openEbookPage(+b.dataset.epage); });
-function openPageImg(src, name){
-  lbFrom = document.activeElement; lbI = 0;
-  $('#lbimg').src = src + '.webp'; $('#lbimg').alt = name + ', as printed';
-  $('#lbt').textContent = name; $('#lb').setAttribute('aria-label', 'Printed page');
-  $('#lbs').classList.remove('zoom'); $('#lbzoom').textContent = 'Zoom in';
-  $('#lb').hidden = false; document.documentElement.style.overflow = 'hidden';
-  $('#lbs').scrollTo(0, 0); $('#lbclose').focus();
-}
+const openPageImg = (src, name) => lbOpen(src + '.webp', name + ', as printed', name, 'Printed page');
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ppage]'); if (b) openPageImg(b.dataset.ppage, b.dataset.pname); });
-function closeSheet(){ if ($('#lb').hidden) return; $('#lb').hidden = true; document.documentElement.style.overflow = ''; if (lbFrom && lbFrom.focus) lbFrom.focus(); }
+function closeSheet(){ if ($('#lb').hidden) return; $('#lb').hidden = true; $('#lbimg').removeAttribute('src'); document.documentElement.style.overflow = ''; offTop('lb'); if (lbFrom && lbFrom.focus) lbFrom.focus(); }
 function toggleZoom(){ const z = $('#lbs').classList.toggle('zoom'); $('#lbzoom').textContent = z ? 'Fit to screen' : 'Zoom in'; }
 
 /* ================= Settings: theme, text size, clips, clear ================= */
@@ -6948,12 +7650,12 @@ function openSettings(){
   setFrom = document.activeElement;
   closeDrawer(false);
   syncSettings();
-  $('#settings').hidden = false; document.documentElement.style.overflow = 'hidden';
+  $('#settings').hidden = false; document.documentElement.style.overflow = 'hidden'; onTop('set', () => closeSettings(true));
   $('#setclose').focus();
 }
 function closeSettings(restore){
   if ($('#settings').hidden) return;
-  $('#settings').hidden = true; document.documentElement.style.overflow = '';
+  $('#settings').hidden = true; document.documentElement.style.overflow = ''; offTop('set');
   if (restore && setFrom && setFrom.focus) setFrom.focus();
 }
 
@@ -7146,8 +7848,8 @@ function renderInstall(){
       `<div class="in-txt"><b class="in-n" aria-hidden="true">${i + 1}</b><h3><span class="vh">Step ${i + 1}: </span>${instText(h)}</h3><p>${instText(p)}</p></div></li>`).join('')}</ol>` +
     (set.note ? `<p class="in-note">${svg('info')}<span>${esc(set.note)}</span></p>` : '') +
     `<div class="in-more">${qrTile}<section class="tile t-pearl in-off" aria-labelledby="h-inoff"><h3 id="h-inoff">What works without a signal</h3><ul class="in-ok">` +
-    [['y', 'Every pathway, rule, guideline and calculator'], ['y', 'Numbers to know, the discharge check and the quiz'], ['y', 'The pictures in the guide'], ['y', 'Films and sounds you have played through once'],
-      ['n', 'Outside links: Drive PDFs, MDCalc, PEMCalc and the hospital systems'], ['n', 'Films and sounds not yet played']].map(([k, s]) => `<li class="${k}">${svg(k === 'y' ? 'tick' : 'x')}<span><span class="vh">${k === 'y' ? 'Works: ' : 'Needs a signal: '}</span>${esc(s)}</span></li>`).join('') +
+    [['y', 'Every pathway, rule, guideline and calculator'], ['y', 'Numbers to know, the discharge check and the quiz'], ['y', 'The pictures in its steps, the antidote guide and the abbreviation list'], ['y', 'Films, sounds and printed pages you have opened once'],
+      ['n', 'Printed pages not opened yet: the dilution guide, the ebook, the memos and the X-ray films. Settings, Save everything keeps them all'], ['n', 'Outside links: Drive PDFs, MDCalc, PEMCalc and the hospital systems'], ['n', 'Films and sounds not yet played']].map(([k, s]) => `<li class="${k}">${svg(k === 'y' ? 'tick' : 'x')}<span><span class="vh">${k === 'y' ? 'Works: ' : 'Needs a signal: '}</span>${esc(s)}</span></li>`).join('') +
     `</ul><p class="sub">It updates itself the next time it opens with a signal.</p></section></div>`;
   installLive();
   renderToolsInstall();
@@ -7159,7 +7861,7 @@ function installLive(){
   const s = pwa.info(), on = navigator.onLine !== false;
   const mb = n => n ? (n / 1048576).toFixed(1) + ' MB' : '';
   const kept = s.played ? ` ${s.played} film${s.played === 1 ? '' : 's'} and sounds you played through are kept too.` : ' Films and sounds are kept once you play them through.';
-  const [h, p, art] = s.installed ? ['Installed: you are using the app', 'It opens from your home screen, full screen, and works without a signal.' + (s.state === 'saved' ? ` Saved on this device: ${mb(s.bytes)}.` : ''), on ? 'installed' : 'offline']
+  const [h, p, art] = s.installed ? ['Installed: you are using the app', 'It opens from your home screen, full screen' + (s.state === 'saved' ? `, and works without a signal. Saved on this device: ${mb(s.bytes)}.` : s.state === 'failed' ? '. It could not keep a copy on this device, so it needs a signal.' : '. It is saving itself, to work without a signal.'), on ? 'installed' : 'offline']
     : s.state === 'saved' ? ['Ready offline', `Saved on this device: the guide and ${s.saved === s.of ? 'all its' : s.saved - 2 + ' of its'} pictures, ${mb(s.bytes)}.` + kept + ' Install it to open it like an app.', on ? 'saved' : 'offline']
     : s.state === 'failed' ? ['Works online here', 'This browser could not keep a copy for use without a signal. It still works with one.', '']
     : ['Saving for offline use', 'Keep this page open with a signal for a moment.', 'saving'];
@@ -7177,7 +7879,7 @@ function installLive(){
 function renderToolsInstall(){
   const el = $('#tin'); if (!el) return;
   const pwa = window.GZ_PWA, s = pwa ? pwa.info() : null;
-  const tag = !pwa ? 'Web app' : s.installed ? 'Installed' : s.state === 'saved' ? 'Ready offline' : 'Saving';
+  const tag = !pwa ? 'Web app' : s.state === 'failed' ? (s.installed ? 'Installed, online only' : 'Online only here') : s.installed ? 'Installed' : s.state === 'saved' ? 'Ready offline' : 'Saving';
   el.innerHTML = `<div class="row"><span class="ic">${svg('install')}</span><h2>Install the guide</h2><span class="tag">${tag}</span></div><p>On a phone, tablet or computer, opened like an app and used without a signal: the steps for every device and browser.</p>` +
     `<ul class="gl">${INSTALL_PLAT.map(p => `<li><span>${esc(p.t)}</span>${p.k === DEVICE.plat && DEVICE.known ? '<b class="me">This one</b>' : ''}</li>`).join('')}</ul><span class="go-l">How to install${svg('chev')}</span>`;
 }
@@ -7306,10 +8008,13 @@ function askCands(q){
 const askBtn = q => askFn && !askDead && q.trim().split(/\s+/).length >= 2 ? `<button type="button" class="pal-ask" id="gask">${svg('spark')}<span><b>Ask in your own words</b><small>Claude picks the steps in the guide that fit your question; what you see is the guide's own text. Don't type a patient's name or details.</small></span></button>` : '';
 /* Exact quotes (13 Nov 2026): Claude may also name the line that answers; the page shows it only if it is the guide's own text */
 const askText = e => ((e.title || '') + ' · ' + (e.body || '')).replace(/\s+/g, ' ');
+/* A quote shows as the whole printed line that holds it (27 Dec 2026, from the review): "SC Clexane 1 mg" is in "SC Clexane 1 mg/kg" letter for letter, and so is a
+   line with its "No" cut off. The text Claude reads is cut at the end of a line, never in the middle of a dose */
 function askQuote(e, quote){
   const qt = String(quote).replace(/\s+/g, ' ').trim().replace(/^["“‘']+|["”’']+$/g, '').trim();
-  return qt.length >= 12 && qt.split(' ').length <= 40 && askText(e).includes(qt) ? qt : null;
+  return qt.length >= 12 && qt.split(' ').length <= 40 && askText(e).split(' · ').find(l => l.includes(qt)) || null;
 }
+const askCut = t => { if (t.length <= 600) return t; const c = t.slice(0, 600), at = c.lastIndexOf(' · '), dot = c.lastIndexOf('. '); return at > 200 ? c.slice(0, at) : dot > 200 ? c.slice(0, dot + 1) : c.slice(0, c.lastIndexOf(' ')) + ' …'; };
 async function askGuide(){
   const q = $('#gq').value.trim(), body = $('#palbody');
   const cands = askCands(q);
@@ -7318,7 +8023,7 @@ async function askGuide(){
   const ctl = askCtl = new AbortController();
   body.innerHTML = `<div class="pal-asking" role="status">${svg('spark')}<span>Finding the steps in the guide for “${esc(q)}”…</span><button type="button" class="sm" id="gaskstop">Stop</button></div>`;
   $('#gaskstop').addEventListener('click', () => { ctl.abort(); renderPal(); });
-  const list = cands.map((e, i) => `c${i + 1} | ${e.title} | ${e.kind} | ${e.meta || ''} | ${askText(e).slice(0, 600)}`).join('\n');
+  const list = cands.map((e, i) => `c${i + 1} | ${e.title} | ${e.kind} | ${e.meta || ''} | ${askCut(askText(e))}`).join('\n');
   const input = `You help a doctor in a Malaysian emergency department find the right place in a clinical reference guide. Do not give clinical advice.
 
 The doctor's question: "${q.replace(/"/g, "'")}"
@@ -7388,12 +8093,12 @@ function drawFlag(){
 function openFlag(){
   if (!state.id) return;
   flagWhy = 0; flagFrom = document.activeElement; drawFlag();
-  $('#flagdlg').hidden = false; document.documentElement.style.overflow = 'hidden';
+  $('#flagdlg').hidden = false; document.documentElement.style.overflow = 'hidden'; onTop('flag', () => closeFlag(true));
   $('#flagclose').focus();
 }
 function closeFlag(restore){
   if ($('#flagdlg').hidden) return;
-  $('#flagdlg').hidden = true; document.documentElement.style.overflow = '';
+  $('#flagdlg').hidden = true; document.documentElement.style.overflow = ''; offTop('flag');
   if (restore && flagFrom && flagFrom.focus) flagFrom.focus();
 }
 $('#flagclose').addEventListener('click', () => closeFlag(true));
@@ -7467,12 +8172,12 @@ function openPtq(id, lang){
   const k = ptKey(id); if (!k) return;
   ptqId = k; ptqLang = lang === 'ms' && PT_QR[k].ms && (P[k].leaflet || advMs(k)) ? 'ms' : 'en'; ptqFrom = document.activeElement;
   drawPtq();
-  $('#ptq').hidden = false; document.documentElement.style.overflow = 'hidden';
+  $('#ptq').hidden = false; document.documentElement.style.overflow = 'hidden'; onTop('ptq', () => closePtq(true));
   $('#ptqclose').focus();
 }
 function closePtq(restore){
   if ($('#ptq').hidden) return;
-  $('#ptq').hidden = true; document.documentElement.style.overflow = '';
+  $('#ptq').hidden = true; document.documentElement.style.overflow = ''; offTop('ptq');
   if (restore && ptqFrom && ptqFrom.focus) ptqFrom.focus();
 }
 $('#ptqclose').addEventListener('click', () => closePtq(true));
@@ -7499,7 +8204,7 @@ function openStq(){
     ${qr ? `<div class="ptq-c"><svg viewBox="-4 -4 ${qr.size + 8} ${qr.size + 8}" role="img" aria-label="QR code that opens this step on another phone"><rect x="-4" y="-4" width="${qr.size + 8}" height="${qr.size + 8}" fill="#fff"/><path id="stqpath" d="${QRE.path(qr)}" fill="#000" shape-rendering="crispEdges"/></svg></div>
     <p class="ptq-how">A colleague points their phone camera at the code, and this step opens on their phone. The code holds only the guide's address.</p>` : ''}
     <div class="ptq-a"><span class="ptq-u" id="ptqu">${esc(url)}</span><button type="button" class="sm" data-ptqcopy>${svg('copy')}<span class="bl">Copy link</span></button>${canShare() ? `<button type="button" class="sm" data-stqshare>${svg('share')}<span class="bl">Share</span></button>` : ''}</div>`;
-  $('#ptq').hidden = false; document.documentElement.style.overflow = 'hidden';
+  $('#ptq').hidden = false; document.documentElement.style.overflow = 'hidden'; onTop('ptq', () => closePtq(true));
   $('#ptqclose').focus();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-stqshare]'); if (b) shareGuide(b, $('#ptqu').textContent); });
@@ -7508,11 +8213,12 @@ const ptqBtn = (id, cls) => ptKey(id) ? `<button type="button" class="${cls || '
 /* ================= Routing ================= */
 function route(){
   stopReader(); pauseFilms(); sayStop();
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch(e){} /* "#%" is no address: home */
   let m, changed = false;
-  closePal(false); closeSettings(false); closeSheet(); closeMap(false); closePtq(false); closeFlag(false); closeNavList(false);
+  closePal(false); closeSettings(false); closeSheet(); closeMap(false); closePtq(false); closeFlag(false); closeNavList(false); ptClose();
   if (h !== 'intro') introStop();
-  if (!MORE && !(h === '' || h === 'home' || h === 'search' || h === 'intro' || P[h.split('--')[0]])){ moreWant = true; return; } /* opens in gzMore */
+  if (!MORE && !(h === '' || h === 'home' || h === 'search' || h === 'intro' || h === 'arrest' || P[h.replace(/^pt-|-ms$/g, '').split('--')[0]])){ document.documentElement.classList.toggle('pt-mode', /^pt-/.test(h)); moreWant = true; return; } /* opens in gzMore */
+  moreWant = false; /* a page opened meanwhile is the one wanted: the arrival restarted a pathway already answered (27 Dec 2026) */
   const navT = h === 'search' ? null : navBefore('#' + (h || 'home'));
   const pt = h.match(/^pt-([\w-]+?)(-ms)?$/), ptId = pt && ptKey(pt[1]) === pt[1] ? pt[1] : null;
   document.documentElement.classList.toggle('pt-mode', !!ptId);
@@ -7520,15 +8226,17 @@ function route(){
   /* Opened from inside the guide (See what they see), the page offers the way back; on the patient's own phone it does not */
   if (ptId){ if (curView !== 'pt') ptBack = routed; renderPt(ptId, pt[2] ? 'ms' : 'en', ptBack); changed = showView('pt'); }
   else if (P[h]) showPath(h);
-  else if ((m = h.match(/^([\w-]+?)--(\w+)$/)) && P[m[1]] && P[m[1]].nodes[m[2]]) showPath(m[1], m[2]);
+  else if ((m = h.match(/^([\w-]+?)--(\w+)$/)) && P[m[1]]) showPath(m[1], P[m[1]].nodes[m[2]] ? m[2] : undefined); /* a step since retired opens its entry, not the home page */
   else if (h === 'pathways' || h === 'saved' || h === 'guidelines'){ const f = {saved:'saved', guidelines:'cpg'}[h]; if (f && libF !== f){ libF = f; renderLib(); } changed = showView('pathways'); }
-  else if (['rules', 'tools', 'numbers', 'links', 'pharmacy', 'dilution', 'antibiotics', 'antidotes', 'abbreviations', 'new', 'poster', 'about', 'install'].includes(h)){ changed = showView(h); if (h === 'antidotes' && AX.state === 'idle') renderAx(); if (h === 'abbreviations' && KB.state === 'idle') renderKb(); }
+  else if (['rules', 'tools', 'numbers', 'links', 'pharmacy', 'dilution', 'antibiotics', 'antidotes', 'abbreviations', 'new', 'poster', 'about', 'install'].includes(h)){ changed = showView(h); if (h === 'antidotes' && AX.state !== 'ready'){ if (AX.state === 'failed') AX.state = 'idle'; renderAx(); } if (h === 'abbreviations' && KB.state !== 'ready'){ if (KB.state === 'failed') KB.state = 'idle'; renderKb(); } } /* one that failed to arrive is asked for again (27 Dec 2026) */
   else if ((m = h.match(/^where(?:-(up|ward|call|clinic|home))?$/))){ whShow(m[1] || 'all'); if (lazyDone.has('where')){ if (m[1]) $('#whq').value = ''; renderWhere(); } changed = showView('where'); whFanDraw(); if (changed && m[1]) $('#whfan').scrollIntoView({block:'start'}); }
+  else if (h === 'arrest'){ changed = showView('arrest'); arrPaint(); } /* the cardiac arrest clock (clock.js) */
   else if (h === 'share'){ renderShare(); changed = showView('share'); }
-  else if ((m = h.match(/^calc(?:-([a-z0-9]+))?$/))){
-    const id = m[1] && CALCS[m[1]] ? m[1] : null;
-    if (id && id !== calcTab){ calcTab = id; renderCalc(); }
+  else if ((m = h.match(/^calc(?:-([a-z0-9]+)(?:-([a-z0-9]+))?)?$/))){
+    const id = m[1] && CALCS[m[1]] ? m[1] : null, sub = id && cxSub(id, m[2]);
+    if (id && (id !== calcTab || sub)){ calcTab = id; renderCalc(); }
     setCxOpen(!!id);
+    if (id){ const w = $('#calcbox .field.wt small'); if (w) w.textContent = wtFrom(id) + 'Shared with the other dose calculators. Not saved.'; heldDraw(); }
     changed = showView('calc');
     if (id) $('#calcbox').scrollIntoView({block:'start'});
   }
@@ -7557,7 +8265,7 @@ function route(){
 const NAV_LOAD = Math.random().toString(36).slice(2, 8), NAV_MAX = 30, NAV_LIST = 8;
 let NAV = [], navSeq = 0, navHere = null, navWant = null, navPopSt = null, navPal = null, navFrom = null, navFromAt = 0, navPeekT = 0;
 const NAV_SNAPS = new Map(); /* a tagged history entry's key -> the page as it was left, for the browser's own back and forward */
-const NAV_IC = {home:'home', rules:'rule', tools:'check', calc:'calc', numbers:'phone', where:'route', links:'link', pharmacy:'pill', dilution:'syringe', antidotes:'prot', abbreviations:'rule', antibiotics:'virus', new:'spark', poster:'poster', about:'info', intro:'spark', install:'install', share:'share', learn:'route', pt:'heart'};
+const NAV_IC = {home:'home', arrest:'heart', rules:'rule', tools:'check', calc:'calc', numbers:'phone', where:'route', links:'link', pharmacy:'pill', dilution:'syringe', antidotes:'prot', abbreviations:'rule', antibiotics:'virus', new:'spark', poster:'poster', about:'info', intro:'spark', install:'install', share:'share', learn:'route', pt:'heart'};
 addEventListener('popstate', e => { navPopSt = e.state; });
 /* Where a tap came from: a link inside the content or the search opens the arrow to show where it leads; the tab bar and the menu do not */
 document.addEventListener('click', e => {
@@ -7595,7 +8303,7 @@ function navBefore(hh){
   const pal = navPal && Date.now() - navPal.at < 2500 ? navPal.q : null; navPal = null;
   const leave = navSnap();
   if (leave){
-    if (pal){ leave.pal = pal; leave.t = 'Search'; leave.s = '“' + pal + '”'; leave.ic = 'search'; leave.j = ''; }
+    if (pal){ leave.was = {t:leave.t, s:leave.s, ic:leave.ic, j:leave.j}; leave.pal = pal; leave.t = 'Search'; leave.s = '“' + pal + '”'; leave.ic = 'search'; leave.j = ''; }
     NAV_SNAPS.set(leave.k, leave);
   }
   let target = want;
@@ -7711,13 +8419,13 @@ function openNavList(btn, focus){
   const r = btn.getBoundingClientRect();
   const wide = innerWidth >= 1100, mw = Math.min(380, innerWidth - 20); /* a desktop opens it beside the menu, a phone under the top bar */
   m.style.top = Math.round(wide ? r.top : r.bottom + 8) + 'px'; m.style.left = Math.round(wide ? r.right + 12 : Math.max(10, Math.min(r.left, innerWidth - mw - 10))) + 'px';
-  if (m.hidden){ navListFrom = btn; m.hidden = false; buzz('tick'); }
+  if (m.hidden){ navListFrom = btn; m.hidden = false; onTop('nav', () => closeNavList(true)); buzz('tick'); }
   btn.setAttribute('aria-expanded', 'true');
   if (focus){ const f = m.querySelector('button'); if (f) f.focus(); }
 }
 function closeNavList(restore){
   const m = $('#gbm'); if (!m || m.hidden) return;
-  m.hidden = true; $$('[data-gback]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  m.hidden = true; offTop('nav'); $$('[data-gback]').forEach(b => b.setAttribute('aria-expanded', 'false'));
   if (restore && navListFrom && navListFrom.focus) navListFrom.focus();
 }
 (function(){
@@ -7769,7 +8477,7 @@ if (store.get('gz-seen', 0) >= 7){ const d = $('#snav .dotn'); if (d) d.hidden =
    opened or not, and the pages nobody had opened yet cost about 2.5 s of it (the dilution guide, the pharmacy list, the
    calculators, Install, the library, the extensions, the ED links). Each is now drawn the first time it is shown (showView), the
    first time a search hands over to it, or when the phone is idle after the first screen, one page per idle moment. */
-const LAZY = {pathways:[renderLib], rules:[renderRules], calc:[renderCalcHub, renderCalc], numbers:[renderNums, () => { if (typeof EXTDIR !== 'undefined' && $('#extdir')){ renderExtStatic(); renderExt(); } }],
+const LAZY = {arrest:[arrPaint], pathways:[renderLib], rules:[renderRules], calc:[renderCalcHub, renderCalc], numbers:[renderNums, () => { if (typeof EXTDIR !== 'undefined' && $('#extdir')){ renderExtStatic(); renderExt(); } }],
   links:[renderLinks], where:[renderWhereStatic, renderWhere], pharmacy:[renderRxStatic, renderRx], dilution:[renderDgStatic, renderDg], antibiotics:[renderAbStatic, renderAb], antidotes:[renderAxStatic, renderAx], abbreviations:[renderKbStatic, renderKb], new:[renderDrive], install:[renderInstall]};
 const lazyDone = new Set();
 function ensureView(v){ if (!LAZY[v] || lazyDone.has(v)) return; lazyDone.add(v); LAZY[v].forEach(f => f()); }
@@ -7781,6 +8489,7 @@ function lazyIdle(){
 renderHome(); renderSideSaved(); renderDcheck(); renderToolsCalc(); renderToolsLinks(); renderToolsRx(); renderToolsDg(); renderToolsAb(); renderToolsAx(); renderToolsKb(); renderDrugNav(); renderHomeWhere(); renderToolsWhere();
 withTiles($('#lkhero'), `${tileMedia('links')}<span class="lbl">The ETD HKL link page</span><h2>Open the original${svg('ext')}</h2><p>Every link on it, the response registers too, with your MOH account.</p>`);
 $('#tl-keyn .tl').textContent = 'All ' + NUMS.length;
+IDX.push({href:'#arrest', title:'Cardiac arrest clock', kind:'Tool', meta:'Two-minute cycles, adrenaline and the log', body:'cpr clock timer arrest stopwatch metronome beat adrenaline interval rhythm check cycle rosc hs and ts reversible causes resuscitation log', ic:'heart', c:'c-flow'});
 IDX.push({href:'#where', title:'Where next at HKL', kind:'Tool', meta:'Who takes this patient, and how to send them', body:'where next destination disposition route map which team which clinic ' + whAll().map(([, s]) => s.t).join(' · '), ic:'route', c:'c-flow'});
 /* the links are found by search, each opening the ED links page */
 IDX.push({href:'#links', title:'ED links', kind:'Tool', meta:'Forms, hospital systems and folders', body:'linktree ETD HKL link page forms hospital systems intranet folders ' + LINKS.flatMap(g => g.items.map(it => it.t + ' ' + it.d)).join(' · '), ic:'link', c:'c-flow'});
@@ -7791,7 +8500,7 @@ if (typeof EDRX !== 'undefined'){
   const G = {}; EDRX.items.forEach(i => { const g = rxGeneric(i[1]); (G[g] = G[g] || []).push(i); });
   if (typeof EDDG !== 'undefined'){
     IDX.push({href:'#dilution', title:'ED dosing and dilution guide', kind:'Tool', meta:'Injectable drugs, 3rd edition, January 2026', body:'dilution dilute infusion injectable iv drug dose rate syringe pump icu gicu intensive care ' + EDDG.items.map(i => i[1]).join(' · '), ic:'syringe', c:'c-meta'});
-    EDDG.items.forEach(i => { const g = i[1].split(/\s(?=\d)|\s\(|;|,/)[0].trim(); IDX.push({href:'#dilution', title:g + ' (ED dilution guide)', kind:'Dilution', meta:'Dosing and dilution guide, p' + i[4] + (i[5] !== i[4] ? '–' + i[5] : ''), body:i[1], ic:'syringe', c:'c-meta', dg:g}); });
+    EDDG.items.forEach(i => { const g = i[1].split(/\s(?=\d)|\s\(|;|,/)[0].trim(); IDX.push({href:'#dilution', title:g + ' (ED dilution guide)', kind:'Dilution', meta:'Dosing and dilution guide, p' + i[4] + (i[5] !== i[4] ? '–' + i[5] : ''), body:i[1] + (dgUses(i).length ? ' · Listed for: ' + dgUses(i).join('; ') : ''), kw:[(EDDG.aka || {})[i[0]], (EDDG.kw || {})[i[0]]].filter(Boolean).join(' '), ic:'syringe', c:'c-meta', dg:g}); });
   }
   Object.entries(G).forEach(([g, is]) => IDX.push({href:'#pharmacy', title:g + ' (ED pharmacy)', kind:'Drug', meta:'ED pharmacy · ' + [...new Set(is.map(i => i[2] || 'not in the formulary'))].join(', '), body:is.map(i => i[1]).join(' · '), ic:'pill', c:'c-meta', rx:g}));
 }
@@ -7810,7 +8519,7 @@ renderJourney(false); setupTour(); startQuiz(); renderAbout(); MORE_DO.push(rend
 /* Clicks that open the search or settings from anywhere, and links to the hash already showing */
 document.addEventListener('click', e => {
   const rs = e.target.closest && e.target.closest('[data-refside]');
-  if (rs){ refSide = rs.dataset.refside === 'on'; store.set('gz-refside', refSide ? 'on' : 'off'); const y = window.scrollY; draw(false); window.scrollTo(0, y); const f = $(refSide ? '.refcol .refsw' : '.rail-p .refsw'); if (f) f.focus({preventScroll:true}); return; }
+  if (rs){ refSide = rs.dataset.refside === 'on'; store.set('gz-refside', refSide ? 'on' : 'off'); const y = window.scrollY, tk = $$('#cur input[type="checkbox"]').map(x => x.checked); draw(false); $$('#cur input[type="checkbox"]').forEach((x, i) => { if (tk[i]){ x.checked = true; x.dispatchEvent(new Event('change', {bubbles:true})); } }); window.scrollTo(0, y); const f = $(refSide ? '.refcol .refsw' : '.rail-p .refsw'); if (f) f.focus({preventScroll:true}); return; }
   if (e.target.closest('[data-find]')){ e.preventDefault(); openPal(); return; }
   if (e.target.closest('[data-settings]')){ e.preventDefault(); openSettings(); return; }
   const a = e.target.closest('a[href^="#"]');
@@ -7823,12 +8532,12 @@ $('#scrim').addEventListener('click', () => closeDrawer(true));
 /* Search palette */
 $('#palclose').addEventListener('click', () => closePal(true));
 $('#pal').addEventListener('click', e => { if (e.target.id === 'pal') closePal(true); else if (e.target.closest('#palbody a')) closePal(false); });
-$('#gq').addEventListener('input', renderPal);
+$('#gq').addEventListener('input', () => { micTok++; if (micOn) micStop(); renderPal(); });
 $('#gq').addEventListener('keydown', e => {
   const n = palLinks().length;
   if (e.key === 'ArrowDown' && n){ palSel = (palSel + 1) % n; markSel(); e.preventDefault(); }
   else if (e.key === 'ArrowUp' && n){ palSel = (palSel - 1 + n) % n; markSel(); e.preventDefault(); }
-  else if (e.key === 'Enter'){ const a = palLinks()[palSel]; if (a){ e.preventDefault(); const href = a.getAttribute('href'); closePal(false); if (href === location.hash) route(); else location.hash = href; } }
+  else if (palEnter(e)){ const a = palLinks()[palSel]; if (a){ e.preventDefault(); const href = a.getAttribute('href'); closePal(false); if (href === location.hash) route(); else location.hash = href; } }
   else if (e.key === 'Escape'){ e.preventDefault(); closePal(true); }
 });
 
@@ -7863,6 +8572,12 @@ $('#run').addEventListener('click', e => {
   const p = P[state.id], n = p.nodes[state.cur];
   if (b.dataset.say){ sayEl(b.dataset.say === 'cur' ? $('#cur') : $('#ptab [role="tabpanel"]:not([hidden])'), b); return; }
   if (b.dataset.remind){ remStart(b.dataset.remind, +b.dataset.ri); return; }
+  /* The second tap of a double tap lands on the next step's answers: one tap answers one question (27 Dec 2026). By the spot and the clock, so a
+     quick second answer somewhere else still counts */
+  if (b.dataset.go !== undefined || b.hasAttribute('data-next')){
+    const near = e.isTrusted && e.detail && Date.now() - goAt.t < 280 && Math.hypot(e.clientX - goAt.x, e.clientY - goAt.y) < 24; if (near) return;
+    if (e.isTrusted && e.detail) goAt = {t:Date.now(), x:e.clientX, y:e.clientY};
+  }
   if (b.dataset.go !== undefined){ const [l, to] = n.opts[+b.dataset.go]; go(l, to); }
   else if (b.hasAttribute('data-next')) go('Done', n.next);
   else if (b.dataset.back !== undefined) backTo(+b.dataset.back);
@@ -7926,23 +8641,23 @@ $('#whl').addEventListener('click', e => { const b = e.target.closest('button');
   else if (b.dataset.remind) remStart(b.dataset.remind, +b.dataset.ri);
   else if (b.dataset.whcopy) copyText(b.dataset.whcopy, {btn:b});
   else if (b.hasAttribute('data-whall')){ const q = $('#whq').value; openPal(); const i = $('#gq'); if (i){ i.value = q; i.dispatchEvent(new Event('input', {bubbles:true})); } } });
-if ($('#abq')){ $('#abq').addEventListener('input', renderAb); $('#abcr').addEventListener('input', renderAb);
+if ($('#abq')){ $('#abq').addEventListener('input', renderAb); $('#abcr').addEventListener('input', () => { HELD.crcl = {t:Date.now(), from:'crcl'}; renderAb(); heldDraw(); });
   $('#abf').addEventListener('click', e => { const b = e.target.closest('[data-abf]'); if (b){ abF = b.dataset.abf; renderAb(); const nb = $(`#abf [data-abf="${abF}"]`); if (nb) nb.focus(); } }); }
 const abFrom = a => { if (a && a.dataset.ab){ ensureView('antibiotics'); abF = 'all'; $('#abq').value = a.dataset.ab; renderAb(); } };
 const kbFrom = a => { if (a && a.dataset.kb){ ensureView('abbreviations'); $('#kbq').value = a.dataset.kb; renderKb(); } };
 const axFrom = a => { if (a && a.dataset.ax){ ensureView('antidotes'); $('#axq').value = a.dataset.ax; renderAx(); } };
 if ($('#axq')) $('#axq').addEventListener('input', renderAx);
 $('#palbody').addEventListener('click', e => axFrom(e.target.closest('a[data-ax]')), true);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) axFrom(palLinks()[palSel]); }, true);
+document.addEventListener('keydown', e => { if (palEnter(e)) axFrom(palLinks()[palSel]); }, true);
 if ($('#kbq')) $('#kbq').addEventListener('input', renderKb);
 if ($('#kbl')) $('#kbl').addEventListener('click', e => { const b = e.target.closest('[data-kbx]'); if (!b) return; const q = $('#kbq'); q.value = b.dataset.kbx; renderKb(); q.focus(); });
 $('#palbody').addEventListener('click', e => kbFrom(e.target.closest('a[data-kb]')), true);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) kbFrom(palLinks()[palSel]); }, true);
+document.addEventListener('keydown', e => { if (palEnter(e)) kbFrom(palLinks()[palSel]); }, true);
 $('#palbody').addEventListener('click', e => abFrom(e.target.closest('a[data-ab]')), true);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) abFrom(palLinks()[palSel]); }, true);
+document.addEventListener('keydown', e => { if (palEnter(e)) abFrom(palLinks()[palSel]); }, true);
 const dgFrom = a => { if (a && a.dataset.dg){ ensureView('dilution'); dgF = 'all'; $('#dgq').value = a.dataset.dg; renderDg(); } };
 $('#palbody').addEventListener('click', e => dgFrom(e.target.closest('a[data-dg]')), true);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) dgFrom(palLinks()[palSel]); }, true);
+document.addEventListener('keydown', e => { if (palEnter(e)) dgFrom(palLinks()[palSel]); }, true);
 $('#rxf').addEventListener('click', e => { const b = e.target.closest('[data-rf]'); if (b){ rxF = b.dataset.rf; renderRx(); const nb = $(`#rxf [data-rf="${rxF}"]`); if (nb) nb.focus(); } });
 $('#rxaz').addEventListener('click', e => { const b = e.target.closest('[data-rl]'); if (b){ const s = document.getElementById('rx-' + b.dataset.rl); if (s){ s.scrollIntoView({block:'start'}); const f = s.querySelector('.phx-o'); if (f) f.focus({preventScroll:true}); } } });
 /* 7 Dec 2026: a row opens and closes; a link inside an open row to another drug list fills that list's find box, as from search */
@@ -7972,7 +8687,7 @@ function renderExtStatic(){
 }
 function renderExt(){
   if (typeof EXTDIR === 'undefined' || !$('#extl')) return;
-  const q = ($('#extq').value || '').trim().toLowerCase(), digits = /^\d+$/.test(q);
+  const q = tidyQ($('#extq').value).toLowerCase(), digits = /^\d+$/.test(q);
   const all = EXTDIR.groups.flatMap(g => g.rows.map(r => ({g, r})));
   const match = ({r}) => !q || (digits ? r[1].some(x => x.startsWith(q)) : (r[0] + ' ' + (r[2] || '')).toLowerCase().includes(q));
   $('#extf').innerHTML = [['all', 'All', all.length], ...EXTDIR.groups.map(g => [g.k, g.h, g.rows.length])].map(([k, t, n]) => `<button type="button" data-ef="${k}" aria-pressed="${extF === k}">${esc(t)} <span class="n">${n}</span></button>`).join('');
@@ -8000,11 +8715,13 @@ $('#palbody').addEventListener('click', e => extFrom(e.target.closest('a[data-ex
 /* An outside calculator found by search opens its group in the hub, where its link stands with its warning (26 Dec 2026) */
 const cgFrom = a => { if (a && a.dataset.cgo){ ensureView('calc'); cxGroup = a.dataset.cgo; cxQ = ''; $('#cxq').value = ''; renderCalcHub(); } };
 $('#palbody').addEventListener('click', e => cgFrom(e.target.closest('a[data-cgo]')), true);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) cgFrom(palLinks()[palSel]); }, true);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) extFrom(palLinks()[palSel]); }, true);
+document.addEventListener('keydown', e => { if (palEnter(e)) cgFrom(palLinks()[palSel]); }, true);
+document.addEventListener('keydown', e => { if (palEnter(e)) extFrom(palLinks()[palSel]); }, true);
+/* A pill on a step, a table or a calculator that names a drug opens the list on it, as a search result does (27 Dec 2026) */
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.pill[data-dg], a.pill[data-rx], a.pill[data-ab], a.pill[data-ax]'); if (a) (a.dataset.dg ? dgFrom : a.dataset.rx ? rxFrom : a.dataset.ab ? abFrom : axFrom)(a); }, true);
 const rxFrom = a => { if (a && a.dataset.rx){ ensureView('pharmacy'); rxF = 'all'; $('#rxq').value = a.dataset.rx; renderRx(); } };
 $('#palbody').addEventListener('click', e => rxFrom(e.target.closest('a[data-rx]')), true);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#pal').hidden) rxFrom(palLinks()[palSel]); }, true);
+document.addEventListener('keydown', e => { if (palEnter(e)) rxFrom(palLinks()[palSel]); }, true);
 $('#lkf').addEventListener('click', e => { const b = e.target.closest('[data-lf]'); if (b){ lkF = b.dataset.lf; renderLinks(); const nb = $(`#lkf [data-lf="${lkF}"]`); if (nb) nb.focus(); } });
 $('#lnks').addEventListener('click', e => { const b = e.target.closest('[data-lcopy]'); if (b) copyText(b.dataset.lcopy, {btn:b, el:b.closest('li').querySelector('.lk-u'), ok:'Copied'}); });
 
@@ -8080,7 +8797,7 @@ $('#settings').addEventListener('click', e => {
     if (key === 'tabc') tabcSet(false);
   } else if (b.id === 'st-clear'){
     ['gz-saved', 'gz-pins', 'gz-recent', 'gz-last', QKEY, 'gz-quiz-best', 'gz-tour-pos', 'gz-tour-pos-ms', 'gz-tour-lang', 'gz-intro'].forEach(k => store.del(k));
-    refreshSaved(); syncSettings(); startQuiz(); introTile(); toast('Cleared from this browser');
+    refreshSaved(); syncSettings(); startQuiz(); introTile(); renderResume(); toast('Cleared from this browser');
   } else if (b.id === 'setclose') closeSettings(true);
 });
 
@@ -8207,9 +8924,8 @@ function autoRemind(at){
   buzz('ok'); toast('Reminder set for ' + hhmm(+at)); remDraw(); if (!remT) remT = setInterval(remTick, 1000);
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-autorem]'); if (b) autoRemind(b.dataset.autorem); });
-let autoT = null;
 function autoTick(){ if (curView === 'home' && document.visibilityState === 'visible') renderAutop(); }
-autoT = setInterval(autoTick, 30000);
+setInterval(autoTick, 30000);
 document.addEventListener('visibilitychange', autoTick);
 
 /* ---------- 2. Next steps on an outcome: what usually follows, one tap each ---------- */
@@ -8251,22 +8967,31 @@ function hfLines(){
   else lines.push('End of the pathway. Hands-free is off.');
   return lines;
 }
+/* The listener of an earlier step is stopped before the phone speaks (27 Dec 2026, from the review: it stayed on through a tapped answer, and what
+   it then heard, the phone's own voice among it, answered a step nobody had) */
+function hfHush(){ const r = hfRec; hfRec = null; if (r){ try { r.abort(); } catch(e){} } if (micDict && micOn){ micOn = false; micDict.stop().catch(() => {}); } }
 function hfSpeak(){
   if (!hfOn || !TTS) return;
+  hfHush();
   const my = ++hfSay, parts = sayChunks(hfLines()), n = P[state.id].nodes[state.cur];
   sayStop(); TTS.cancel();
   parts.forEach((t, i) => {
     const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; const v = sayVoice('en'); if (v) u.voice = v; u.rate = .95;
-    if (i === parts.length - 1) u.onend = () => { if (my !== hfSay || !hfOn) return; if (n.end){ hfStop(true); return; } hfListen(); };
+    if (i === parts.length - 1){
+      /* some phones never say the voice has finished: a timer longer than any reading of these words goes on for them */
+      let went = false; const on = () => { if (went || my !== hfSay || !hfOn) return; went = true; clearTimeout(dog); if (n.end){ hfStop(true); return; } hfListen(); }, dog = setTimeout(on, 5000 + parts.join(' ').length * 130);
+      u.onend = on; u.onerror = e => { if (!/^(canceled|interrupted)$/.test(e.error)) on(); };
+    }
     TTS.speak(u);
   });
 }
+let hfAt = null; const hfHere = () => state.id + '--' + state.cur; /* the step a listening is for */
 function hfListen(){
-  if (!hfOn) return;
+  if (!hfOn) return; hfAt = hfHere();
   if (micDict){ micOn = true; micDict.start({language:'en'}).catch(() => hfStop()); return; }
   try {
     const r = hfRec = new SPEECH(), my = hfSay; let got = false; r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 3; r.continuous = false;
-    r.onresult = e => { got = true; hfQuiet = 0; const alts = [...e.results[0]].map(a => a.transcript); hfHeard(alts); };
+    r.onresult = e => { if (hfRec !== r || my !== hfSay) return; got = true; hfQuiet = 0; const alts = [...e.results[0]].map(a => a.transcript); hfHeard(alts); };
     r.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)){ hfStop(); toast('The microphone is not available here'); } };
     r.onend = () => { if (hfRec === r) hfRec = null; if (!got && hfOn && my === hfSay) hfSilent(); };
     r.start();
@@ -8275,10 +9000,13 @@ function hfListen(){
 /* What was heard, matched to an answer: a number first, then yes or no, then the answer whose words it shares most */
 function hfPick(said, n){
   const s = said.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); if (!s) return null;
-  if (/\b(stop|cancel|berhenti)\b/.test(s)) return {cmd:'stop'};
-  if (/\b(repeat|again|ulang)\b/.test(s)) return {cmd:'repeat'};
-  if (/\b(back|undo|balik)\b/.test(s)) return {cmd:'back'};
-  if (!n.opts){ return /\b(next|continue|go on|okay|ok|done|seterusnya)\b/.test(s) ? {cmd:'next'} : null; }
+  /* 27 Dec 2026, from the review: "not sure" answered No at 331 questions, "yes wait" Yes at 292, and "back pain" went back a step. A hesitation is no
+     answer, and a command, a yes or a no counts only when it is all that was said */
+  if (/\b(not sure|unsure|no idea|never mind|hold on|hang on|wait|one moment|one second|sekejap|kejap|nanti)\b/.test(s)) return null;
+  if (/^(please )?(stop|cancel|berhenti)( (hands free|listening|now|please))*$/.test(s)) return {cmd:'stop'};
+  if (/^(please )?(repeat|again|say (that|it) again|ulang)( (that|it|again|semula|please))*$/.test(s)) return {cmd:'repeat'};
+  if (/^(please )?(go )?(back|undo|balik)( (one|please|semula))*$/.test(s)) return {cmd:'back'};
+  if (!n.opts){ return /^(please )?(next|continue|go on|done|seterusnya)( (step|please))*$/.test(s) ? {cmd:'next'} : null; }
   const norm = t => t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(), L = n.opts.map(([l]) => norm(l)), NEG = /\b(no|none|not|never|without|tidak|tiada|bukan)\b/, w = s.split(' ');
   /* A number only when it is all that was said: "score less than two" is not answer 2 (13 Dec 2026) */
   const nm = s.match(/^(?:(?:number|option|answer|nombor|jawapan) )?([a-z]+|\d+)(?: please)?$/), num = nm && (/^\d+$/.test(nm[1]) ? +nm[1] : HF_NUM[nm[1]]);
@@ -8286,8 +9014,8 @@ function hfPick(said, n){
   const one = f => { const at = L.map((l, i) => f(l) ? i : -1).filter(i => i >= 0); return at.length === 1 ? {i:at[0]} : null; };
   const same = one(l => l === s); if (same) return same;
   /* A no is tried before a yes ("not all met" holds "all met"), and only where one answer fits */
-  if (NEG.test(s)){ if (w.length <= 4){ const x = one(l => /^(no|none|not)\b/.test(l)); if (x) return x; } }
-  else if (/^(yes|ya|yeah)\b/.test(s) || /^(all|any|one or more|it is|they are)?( of (them|these))?( are| is)?( all)? ?(met|present)$/.test(s)){ const x = one(l => /^(yes|all|any|one or more|present|met)\b/.test(l)); if (x) return x; }
+  if (NEG.test(s)){ if (/^(no|nope|none|not (all )?(met|present)|none of (them|these)|tidak|tiada|bukan)( (met|present|please))*$/.test(s)){ const x = one(l => /^(no|none|not)\b/.test(l)); if (x) return x; } }
+  else if (/^(yes|ya|yeah|yep)( (met|present|please|all|any))*$/.test(s) || /^(all|any|one or more|it is|they are)?( of (them|these))?( are| is)?( all)? ?(met|present)$/.test(s)){ const x = one(l => /^(yes|all|any|one or more|present|met)\b/.test(l)); if (x) return x; }
   /* Otherwise the answer that shares most words, if it is the only one, and says no where the MO did */
   const sc = L.map(l => { const lw = new Set(l.split(' ').filter(x => x.length > 2)); return NEG.test(l) === NEG.test(s) ? [...new Set(w)].filter(x => lw.has(x)).length : 0; }), top = Math.max(...sc);
   return top >= 2 ? one((() => { let k = 0; return () => sc[k++] === top; })()) : null;
@@ -8301,21 +9029,25 @@ function hfSilent(){
   hfSayShort('I did not hear an answer. Say the number of the answer, or stop.', true);
 }
 function hfHeard(alts){
-  if (!hfOn) return;
+  if (!hfOn || hfAt !== hfHere()) return; hfAt = null; /* said for a step already answered by a tap: it is not for the next one */
   hfQuiet = 0;
   const n = P[state.id].nodes[state.cur];
-  /* Two guesses at what was said that lead to different answers: ask again rather than choose */
-  const got = [].concat(alts).map(a => hfPick(a, n)).filter(Boolean), pick = got.length && got.every(x => x.i === got[0].i && x.cmd === got[0].cmd) ? got[0] : null;
+  /* The phone's best guess has to be an answer, and no other guess a different one: else ask again rather than choose */
+  const got = [].concat(alts).map(a => hfPick(a, n)), pick = got[0] && got.every(x => !x || x.i === got[0].i && x.cmd === got[0].cmd) ? got[0] : null;
   if (!pick){ hfSayShort('Sorry, say the number of the answer.', true); return; }
   if (pick.cmd === 'stop'){ hfStop(); return; }
   if (pick.cmd === 'repeat'){ hfSpeak(); return; }
   if (pick.cmd === 'back'){ if (state.trail.length) backTo(state.trail.length - 1); else hfSpeak(); return; }
-  if (pick.cmd === 'next'){ go('Next', n.next); return; }
+  if (pick.cmd === 'next'){ if (n.next) go('Done', n.next); return; }
   const [label, to] = n.opts[pick.i]; go(label, to);
 }
 function hfSayShort(t, listen){
-  if (!TTS) return; const my = ++hfSay, u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; const v = sayVoice('en'); if (v) u.voice = v;
-  u.onend = () => { if (my === hfSay && listen) hfListen(); }; TTS.speak(u);
+  if (!TTS) return; hfHush(); const my = ++hfSay, u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; const v = sayVoice('en'); if (v) u.voice = v;
+  if (!listen){ TTS.speak(u); return; }
+  /* the same timer as a step's own reading: a voice that never reports its end left hands-free on, silent and not listening (27 Dec 2026, from the second reading) */
+  let went = false; const on = () => { if (went || my !== hfSay || !hfOn) return; went = true; clearTimeout(dog); hfListen(); }, dog = setTimeout(on, 4000 + t.length * 130);
+  u.onend = on; u.onerror = e => { if (!/^(canceled|interrupted)$/.test(e.error)) on(); };
+  TTS.speak(u);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-hf]'); if (!b) return;
@@ -8342,6 +9074,9 @@ function gzMore(){
   (globalThis.MORE_AFTER || []).forEach(f => f()); /* lines of the first part's data that change an entry of the second (data20.js) */
   MORE_DO.forEach(f => f());
   VOCAB = null; DRUGS = null;
+  /* the second script never came (a dropped connection on a first visit): say so, since half the guide is missing */
+  const lost = [...MORE_SET].filter(id => !P[id]).length;
+  if (lost && !$('#gzlost')){ const t = document.createElement('div'); t.className = 'toast upd'; t.id = 'gzlost'; t.setAttribute('role', 'alert'); t.innerHTML = `<span>Part of the guide did not arrive: ${lost} pages and most calculators are missing</span><button type="button" class="tb">Reload</button>`; t.querySelector('button').addEventListener('click', () => location.reload()); document.body.appendChild(t); }
   [AI, AIMS].forEach(M => { if (M.state === 'ready') M.state = 'idle'; }); /* its passages are read again at the next search */
   aiGen++; aiTried = aiMsTried = false; /* and allowed to load again (15 Dec 2026, from the audit: it stayed off for the visit) */
   renderQuick(); renderMine(); statTiles(); renderPins(); renderSideSaved(); renderResume();

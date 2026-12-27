@@ -49,7 +49,7 @@
       'Intervention (pharmacological, non-pharmacological): non-critical, semi-critical or critical',
       'Investigation: non-urgent, semi-urgent or urgent',
       'Disposition: stable, acute or critical'],
-    opts:[['Yes, uptriage: who to tell', 'uphow'], ['Show me the worked example', 'upex']]};
+    opts:[['Yes, uptriage: who to tell', 'uphow'], ['No: the Green Zone is enough', 'reas'], ['Show me the worked example', 'upex']]};
   G.nodes.uphow = {step:'Speak to the team leader of the receiving zone', items:[
     'Discuss with the TL of the receiving zone, Red or Yellow',
     'Speak in person, and pass the patient over for closer monitoring or further intervention',
@@ -432,7 +432,7 @@
         'The three bands: history, physical examination, issues and plan; investigation results, treatment and referral; the discharge plan'],
         links:[['#safe-practice--dispo', 'Disposition: the discharge and AOR checks'], ['#handover--chk', 'The end-of-shift check']],
         gap:src(B, 'slides 5 to 7')},
-      over:{end:'refer', title:'Hand over!', items:[
+      over:{end:'neutral', title:'Hand over!', items:[
         'A card that is part done, or only started, where the two shifts overlap: "HAND OVER!"',
         'Put it on your handover list: the patient, the history and differential diagnosis, the investigations, the referral',
         'Document who you passed the patient to, and what is pending ("Green Zone Warrior" note)'],
@@ -824,7 +824,7 @@
         'Neurologic signs or symptoms: changed behaviour, diplopia, motor weakness',
         'Older: new after age 50',
         'Onset: peak pain at onset (thunderclap)',
-        'Papilledema; positional provocation; pattern change; precipitated by exercise or Valsalva',
+        'Papilloedema; positional provocation; pattern change; precipitated by exercise or Valsalva',
         'She is 65, and the headache was intense from the moment it started',
         src(E, 'slide 22')], next:'c8zone'},
       c8zone:{q:'While she waits for the CT brain: keep her in the Green Zone, or uptriage?',
@@ -840,7 +840,7 @@
         src(E, 'slide 23')], next:'c8up'},
       c8up:{end:'refer', title:'Case 8: uptriage to the Yellow Zone, documented observation, CT brain', items:[
         'Signs to look for: unequal pupils; neck stiffness; Kernig sign; a focal neurological deficit (slurring of speech, unilateral limb weakness, facial asymmetry)',
-        'SNOOP4, the concerning headache signs: systemic signs or symptoms; neurologic signs or symptoms; older (new after age 50); onset (peak pain at onset, thunderclap); papilledema; positional provocation; pattern change; precipitated by exercise or Valsalva',
+        'SNOOP4, the concerning headache signs: systemic signs or symptoms; neurologic signs or symptoms; older (new after age 50); onset (peak pain at onset, thunderclap); papilloedema; positional provocation; pattern change; precipitated by exercise or Valsalva',
         'A. Pain management: the slide names IM diclofenac, with no dose',
         'B. Proper monitoring: documented observation; uptriage to the Yellow Zone',
         'C. Imaging: CT brain, plain',

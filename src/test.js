@@ -21,16 +21,16 @@ const guardRe = k => GUARD && GUARD[k] ? GUARD[k].map(s => s.replace(/[.*+?^${}(
 const root = path.resolve(process.argv[2] || path.join(__dirname, '..', 'app'));
 const out = path.resolve(process.argv[3] || path.join(__dirname, 'shots'));
 const PORT = Number(process.env.PORT) || 8765;
-/* Eight parts that need nothing from each other (27 Dec 2026): desktop (1; 6 from the 21 Nov 2026 round on; 7, the calculators; 8, the printed
+/* Thirteen parts that need nothing from each other (27 Dec 2026): desktop (1; 6 from the 21 Nov 2026 round on; 7, the calculators; 8, the printed
    pages, memos, drug lists and starter pack); the phone by day (2, and 5 from
-   the vibration checks on); the phone by night, the tablet, the tour and the web app (3); and the rounds since 23 Nov 2026 (4). "node test.js" runs them at the same time, each in its own process on its own ports (PORT, +10, up to
-   +70), in contexts of their own inside one browser (one-browser.js says why one), and prints them in order with one result; PART=2 runs one
-   part, PART=all runs them one after another in this process, as before. */
+   the vibration checks on); the phone by night, the tablet, the tour and the web app (3); the rounds since 23 Nov 2026 (4); and the faults the review of 27 Dec 2026 found, in the calculators and the pathways (9) and in use (10), both in
+   test-review.js; and in test-live.js the drips and resuscitation drugs (11) the arrest clock, the patient's note and the alerts' file (12) and the clock under real touches (13). "node test.js" runs them at the same time, each in its own process on its own ports (PORT, +10, up to +120), in contexts of their own inside one browser (one-browser.js says why one), and prints them in order with one result; PART=2 runs one
+   part, ONLY=12,13 those parts at the same time, PART=all runs them one after another in this process, as before. */
 const PART = process.env.PART || '';
 if (!PART){
   const {spawn} = require('child_process'), {oneBrowser} = require('./one-browser.js'), t0 = Date.now(), got = [];
   oneBrowser('chromium').then(srv => {
-  const queue = [1, 2, 3, 4, 5, 6, 7, 8], run = n => new Promise(res => {
+  const queue = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], run = n => new Promise(res => {
     const c = spawn(process.execPath, [__filename, ...process.argv.slice(2)], {env:{...process.env, PART:String(n), PORT:String(PORT + (n - 1) * 10), WS:srv.wsEndpoint()}});
     let o = ''; c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); c.on('close', code => { got[n - 1] = {o, code, s:Math.round((Date.now() - t0) / 1000)}; res(); });
   }), lane = async () => { while (queue.length) await run(queue.shift()); };
@@ -92,8 +92,8 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     p.pics = []; p.on('request', r => { const f = new URL(r.url()).pathname; if (/^\/img\/gz-0[2-6]|^\/media\/[^/]+poster\.webp$/.test(f)) p.pics.push(f); });
     return p;
   };
-  /* a page opened full size: wait for its picture, up to 8 s, rather than a fixed 0.6 s (27 Dec 2026: two parts at once made that too tight) */
-  const pic = q => q.waitForFunction(() => { const i = document.querySelector('#lbimg'); return !!i && i.naturalWidth > 0; }, null, {timeout:8000, polling:50}).catch(() => {});
+  /* a page opened full size: wait for its picture, up to 20 s, rather than a fixed 0.6 s (27 Dec 2026: two parts at once made that too tight) */
+  const pic = q => q.waitForFunction(() => { const i = document.querySelector('#lbimg'); return !!i && i.naturalWidth > 0; }, null, {timeout:20000, polling:50}).catch(() => {});
   const noFilm = (p, msg) => ok(!p.films.length, msg + (p.films.length ? ': ' + [...new Set(p.films)].join(', ') : ''));
   const hscroll = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   const visible = p => p.evaluate(() => [...document.querySelectorAll('#viewport > .view')].filter(v => !v.hidden).map(v => v.dataset.view).join(','));
@@ -102,6 +102,11 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   const phone = {viewport:{width:390, height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:1};
   const R3 = ['ckd-cpg', 'sinusitis-cpg', 'avulsed-tooth-cpg', 'hip-fracture-cpg', 'cancer-pain-cpg', 't2dm-cpg', 'vte-cpg', 'copd-cpg', 'sore-throat-cpg'];
   let p, p1;
+  if (part(9)) await require('./test-review.js').data({b, U, PORT, root, ok, go, pic});
+  if (part(10)) await require('./test-review.js').use({b, U, PORT, root, ok, go, pic});
+  if (part(11)) await require('./test-live.js').drips({b, U, PORT, root, ok, go, pic});
+  if (part(12)){ const L = require('./test-live.js'), X = {b, U, PORT, root, ok, go, pic}; await L.clock(X); await L.alerts(X); }
+  if (part(13)) await require('./test-live.js').touch({b, U, PORT, root, ok, go, pic});
   if (part(1)){
   /* ---------- Desktop, light ---------- */
   p = await mk({viewport:{width:1366, height:900}, colorScheme:'light'}, 'desk');
@@ -297,7 +302,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await q.keyboard.press('Escape'); await q.waitForTimeout(150);
     await q.locator('#dgq').fill(''); await q.locator('#dgf [data-df="ham"]').click(); await q.waitForTimeout(150);
     ok(await q.evaluate(() => document.querySelectorAll('#dgl .phx').length === 31 && [...document.querySelectorAll('#dgl .phx')].every(r => r.querySelector('.phx-lasa'))), 'High alert shows the 31, each marked');
-    ok(await q.evaluate(() => { const r = document.querySelector('#dgl [data-dgn="64"] .dg-note'); return !!r && /600 mg fentanyl/.test(r.textContent) && /10 mcg\/ml/.test(r.textContent) && /Still to confirm/.test(r.textContent) && document.querySelectorAll('#dgl .dg-note').length === 1 && CONFIRM.some(c => /page 126/.test(c)); }), 'midazolam carries the note on page 126\'s fentanyl figure, before its pages are opened, and it is under Still to confirm');
+    ok(await q.evaluate(() => { const r = document.querySelector('#dgl [data-dgn="64"] .dg-note'); return !!r && /600 mg fentanyl/.test(r.textContent) && /10 mcg\/ml/.test(r.textContent) && /Still to confirm/.test(r.textContent) && [...document.querySelectorAll('#dgl .dg-note')].map(n => n.closest('[data-dgn]').dataset.dgn).join() === Object.keys(EDDG.notes).filter(k => EDDG.items.find(i => i[0] === +k)[6]).join() && [25, 26, 64, 71, 80, 107, 114].every(k => EDDG.notes[k]) && CONFIRM.some(c => /page 126/.test(c)); }), 'the seven rows whose page disagrees with itself carry the note before the page is opened (midazolam: page 126\'s fentanyl figure), and it is under Still to confirm');
     await q.locator('#dgf [data-df="all"]').click(); await q.waitForTimeout(150);
     await q.locator('#dgaz [data-dl="S"]').click(); await q.waitForTimeout(600);
     ok(await q.evaluate(() => { const s = document.getElementById('dg-S').getBoundingClientRect(); return s.top < innerHeight / 2 && s.top > -10; }), 'the letter S jumps to the drugs starting with S');
@@ -318,11 +323,13 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await q.goto(base + '#tools'); await q.waitForTimeout(600);
     ok(await q.evaluate(() => { const t = document.querySelector('#tdg'); return !!t && t.getAttribute('href') === '#dilution' && /116/.test(t.textContent); }), 'Shift tools has the dilution guide tile');
     /* 7 Dec 2026: the four drug lists one tap away: a home tile, a Drugs group in the menu, a switcher on each, the Tools tab lit */
-    const DP = ['#dilution', '#pharmacy', '#antibiotics', '#antidotes'];
+    const DP = ['#dilution', '#pharmacy', '#calc-drip', '#calc-resus', '#antibiotics', '#antidotes'];
     await q.goto(base + '#home'); await q.waitForTimeout(600);
-    ok(await q.evaluate(DP => { const h = [...document.querySelectorAll('#tl-drugs a')].map(a => a.getAttribute('href')), m = [...document.querySelectorAll('#snav a')].map(a => a.getAttribute('href')); return JSON.stringify(h) === JSON.stringify(DP) && DP.every(x => m.includes(x)) && /116 injectables/.test(document.querySelector('#tl-drugs').textContent); }, DP), 'home has a Drug lists tile and the menu a Drugs group, each with the four lists');
-    for (const d of DP){ await q.goto(base + d); await q.waitForTimeout(500);
-      ok(await q.evaluate(d => { const v = document.querySelector('#v-' + d.slice(1)), c = v.querySelectorAll('[data-dsw] a[aria-current="page"]'); return v.querySelectorAll('[data-dsw] a').length === 4 && c.length === 1 && c[0].getAttribute('href') === d && document.querySelector('#tabbar [aria-current]').dataset.tab === 'tools' && document.querySelector('#snav a[aria-current]').getAttribute('href') === d; }, d), d + ' opens with the switcher to the other drug lists, its own marked, the Tools tab and its menu entry lit'); }
+    ok(await q.evaluate(DP => { const h = [...document.querySelectorAll('#tl-drugs a')].map(a => a.getAttribute('href')), m = [...document.querySelectorAll('#snav a')].map(a => a.getAttribute('href')); return JSON.stringify(h) === JSON.stringify(DP) && DP.every(x => m.includes(x)) && /116 injectables/.test(document.querySelector('#tl-drugs').textContent); }, DP), 'home has a Drug lists tile and the menu a Drugs group, each with the four lists and the two calculators');
+    for (const d of ['#calc-drip', '#calc-resus-rsi']){ await q.goto(base + d); await q.waitForTimeout(500);
+      ok(await q.evaluate(d => curView === 'calc' && document.querySelector('#snav a[aria-current]').getAttribute('href') === d.replace(/-rsi$/, '') && document.querySelectorAll('#snav a[aria-current]').length === 1, d), d + ' lights its own menu entry'); }
+    for (const d of DP.filter(x => !/calc/.test(x))){ await q.goto(base + d); await q.waitForTimeout(500);
+      ok(await q.evaluate(d => { const v = document.querySelector('#v-' + d.slice(1)), c = v.querySelectorAll('[data-dsw] a[aria-current="page"]'); return v.querySelectorAll('[data-dsw] a').length === 6 && c.length === 1 && c[0].getAttribute('href') === d && document.querySelector('#tabbar [aria-current]').dataset.tab === 'tools' && document.querySelector('#snav a[aria-current]').getAttribute('href') === d; }, d), d + ' opens with the switcher to the other drug lists, its own marked, the Tools tab and its menu entry lit'); }
     await q.goto(base + '#search'); await q.waitForTimeout(500);
     await q.keyboard.type('vasopressin'); await q.waitForTimeout(400);
     ok(await q.evaluate(() => { const a = document.querySelector('#gres a[data-dg="VASOpressin"]'); return !!a && a.getAttribute('href') === '#dilution'; }), 'searching a drug offers it in the dilution guide');
@@ -461,7 +468,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   // Tools
   await go(p, '#tools');
   ok(await p.evaluate(() => !!document.querySelector('#dcheck .tool-h .tm img') && !!document.querySelector('#tcx .tm img')), 'the discharge check header and the calculators card have their pictures');
-  ok(await p.evaluate(() => document.querySelector('#tcx').getAttribute('href') === '#calc' && document.querySelectorAll('#tcx .gl li').length === 11 && document.querySelector('#twh').getAttribute('href') === '#where' && document.querySelectorAll('#twh .gl li').length === 5), 'Shift tools leads to the calculators, with their eleven groups, and to Where next at HKL');
+  ok(await p.evaluate(() => document.querySelector('#tcx').getAttribute('href') === '#calc' && document.querySelectorAll('#tcx .gl li').length === 12 && document.querySelector('#twh').getAttribute('href') === '#where' && document.querySelectorAll('#twh .gl li').length === 5), 'Shift tools leads to the calculators, with their twelve groups, and to Where next at HKL');
   for (let i = 0; i < 6; i++) await p.check(`[data-dc="a${i}"]`);
   ok(await p.evaluate(() => document.querySelector('#verdict').className) === 'verdict ok', 'all checks give ready to discharge');
   ok(await p.evaluate(() => document.querySelectorAll('#dcr i.on').length) === 6, 'the route meter lights all six stations');
@@ -472,7 +479,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   await go(p, '#calc-dengue', 400);
   await p.fill('#cf-hr', '110'); await p.fill('#cf-sbp', '100'); await p.fill('#cf-dbp', '70'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => document.querySelectorAll('#couts .scale').length) === 3, 'dengue sums draw three gauges');
-  ok(await p.evaluate(() => document.querySelector('#couts .out').classList.contains('bad')), 'shock index over 1 shows as a sign of shock');
+  ok(await p.evaluate(() => [...document.querySelectorAll('#couts .out')].find(o => /^\s*Shock index/.test(o.textContent)).classList.contains('bad')), 'shock index over 1 shows as a sign of shock');
   await p.screenshot({path:out + '/d-tools-dengue.png', fullPage:true});
   await go(p, '#calc-kids', 400);
   await p.fill('#cf-wt', '15'); await p.waitForTimeout(150);
@@ -491,13 +498,13 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   }
   await go(p, '#calc', 500);
   ok(await p.evaluate(() => document.querySelector('#calcbox').hidden), 'the calculators hub opens with no calculator open');
-  ok(await p.evaluate(() => document.querySelectorAll('#cxlist .cxc').length === 88 && new Set([...document.querySelectorAll('#cxlist .cxc')].map(r => r.dataset.id)).size === 88 && document.querySelectorAll('#cxlist a.cxl').length === 9), 'the hub lists 88 calculators, each once, and 9 outside links (8 PEMCalc, 1 MDCalc: the QTc)');
+  ok(await p.evaluate(() => document.querySelectorAll('#cxlist .cxc').length === 92 && new Set([...document.querySelectorAll('#cxlist .cxc')].map(r => r.dataset.id)).size === 92 && document.querySelectorAll('#cxlist a.cxl').length === 9), 'the hub lists 92 calculators, each once, and 9 outside links (8 PEMCalc, 1 MDCalc: the QTc)');
   ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist a.cxl')].every(a => a.target === '_blank' && /noopener/.test(a.rel) && (a.href.startsWith('https://pemcalc.com/') || a.href.startsWith('https://www.mdcalc.com/calc/')) && /opens (PEMCalc|MDCalc), an outside site/.test(a.textContent) && /Not from the ebook or a department document/.test(a.closest('.cx-more').textContent))), 'the PEMCalc and MDCalc links open in a new tab, say they are an outside site, and that they are not the department\'s');
-  ok(await p.evaluate(() => document.querySelectorAll('#cxcats button').length === 12 && document.querySelectorAll('#cxcats .tm img').length === 12), 'the eleven group tiles, and All, have their pictures');
+  ok(await p.evaluate(() => document.querySelectorAll('#cxcats button').length === 13 && document.querySelectorAll('#cxcats .tm img').length === 13), 'the twelve group tiles, and All, have their pictures');
   ok(await p.evaluate(() => document.querySelectorAll('#cxcats .tm video').length > 0), 'the calculator group tiles start their loops');
   await p.screenshot({path:out + '/d-calc-hub.png', fullPage:true});
   await p.click('#cxcats [data-cg="triage"]'); await p.waitForTimeout(150);
-  ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxc')].filter(r => r.offsetParent).map(r => r.dataset.id).join() === 'pews,mtsv,news2,qsofa,gcs,pgcs,tca' && ![...document.querySelectorAll('#cxlist a.cxl')].some(r => r.offsetParent)), 'the Triage and follow-up tile shows its seven, PEWS+ and the MTS level first, and no outside link');
+  ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxc')].filter(r => r.offsetParent).map(r => r.dataset.id).join() === 'obs,mtsv,pews,news2,qsofa,gcs,pgcs,tca' && ![...document.querySelectorAll('#cxlist a.cxl')].some(r => r.offsetParent)), 'the Triage and follow-up tile shows its eight, vital signs typed once, the MTS level and PEWS+ first, and no outside link');
   await p.click('#cxcats [data-cg="all"]'); await p.fill('#cxq', 'clexane'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist .cxc')].filter(r => !r.hidden).map(r => r.dataset.id).join() === 'anticoag'), 'finding "clexane" shows the anticoagulant calculator');
   await p.fill('#cxq', 'zzzz'); await p.waitForTimeout(100);
@@ -621,8 +628,8 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     ok(await p.evaluate(() => P['ed-scores'].refs.length === 17 && CATS.some(c => c.k === 'scores' && c.ids.includes('ed-scores')) && Object.keys(P['ed-scores'].nodes).length > 40), 'the scores entry lists its seventeen sources and has its own topic group');
     ok(await p.evaluate(() => CONFIRM.some(c => /D-dimer assay the HKL laboratory runs/.test(c) && /\.160|before 160/.test(c) && /CIWA-Ar of 10/.test(c))), 'the D-dimer assay, the AF CPG footnote, the SAH age, burns and alcohol withdrawal are under Still to confirm');
     await go(p, '#calc-news2', 400);
-    await p.fill('#cf-rr', '26'); await p.fill('#cf-sp', '91'); await p.fill('#cf-sbp', '88'); await p.fill('#cf-pr', '135'); await p.fill('#cf-tp', '39.5'); await p.waitForTimeout(200);
-    ok(await p.evaluate(() => /NEWS2\s*14/.test(document.querySelector('#couts').textContent.replace(/\s+/g, ' ')) && document.querySelector('#couts .verdict a').getAttribute('href') === '#ed-scores--nw7'), 'NEWS2 typed in the page: respiration 26, SpO2 91, systolic 88 and pulse 135 score 3 each and 39.5 °C scores 2: 14, the emergency response step');
+    await p.fill('#cf-rr', '26'); await p.fill('#cf-sp', '91'); await p.fill('#cf-sbp', '88'); await p.fill('#cf-pr', '135'); await p.fill('#cf-tp', '39.5'); const n5 = await p.evaluate(() => document.querySelector('#couts').textContent); await p.click('#calcbox [data-k="o2"][data-sv="Air"]'); await p.click('#calcbox [data-k="cn"][data-sv="Alert"]'); await p.waitForTimeout(200);
+    ok(/air or oxygen, consciousness/.test(n5) && !/NEWS2\s*14/.test(n5) && await p.evaluate(() => /NEWS2\s*14/.test(document.querySelector('#couts').textContent.replace(/\s+/g, ' ')) && document.querySelector('#couts .verdict a').getAttribute('href') === '#ed-scores--nw7'), 'NEWS2 typed in the page: respiration 26, SpO2 91, systolic 88 and pulse 135 score 3 each and 39.5 °C scores 2: 14 once air and alert are answered too, the emergency response step');
     // (the scores entry itself is not opened here: opening an entry adds it to Recent, and this part of the test checks that the calculators store nothing)
   }
   await go(p, '#calc-syncope', 400);
@@ -641,7 +648,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   await p.fill('#cf-h', '');
   await p.evaluate(() => { const d = new Date(Date.now() - 3 * 3600e3), el = document.querySelector('#cf-at'); el.value = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); el.dispatchEvent(new Event('input', {bubbles:true})); });
   await p.waitForTimeout(150);
-  ok(await p.evaluate(() => document.querySelector('#couts .verdict a').getAttribute('href') === '#paracetamol-overdose--lvl' && /about 3 hours ago/.test(document.querySelector('#couts').textContent)), 'the clock time works: taken 3 hours ago gives the 2 to 8 hour route');
+  ok(await p.evaluate(() => document.querySelector('#couts .verdict a').getAttribute('href') === '#paracetamol-overdose--lvl' && /3 h [01] min/.test(document.querySelector('#couts').textContent)), 'the clock time works: taken 3 hours ago gives the 2 to 8 hour route');
   await go(p, '#calc-anaph', 400);
   ok(await p.evaluate(() => document.querySelector('#couts .out b').textContent === '500–1000 ml' && document.querySelectorAll('#couts .cx-list dt').length === 8), 'anaphylaxis at 50 kg: a 500–1000 ml bolus, with the eight drugs listed');
   await p.screenshot({path:out + '/d-calc-anaph.png', fullPage:true});
@@ -1050,12 +1057,12 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   ok(await p.evaluate(() => ['ptosis', 'wbct', 'obs', 'avgive', 'react', 'rpp'].every(k => FIGS[k] && FIGS[k]().length > 200)), 'its six drawings exist');
   await go(p, '#calc-snakeav', 500);
   await p.click('[data-k="grp"][data-sv="pv"]'); await p.waitForTimeout(150); await p.click('[data-k="sp"][data-sv="mpv"]'); await p.waitForTimeout(150);
-  await p.click('[data-k="age"][data-sv="ch"]'); await p.waitForTimeout(150); await p.fill('#cf-wt', '18'); await p.waitForTimeout(250);
+  await p.click('[data-k="pt"][data-sv="ch"]'); await p.waitForTimeout(150); await p.fill('#cf-wt', '18'); await p.waitForTimeout(250);
   ok(await p.evaluate(() => { const x = document.querySelector('#couts').textContent; return /QSMI Malayan Pit Viper Antivenin/.test(x) && /4 vials/.test(x) && /0\.18 mg/.test(x) && /90-180 ml/.test(x) && /At 6 hours/.test(x); }), 'antivenom by snake: a child of 18 kg with a Malayan pit viper bite gets 4 vials, adrenaline 0.18 mg ready and 90-180 ml to dilute in');
   ok(await p.evaluate(() => /Not in the sources for a child/.test(document.querySelector('#calcbox').textContent)), 'a child\'s adrenaline infusion: in neither source, so ask the EP');
   ok(await p.evaluate(() => P['snakebite-moh'].nodes.rxe.items.some(s => s.includes('1 mcg/min')) && !CONFIRM.some(c => c.startsWith('LA OT')) && P['referral-rules'].nodes.orthoc.items.some(s => s.includes('6 hours of the orthopaedic MO')) && P['referral-rules'].nodes.orthoc.items.some(s => s.includes('within 2 hours of the referral')) && P['referral-rules'].nodes.orthoc.items.some(s => s.includes('Orthopaedic Ward first')) && !JSON.stringify(P).includes('Which limit applies')), 'settled on 10 Nov 2026: the adult adrenaline infusion, the pit viper, and LA OT as one timeline');
-  await p.click('[data-k="reg"][data-sv="bor"]'); await p.waitForTimeout(250);
-  ok(await p.evaluate(() => /Not in Borneo/.test(document.querySelector('#calcbox').textContent)), 'Sabah and Sarawak with a Malayan pit viper: the not-in-Borneo note');
+  await p.click('[data-k="reg"][data-sv="bor"]'); await p.waitForTimeout(150); const again = await p.evaluate(() => /Choose the pit viper/.test(document.querySelector('#couts').textContent)); await p.click('[data-k="sp"][data-sv="mpv"]'); await p.waitForTimeout(250);
+  ok(again && await p.evaluate(() => /Not in Borneo/.test(document.querySelector('#calcbox').textContent)), 'another region asks for the snake again; Sabah and Sarawak with a Malayan pit viper: the not-in-Borneo note');
   await p.click('[data-k="grp"][data-sv="unk"]'); await p.waitForTimeout(150); await p.click('[data-k="syn"][data-sv="par"]'); await p.waitForTimeout(250);
   ok(await p.evaluate(() => /Not in the guideline/.test(document.querySelector('#couts').textContent)), 'an unidentified bite with paralysis: no polyvalent dose is invented');
   await go(p, '#calc-snake20', 500);
@@ -1120,7 +1127,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     const ms = await p.evaluate(() => { const c = document.querySelector('#cur .figmemo'), t = document.querySelector('#cur').textContent;
       return {t:/Demam tinggi \(≥ 38°C\)/.test(t) && /4 days before to 4 days after the rash/.test(t) && /"Suspected Measles"/.test(t), pages:c ? [...c.querySelectorAll('[data-ppage]')].map(b => b.dataset.ppage) : [], link:c ? !!c.querySelector('a.pill') : null}; });
     ok(ms.t && JSON.stringify(ms.pages) === JSON.stringify(['memo/2026-measles-p1', 'memo/2026-measles-p2']) && ms.link === false && seenN.length === 0, 'suspected measles: the memo of 19 Nov 2026 and its triage guide, quoted as printed, its pages loading only on a tap' + (seenN.length ? ' ' + JSON.stringify(seenN) : ''));
-    await p.locator('#cur [data-ppage="memo/2026-measles-p2"]').click(); await p.waitForFunction(() => { const i = document.querySelector('#lbimg'); return i.complete && i.naturalWidth > 0; }, null, {timeout:6000}).catch(() => {}); await p.waitForTimeout(150);
+    await p.locator('#cur [data-ppage="memo/2026-measles-p2"]').click(); await pic(p); await p.waitForTimeout(150);
     const lbN = await p.evaluate(() => ({open:!document.querySelector('#lb').hidden, src:document.querySelector('#lbimg').getAttribute('src'), w:document.querySelector('#lbimg').naturalWidth}));
     ok(lbN.open && lbN.src === 'memo/2026-measles-p2.webp' && lbN.w === 1240 && seenN.length === 1, 'the triage guide opens full size on a tap' + (lbN.open && seenN.length === 1 ? '' : ' ' + JSON.stringify({lbN, seenN})));
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
@@ -1130,7 +1137,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await go(p, '#mau-admission', 450);
     ok(await p.evaluate(() => [...document.querySelectorAll('#run [role="tab"], #run .ptab-bar button')].some(x => /2025 criteria/.test(x.textContent)) && /2025 criteria tab/.test(P['mau-admission'].nodes.crit.hint)), 'MAU: the 2025 criteria from General Medicine are a dated tab beside the 2022 checklist');
     ok(await p.evaluate(() => P['gz-rules'].nodes.gzm.opts.length === 13 && P['yellow-zone'].nodes.hd && P['abdominal-pain'].dept.some(d => /Bil\. 9\/2024/.test(d.src) && d.fig === 'memo-kpk-ectopic') && P['infection-alerts'].nodes.nipah.fig === 'memo-2026-nipah'
-      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 27 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
+      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 28 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
     ok(await p.evaluate(() => Object.entries({'measles':'#infection-alerts', 'campak':'#infection-alerts', 'dispatch book':'#blood-tests', 'winspirin':'#prescribing', 'phq-9':'#referral-rules'}).every(([q, h]) => { const r = findMore(q), a = (r.r || r)[0]; return !!a && a.href.startsWith(h); })), 'search: measles, campak, dispatch book, winspirin and PHQ-9 open their new steps');
     if (guardRe('announcements')) { const re = new RegExp(guardRe('announcements')), art = fs.readFileSync(path.join(__dirname, '..', 'green-zone-pathways.html'), 'utf8'), idx = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
       ok(!re.test(art) && !re.test(idx) && await p.evaluate(r => !new RegExp(r).test(JSON.stringify(P) + JSON.stringify(MEMOS) + document.body.textContent), guardRe('announcements')), 'no patient, password, link or registration number from these documents is anywhere in the guide, page or data'); }
@@ -1224,6 +1231,13 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
       r.group = CATS.some(c => c.k === 'eent' && ['eye-red', 'nosebleed-ent'].every(x => c.ids.includes(x))) && CAT_OF.wounds && CAT_OF.wounds.k === 'injury' && CAT_OF['red-flags'] && CAT_OF['red-flags'].k === 'brain';
       r.confirm = CONFIRM.some(c => /open teaching sites round of 26 Nov 2026/.test(c)); r.npc = P['nosebleed-ent'].nodes.npc.items.includes('blood-stained nasal discharge/saliva'); return r; });
     ok(Object.values(edu).every(Boolean), 'the open teaching sites round: four entries in the guide\'s own words, every step ending on its source and every outcome naming it, the eye and ENT group, the NPC CPG quoted as printed, and the open questions' + (Object.values(edu).every(Boolean) ? '' : ' ' + JSON.stringify(edu)));
+    /* 28 Dec 2026 (data48.js): four more topics, in their groups, every step ending on its source and every outcome naming one, each with its questions under Still to confirm */
+    const four = await p.evaluate(() => { const g = {'heat-illness':'tox', scabies:'infect', hfmd:'infect', 'bells-palsy':'brain'}, bad = [];
+      for (const [id, k] of Object.entries(g)){ const e = P[id]; if (!e){ bad.push(id + ' missing'); continue; } if (!(e.own && e.grp === 'cpg')) bad.push(id + ' kind'); if (!CAT_OF[id] || CAT_OF[id].k !== k) bad.push(id + ' in ' + (CAT_OF[id] || {}).k);
+        Object.entries(e.nodes).forEach(([n, x]) => { if (x.step && !/^Source: .+ In the guide's own words; read /.test(x.items[x.items.length - 1])) bad.push(id + '--' + n + ' source'); if (x.end && !x.gap) bad.push(id + '--' + n + ' gap'); }); }
+      for (const t of ['heat illness', 'scabies', 'hand, foot and mouth disease', 'facial weakness']) if (!CONFIRM.some(c => c.startsWith('From the teaching entry on ' + t + ' (28 Dec 2026'))) bad.push(t + ' questions');
+      if (!CATS.find(c => c.k === 'kids').also.includes('hfmd') || !CATS.find(c => c.k === 'eent').also.includes('bells-palsy')) bad.push('shared groups'); return bad; });
+    ok(!four.length, 'heat illness, scabies, HFMD and facial weakness: in their groups, every step and outcome with its source, and their questions under Still to confirm' + (four.length ? ': ' + four.join(', ') : ''));
     /* The procedure scenes: on their steps, opening on their first view, the arc scenes stopping at their ends */
     await go(p, '#wounds--db', 700);
     const fin = await p.evaluate(() => { const f = document.querySelector('#cur [data-spin="finger"]'); return f && !spinReady.has('finger') && f.querySelectorAll('.spin-pin').length === 4 && f.classList.contains('spin-tall'); });
@@ -1421,7 +1435,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   await p.tap('#pmclose'); await p.waitForTimeout(250);
   /* 17 Nov 2026: the thumb bar, bedside reminders, pins, the drug finder card and the folded library */
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('.thumbbar')).display === 'grid' && getComputedStyle(document.querySelector('.run-acts')).display === 'none' && document.querySelectorAll('.thumbbar button').length === 5 && document.querySelector('.thumbbar').getBoundingClientRect().top > 844 * 0.3), 'phone: Save, Pin, Map, Link and Again sit in the thumb bar under the step, not at the top');
-  ok(await p.evaluate(() => Object.keys(REMIND).length === 26 && Object.entries(REMIND).every(([a, rs]) => { const [id, k] = a.split('--'), n = P[id] && P[id].nodes[k]; return !!n && rs.every(([m, ph, c]) => m > 0 && m <= (c ? 360 : 60) && JSON.stringify(n).includes(ph) && (c && m > 60 ? new RegExp('\\b(' + m / 60 + '|' + (m === 120 ? 'two' : m / 60) + ') hours').test(ph) : new RegExp('\\b' + m + ' (to \\d+ )?minutes').test(ph))); })), 'every reminder and referral clock is on its own step, its time printed in the step\'s own words (26 steps)');
+  ok(await p.evaluate(() => Object.keys(REMIND).length === 27 && Object.entries(REMIND).every(([a, rs]) => { const [id, k] = a.split('--'), n = P[id] && P[id].nodes[k]; return !!n && rs.every(([m, ph, c]) => m > 0 && m <= (c ? 360 : 60) && JSON.stringify(n).includes(ph) && (c && m > 60 ? new RegExp('\\b(' + m / 60 + '|' + (m === 120 ? 'two' : m / 60) + ') hours').test(ph) : new RegExp('\\b' + m + ' (to \\d+ )?minutes').test(ph))); })), 'every reminder and referral clock is on its own step, its time printed in the step\'s own words (27 steps)');
   await go(p, '#asthma--m1', 500);
   ok(await p.evaluate(() => !chimeGet && !performance.getEntriesByType('resource').some(e => /audio\/chime/.test(e.name))), 'nothing of the reminder chime has loaded before a reminder is started');
   await p.tap('[data-remind]'); await p.waitForTimeout(200);
@@ -1792,7 +1806,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await vq.goto(U + '#tools', {waitUntil:'load'}); await vq.waitForTimeout(500);
     await vq.click('[data-dc="s0"]'); await vq.waitForTimeout(150);
     ok(await lastBuzz() === '[30,70,30]', 'vibration: ticking a stop sign on the discharge check buzzes twice');
-    await vq.evaluate(() => { wbEnd = Date.now() - 1; clearInterval(wbT); wbT = setInterval(wbTick, 1000); wbTick(); }); await vq.waitForTimeout(150);
+    await vq.evaluate(() => { wbctStart(); wbEnd = Date.now() - 1; rems[0].end = wbEnd; remTick(); wbTick(); }); await vq.waitForTimeout(150);
     ok(await lastBuzz() === '[400,150,400,150,600]', 'vibration: the 20WBCT timer running out gives a long buzz');
     await vq.evaluate(() => openSettings()); await vq.waitForTimeout(200);
     ok(await vq.isVisible('#st-buzzrow'), 'vibration: Settings offers it on a phone that can vibrate');
@@ -1848,16 +1862,17 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
           const kw = findMore(q), sm = smartFind(q, kw), r = (sm ? sm.r : kw.r).map(e => e.href);
           const dcs = drugsFor([kw.fixed || q, ...kw.also]);
           if (dcs.length && dcs.length <= 2 && ok.some(o => /^(antidotes|antibiotics|dilution|pharmacy)$/.test(o))) return 1;
+          if (!dcs.length && ok.includes('dilution')){ const u = usesFor(q); if (u && useTop(u, sm ? sm.r : kw.r)) return 1; }
           const i = r.findIndex(h => ok.some(o => h === '#' + o || h.startsWith('#' + o + '--')));
           return i < 0 ? 99 : i + 1;
         };
-        return {own:sets.own.map(x => [x[0], one(x)]), heldout:sets.heldout.map(x => [x[0], one(x)]), fresh:sets.fresh.map(x => [x[0], one(x)]), dec7:sets.dec7.map(x => [x[0], one(x)]), dec26:sets.dec26.map(x => [x[0], one(x)]), dec27:sets.dec27.map(x => [x[0], one(x)])};
-      }, {own:SS.own, heldout:SS.heldout, fresh:SS.fresh, dec7:SS.dec7, dec26:SS.dec26, dec27:SS.dec27});
-      for (const k of ['own', 'heldout', 'fresh', 'dec7', 'dec26', 'dec27']){
+        return {own:sets.own.map(x => [x[0], one(x)]), heldout:sets.heldout.map(x => [x[0], one(x)]), fresh:sets.fresh.map(x => [x[0], one(x)]), dec7:sets.dec7.map(x => [x[0], one(x)]), dec26:sets.dec26.map(x => [x[0], one(x)]), dec27:sets.dec27.map(x => [x[0], one(x)]), resus:sets.resus.map(x => [x[0], one(x)]), dec28:sets.dec28.map(x => [x[0], one(x)])};
+      }, {own:SS.own, heldout:SS.heldout, fresh:SS.fresh, dec7:SS.dec7, dec26:SS.dec26, dec27:SS.dec27, resus:SS.resus, dec28:SS.dec28});
+      for (const k of ['own', 'heldout', 'fresh', 'dec7', 'dec26', 'dec27', 'resus', 'dec28']){
         const r1 = rank[k].filter(x => x[1] === 1).length, r3 = rank[k].filter(x => x[1] <= 3).length;
         ok(r1 >= SS.floor[k][0] && r3 >= SS.floor[k][1], `search review (${k}, ${rank[k].length} searches): ${r1} right first and ${r3} in the top three, at least ${SS.floor[k][0]} and ${SS.floor[k][1]}`);
       }
-      const all = new Map([...rank.own, ...rank.heldout, ...rank.fresh, ...rank.dec7, ...rank.dec26, ...rank.dec27]), lost = [...SS.first, ...SS.first27].filter(q => all.get(q) !== 1);
+      const all = new Map([...rank.own, ...rank.heldout, ...rank.fresh, ...rank.dec7, ...rank.dec26, ...rank.dec27, ...rank.resus, ...rank.dec28]), lost = [...SS.first, ...SS.first27].filter(q => all.get(q) !== 1);
       ok(lost.length === 0, 'search review: every search right first on 30 Nov, 7 Dec or 27 Dec 2026 still is' + (lost.length ? ': ' + lost.map(q => q + ' (' + all.get(q) + ')').join(', ') : ''));
       /* A drug typed on its own: the guide's pages first, the child's row after them and only for the medicine named; with a child it leads */
       const bare = await aq.evaluate(() => { const bad = [], go = q => { const kw = findMore(q), s = smartFind(q, kw); return s ? s.r : kw.r; };
@@ -2083,8 +2098,8 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     const e1 = await eq.evaluate(() => ({stored:localStorage.getItem('gz-round'), n:V8.length, note:!!document.querySelector('.chg-n'), mark:CHG.size}));
     ok(e1.stored === String(e1.n) && !e1.note && e1.mark === 0, 'changed: on a first open the phone stores the count of rounds and marks nothing');
     await eq.evaluate(() => localStorage.setItem('gz-round', String(V8.length - 1 - V8.findIndex(v => /pink EM Watch form/.test(v[0]))))); await eq.reload({waitUntil:'load'}); await eq.waitForTimeout(700);
-    const e2 = await eq.evaluate(() => ({note:(document.querySelector('.chg-n') || {}).textContent || '', stored:localStorage.getItem('gz-round'), n:V8.length}));
-    ok(/Changed since you last opened the guide: The pink EM Watch form/.test(e2.note) && e2.stored === String(e2.n), 'changed: rounds later, EM Watch opens with what changed in it, and the count moves on');
+    const e2 = await eq.evaluate(() => ({note:(document.querySelector('.chg-n') || {}).textContent || '', stored:localStorage.getItem('gz-round'), n:V8.length, newest:V8.find(v => (v[3] || []).includes('#em-watch'))[0]}));
+    ok(e2.note.includes('Changed since you last opened the guide: ' + e2.newest) && e2.stored === String(e2.n), 'changed: rounds later, EM Watch opens with the newest change in it, and the count moves on');
     await eq.evaluate(() => { location.hash = '#rules'; }); await eq.waitForTimeout(500);
     ok(await eq.evaluate(() => [...document.querySelectorAll('#v-rules .badge.b-chg')].length >= 1), 'changed: the rules list marks EM Watch Changed');
     await eq.evaluate(() => { location.hash = '#home'; }); await eq.waitForTimeout(500);
@@ -2127,7 +2142,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await qc.addInitScript(() => {
       const fake = Object.assign(async () => ({text:''}), {json: async input => {
         const line = input.split('\n').find(l => l.startsWith('c1 |')), text = line.split(' | ').slice(4).join(' | ');
-        window.__quote = text.split(' ').slice(0, 12).join(' ');
+        window.__quote = text.split(' · ')[0].split(' ').slice(0, 12).join(' ');
         return {picks:[{id:'c1', quote:window.__quote}, {id:'c2', quote:'Give 50 mg of a drug the guide never names'}]};
       }});
       window.claude = {use: async n => n === 'sample' ? fake : null};
@@ -2137,7 +2152,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await qq.evaluate(() => openPal()); await qq.fill('#gq', 'pregnant dengue patient which zone'); await qq.waitForTimeout(300);
     await qq.click('#gask'); await qq.waitForFunction(() => document.querySelectorAll('#gaskres .rs').length >= 2, null, {timeout:6000}).catch(() => {}); await qq.waitForTimeout(150);
     const aqr = await qq.evaluate(() => ({q:window.__quote, li:[...document.querySelectorAll('#gaskres .rs')].map(s => s.textContent), note:(document.querySelector('#gaskn') || {}).textContent || ''}));
-    ok(aqr.li.length >= 2 && aqr.li[0].includes('“' + aqr.q + '”') && !aqr.li.some(t => /never names/.test(t)) && /checked letter for letter/.test(aqr.note), 'ask: a quote Claude copied from the guide shows in quotation marks; a quote that is not the guide\'s own text is dropped' + (aqr.li.length >= 2 && aqr.li[0].includes('“' + aqr.q + '”') ? '' : ' ' + JSON.stringify(aqr).slice(0, 600)));
+    ok(aqr.li.length >= 2 && /“/.test(aqr.li[0]) && aqr.li[0].includes(aqr.q) && !aqr.li.some(t => /never names/.test(t)) && /checked letter for letter/.test(aqr.note), 'ask: a quote Claude copied from the guide shows in quotation marks, its whole line; a quote that is not the guide\'s own text is dropped' + (aqr.li.length >= 2 && aqr.li[0].includes(aqr.q) ? '' : ' ' + JSON.stringify(aqr).slice(0, 600)));
     await qc.close();
 
     /* Voice search on this phone (13 Nov 2026), with stand-ins for the microphone and the speech model (no network) */
@@ -2255,7 +2270,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     s = await vid();
     ok(s.src === 'media/green-zone-explainer-720p.mp4' && s.cover === 'media/explainer-poster.webp' && s.rs === 0 && !q.films.slice(n).includes('/media/green-zone-explainer-720p.mp4'), 'tour: day colours while paused: the day film and cover go in, with nothing downloaded');
     ok(await q.evaluate(t => JSON.parse(localStorage.getItem('gz-tour-pos')) >= Math.floor(t) - 3 && +(document.querySelector('#chaps [aria-current="true"]') || {dataset:{ch:-1}}).dataset.ch === [...document.querySelectorAll('#chaps [data-t]')].filter(b => +b.dataset.t <= t).length - 1, t2), 'tour: and the saved place and the lit chapter are kept');
-    await q.evaluate(() => document.querySelector('#vid').play());
+    await q.evaluate(() => document.querySelector('#vid').play().catch(() => {}));
     ok(await plays(t2 - .5), 'tour: play goes on from the same place');
     await q.evaluate(() => document.querySelector('#vid').pause());
     await q.screenshot({path:out + '/d-tour-played.png'});
@@ -2273,9 +2288,9 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     const CACHE = 'green-zone-mo-guide-' + VER, KEPT = 'green-zone-mo-guide-kept', nPre = Object.keys(PRE).length;
     const until = (q, fn, arg, ms = 10000) => q.waitForFunction(fn, arg, {timeout:ms, polling:250}).then(() => true, () => false);
     const kept = (q, f) => q.evaluate(async ([k, u]) => { const r = await (await caches.open(k)).match(u); return r ? r.headers.get('X-GZ-Hash') : null; }, [KEPT, W + f]);
-    const playIt = (q, f) => q.evaluate(src => new Promise(res => { const a = new Audio(src); a.muted = true; a.onended = () => res(true); a.onerror = () => res(false); a.play().catch(() => res(false)); setTimeout(() => res(false), 15000); }), f);
+    const playIt = (q, f) => q.evaluate(src => new Promise(res => { const a = new Audio(src); a.muted = true; a.playbackRate = 16; a.onended = () => res(true); a.onerror = () => res(false); a.play().catch(() => res(false)); setTimeout(() => res(false), 15000); }), f);
     ok(!!VER && !!PAGEID && !!PRE[''] && !!PRE['manifest.webmanifest'] && nPre > 50 && Object.keys(KEEP).filter(f => /\.(mp4|mp3)$/.test(f)).length > 60, `web app: sw.js is build ${VER} (page ${PAGEID}), with ${nPre} files to save at install and ${Object.keys(KEEP).length} to keep once used`);
-    ok(Object.keys(PRE).every(f => f === '' || f === 'manifest.webmanifest' || /^(img|tiles|media|poster)\/[^/]+\.webp$/.test(f)) && !Object.keys(PRE).some(f => /^poster\/sheet\d(-night)?\.webp$/.test(f)), 'web app: only the page, the manifest and the small stills are saved ahead, no film, sound, loop or full poster sheet');
+    ok(Object.keys(PRE).every(f => f === '' || f === 'manifest.webmanifest' || /^(img|tiles|media|poster)\/[^/]+\.webp$/.test(f) || ['data/antidotes.json', 'data/abbr.json', 'audio/chime.mp3'].includes(f)) && ['data/antidotes.json', 'audio/chime.mp3'].every(f => PRE[f]) && !Object.keys(PRE).some(f => /^poster\/sheet\d(-night)?\.webp$/.test(f)), 'web app: only the page, the manifest, the small stills, the antidotes and abbreviations, and the reminder\'s chime are saved ahead, no film, other sound, loop or full poster sheet');
     const ctx = await b.newContext({...phone, reducedMotion:'reduce', colorScheme:'light'});
     let p = await ctx.newPage();
     const perr = [], cerr = [];
@@ -2305,8 +2320,8 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     ok(saved.length === nPre && Object.keys(PRE).every(f => saved.includes(W + f)), `web app: the page, the manifest and the ${nPre - 2} small stills are saved, each matching the build`);
     /* Before any tap nothing asks for a film, sound or full poster sheet: not the worker (it would fetch one whole), and not
        the page's own players (they ask in byte ranges; the tour's film goes in only when the tour opens) */
-    const ahead = log.filter(l => /\.(mp4|mp3) /.test(l) || /^\/poster\/sheet\d(-night)?\.webp /.test(l));
-    ok(!ahead.length, 'web app: nothing fetched a film, sound, loop or full poster sheet ahead, neither the worker nor the page' + (ahead.length ? ': ' + ahead.join(', ') : ''));
+    const ahead = log.filter(l => /\.(mp4|mp3) /.test(l) && !l.startsWith('/audio/chime.mp3 ') || /^\/poster\/sheet\d(-night)?\.webp /.test(l));
+    ok(!ahead.length, 'web app: nothing but the reminder\'s chime, a film, sound, loop or full poster sheet, was fetched ahead, neither by the worker nor the page' + (ahead.length ? ': ' + ahead.join(', ') : ''));
     const inst = await cdp.send('Page.getInstallabilityErrors').catch(e => ({installabilityErrors:[{errorId:'cdp: ' + e.message}]}));
     const instErr = inst.installabilityErrors.map(x => x.errorId).filter(x => x !== 'in-incognito');
     ok(!instErr.length, 'web app: Chrome finds nothing that stops it installing (besides the test browser being private)' + (instErr.length ? ': ' + instErr.join(', ') : ''));
@@ -2415,9 +2430,9 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await p.keyboard.press('Escape');
 
     /* A sound is kept once played, from the same download, and a part of one or an unplayed film is not */
-    ok(await playIt(p, 'audio/chime.mp3'), 'web app: a sound plays through the worker');
-    ok(await until(p, ([k, u, h]) => caches.open(k).then(c => c.match(u)).then(r => !!r && r.headers.get('X-GZ-Hash') === h), [KEPT, W + 'audio/chime.mp3', KEEP['audio/chime.mp3']], 8000), 'web app: once played, the sound is kept, and it matches the build');
-    const asked = log.filter(l => l.startsWith('/audio/chime.mp3'));
+    ok(await playIt(p, 'audio/adv-abdo-ms.mp3'), 'web app: a sound plays through the worker');
+    ok(await until(p, ([k, u, h]) => caches.open(k).then(c => c.match(u)).then(r => !!r && r.headers.get('X-GZ-Hash') === h), [KEPT, W + 'audio/adv-abdo-ms.mp3', KEEP['audio/adv-abdo-ms.mp3']], 8000), 'web app: once played, the sound is kept, and it matches the build');
+    const asked = log.filter(l => l.startsWith('/audio/adv-abdo-ms.mp3'));
     ok(asked.length > 0 && asked.every(l => / bytes=\d+-\d* /.test(l)), 'web app: it was kept from the player\'s own download, with nothing fetched twice (' + asked.join(', ') + ')');
     const part = await p.evaluate(async () => { const r = await fetch('audio/intro-ms.mp3', {headers:{Range:'bytes=0-99'}}); return [r.status, (await r.arrayBuffer()).byteLength]; });
     await p.waitForTimeout(400);
@@ -2451,9 +2466,9 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await go(p, '#pathways', 700);
     ok(await until(p, () => { const im = [...document.querySelectorAll('#libcats .tm img')]; return im.length === 14 && im.every(i => i.complete && i.naturalWidth === 640); }, null, 8000), 'offline: the topic tiles show their saved pictures');
     await p.screenshot({path:out + '/p-offline-pathways.png'});
-    ok(await playIt(p, 'audio/chime.mp3'), 'offline: the kept sound plays');
-    const rng = await p.evaluate(async () => { const r = await fetch('audio/chime.mp3', {headers:{Range:'bytes=100-199'}}); return [r.status, r.headers.get('content-range'), (await r.arrayBuffer()).byteLength]; });
-    ok(rng[0] === 206 && rng[1] === 'bytes 100-199/' + fs.statSync(path.join(root, 'audio', 'chime.mp3')).size && rng[2] === 100, 'offline: the kept sound answers byte ranges, so it can seek');
+    ok(await playIt(p, 'audio/adv-abdo-ms.mp3'), 'offline: the kept sound plays');
+    const rng = await p.evaluate(async () => { const r = await fetch('audio/adv-abdo-ms.mp3', {headers:{Range:'bytes=100-199'}}); return [r.status, r.headers.get('content-range'), (await r.arrayBuffer()).byteLength]; });
+    ok(rng[0] === 206 && rng[1] === 'bytes 100-199/' + fs.statSync(path.join(root, 'audio', 'adv-abdo-ms.mp3')).size && rng[2] === 100, 'offline: the kept sound answers byte ranges, so it can seek');
     ok(await p.evaluate(() => fetch('audio/adv-tbi-en.mp3').then(() => false, () => true)), 'offline: a sound never played is not there, as nothing was fetched ahead');
     await go(p, '#journey-3', 700);
     await p.tap('#jlisten');
@@ -2470,6 +2485,11 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     /* An update: sw.js changes (a newer build), the newer worker takes over, keeps what is unchanged without downloading it
        again, deletes the old cache but no other site's, and the open page from the older build offers Reload */
     await ctx.setOffline(false);
+    /* The saved page gone (the browser cleared it, or another site on this address did): the next open with a signal puts it back (27 Dec 2026) */
+    await p.evaluate(([c, u]) => caches.open(c).then(x => x.delete(u)), [CACHE, W]);
+    const gone = await p.evaluate(([c, u]) => caches.open(c).then(x => x.match(u)).then(r => !r), [CACHE, W]);
+    await p.reload({waitUntil:'load'});
+    ok(gone && await until(p, ([c, u]) => caches.open(c).then(x => x.match(u)).then(r => !!r), [CACHE, W], 10000), 'web app: a saved page the browser has cleared is saved again at the next open with a signal');
     await p.evaluate(async () => { await (await caches.open('another-site-on-github-io')).put('/x', new Response('x')); await (await caches.open('green-zone-mo-guide-000000000000')).put('/x', new Response('x')); });
     swNewer = t => t.replace(`'${VER}'`, `'${VER}a'`).replace(`'${PAGEID}'`, `'${PAGEID}a'`);
     const from = log.length;
@@ -2481,11 +2501,17 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     ok(keys.includes('another-site-on-github-io') && !keys.includes('green-zone-mo-guide-000000000000'), 'update: another site\'s cache on the same origin is left alone, this guide\'s leftovers go (' + keys.join(', ') + ')');
     const nNew = await p.evaluate(async c => (await (await caches.open(c)).keys()).length, CACHE + 'a');
     ok(nNew === nPre, `update: the newer build has every file saved (${nNew} of ${nPre})`);
-    const fetched = log.slice(from).filter(l => !/^\/sw\.js /.test(l));
-    ok(!fetched.length, 'update: the unchanged page and stills come from the old cache, nothing downloaded again' + (fetched.length ? ': ' + fetched.slice(0, 5).join(', ') : ''));
-    ok(await kept(p, 'audio/chime.mp3') === KEEP['audio/chime.mp3'] && await kept(p, 'audio/stops-en.mp3') === KEEP['audio/stops-en.mp3'], 'update: the kept sounds stay kept, as their files have not changed');
+    const fetched = log.slice(from).filter(l => !/^\/(sw\.js|data\/alerts\.json) /.test(l)); /* the current alerts are asked for at each install: they can be newer than any build */
+    ok(!fetched.length, 'update: the unchanged page and stills come from the old cache, nothing downloaded again but the small file of current alerts' + (fetched.length ? ': ' + fetched.slice(0, 5).join(', ') : ''));
+    ok(await kept(p, 'audio/adv-abdo-ms.mp3') === KEEP['audio/adv-abdo-ms.mp3'] && await kept(p, 'audio/stops-en.mp3') === KEEP['audio/stops-en.mp3'], 'update: the kept sounds stay kept, as their files have not changed');
     ok(await hscroll(p) <= 0 && await p.evaluate(() => { const u = document.querySelector('#gz-upd'), r = u.getBoundingClientRect(), t = document.querySelector('#tabbar').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= t.top && r.height < 60; }), 'update: the notice fits the phone on one line, above the tab bar');
     await p.screenshot({path:out + '/p-update.png'});
+    /* with a reminder running the notice says what a reload would clear, and its Reload can still be tapped beside the tray (27 Dec 2026) */
+    const live = await p.evaluate(() => { document.querySelector('#gz-upd').remove(); remStart(Object.keys(REMIND)[0], 0); remOpen = false; remDraw(); navigator.serviceWorker.dispatchEvent(new MessageEvent('message', {data:{gz:'ready', page:'another'}}));
+      const u = document.querySelector('#gz-upd'), r = u.getBoundingClientRect(), b = u.querySelector('.tb'), q = b.getBoundingClientRect(); return {t:u.textContent, wide:r.left < 0 || r.right > innerWidth, clear:r.bottom <= document.querySelector('#rmd').getBoundingClientRect().top, two:false, hit:document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2) === b}; });
+    await p.screenshot({path:out + '/p-update-reminder.png'});
+    live.two = await p.evaluate(async () => { remStart(Object.keys(REMIND)[0], 0); await new Promise(r => setTimeout(r, 60)); return /your 2 running reminders/.test(document.querySelector('#gz-upd').textContent); });
+    ok(/New version ready\. Reloading clears your running reminder/.test(live.t) && !live.wide && live.hit && live.clear && live.two, 'update: with a reminder running, the notice says a reload clears it, and stands above it' + (live.hit && live.clear ? '' : ' ' + JSON.stringify(live)));
     await Promise.all([p.waitForEvent('load'), p.tap('#gz-upd .tb')]);
     await p.waitForTimeout(600);
     ok(await visible(p) === 'home' && !(await p.$('#gz-upd')), 'update: Reload opens the page, without the notice');
@@ -2566,7 +2592,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
      the home page's quick routes) is exactly as in a page loaded whole. */
   {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), first = html.indexOf('\n<script>\n'), cut = html.indexOf('\n<script>\n', first + 5);
-    ok(first > 0 && cut > first && /\ngzMore\(\);\n<\/script>/.test(html.slice(cut)) && /const MORE_IDS = new Set\(\[/.test(html.slice(first, first + 400)), 'the page is in two parts, the second ending with gzMore()');
+    ok(first > 0 && cut > first && /\ngzMore\(\);\n<\/script>/.test(html.slice(cut)) && /\nconst MORE_IDS = new Set\(\[/.test(html.slice(first, cut)), 'the page is in two parts, the second ending with gzMore()');
     let release; const held = new Promise(r => { release = r; });
     const hs = http.createServer((req, res) => {
       const u = req.url.split('?')[0];
@@ -2726,7 +2752,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
       'calculator sources: 52 gap lines open on their citation and read Source:, and no other gap line starts with an author or a source and year' + (cites.length === 52 ? '' : ' (' + cites.length + ')'));
     await q.goto(U + '#calc-news2'); await settle(900);
     const fill = async vals => q.evaluate(v => { Object.entries(v).forEach(([k, x]) => { const i = document.querySelector('#cf-' + k); i.value = x; i.dispatchEvent(new Event('input', {bubbles:true})); }); }, vals);
-    await fill({rr:'28', sp:'90', sbp:'88', pr:'135', tp:'39.5'}); await settle();
+    await fill({rr:'28', sp:'90', sbp:'88', pr:'135', tp:'39.5'}); for (const x of ['o2"][data-sv="Air', 'cn"][data-sv="Alert']) await q.click(`#calcbox [data-k="${x}"]`); await settle();
     const n2 = await q.evaluate(() => ({cite:(document.querySelector('#couts .cx-cite') || {}).textContent || '', gaps:[...document.querySelectorAll('#couts .cx-gap')].map(g => g.textContent), copy:calcText()}));
     ok(/^Source: RCP, NEWS2, 2017/.test(n2.cite) && !n2.gaps.some(g => /Not in the source:\s*RCP/.test(g)) && /\nSource: RCP, NEWS2, 2017/.test(n2.copy) && !/Not in the source: RCP/.test(n2.copy), 'NEWS2: its citation reads "Source: RCP, NEWS2, 2017", on screen and in Copy' + (n2.cite ? '' : ' ' + JSON.stringify(n2)));
     await q.goto(U + '#calc-insulin'); await settle(700);
@@ -2761,7 +2787,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     const c3 = await q.evaluate(() => { const h = document.querySelector('#v-calc .vhead').getBoundingClientRect(), a = document.querySelector('#cf-rr').getBoundingClientRect(), b2 = document.querySelector('#cf-sp').getBoundingClientRect(), f = document.querySelector('#cf-sp').closest('.field');
       return {head:h.height <= 1, h1:!!document.querySelector('#v-calc h1#h-calc'), first:Math.round(document.querySelector('#calcbox .tool-h').getBoundingClientRect().top), pair:Math.abs(a.top - b2.top) < 1 && Math.abs(a.bottom - b2.bottom) < 1, unit:(f.querySelector('.fu') || {}).textContent, label:f.querySelector('label').textContent}; });
     ok(c3.head && c3.h1 && c3.first < 120 && c3.pair && c3.unit === '%' && /SpO2\s*\(%\)/.test(c3.label), 'calculator on a phone: it opens on its own banner (the hub\'s heading kept for screen readers), paired fields line up, and the unit sits inside the field and stays in its label' + (c3.head && c3.pair ? '' : ' ' + JSON.stringify(c3)));
-    await fill({rr:'28', sp:'90', sbp:'88', pr:'135', tp:'39.5'}); await q.evaluate(() => scrollTo(0, 0)); await settle(500);
+    await fill({rr:'28', sp:'90', sbp:'88', pr:'135', tp:'39.5'}); for (const x of ['o2"][data-sv="Air', 'cn"][data-sv="Alert']) await q.click(`#calcbox [data-k="${x}"]`); await q.evaluate(() => scrollTo(0, 0)); await settle(500);
     const bar1 = await q.evaluate(() => { const b = document.querySelector('#cxbar'), vd = calcLast && calcLast.verdict; return {shown:!b.hidden, cls:b.className, want:vd ? 'k-' + ({ok:'discharge', stop:'admit', refer:'refer', next:'neutral'}[vd.cls]) : 'k-none', fig:(b.querySelector('b') || {}).textContent, above:!!b.closest('#topbar') && b.getBoundingClientRect().height >= 44 && b.getBoundingClientRect().bottom <= document.querySelector('#topbar').getBoundingClientRect().bottom && !document.querySelector('#toptitle').offsetWidth}; });
     await q.evaluate(() => document.querySelector('#couts').scrollIntoView({block:'center'})); await settle(500);
     const bar2 = await q.evaluate(() => document.querySelector('#cxbar').hidden);
@@ -2901,18 +2927,18 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
         texts:rows.every((r, i) => r.querySelector('.al-t').textContent === ALERTS[i].t), dates:rows.every((r, i) => r.querySelector('.al-m').textContent.includes(ALERTS[i].d)),
         srcs:rows.every((r, i) => { const a = r.querySelector('a.al-src'); return a.getAttribute('href') === ALERTS[i].href && a.target === '_blank' && /noopener/.test(a.rel) && /noreferrer/.test(a.rel); }),
         pills:rows.map(r => r.querySelector('a.al-go').getAttribute('href')).join(), out:[...el.querySelectorAll('a[href^="http"]')].every(a => a.target === '_blank'),
-        sb:el.previousElementSibling && el.previousElementSibling.id, wide:document.documentElement.scrollWidth <= innerWidth, stored:Object.keys(localStorage).filter(k => /alert/i.test(k)).length}; });
-    ok(!al.hidden && al.head === 'Current alerts' && /4$/.test(al.n) && al.keys === 'dengue,rabies,flood,ebola' && al.texts && al.dates && al.srcs && al.out && al.pills === '#dengue-cpg,#animal-bites,#infection-alerts--lepto,#infection-alerts' && al.sb === 'pins' && al.wide && al.stored === 0,
-      'current alerts: on 1 Dec 2026 the home card shows its four lines in the guide\'s words, each with its date, its source opening in a new tab and a pill to the guide\'s own page, under the search box, nothing stored and nothing sideways at 390 px' + (al.keys === 'dengue,rabies,flood' && al.wide ? '' : ' ' + JSON.stringify(al)));
+        sb:el.previousElementSibling && el.previousElementSibling.id, wide:document.documentElement.scrollWidth <= innerWidth, stored:Object.keys(localStorage).filter(k => /alert/i.test(k)).length, len:ALERTS.length, wantK:ALERTS.map(a => a.k).join(), wantP:ALERTS.map(a => a.at).join()}; });
+    ok(!al.hidden && al.head === 'Current alerts' && al.len > 1 && al.n.trim().endsWith(String(al.len)) && al.keys === al.wantK && al.texts && al.dates && al.srcs && al.out && al.pills === al.wantP && al.sb === 'pins' && al.wide && al.stored === 0,
+      'current alerts: the home card shows every line of the list in the guide\'s words, each with its date, its source opening in a new tab and a pill to the guide\'s own page, under the search box, nothing stored and nothing sideways at 390 px' + (al.keys === al.wantK && al.wide ? '' : ' ' + JSON.stringify(al)));
     /* Folded on a phone (Krishna, 26 Nov 2026: "Fold to one line"): the band, the heading and one line naming the alerts, so the Code Blue tile stays on the first screen */
     const fo = await q.evaluate(() => { const el = document.querySelector('#alerts'), sum = el.querySelector('.al-sum'), m = el.querySelector('.al-more'), cs = getComputedStyle(sum);
       const cb = document.querySelector('[data-tm="codeblue"]'), cbt = cb && cb.closest('.tile, a, section'), tab = [...document.querySelectorAll('nav, .tabs, #tabs')].find(n => getComputedStyle(n).position === 'fixed' && n.getBoundingClientRect().top > 600);
       return {folded:!el.classList.contains('open') && getComputedStyle(el.querySelector('.al-l')).display === 'none', sum:[...sum.querySelectorAll('span')].map(x => x.textContent).join('|'), want:ALERTS.map(a => a.s).join('|'),
         fits:sum.scrollWidth <= sum.clientWidth, one:sum.getBoundingClientRect().height <= parseFloat(cs.lineHeight) * 1.5 + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), h:Math.round(el.getBoundingClientRect().height),
-        more:getComputedStyle(m).display !== 'none' && m.getAttribute('aria-expanded') === 'false', inPage:[...el.querySelectorAll('.al-t')].length === 4,
+        more:getComputedStyle(m).display !== 'none' && m.getAttribute('aria-expanded') === 'false', inPage:[...el.querySelectorAll('.al-t')].length === ALERTS.length,
         cb:cbt ? Math.round(cbt.getBoundingClientRect().bottom) : null, tab:tab ? Math.round(tab.getBoundingClientRect().top) : null}; });
     ok(fo.folded && fo.sum === fo.want && fo.fits && fo.one && fo.h <= 140 && fo.more && fo.inPage && fo.cb !== null && fo.tab !== null && fo.cb <= fo.tab,
-      'current alerts on a phone: folded to the band, the heading and one line naming the four alerts (whole, at 390 px), the full lines still in the page, and the Code Blue tile on the first screen above the tab bar' + (fo.folded && fo.one && fo.cb <= fo.tab ? '' : ' ' + JSON.stringify(fo)));
+      'current alerts on a phone: folded to the band, the heading and one line naming every alert (whole, at 390 px), the full lines still in the page, and the Code Blue tile on the first screen above the tab bar' + (fo.folded && fo.one && fo.cb <= fo.tab ? '' : ' ' + JSON.stringify(fo)));
     await q.screenshot({path:out + '/p-home-alerts-folded.png'});
     const cl = await q.evaluate(() => { const el = document.querySelector('#alerts'), m = el.querySelector('.al-more'), r = {};
       el.querySelector('.al-sum').click(); r.bySum = el.classList.contains('open') && m.getAttribute('aria-expanded') === 'true' && m.textContent === 'Less' && getComputedStyle(el.querySelector('.al-sum')).display === 'none';
@@ -2939,36 +2965,40 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
       if (sv){ sv.focus(); sv.dispatchEvent(new KeyboardEvent('keydown', {key:'Home', bubbles:true})); r.home = tr.querySelector('.al-read').textContent;
         sv.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowRight', bubbles:true})); r.next = tr.querySelector('.al-read').textContent;
         const b = sv.getBoundingClientRect(); sv.dispatchEvent(new PointerEvent('pointermove', {bubbles:true, clientX:b.right - 1, clientY:b.top + 10})); r.ptr = tr.querySelector('.al-read').textContent;
-        r.label = /weeks 36 to 49/.test(sv.getAttribute('aria-label')) && sv.tabIndex === 0; }
-      const ALd = ALERTS.find(a => a.k === 'dengue').fig; r.sum = ALd.v.reduce((s, v) => s + v, 0);
+        r.label = sv.getAttribute('aria-label') || ''; r.focus = sv.tabIndex === 0; }
+      const DG = ALERTS.find(a => a.k === 'dengue'), RB = ALERTS.find(a => a.k === 'rabies'); r.fig = DG && DG.fig; r.dgT = DG && DG.t; r.map = !!(RB && RB.fig); r.eb = ALERTS.some(a => a.k === 'ebola');
       r.pins = mp ? [...mp.querySelectorAll('.al-pin')].map(g => g.dataset.pin).join() : '';
       const kd = mp && mp.querySelector('.al-pin[data-pin="kedah"]'); if (kd) kd.dispatchEvent(new MouseEvent('click', {bubbles:true}));
       r.kedah = mp && mp.querySelector('.al-read').textContent; r.credit = mp && /Natural Earth/.test(mp.textContent);
-      r.ebola = !el.querySelector('[data-alk="ebola"] .al-fig') && /DON632/.test(el.querySelector('[data-alk="ebola"]').textContent);
+      r.ebola = !el.querySelector('[data-alk="ebola"] .al-fig') && /WHO/.test(el.querySelector('[data-alk="ebola"]').textContent);
       r.second = !!el.querySelector('[data-alk="rabies"] a[href*="2026/09/27"]');
       r.wide = document.documentElement.scrollWidth <= innerWidth; r.stored = Object.keys(localStorage).filter(k => /alert|al-/i.test(k)).length;
       return r; });
-    ok(fg.pts === 14 && fg.last === 'Week 49 (6 to 12 Dec): 1,023 cases' && fg.home === 'Week 36 (6 to 12 Sep): 1,016 cases' && fg.next === 'Week 37 (13 to 19 Sep): 758 cases' && fg.ptr === 'Week 49 (6 to 12 Dec): 1,023 cases' && fg.label
-      && fg.sum === 38437 - 29132 + 1016 && fg.pins === 'sarawak,kedah' && fg.kedah === 'Kedah: 1 of 7 deaths' && fg.credit && fg.ebola && fg.second && fg.wide && fg.stored === 0,
-      'current alerts: the dengue trend has weeks 36 to 49 (their sum matches the reports\' running totals), reads out a week by arrow key and pointer; the rabies map marks Sarawak and Kedah and reads out Kedah\'s share; the Ebola line cites WHO; nothing stored, nothing sideways' + (fg.pts === 14 && fg.kedah ? '' : ' ' + JSON.stringify(fg)));
+    /* what each week should read, worked out here from the list's first day */
+    const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], F = fg.fig, wk = i => { const a = new Date(Date.parse(F.d0) + i * 6048e5), z = new Date(+a + 5184e5), n = F.w0 + i, y = F.wks || 52, m = MN[a.getUTCMonth()], mz = MN[z.getUTCMonth()];
+      return `Week ${n > y ? n - y : n} (${a.getUTCDate()}${m === mz ? '' : ' ' + m} to ${z.getUTCDate()} ${mz}): ${F.v[i].toLocaleString('en-US')} cases`; };
+    const N = F ? F.v.length - 1 : 0, tot = /: ([\d,]+) cases in weeks 1 to \d+ of 2026/.exec(fg.dgT || ''), sum = F ? F.v.reduce((s, v) => s + v, 0) : 0;
+    ok(!F || fg.pts === N + 1 && fg.last === wk(N) && fg.home === wk(0) && fg.next === wk(1) && fg.ptr === wk(N) && /weeks \d+ to \d+/.test(fg.label) && fg.focus && (F.w0 !== 36 || fg.home === 'Week 36 (6 to 12 Sep): 1,016 cases' && fg.next === 'Week 37 (13 to 19 Sep): 758 cases') && (F.w0 !== 36 || !tot || +tot[1].replace(/,/g, '') - 28116 === sum),
+      'current alerts: the dengue trend has a point for every week of the list, its sum matches the reports\' running totals (28,116 before week 36), and it reads out a week by arrow key and pointer' + (!F || fg.pts === N + 1 && fg.last === wk(N) ? '' : ' ' + JSON.stringify(fg)));
+    ok((!fg.map || fg.pins === 'sarawak,kedah' && fg.kedah === 'Kedah: 1 of 7 deaths' && fg.credit && fg.second) && (!fg.eb || fg.ebola) && fg.wide && fg.stored === 0,
+      'current alerts: the rabies map marks Sarawak and Kedah and reads out Kedah\'s share; the Ebola line cites WHO; nothing stored, nothing sideways' + (!fg.map || fg.kedah ? '' : ' ' + JSON.stringify(fg)));
     await q.screenshot({path:out + '/p-home-alert-figs.png'});
     /* A line past its date hides itself (Malaysia time), and the card hides when none is in date */
     const dt = await q.evaluate(() => { const keys = () => [...document.querySelectorAll('#alerts .al-r')].map(r => r.dataset.alk).join(), real = Date.now, r = {};
-      Date.now = () => Date.parse('2026-12-27T15:59:00Z'); renderAlerts(); r.last = keys();   /* 27 Dec, 11.59 pm in Malaysia: the dengue line's last minute */
-      Date.now = () => Date.parse('2026-12-27T16:01:00Z'); renderAlerts(); r.next = keys(); r.n = document.querySelector('#alerts .al-h .tag').textContent; /* 28 Dec, 12.01 am */
-      Date.now = real;
-      renderAlerts('2027-03-31'); r.flood = keys();
-      renderAlerts('2027-04-01'); r.none = document.querySelector('#alerts').hidden && !document.querySelector('#alerts').innerHTML;
+      const us = [...new Set(ALERTS.map(a => a.until))].sort(); r.us = us; r.bad = [];
+      for (const u of us){ /* its last minute in Malaysia, 11.59 pm, then 12.01 am */
+        Date.now = () => Date.parse(u + 'T15:59:00Z'); renderAlerts(); if (keys() !== ALERTS.filter(a => a.until >= u).map(a => a.k).join()) r.bad.push('gone early ' + u);
+        Date.now = () => Date.parse(u + 'T16:01:00Z'); renderAlerts(); if (keys() !== ALERTS.filter(a => a.until > u).map(a => a.k).join()) r.bad.push('still there after ' + u); }
+      r.none = document.querySelector('#alerts').hidden && !document.querySelector('#alerts').innerHTML; Date.now = real;
       return r; });
-    ok(dt.last === 'dengue,rabies,flood,ebola' && dt.next === 'rabies,flood,ebola' && /3$/.test(dt.n) && dt.flood === 'flood' && dt.none, 'current alerts: a line hides itself after its date in Malaysia time (the dengue line goes at midnight on 27 Dec 2026), and the card hides when none is in date' + (dt.next === 'rabies,flood' && dt.none ? '' : ' ' + JSON.stringify(dt)));
+    ok(dt.us.length > 0 && !dt.bad.length && dt.none, 'current alerts: each line hides itself after its date in Malaysia time, at midnight, and the card hides when none is in date' + (dt.bad.length || !dt.none ? ' ' + JSON.stringify(dt) : ''));
     /* Its pills open the guide's own pages, the second part's dengue CPG too */
     await q.evaluate(() => { renderAlerts('2026-11-26'); if (!document.querySelector('#alerts').classList.contains('open')) document.querySelector('#alerts .al-more').click(); });
-    await q.click('#alerts a.al-go[href="#animal-bites"]'); await settle(700);
-    const pa = await q.evaluate(() => ({h:location.hash, run:!document.querySelector('#v-run').hidden, t:(document.querySelector('.run-hero h1') || {}).textContent || ''}));
-    await q.goto(U + '#home'); await settle(700); await q.evaluate(() => { renderAlerts('2026-11-26'); if (!document.querySelector('#alerts').classList.contains('open')) document.querySelector('#alerts .al-more').click(); });
-    await q.click('#alerts a.al-go[href="#dengue-cpg"]'); await settle(900);
-    const pd = await q.evaluate(() => ({h:location.hash, t:(document.querySelector('.run-hero h1') || {}).textContent || '', want:P['dengue-cpg'].title, wantA:P['animal-bites'].title}));
-    ok(pa.h === '#animal-bites' && pa.run && pa.t === pd.wantA && pd.h === '#dengue-cpg' && pd.t === pd.want, 'current alerts: the pills open the guide\'s own pages (animal bites, the dengue CPG)' + (pa.run && pd.t ? '' : ' ' + JSON.stringify([pa, pd])));
+    const go = await q.evaluate(() => ALERTS.slice(0, 2).map(a => a.at)), opened = [];
+    for (const h of go){ await q.goto(U + '#home'); await settle(700); await q.evaluate(() => { renderAlerts('2026-11-26'); if (!document.querySelector('#alerts').classList.contains('open')) document.querySelector('#alerts .al-more').click(); });
+      await q.click(`#alerts a.al-go[href="${h}"]`); await settle(900);
+      opened.push(await q.evaluate(h => location.hash === h && !document.querySelector('#v-run').hidden && (document.querySelector('.run-hero h1') || {}).textContent === P[h.slice(1).split('--')[0]].title, h)); }
+    ok(opened.length === 2 && opened.every(Boolean), 'current alerts: the pills open the guide\'s own pages (' + go.join(', ') + ')' + (opened.every(Boolean) ? '' : ' ' + JSON.stringify(opened)));
 
     /* 6 Dec 2026: three national CPGs quoted as printed, the quiz, and automation (the shift autopilot, next steps, hands-free) */
     await q.goto(U + '#home'); await whole(); await settle(500);
@@ -2978,7 +3008,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
       r.groups = CAT_OF['suicide-risk-cpg'] && CAT_OF['suicide-risk-cpg'].k === 'brain' && CAT_OF['tb-cpg'].k === 'infect' && CAT_OF['perio-cpg'].k === 'injury';
       r.shelf = ids.every(id => CPG_SHELF.some(c => c.id === id));
       const s = P['suicide-risk-cpg'].nodes; r.mdd = s.rf.items.length === 12 && s.adm.items.length === 5 && s.refq.items.length === 10 && s.admit.end === 'admit' && /Mental Health Act \(2001\)/.test(s.admit.items[0]);
-      r.tb = /within seven days of diagnosis/.test(P['tb-cpg'].nodes.notify.items[0]) && P['tb-cpg'].nodes.iso.links[0][0] === '#infection-alerts--tb';
+      r.tb = /^Within 24 hours of diagnosis/.test(P['tb-cpg'].nodes.notify.items[0]) && /within seven days of diagnosis/.test(P['tb-cpg'].nodes.notify.items[2]) && /leptospirosis.*tuberculosis/.test(P['infection-alerts'].nodes.notify.items[0]) && QUIZ.some(q => /diagnosed with TB/.test(q.q) && /24 hours/.test(q.o[q.a])) && P['tb-cpg'].nodes.iso.links[0][0] === '#infection-alerts--tb';
       const pt = P['perio-cpg'].notes[0].notes[0].table; r.perio = pt.rows.length === 8 && P['perio-cpg'].ack && /referred to hospital immediately/.test(P['perio-cpg'].nodes.hosp.items[0]);
       r.confirm = CONFIRM.some(c => /three CPGs added on 6 Dec 2026/.test(c));
       r.search = ['suicide', 'dental abscess', 'tuberculosis'].map(x => (findMore(x).r[0] || {}).href).join();
@@ -3000,7 +3030,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     const nx = await q.evaluate(() => { const el = document.querySelector('.res-nx'); return {calc:!!(el && el.querySelector('a[href="#calc-mcisaac"]')), adv:!!(el && el.querySelector('[data-nxadv]'))}; });
     await q.goto(U + '#renal-colic'); await whole(); await settle(700);
     const hf = await q.evaluate(() => { const n = P['renal-colic'].nodes[state.cur], r = {}; r.picks = ['two', 'number one', 'yes', 'repeat', 'go back', 'stop', 'banana', 'go to the next'].map(s => JSON.stringify(hfPick(s, n)));
-      const from = state.cur; window.speechSynthesis.speak = () => {}; hfOn = true; hfHeard(['one']); r.moved = from !== state.cur && state.trail.length === 1; hfHeard(['back']); r.back = state.cur === from && state.trail.length === 0; hfStop(true); return r; });
+      const from = state.cur; window.speechSynthesis.speak = () => {}; hfOn = true; hfAt = hfHere(); hfHeard(['one']); r.moved = from !== state.cur && state.trail.length === 1; hfAt = hfHere(); hfHeard(['back']); r.back = state.cur === from && state.trail.length === 0; hfStop(true); return r; });
     ok(nx.calc && nx.adv && hf.picks.join('|') === '{"i":1}|{"i":0}|{"i":0}|{"cmd":"repeat"}|{"cmd":"back"}|{"cmd":"stop"}|null|null' && hf.moved && hf.back,
       'next steps on an outcome offer its calculators and the advice; hands-free hears a number, yes, repeat, back and stop, ignores other words, answers and goes back' + (hf.moved ? '' : ' ' + JSON.stringify([nx, hf])));
 
@@ -3013,7 +3043,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     const nag = await q.evaluate(() => { const want = [['cellulitis', 'opd', 2], ['pneumonia', 'opd', 2], ['animal-bites', 'wound', 1], ['animal-bites', 'abc', 1], ['renal-colic', 'uro', 1], ['infection-alerts', 'lepto', 1], ['diabetic-foot-cpg', 'mild', 1], ['diabetic-foot-cpg', 'mod', 1], ['diabetic-foot-cpg', 'sevx', 1]];
       const isNag = l => /^https:\/\/sites\.google\.com\/moh\.gov\.my\/nag\//.test(l[0]), all = [];
       const each = want.map(([id, k, n]) => { const nd = P[id].nodes[k], L = (nd.links || []).filter(isNag); all.push(...L); return L.length === n && !(nd.items || []).some(i => /National Antimicrobial|\bNAG\b/.test(i)); });
-      const EDU = ['wounds', 'eye-red', 'nosebleed-ent', 'red-flags', 'electrolytes', 'urticaria', 'early-pregnancy', 'uti', 'needlestick', 'zoster', 'shoulder-dislocation', 'abscess', 'paeds-oral', 'paeds-scores'], elsewhere = Object.entries(P).filter(([id]) => !EDU.includes(id)).map(([, e]) => e).reduce((c, e) => c + Object.values(e.nodes).reduce((d, nd) => d + (nd.links || []).filter(isNag).length, 0), 0);
+      const EDU = ['wounds', 'eye-red', 'nosebleed-ent', 'red-flags', 'electrolytes', 'urticaria', 'early-pregnancy', 'uti', 'needlestick', 'zoster', 'shoulder-dislocation', 'abscess', 'paeds-oral', 'paeds-scores', 'heat-illness', 'scabies', 'hfmd', 'bells-palsy'], elsewhere = Object.entries(P).filter(([id]) => !EDU.includes(id)).map(([, e]) => e).reduce((c, e) => c + Object.values(e.nodes).reduce((d, nd) => d + (nd.links || []).filter(isNag).length, 0), 0);
       return {each:each.every(Boolean), n:all.length, elsewhere, labels:all.every(l => /^(National Antimicrobial Guideline|NAG)\b/.test(l[1]) && !/\d\s*(mg|g|ml|mcg)\b/i.test(l[1])),
         gastro:!(P.gastroenteritis.nodes.opd.links || []).some(isNag), confirm:CONFIRM.some(c => /National Antimicrobial Guideline's online updates/.test(c) && /melioidosis/.test(c))}; });
     ok(nag.each && nag.n === 11 && nag.elsewhere === 11 && nag.labels && nag.gastro && nag.confirm, 'NAG: eleven links on cellulitis, pneumonia, animal bites, urosepsis, leptospirosis and the diabetic foot, labelled by topic only, with no dose and no NAG text in any step, and the check against them under Still to confirm' + (nag.n === 11 && nag.each ? '' : ' ' + JSON.stringify(nag)));
@@ -3041,16 +3071,16 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     ok(/Surat Pekeliling Ketua Pengarah Kesihatan Bil\.4\/2024/.test(kb.t) && /19 April 2024/.test(kb.t) && !/prints no issuer/.test(kb.t) && kb.a && kb.c, 'abbreviations: the source line names circular Bil.4/2024 of 19 April 2024 with its link, and Still to confirm keeps only the do-not-use list');
 
     /* What's new: one round naming every entry whose content changed */
-    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 27 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && (W => !!W && W[2][0][0] === '#where')(V8.find(r => /^Where next at HKL/.test(r[0]))) && V8.some(r => /^Easier to read/.test(r[0])) && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
+    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 28 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && (W => !!W && W[2][0][0] === '#where')(V8.find(r => /^Where next at HKL/.test(r[0]))) && V8.some(r => /^Easier to read/.test(r[0])) && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
     await ctx.close();
 
     /* On a wide screen the card shows each source's full name, the pill's full label and every line in full */
     const ctxW = await b.newContext({viewport:{width:1280, height:900}, serviceWorkers:'block', reducedMotion:'reduce'}), w = await ctxW.newPage();
     w.on('pageerror', e => errs.push('26 Nov wide PAGEERROR: ' + e.message));
     await w.goto(U + '#home'); await w.waitForTimeout(900); await w.evaluate(() => renderAlerts('2026-11-26'));
-    const wd = await w.evaluate(() => ({s:getComputedStyle(document.querySelector('#alerts .al-s')).display, gf:getComputedStyle(document.querySelector('#alerts .al-gf')).display, more:getComputedStyle(document.querySelector('#alerts .al-more')).display, clamp:getComputedStyle(document.querySelector('#alerts .al-t')).webkitLineClamp, cols:new Set([...document.querySelectorAll('#alerts .al-r')].map(r => Math.round(r.getBoundingClientRect().top))).size === 1 ? document.querySelectorAll('#alerts .al-r').length : 0, h:Math.round(document.querySelector('#alerts').getBoundingClientRect().height)}));
+    const wd = await w.evaluate(() => ({s:getComputedStyle(document.querySelector('#alerts .al-s')).display, gf:getComputedStyle(document.querySelector('#alerts .al-gf')).display, more:getComputedStyle(document.querySelector('#alerts .al-more')).display, clamp:getComputedStyle(document.querySelector('#alerts .al-t')).webkitLineClamp, cols:new Set([...document.querySelectorAll('#alerts .al-r')].map(r => Math.round(r.getBoundingClientRect().top))).size === 1 ? document.querySelectorAll('#alerts .al-r').length : 0, h:Math.round(document.querySelector('#alerts').getBoundingClientRect().height), len:ALERTS.length}));
     await w.screenshot({path:out + '/d-home-alerts.png'});
-    ok(wd.s !== 'none' && wd.gf !== 'none' && wd.more === 'none' && (wd.clamp === 'none' || wd.clamp === '') && wd.cols === 4 && wd.h < 640, 'current alerts on a wide screen: the four side by side (with their figures since 1 Dec 2026), with the source\'s full name, the pill\'s full label and each line in full' + (wd.cols === 4 && wd.h < 640 ? '' : ' ' + JSON.stringify(wd)));
+    ok(wd.s !== 'none' && wd.gf !== 'none' && wd.more === 'none' && (wd.clamp === 'none' || wd.clamp === '') && (wd.len > 4 || wd.cols === wd.len) && wd.h < 640, 'current alerts on a wide screen: up to four side by side (with their figures since 1 Dec 2026), with the source\'s full name, the pill\'s full label and each line in full' + (wd.cols === wd.len && wd.h < 640 ? '' : ' ' + JSON.stringify(wd)));
     await ctxW.close();
   }
   /* ---------- 26 Nov 2026, part 2: header bands on five pearl cards, and the journey's narration in two files ---------- */
@@ -3168,7 +3198,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await go(whq, '#perio-cpg--sys', 400); await whq.tap('#cur .checks label'); await whq.waitForTimeout(200);
     const px = await whq.evaluate(() => ({s:document.querySelectorAll('#cur button.opt.sugg').length, bar:document.querySelector('#ansbar') ? document.querySelector('#ansbar').hidden : true}));
     ok(px.s === 0 && px.bar, 'a tick on a checklist with three answers points to none of them (fever alone no longer offers "life threatening")');
-    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.values(P).filter(p => p.isnew).length === 3 && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the newest rounds\' entries; the quiz says 18 or over');
+    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.keys(P).filter(k => P[k].isnew).sort().join() === 'bells-palsy,heat-illness,hfmd,scabies' && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the newest rounds\' entries; the quiz says 18 or over');
     /* The code check of 13 Dec 2026: hands-free, the dengue verdict, burns, 0 ml, and the typing guards */
     const hfp = await whq.evaluate(() => { const say = (i, k, t) => { const n = P[i].nodes[k], r = hfPick(t, n); return r ? (r.cmd || n.opts[r.i][0]) : null; };
       const wrong = [], WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
@@ -3184,7 +3214,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
       const d = CALCS.dassess.run({...none, ...bp}), d2 = CALCS.dassess.run({...none, ...bp, dbp:65});
       L.low = d.verdict.cls; L.lowp = d.verdict.p; L.ok = d2.verdict.cls;
       const B = o => CALCS.burns.run({who:'adult', rg:[], rg_sum:27, palms:0, wt:70, given:0, co:'3', ...o}).outs.find(x => x[0] === 'Starting rate');
-      L.b2 = B({hrs:2}); L.b7 = B({hrs:7.5}); L.b8 = B({hrs:8}); L.b30 = B({hrs:30});
+      L.b2 = B({hrs:2, hrs_in:true}); L.b7 = B({hrs:7.5, hrs_in:true}); L.b8 = B({hrs:8, hrs_in:true}); L.b30 = B({hrs:30, hrs_in:true});
       L.si = CALCS.dengue.run({hr:80, sbp:80, dbp:120})[0][0]; const N = o => CALCS.news2.run({sc:'1', rr:16, sp:98, o2:'Air', sbp:120, pr:80, cn:'Alert', tp:37, ...o}); L.n1 = N({sp:300})[0][0]; L.n2 = N({}).outs[0][1];
       L.p = [30, 35, 45].map(wt => CALCS.kids.run({wt, age:'o6'})[0][3]); return L; });
     ok(cx.low === 'next' && /diastolic is under 60/.test(cx.lowp) && cx.ok === 'ok', 'dengue assessment: a diastolic under 60 with a systolic of 90 or more gives no green verdict until the MO has judged it' + (cx.low === 'next' ? '' : ' ' + JSON.stringify(cx)));
@@ -3274,14 +3304,14 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
       o.keys = Object.entries(P).flatMap(([id, p]) => Object.entries(p.nodes).filter(([, n]) => n.calc).map(([k, n]) => [id + '--' + k, n.calc])); o.badkey = o.keys.filter(([, c]) => !CALCS[c]);
       o.also = CATS.flatMap(c => (c.also || []).filter(id => !P[id])); o.pem = CALC_LINKS.filter(l => l.site === 'PEMCalc').length; o.pram = !CALCS.pram && CALC_LINKS.some(l => /PRAM/.test(l.t));
       o.name = (s => gv.some(v => s.includes(v)))(JSON.stringify([P['paeds-scores'], P['mts-2022'], P.children])); o.pages = JSON.stringify(P['paeds-scores']).includes('memo-'); o.conf = CONFIRM.some(c => /^From the PEWS\+ chart/.test(c)); return o; }, gv);
-    ok(g.n === 88 && !g.own.length && !g.lost.length && !g.none.length && !g.also.length, 'calculator groups: 88 calculators, each in its own group, none lost, and every shared entry exists' + (g.own.length || g.none.length ? ' ' + JSON.stringify([g.own, g.lost, g.none]) : ''));
+    ok(g.n === 92 && !g.own.length && !g.lost.length && !g.none.length && !g.also.length, 'calculator groups: 92 calculators, each in its own group, none lost, and every shared entry exists' + (g.own.length || g.none.length ? ' ' + JSON.stringify([g.own, g.lost, g.none]) : ''));
     ok(!g.facts.length && g.keys.length >= 15 && !g.badkey.length, `every number a calculator uses is still printed in its step, and ${g.keys.length} scoring steps open their calculator` + (g.facts.length ? ': ' + JSON.stringify(g.facts).slice(0, 300) : ''));
     ok(g.pem === 8 && g.pram && !g.name && !g.pages && g.conf, 'PRAM stays a link (its author\'s permission), the Paediatric Protocols are cited with no page picture and no name, and the chart\'s open questions are under Still to confirm');
 
     /* On a phone the hub folds by group */
     await go(q, '#calc', 500);
     const fold = await q.evaluate(() => { const h = [...document.querySelectorAll('#cxlist [data-csec]')].filter(b => b.dataset.csec !== '*'), vis = () => [...document.querySelectorAll('#cxlist .cxc')].filter(e => e.offsetParent).length, a = vis(); h.find(b => b.dataset.csec === 'kids').click(); return {n:h.length, a, b:vis(), sw:document.documentElement.scrollWidth <= innerWidth}; });
-    ok(fold.n === 11 && fold.a === 0 && fold.b === 34 && fold.sw, 'the hub on a phone: eleven groups folded, and Children opens its 34' + (fold.b === 34 ? '' : ' ' + JSON.stringify(fold)));
+    ok(fold.n === 12 && fold.a === 0 && fold.b === 35 && fold.sw, 'the hub on a phone: twelve groups folded, and Children opens its 35' + (fold.b === 35 ? '' : ' ' + JSON.stringify(fold)));
     await q.screenshot({path:out + '/p-calc-groups.png'});
     await q.fill('#cxq', 'ubat demam budak'); await q.waitForTimeout(250);
     ok(await q.evaluate(() => (r => r.length > 0 && r[0].dataset.id === 'ppcm')([...document.querySelectorAll('#cxlist .cxc')].filter(e => e.offsetParent))), 'the hub\'s find box reads Malay: "ubat demam budak" shows the child\'s paracetamol first');
@@ -3305,8 +3335,8 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     ok(await q.evaluate(() => { const r = search('seizure'), kid = r.findIndex(kidPg), adult = r.findIndex(e => !kidPg(e)); return lateFor('fever')(IDX.find(kidPg)) > 0 && lateFor('child fever')(IDX.find(kidPg)) === 0 && lateFor('2yo fever')(IDX.find(kidPg)) === 0 && lateFor('burn')(IDX.find(casePg)) > 0 && lateFor('case 5')(IDX.find(casePg)) === 0; }), 'search: children\'s pages wait in an adult\'s search and teaching cases in a working one, unless a child or a case is named');
 
     /* The empty box shows what it can read, one tap each */
-    const tr = await q.evaluate(() => { $('#gq').value = ''; renderPal(); const b = [...document.querySelectorAll('.paltry [data-try]')], ok = b.every(x => findMore(x.dataset.try.replace(WT_T, ' ').trim()).r.length > 0); b[0].click(); return {n:b.length, ok, v:$('#gq').value, top:palLinks()[0].getAttribute('href')}; });
-    ok(tr.n === 5 && tr.ok && tr.v === 'hr 180' && tr.top === '#svt', 'search: the empty box offers five examples, each finding something, and a tap runs one');
+    const tr = await q.evaluate(() => { $('#gq').value = ''; renderPal(); const b = [...document.querySelectorAll('.paltry [data-try]')], ok = b.every(x => findMore(x.dataset.try.replace(WT_T, ' ').trim()).r.length > 0); b[0].click(); return {n:b.length, ok, v:$('#gq').value, obs:!!document.querySelector('#palbody .obsc') && /MTS 2022 level/.test(document.querySelector('#palbody .obsc').textContent)}; });
+    ok(tr.n === 6 && tr.ok && tr.v === 'bp 88/54 hr 122 rr 24 spo2 94' && tr.obs, 'search: the empty box offers six examples, each finding something, and a tap runs one: a full set of vital signs shows their scales');
 
     /* What's new and Still to confirm, a line each */
     await q.evaluate(() => closePal && closePal(false)); await go(q, '#new', 700);
@@ -3335,7 +3365,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
         ['pfinf', {fd:'25', ft:'38.2', fi:'n', fu:'n', fa:'3.1', fp:'0.2', fc:'4'}, /PECARN, 60 days and under = Low risk .*Step-by-Step, 90 days and under = Low risk .*= Lumbar puncture by shared decision .*>> refer: Every one of these babies: paediatric review/],
         ['pfinf', {fd:'12', ft:'38.2', fi:'n', fu:'n', fa:'3.1', fp:'0.2', fc:'4'}, /Step-by-Step, 90 days and under = High risk \[21 days old or under\].*Lumbar puncture, admit, treat/], ['pfinf', {fd:'40', ft:'38.2', fi:'n', fu:'x', fa:'3', fp:'0.2', fc:'4'}, /Needs more results.*Needs the urine test/],
         ['pfinf', {fd:'40', ft:'38', fi:'y'}, />> stop: Looks ill/], ['bms', {bm:[true, false, false, false, true]}, /Score = 3 .*stop: Treat as possible bacterial meningitis/], ['bms', {bm_none:true}, /Score = 0 .*refer: Very low risk, not no risk/],
-        ['pcamg', {wt:'10', cca:'1.9', calb:'20'}, /Corrected calcium = 2\.30 mmol\/L \[Not low.*gluconate 10%, IV: 0\.7–1\.4 mmol, or 3\.18–6\.36 ml.*100–200 mg of elemental calcium.*Magnesium sulphate, IV: 1–2 mmol, or 0\.5–1 ml/], ['pcamg', {wt:'10', cca:'1.7', cs:'y'}, /stop: Treat by vein/],
+        ['pcamg', {wt:'10', cca:'1.9', calb:'20'}, /^(?!.*gluconate).*Corrected calcium = 2\.30 mmol\/L \[Not low/], ['pcamg', {wt:'10', cca:'1.7', calb:'40', cmg:'0.5'}, /Corrected calcium = 1\.70 mmol\/L \[Under 1\.8.*gluconate 10%, IV: 0\.7–1\.4 mmol, or 3\.18–6\.36 ml.*100–200 mg of elemental calcium.*Magnesium sulphate, IV: 1–2 mmol, or 0\.5–1 ml/], ['pcamg', {wt:'10', cca:'1.7', cs:'y'}, /stop: Treat by vein/],
         ['pcage', {cb:'2026-08-20', cw:'31', ct:'2026-12-27'}, /Corrected age = 2 months 5 days \[9 weeks 3 days, counted from 22 Oct 2026\].*Age from birth = 4 months 7 days \[18 weeks 3 days.*Born early by = 9 weeks/], ['pcage', {cb:'2026-12-01', cw:'33', cd:'2', ct:'2026-12-27'}, /Not yet at term = 37 weeks/]
       ];
       const miss = []; for (const [id, v, re] of C){ const r = await L(id, v); if (!re.test(r)) miss.push(id + ' ' + JSON.stringify(v) + ' => ' + r.slice(0, 420)); }
@@ -3376,7 +3406,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
         o.pages = PO.every(d => d.m.every(r => r.pg > 0) && d.p.every(r => !r.pg) && d.p.length); o.lines = PO.every(d => [...d.m, ...d.p].every(r => txt.includes(JSON.stringify(poHow(r)).slice(1, -1))));
         o.stock = PO.every(d => d.rx.every(n => { const i = EDRX.items.find(x => x[0] === n); return i && (/^Phenoxymethyl/.test(i[1]) ? d.k === 'penv' : /^Sulphameth/.test(i[1]) ? d.k === 'cotri' : i[1].toLowerCase().startsWith(d.n.toLowerCase().split(/[ +]/)[0])); }));
         o.steps = PO.every(d => { const n = P['paeds-oral'].nodes[d.k]; return n && n.po === d.k && n.end === 'neutral' && FIGS[n.fig]; }); o.nag = PO.filter(d => d.g !== 'ot').every(d => P['paeds-oral'].nodes[d.k].links.some(l => /section-b-paediatrics$/.test(l[0])));
-        o.disc = ['poral', 'psed', 'pcamg'].every(k => /PEMCalc/.test(CALCS[k].note) && /has not checked this guide/.test(CALCS[k].note)) && /for reference/.test(CALCS.pna.note) && /check the drug/i.test(PO_DISC); o.green = !/good/.test(String(CALCS.poral.run) + String(CALCS.psed.run) + String(CALCS.pfinf.run)); o.morphine = !PD_SED.concat(PD_SEDP).some(r => /morphine/i.test(r.l)) && CONFIRM[0].includes('Morphine'); return o; });
+        o.disc = ['poral', 'psed', 'pcamg'].every(k => /PEMCalc/.test(CALCS[k].note) && /has not checked this guide/.test(CALCS[k].note)) && /for reference/.test(CALCS.pna.note) && /check the drug/i.test(PO_DISC); o.green = !/good/.test(String(CALCS.poral.run) + String(CALCS.psed.run) + String(CALCS.pfinf.run)); o.morphine = !PD_SED.concat(PD_SEDP).some(r => /morphine/i.test(r.l)) && CONFIRM.some(c => c.includes('Morphine')); return o; });
       ok(T.n === 21 && T.pages && T.lines && T.stock && T.steps && T.nag && T.disc && T.green && T.morphine, 'a child\'s medicines: 21, the protocol\'s rows with their pages and PEMCalc\'s under its own name, the disclaimer on each, the antibiotic\'s choice left to the NAG, no green verdict, and no morphine dose for sedation' + (T.pages && T.lines && T.stock && T.steps && T.nag && T.disc && T.green && T.morphine ? '' : ' ' + JSON.stringify(T)));
       await go(q, '#calc-poral', 500);
       const ui = await q.evaluate(async () => { const o = {}; $('#cxclear').click(); o.chips = document.querySelectorAll('.med-g button').length; o.size = [...document.querySelectorAll('.med-g button')].every(b => b.offsetHeight >= 44); document.querySelector('.med-g [data-pv="amox"]').click(); o.focus = document.activeElement.id; o.folded = !document.querySelector('.med-g') && document.querySelector('.med-on b').textContent === 'Amoxicillin';

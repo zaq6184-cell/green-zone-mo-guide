@@ -129,12 +129,12 @@ P['communication'] = {
       'P, problem-solve together: "Let\'s figure this out together." (card)',
       'Never: "You have to wait." or "It\'s not my fault." (card)'],
       next:'waitq'},
-    waitq:{q:'Should this patient be waiting outside at all?', hint:'Do not keep these patients waiting outside the Green Zone (Green Zone Warrior note).', check:'any', items:[
+    waitq:{q:'Is this one of the patients who should not wait outside?', hint:'Do not keep these patients waiting outside the Green Zone (Green Zone Warrior note).', check:'any', items:[
       'Elderly',
       'NSTEMI or ACS',
       'An illness that needs stat medication and monitoring'],
       opts:[['Yes: one of these', 'move'], ['None: the wait itself is the problem', 'explain']]},
-    move:{end:'observe', title:'Move the patient, then explain', items:[
+    move:{end:'neutral', title:'Move the patient, then explain', items:[
       'Send them to the CCA, the rooms in front of R2, the corridor next to R2, or any other zone with space, and tell the designated MA and HO',
       'No space: speak to the EP in charge',
       'Tell the patient and family where they are going, and why (Thompson 1996)'],

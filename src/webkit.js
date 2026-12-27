@@ -11,14 +11,18 @@ const PORT = Number(process.env.PORT) || 8793, URL = `http://localhost:${PORT}/`
 fs.mkdirSync(OUT, {recursive: true});
 const VIEWS = ['#home', '#pathways', '#rules', '#tools', '#calc', '#calc-news2', '#calc-dengue', '#calc-vitals', '#numbers', '#links', '#pharmacy', '#dilution',
   '#renal-colic', '#dengue-cpg', '#asthma--m1', '#xray-guide--wrj', '#abdo-handbook', '#code-blue', '#guidelines', '#new', '#about', '#tour', '#quiz', '#journey', '#intro', '#poster', '#install', '#share', '#search', '#pt-dengue-cpg',
-  '#wounds--db', '#eye-red--chem', '#xray-guide--ank', '#xray-guide--kn', '#xray-guide--wr', '#calc-ottawa', '#nosebleed-ent--nbfa', '#red-flags', '#calc-burns', '#calc-lamax', '#calc-tetanus', '#where', '#calc-tca', '#gz-rules--ivab', '#gz-rules--ivtent', '#gz-rules--ivcca', '#calc-poral', '#calc-psed', '#paeds-oral', '#calc-pews', '#calc-mtsv', '#calc-pfit', '#children--pews', '#mts-2022', '#paeds-scores'];
+  '#wounds--db', '#eye-red--chem', '#xray-guide--ank', '#xray-guide--kn', '#xray-guide--wr', '#calc-ottawa', '#nosebleed-ent--nbfa', '#red-flags', '#calc-burns', '#calc-lamax', '#calc-tetanus', '#where', '#calc-tca', '#gz-rules--ivab', '#gz-rules--ivtent', '#gz-rules--ivcca', '#calc-poral', '#calc-psed', '#paeds-oral', '#calc-pews', '#calc-mtsv', '#calc-pfit', '#children--pews', '#mts-2022', '#paeds-scores', '#arrest', '#calc-drip-norad', '#calc-resus-lysis', '#calc-pino', '#heat-illness', '#scabies--treat', '#hfmd', '#bells-palsy'];
 const PASSES = [['iPhone 13', 'light'], ['iPhone 13', 'dark'], ['iPhone SE', 'light']], PASS = process.env.PASS;
-/* The three passes at the same time in one WebKit (one-browser.js says why one), each in a process and on a port of its own (27 Dec 2026), printed in order */
+/* The three passes at the same time in one WebKit (one-browser.js says why one), each in a process and on a port of its own (27 Dec 2026), printed in order.
+   The engine's Windows build sometimes stops answering its own network for minutes: every picture then stays open, and the one sign is that the X-ray
+   film does not load. A pass with that one problem and no other is run again on its own, in an engine of its own, and both results are printed
+   (28 Dec 2026). Any other problem stands. */
 if (!PASS) {
   require('./one-browser.js').oneBrowser('webkit').then(async srv => {
-    const out = await Promise.all([0, 1, 2].map(i => new Promise(res => { let o = ''; const c = spawn(process.execPath, [__filename], {env:{...process.env, PASS:String(i + 1), PORT:String(PORT + i), WS:srv.wsEndpoint()}}); c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); c.on('close', code => res({o, code})); })));
+    const pass = (i, ws) => new Promise(res => { let o = ''; const c = spawn(process.execPath, [__filename], {env:{...process.env, PASS:String(i + 1), PORT:String(PORT + i), WS:ws}}); c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); c.on('close', code => res({o, code})); });
+    const out = await Promise.all([0, 1, 2].map(i => pass(i, srv.wsEndpoint()))), say = x => console.log(x.o.replace(/^(Safari's engine: no problems|\d+ problem\(s\)|screenshots: .*)\r?\n?/gm, '').trimEnd());
     await srv.close().catch(() => {});
-    out.forEach(x => console.log(x.o.replace(/^(Safari's engine: no problems|\d+ problem\(s\)|screenshots: .*)\r?\n?/gm, '').trimEnd()));
+    for (let i = 0; i < 3; i++){ say(out[i]); if (out[i].code && (out[i].o.match(/^  - .*$/gm) || []).join() === '  - the wrist film did not load'){ console.log('  the engine\'s network had stopped, with the requests above still open. The same pass again, on its own:'); out[i] = await pass(i, ''); say(out[i]); } }
     const bad = out.filter(x => x.code || !/Safari's engine: no problems/.test(x.o)).length;
     console.log(bad ? bad + ' pass(es) with problems' : 'Safari\'s engine: no problems'); console.log('screenshots: ' + OUT); process.exit(bad ? 1 : 0);
   }).catch(e => { console.error(e); process.exit(1); });
