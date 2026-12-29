@@ -79,6 +79,11 @@ if (!PASS) {
       await p.evaluate(() => { const i = document.querySelector('.xf img'); if (i) i.scrollIntoView({block:'center'}); });
       const film = await p.waitForFunction(() => { const i = document.querySelector('.xf img'); return !!i && i.naturalWidth > 0; }, null, {timeout:6000}).then(() => true).catch(() => false);
       if (!film) bad.push('the wrist film did not load');
+      /* 29 Dec 2026: a reduction on real bones plays, and the film is on the frame the page says */
+      await p.evaluate(() => { location.hash = '#dislocations--pulm1'; }); await p.waitForTimeout(600); await p.tap('#cur [data-dis-step="1"]');
+      const dis = await p.waitForFunction(() => { const f = document.querySelector('#cur [data-dis]'), v = f && f.querySelector('.dis-v'); return !!v && f.classList.contains('dis-on') && +f.dataset.f > DIS.pulled_pron.steps[1][0]; }, null, {timeout:15000}).then(() => true).catch(() => false);
+      if (!dis) bad.push('the pulled elbow film did not play');
+      if (shots) await p.screenshot({path: path.join(OUT, `${scheme}-pulled-elbow.png`)});
       /* No tile loop stays attached on a page that is no longer shown (18 Nov 2026) */
       const vids = await p.evaluate(() => [...document.querySelectorAll('video')].filter(v => v.currentSrc || v.getAttribute('src')).map(v => ({src:(v.currentSrc || v.getAttribute('src')).split('/').slice(-2).join('/'), ns:v.networkState, hidden:!!v.closest('[hidden]'), tile:!!v.closest('.tm')})));
       if (vids.some(v => v.tile && v.hidden)) bad.push('a tile loop is still attached on a page no longer shown: ' + vids.filter(v => v.tile && v.hidden).map(v => v.src).join(', '));

@@ -14,8 +14,8 @@ const fs = require('fs');
 const path = require('path');
 
 const dir = path.resolve(process.argv[2] || path.join(__dirname, 'parts'));
-const parts = ['data.js', 'data2.js', 'data3.js', 'data4.js', 'data5.js', 'data6.js', 'data7.js', 'data8.js', 'data9.js', 'data10.js', 'data11.js', 'data12.js', 'data13.js', 'data14.js', 'data15.js', 'data16.js', 'data17.js', 'data18.js', 'data19.js', 'data20.js', 'data21.js', 'data22.js', 'data23.js', 'data24.js', 'data25.js', 'data26.js', 'data27.js', 'data28.js', 'data30.js', 'data31.js', 'data32.js', 'data33.js', 'data34.js', 'data35.js', 'data36.js', 'data37.js', 'data38.js', 'data39.js', 'data40.js', 'data41.js', 'data42.js', 'data43.js', 'data44.js', 'data45.js', 'data46.js', 'data47.js', 'data48.js', 'data49.js', 'data50.js'].filter(f => fs.existsSync(path.join(dir, f)));
-const src = parts.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nmodule.exports = P; module.drip = DRIP; module.resus = RESUS; module.rxd = RXD; module.edrx = EDRX; module.see = SEE;';
+const parts = ['data.js', 'data2.js', 'data3.js', 'data4.js', 'data5.js', 'data6.js', 'data7.js', 'data8.js', 'data9.js', 'data10.js', 'data11.js', 'data12.js', 'data13.js', 'data14.js', 'data15.js', 'data16.js', 'data17.js', 'data18.js', 'data19.js', 'data20.js', 'data21.js', 'data22.js', 'data23.js', 'data24.js', 'data25.js', 'data26.js', 'data27.js', 'data28.js', 'data30.js', 'data31.js', 'data32.js', 'data33.js', 'data34.js', 'data35.js', 'data36.js', 'data37.js', 'data38.js', 'data39.js', 'data40.js', 'data41.js', 'data42.js', 'data43.js', 'data44.js', 'data45.js', 'data46.js', 'data47.js', 'data48.js', 'data49.js', 'data50.js', 'data51.js', 'data52.js'].filter(f => fs.existsSync(path.join(dir, f)));
+const src = parts.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nmodule.exports = P; module.drip = DRIP; module.resus = RESUS; module.rxd = RXD; module.edrx = EDRX; module.see = SEE; module.dis = DIS;';
 const m = {exports: {}};
 new Function('module', src)(m);
 const P = m.exports;
@@ -87,6 +87,16 @@ Object.entries(m.see).forEach(([s, l]) => {
     (links || []).forEach(([u, by, kind, mins]) => { if (!/^https:\/\/[\w.-]+\//.test(u) || seen.has(u + name)) errs.push(`see it done ${s}: bad or repeated link ${u}`); seen.add(u + name); if (!by || !/^(video|animation|pictures)$/.test(kind)) errs.push(`see it done ${s}: ${u} needs its site and kind`); if (mins && !/^\d+:\d\d$/.test(mins)) errs.push(`see it done ${s}: length "${mins}"`); });
     (pics || []).forEach(p => { if (p.length !== 6 || !/^https:\/\//.test(p[3]) || !fs.existsSync(path.join(__dirname, '..', 'app', 'see', p[0] + '.webp'))) errs.push(`see it done ${s}: picture ${p[0]}`); }); });
 });
+
+/* The dislocations drawn on real bones (data51.js, from joint-spec.json): each film is there, is shown on a step, and its steps cover every frame once */
+{ const DIS = m.dis, figs = new Set(); Object.entries(P).forEach(([id, p]) => Object.entries(p.nodes || {}).forEach(([k, n]) => { if (/^dis-/.test(n.fig || '')){ figs.add(n.fig.slice(4)); if (!DIS[n.fig.slice(4)]) errs.push(`${id}--${k}: no drawing ${n.fig}`); } }));
+  const spec = JSON.parse(fs.readFileSync(path.join(__dirname, 'joint-spec.json'), 'utf8'));
+  Object.entries(spec).forEach(([k, s]) => { if (k[0] === '_') return; const d = DIS[k]; if (!d) return errs.push(`drawing ${k}: not packed (joint-pack.py)`);
+    if (!figs.has(k)) errs.push(`drawing ${k}: on no step`);
+    const f = path.join(__dirname, '..', 'app', 'dis', k + '.mp4'); if (!fs.existsSync(f) || fs.statSync(f).size !== d.b) errs.push(`drawing ${k}: film missing or not the packed one`);
+    const S = d.types ? d.types.map(x => [x[2], x[3]]) : d.steps; S.forEach((x, i) => { if (x[0] !== (i ? S[i - 1][1] + 1 : 0) || x[1] < x[0]) errs.push(`drawing ${k}: step ${i + 1} does not follow`); }); if (S[S.length - 1][1] !== d.n - 1) errs.push(`drawing ${k}: the steps do not reach the last frame`);
+    (s.steps || []).forEach((x, i) => { if (x[1] !== d.steps[i][2]) errs.push(`drawing ${k}: step ${i + 1} differs from joint-spec.json`); if (!x[2].length) errs.push(`drawing ${k}: step ${i + 1} has no source row`); });
+    if ((s.np || []).join() !== d.np.join() || (s.say || '') !== (d.say || '')) errs.push(`drawing ${k}: a note differs from joint-spec.json`); if (s.say && !(s.sr || []).length) errs.push(`drawing ${k}: its warning has no source row`); }); }
 
 console.log(Object.keys(P).length + ' entries; rules: ' + Object.values(P).filter(p => p.grp === 'rules').length);
 console.log(errs.length ? errs.join('\n') : 'no errors');

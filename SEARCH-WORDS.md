@@ -144,6 +144,9 @@ Search words only (rule 8): each points at the guide's own words and says nothin
 | aggressive or violent patient, mengamuk | behavioural disturbance | |
 | severe headache, sakit kepala teruk | red flags, headache | |
 | fever | dengue first | |
+| foosh, fell on (an) outstretched hand (29 Dec 2026) | wrist fracture | |
+| siku, bahu, jari, pinggul, lutut or rahang terkehel; tempurung lutut; rahang (29 Dec 2026) | elbow, shoulder, finger, hip, knee or jaw dislocation; kneecap; jaw | |
+| mulut tak boleh tutup; mouth stuck open, cannot close mouth, mouth won't close (30 Dec 2026) | jaw dislocation | |
 | dada sakit; scald, scalded; luka; terkehel, popped out; batuk berdarah; anak | chest pain; burn; wound; dislocation; haemoptysis; child | |
 | tertelan duit syiling, tertelan bateri | swallowed coin, swallowed battery | |
 | fitting now, still fitting, status epilepticus | the child's seizure drug doses | the guide has no adult seizure page |
@@ -200,4 +203,4 @@ Search words only (rule 8). For Krishna's eye.
 
 The new pages hold no everyday word among their own search words: tried beside the list, "penyakit kencing manis" had opened heat illness, "lemah kaki" facial weakness, "run over by car" heat illness and "hand infection" HFMD.
 
-**Measured** (right page first, and in the top three): 40 new searches written before the topics went in and before any word was added: 35 and 37 on the first try, 40 and 40 now. The seven older lists keep their marks, none lost.
+**Measured** (right page first, and in the top three): 40 new searches written before the topics went in and before any word was added: 35 and 37 on the first try, 40 and 40 now. The seven older lists keep their marks, none lost. 45 searches for the dislocations round (29 Dec 2026), their pages set down before scoring: 42 and 45 on the first try, 43 and 45 now; the eight older lists keep their marks. A pain on its own ("jaw pain", "heel pain", "sakit lutut") no longer opens the dislocation page before the pages for pain, the heart and gout.

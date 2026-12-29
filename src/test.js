@@ -21,16 +21,16 @@ const guardRe = k => GUARD && GUARD[k] ? GUARD[k].map(s => s.replace(/[.*+?^${}(
 const root = path.resolve(process.argv[2] || path.join(__dirname, '..', 'app'));
 const out = path.resolve(process.argv[3] || path.join(__dirname, 'shots'));
 const PORT = Number(process.env.PORT) || 8765;
-/* Thirteen parts that need nothing from each other (27 Dec 2026): desktop (1; 6 from the 21 Nov 2026 round on; 7, the calculators; 8, the printed
+/* Fourteen parts that need nothing from each other (27 Dec 2026): desktop (1; 6 from the 21 Nov 2026 round on; 7, the calculators; 8, the printed
    pages, memos, drug lists and starter pack); the phone by day (2, and 5 from
    the vibration checks on); the phone by night, the tablet, the tour and the web app (3); the rounds since 23 Nov 2026 (4); and the faults the review of 27 Dec 2026 found, in the calculators and the pathways (9) and in use (10), both in
-   test-review.js; and in test-live.js the drips and resuscitation drugs (11) the arrest clock, the patient's note and the alerts' file (12) and the clock under real touches (13). "node test.js" runs them at the same time, each in its own process on its own ports (PORT, +10, up to +120), in contexts of their own inside one browser (one-browser.js says why one), and prints them in order with one result; PART=2 runs one
+   test-review.js; and in test-live.js the drips and resuscitation drugs (11) the arrest clock, the patient's note and the alerts' file (12) and the clock under real touches (13); and the dislocations on real bones (14), in test-dis.js. "node test.js" runs them at the same time, each in its own process on its own ports (PORT, +10, up to +130), in contexts of their own inside one browser (one-browser.js says why one), and prints them in order with one result; PART=2 runs one
    part, ONLY=12,13 those parts at the same time, PART=all runs them one after another in this process, as before. */
 const PART = process.env.PART || '';
 if (!PART){
   const {spawn} = require('child_process'), {oneBrowser} = require('./one-browser.js'), t0 = Date.now(), got = [];
   oneBrowser('chromium').then(srv => {
-  const queue = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], run = n => new Promise(res => {
+  const queue = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], run = n => new Promise(res => {
     const c = spawn(process.execPath, [__filename, ...process.argv.slice(2)], {env:{...process.env, PART:String(n), PORT:String(PORT + (n - 1) * 10), WS:srv.wsEndpoint()}});
     let o = ''; c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); c.on('close', code => { got[n - 1] = {o, code, s:Math.round((Date.now() - t0) / 1000)}; res(); });
   }), lane = async () => { while (queue.length) await run(queue.shift()); };
@@ -107,6 +107,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   if (part(11)) await require('./test-live.js').drips({b, U, PORT, root, ok, go, pic});
   if (part(12)){ const L = require('./test-live.js'), X = {b, U, PORT, root, ok, go, pic}; await L.clock(X); await L.alerts(X); }
   if (part(13)) await require('./test-live.js').touch({b, U, PORT, root, ok, go, pic});
+  if (part(14)) await require('./test-dis.js').dis({b, U, PORT, root, ok, go, pic});
   if (part(1)){
   /* ---------- Desktop, light ---------- */
   p = await mk({viewport:{width:1366, height:900}, colorScheme:'light'}, 'desk');
@@ -1163,7 +1164,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await go(p, '#mau-admission', 450);
     ok(await p.evaluate(() => [...document.querySelectorAll('#run [role="tab"], #run .ptab-bar button')].some(x => /2025 criteria/.test(x.textContent)) && /2025 criteria tab/.test(P['mau-admission'].nodes.crit.hint)), 'MAU: the 2025 criteria from General Medicine are a dated tab beside the 2022 checklist');
     ok(await p.evaluate(() => P['gz-rules'].nodes.gzm.opts.length === 13 && P['yellow-zone'].nodes.hd && P['abdominal-pain'].dept.some(d => /Bil\. 9\/2024/.test(d.src) && d.fig === 'memo-kpk-ectopic') && P['infection-alerts'].nodes.nipah.fig === 'memo-2026-nipah'
-      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 29 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
+      && CONFIRM.some(c => c.includes('21 Nov 2026')) && V8.find(v => /^Department memos and letters/.test(v[0]))[3].includes('#blood-tests') && APP_VER === 'Version 8, updated 30 Dec 2026'), 'the two older memos, haemodialysis, the 2024 ectopic circular, the Nipah memo, Still to confirm, What\'s new and the version line are in place');
     ok(await p.evaluate(() => Object.entries({'measles':'#infection-alerts', 'campak':'#infection-alerts', 'dispatch book':'#blood-tests', 'winspirin':'#prescribing', 'phq-9':'#referral-rules'}).every(([q, h]) => { const r = findMore(q), a = (r.r || r)[0]; return !!a && a.href.startsWith(h); })), 'search: measles, campak, dispatch book, winspirin and PHQ-9 open their new steps');
     if (guardRe('announcements')) { const re = new RegExp(guardRe('announcements')), art = fs.readFileSync(path.join(__dirname, '..', 'green-zone-pathways.html'), 'utf8'), idx = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
       ok(!re.test(art) && !re.test(idx) && await p.evaluate(r => !new RegExp(r).test(JSON.stringify(P) + JSON.stringify(MEMOS) + document.body.textContent), guardRe('announcements')), 'no patient, password, link or registration number from these documents is anywhere in the guide, page or data'); }
@@ -1191,7 +1192,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await go(p, '#home', 400);
     ok(await p.evaluate(() => AX.state === 'idle' && !spinReady.has('route')), 'the antidotes and the 3D route download nothing before they are needed, idle drawing included');
     /* Antidotes: loaded on first open, every entry, headings in printed order, doubtful lines marked, in the drug card */
-    await go(p, '#antidotes', 1200);
+    await go(p, '#antidotes', 1200); await p.waitForFunction(() => document.querySelector('#axl .ax'), null, {timeout:20000}).catch(() => {}); /* waits for the list, however long the file takes */
     const ax = await p.evaluate(() => { const q = document.querySelector('#axq'), out = {cards:document.querySelectorAll('#axl .ax').length};
       q.value = 'naloxone'; q.dispatchEvent(new Event('input'));
       const o = document.querySelector('#axl .ax[open]'); out.heads = o ? [...o.querySelectorAll('.ax-f h3')].map(h => h.textContent) : []; /* h3 since 25 Nov 2026: no level skipped under the banner's h2 */
@@ -1204,7 +1205,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
       out.store = Object.keys(localStorage).filter(k => /ax|antidote/i.test(k));
       q.value = ''; q.dispatchEvent(new Event('input')); return out; });
     ok(ax.cards === 38 && ax.heads.includes('Dosage and administration') && !ax.heads.some(h => /^references?$/i.test(h)) && /3000-6000mg\/kg\/dose/.test(ax.cal) && ax.para.some(n => /N-ACETYLCYSTEINE/.test(n)) && ax.src && ax.card && !ax.store.length && await p.evaluate(() => AX.state === 'ready'),
-      'antidotes: 38 entries load on first open, headings as printed, the calcium gluconate maximum marked, found by poison, in the drug card, nothing stored' + (ax.cards === 38 ? '' : ' ' + JSON.stringify(ax)));
+      'antidotes: 38 entries load on first open, headings as printed, the calcium gluconate maximum marked, found by poison, in the drug card, nothing stored ' + JSON.stringify(ax).slice(0, 600));
     /* Abbreviations: the list loads on first need; a search that is exactly an abbreviation shows it above the results */
     await go(p, '#abbreviations', 1200);
     const kb = await p.evaluate(() => { const q = document.querySelector('#kbq'); q.value = 'mso4'; q.dispatchEvent(new Event('input'));
@@ -1234,10 +1235,10 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     ok(await p.evaluate(() => document.querySelectorAll('#cur button.opt').length === 6), 'the CT brain notes open on their six topics');
     /* The 3D route: the first view lazily, the rest on the first turn, labels on the scene's own points */
     await go(p, '#journey', 800);
-    await p.evaluate(() => document.querySelector('#jspin [data-spin]').scrollIntoView({block:'center'})); await p.waitForTimeout(500);
+    await p.evaluate(() => document.querySelector('#jspin [data-spin]').scrollIntoView({block:'center'})); await p.waitForFunction(() => { const i = document.querySelector('#jspin .spin-img'); return i.complete && i.naturalWidth; }, null, {timeout:20000}).catch(() => {}); /* waits for the picture, not for half a second (29 Dec 2026) */
     ok(await p.evaluate(() => !spinReady.has('route') && document.querySelector('#jspin .spin-img').complete), 'the 3D route shows its first view and loads the turntable only when turned');
     const sp = await p.evaluate(async () => { const f = document.querySelector('#jspin [data-spin]'), r = f.querySelector('[data-spin-yaw]');
-      r.value = 6; r.dispatchEvent(new Event('input', {bubbles:true})); await new Promise(z => setTimeout(z, 1200));
+      r.value = 6; r.dispatchEvent(new Event('input', {bubbles:true})); for (let n = 0; n < 100 && !f.classList.contains('spin-ready'); n++) await new Promise(z => setTimeout(z, 200)); await new Promise(z => setTimeout(z, 700));
       const at = SPIN.route.at[6][1][0], pin = f.querySelector('[data-spin-pin="0"]');
       const out = {i:+f.dataset.i, ready:f.classList.contains('spin-ready'), left:pin.style.left, want:(at[0] / SPIN.route.w * 100).toFixed(2) + '%', pins:f.querySelectorAll('.spin-pin').length};
       pin.click(); out.info = f.querySelector('.spin-info h4') ? f.querySelector('.spin-info h4').textContent : ''; return out; });
@@ -1892,13 +1893,13 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
           const i = r.findIndex(h => ok.some(o => h === '#' + o || h.startsWith('#' + o + '--')));
           return i < 0 ? 99 : i + 1;
         };
-        return {own:sets.own.map(x => [x[0], one(x)]), heldout:sets.heldout.map(x => [x[0], one(x)]), fresh:sets.fresh.map(x => [x[0], one(x)]), dec7:sets.dec7.map(x => [x[0], one(x)]), dec26:sets.dec26.map(x => [x[0], one(x)]), dec27:sets.dec27.map(x => [x[0], one(x)]), resus:sets.resus.map(x => [x[0], one(x)]), dec28:sets.dec28.map(x => [x[0], one(x)])};
-      }, {own:SS.own, heldout:SS.heldout, fresh:SS.fresh, dec7:SS.dec7, dec26:SS.dec26, dec27:SS.dec27, resus:SS.resus, dec28:SS.dec28});
-      for (const k of ['own', 'heldout', 'fresh', 'dec7', 'dec26', 'dec27', 'resus', 'dec28']){
+        return {own:sets.own.map(x => [x[0], one(x)]), heldout:sets.heldout.map(x => [x[0], one(x)]), fresh:sets.fresh.map(x => [x[0], one(x)]), dec7:sets.dec7.map(x => [x[0], one(x)]), dec26:sets.dec26.map(x => [x[0], one(x)]), dec27:sets.dec27.map(x => [x[0], one(x)]), resus:sets.resus.map(x => [x[0], one(x)]), dec28:sets.dec28.map(x => [x[0], one(x)]), dec29:sets.dec29.map(x => [x[0], one(x)])};
+      }, {own:SS.own, heldout:SS.heldout, fresh:SS.fresh, dec7:SS.dec7, dec26:SS.dec26, dec27:SS.dec27, resus:SS.resus, dec28:SS.dec28, dec29:SS.dec29});
+      for (const k of ['own', 'heldout', 'fresh', 'dec7', 'dec26', 'dec27', 'resus', 'dec28', 'dec29']){
         const r1 = rank[k].filter(x => x[1] === 1).length, r3 = rank[k].filter(x => x[1] <= 3).length;
         ok(r1 >= SS.floor[k][0] && r3 >= SS.floor[k][1], `search review (${k}, ${rank[k].length} searches): ${r1} right first and ${r3} in the top three, at least ${SS.floor[k][0]} and ${SS.floor[k][1]}`);
       }
-      const all = new Map([...rank.own, ...rank.heldout, ...rank.fresh, ...rank.dec7, ...rank.dec26, ...rank.dec27, ...rank.resus, ...rank.dec28]), lost = [...SS.first, ...SS.first27].filter(q => all.get(q) !== 1);
+      const all = new Map([...rank.own, ...rank.heldout, ...rank.fresh, ...rank.dec7, ...rank.dec26, ...rank.dec27, ...rank.resus, ...rank.dec28, ...rank.dec29]), lost = [...SS.first, ...SS.first27].filter(q => all.get(q) !== 1);
       ok(lost.length === 0, 'search review: every search right first on 30 Nov, 7 Dec or 27 Dec 2026 still is' + (lost.length ? ': ' + lost.map(q => q + ' (' + all.get(q) + ')').join(', ') : ''));
       /* A drug typed on its own: the guide's pages first, the child's row after them and only for the medicine named; with a child it leads */
       const bare = await aq.evaluate(() => { const bad = [], go = q => { const kw = findMore(q), s = smartFind(q, kw); return s ? s.r : kw.r; };
@@ -2260,7 +2261,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   {
     const q = await mk({viewport:{width:1366, height:900}, colorScheme:'light'}, 'tour');
     const vid = () => q.evaluate(() => { const v = document.querySelector('#vid'); return {src:v.getAttribute('src'), cover:v.getAttribute('poster'), t:v.currentTime, paused:v.paused, rs:v.readyState}; });
-    const plays = (from, src = 'media/green-zone-explainer-720p.mp4') => q.waitForFunction(([f, s]) => { const v = document.querySelector('#vid'); return v.getAttribute('src') === s && !v.paused && v.readyState >= 3 && v.currentTime >= f; }, [from, src], {timeout:12000, polling:100}).then(() => true, () => false);
+    const plays = (from, src = 'media/green-zone-explainer-720p.mp4') => q.waitForFunction(([f, s]) => { const v = document.querySelector('#vid'), a = v.getAttribute('src'); return (a === s || /^blob:/.test(a)) && !v.paused && v.readyState >= 3 && v.currentTime >= f; }, [from, src], {timeout:30000, polling:100}).then(() => true, () => false);
     await q.goto(U + '#tour', {waitUntil:'networkidle'}); await q.waitForTimeout(1500);
     await q.evaluate(() => { document.querySelector('#vid').muted = true; });
     let s = await vid();
@@ -2296,8 +2297,13 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     s = await vid();
     ok(s.src === 'media/green-zone-explainer-720p.mp4' && s.cover === 'media/explainer-poster.webp' && s.rs === 0 && !q.films.slice(n).includes('/media/green-zone-explainer-720p.mp4'), 'tour: day colours while paused: the day film and cover go in, with nothing downloaded');
     ok(await q.evaluate(t => JSON.parse(localStorage.getItem('gz-tour-pos')) >= Math.floor(t) - 3 && +(document.querySelector('#chaps [aria-current="true"]') || {dataset:{ch:-1}}).dataset.ch === [...document.querySelectorAll('#chaps [data-t]')].filter(b => +b.dataset.t <= t).length - 1, t2), 'tour: and the saved place and the lit chapter are kept');
-    await q.evaluate(() => document.querySelector('#vid').play().catch(() => {}));
-    ok(await plays(t2 - .5), 'tour: play goes on from the same place');
+    /* the reason is kept in the check's words: it failed twice in full runs on 29 Dec 2026 and never alone */
+    const pe = await q.evaluate(() => Promise.race([document.querySelector('#vid').play().then(() => 'played', e => e.name + ': ' + e.message), new Promise(r => setTimeout(r, 25000, 'no answer in 25 s'))]));
+    ok(await plays(t2 - .5), 'tour: play goes on from the same place (' + pe + ' ' + JSON.stringify(await vid()) + ' ' + await q.evaluate(() => { const v = document.querySelector('#vid'); return [v.networkState, v.error && v.error.message, v.buffered.length, v.seeking].join(); }) + ' from ' + t2 + ')');
+    /* a film the signal breaks off is fetched whole and goes on from the same second (29 Dec 2026: it had begun again at the start) */
+    const t3 = (await vid()).t; await q.evaluate(() => document.querySelector('#vid').dispatchEvent(new Event('error')));
+    const whole = await q.waitForFunction(f => { const v = document.querySelector('#vid'); return /^blob:/.test(v.getAttribute('src')) && !v.paused && v.readyState >= 3 && v.currentTime >= f && v.currentTime < f + 25; }, t3 - .5, {timeout:30000, polling:100}).then(() => true, () => false);
+    ok(whole, 'tour: a film that breaks off is loaded whole and goes on from the same place ' + JSON.stringify([t3, await vid()]));
     await q.evaluate(() => document.querySelector('#vid').pause());
     await q.screenshot({path:out + '/d-tour-played.png'});
     await q.context().close();
@@ -3097,7 +3103,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     ok(/Surat Pekeliling Ketua Pengarah Kesihatan Bil\.4\/2024/.test(kb.t) && /19 April 2024/.test(kb.t) && !/prints no issuer/.test(kb.t) && kb.a && kb.c, 'abbreviations: the source line names circular Bil.4/2024 of 19 April 2024 with its link, and Still to confirm keeps only the do-not-use list');
 
     /* What's new: one round naming every entry whose content changed */
-    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 29 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && (W => !!W && W[2][0][0] === '#where')(V8.find(r => /^Where next at HKL/.test(r[0]))) && V8.some(r => /^Easier to read/.test(r[0])) && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
+    ok(await q.evaluate(() => APP_VER === 'Version 8, updated 30 Dec 2026' && (R => R && ['#asthma-cpg', '#infection-alerts', '#cellulitis', '#pneumonia', '#animal-bites', '#renal-colic', '#diabetic-foot-cpg'].every(h => R[3].includes(h)) && R[3].every(h => !!P[h.slice(1)]))(V8.find(r => /^Current alerts/.test(r[0]))) && (W => !!W && W[2][0][0] === '#where')(V8.find(r => /^Where next at HKL/.test(r[0]))) && V8.some(r => /^Easier to read/.test(r[0])) && V8.some(r => /^The dilution guide, one tap away/.test(r[0])) && V8.some(r => /^A drug list you can open/.test(r[0])) && V8.some(r => /^Search that reads numbers/.test(r[0])) && V8.some(r => /^Three national CPGs, a longer quiz/.test(r[0])) && V8.some(r => /^Alerts you can explore/.test(r[0])) && V8.some(r => /^Search that knows the words you type/.test(r[0])) && (F => F && F[2].every(([h]) => /^#(calc-)?[a-z-]+$/.test(h)))(V8.find(r => /^Four Green Zone topics/.test(r[0])))), 'What\'s new: the 26 Nov 2026 round names the seven entries whose content changed');
     await ctx.close();
 
     /* On a wide screen the card shows each source's full name, the pill's full label and every line in full */
@@ -3150,7 +3156,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await q.click('#jlisten');
     await q.waitForFunction(() => !voice.paused && voice.currentTime > 0, null, {timeout:8000}).catch(() => {});
     const j1 = await q.evaluate(() => { const g = JSTOPS_AUDIO.en.s[1]; return {i:voice.dataset.i, blob:/^blob:/.test(voice.src), t:voice.currentTime, at:g.at, end:g.at + g.dur, cap:document.querySelector('#jcap').textContent.trim(), first:(JOURNEY[1].say.match(/[^.?!]+[.?!]+/g) || [JOURNEY[1].say])[0].trim()}; });
-    ok(j1.i === '1' && j1.blob && j1.t >= j1.at - .05 && j1.t < j1.end && got.length === 1 && got[0] === 'stops-en.mp3', 'journey: Listen fetches the English file once and plays stop 2 from its own offset, from a blob' + (j1.t >= j1.at - .05 ? '' : ' ' + JSON.stringify(j1)));
+    ok(j1.i === '1' && j1.blob && j1.t >= j1.at - .05 && j1.t < j1.end && got.length === 1 && got[0] === 'stops-en.mp3', 'journey: Listen fetches the English file once and plays stop 2 from its own offset, from a blob ' + JSON.stringify([j1.i, j1.blob, j1.t, j1.at, j1.end, got]));
     /* captions follow the segment's own clock: at about two thirds in, the caption is the sentence that time points to */
     const parts = await q.evaluate(() => JOURNEY[1].say.match(/[^.?!]+[.?!]+/g) || [JOURNEY[1].say]);
     await q.waitForFunction(() => voice.currentTime - JSTOPS_AUDIO.en.s[1].at > JSTOPS_AUDIO.en.s[1].dur * .65 || voice.paused, null, {timeout:8000}).catch(() => {});
@@ -3224,7 +3230,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await go(whq, '#perio-cpg--sys', 400); await whq.tap('#cur .checks label'); await whq.waitForTimeout(200);
     const px = await whq.evaluate(() => ({s:document.querySelectorAll('#cur button.opt.sugg').length, bar:document.querySelector('#ansbar') ? document.querySelector('#ansbar').hidden : true}));
     ok(px.s === 0 && px.bar, 'a tick on a checklist with three answers points to none of them (fever alone no longer offers "life threatening")');
-    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.keys(P).filter(k => P[k].isnew).sort().join() === 'bells-palsy,heat-illness,hfmd,scabies' && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the newest rounds\' entries; the quiz says 18 or over');
+    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.keys(P).filter(k => P[k].isnew).sort().join() === 'bells-palsy,dislocations,heat-illness,hfmd,scabies' && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the newest rounds\' entries; the quiz says 18 or over');
     /* The code check of 13 Dec 2026: hands-free, the dengue verdict, burns, 0 ml, and the typing guards */
     const hfp = await whq.evaluate(() => { const say = (i, k, t) => { const n = P[i].nodes[k], r = hfPick(t, n); return r ? (r.cmd || n.opts[r.i][0]) : null; };
       const wrong = [], WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];

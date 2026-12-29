@@ -10,7 +10,7 @@
   const addLinks = (n, l) => { if (n) n.links = [...(n.links || []), l]; };
 
   /* ---------- Discharge at own risk: the MOH procedure (Director General's circular Bil. 24/2021) ---------- */
-  add('kpk-aor', {kind:'MOH circular', ref:'Surat Pekeliling KPK Bil. 24/2021, KKM.600-1/4/20 JLD 3 (50)', date:'13 Dec 2021',
+  add('kpk-aor', {kind:'MOH circular', web:true, /* its 13 pages are not in the claude.ai copy, which may hold 511 files: there they open from the web app (29 Dec 2026) */ ref:'Surat Pekeliling KPK Bil. 24/2021, KKM.600-1/4/20 JLD 3 (50)', date:'13 Dec 2021',
     t:'Prosedur mengenai pesakit yang ingin discaj dari hospital atas risiko sendiri',
     pages:[[1, 'Letter, p1'], [2, 'Letter, p2'], [3, 'Letter, p3'], [4, 'Procedure 1'], [5, 'Procedure 2'], [6, 'Procedure 3'], [7, 'Procedure 4'], [8, 'Procedure 5'], [9, 'Procedure 6'], [10, 'Procedure 7'], [11, 'Borang A, p1'], [12, 'Borang A, p2'], [13, 'AOR checklist']],
     cap:'The circular as circulated, a page at a tap: the covering letter, the procedure (printed pages 1 to 7) and its two blank forms. The signature, an e-mail address and the handwritten notes are covered; the distribution lists are left out.'});

@@ -1149,7 +1149,7 @@ const SH_SP = 'St Emlyn\'s, FRCEM revision guide: procedure stations', SH_SN = '
 const SH_MOH = 'MOH Standard Practice Guidelines for Assistant Medical Officers in Emergency Medicine and Trauma Services (Nov 2023), Chapter 18, pp 44 to 45, and Appendix 16, p101';
 const SH_DEPT = 'Department: joint dislocation reminder, 26 Jun 2023; Orthopaedic Department letter, 17 Jan 2018; orthopaedic referral memo HKL/JK/98/188/3(8)24, 17 May 2024 (the guide\'s referral rules).';
 const SH_DEPT_LINE = 'The department: every joint dislocation, the shoulder included, goes to the ortho MO on call 1 or 2, before or after reduction, not to the orthopaedic clinic';
-const SH_DOSE = 'the department\'s dosing and dilution guide (3rd ed., Jan 2026), printed pp 105 and 125; MOH, Pain Management in Emergency & Trauma Department, 2nd ed., 2020, printed pp 28, 37 and 40 (in the guide\'s own words: its copyright reserves all rights); RCEM Best Practice Guideline, Procedural Sedation in the Emergency Department (Aug 2022), p31; ' + SH_RP + '. Doses read 24 Dec 2026';
+const SH_DOSE = 'the department\'s dosing and dilution guide (3rd ed., Jan 2026), printed pp 105 and 125; MOH, Pain Management in Emergency & Trauma Department, 2nd ed., 2020, printed pp 31, 37 and 40 (in the guide\'s own words: its copyright reserves all rights); RCEM Best Practice Guideline, Procedural Sedation in the Emergency Department (Aug 2022), p31; ' + SH_RP + '. Doses read 24 Dec 2026';
 const SH_REF = [['#referral-rules--orthoc','Refer to the orthopaedic team on call'],['#referral-rules--ortho','Orthopaedics: on call or clinic?']];
 const SH_XR = [['#xray-guide--sh','Shoulder films: two views'],['#xray-guide--sh2','Where is the humeral head? (the shoulder in 3D)'],['#xray-guide--sh3','Do not miss a posterior dislocation']];
 
@@ -1165,7 +1165,7 @@ P['shoulder-dislocation'] = {
       ['Nerves and vessels: before and after','nv'],
       ['Films: before and after','film'],
       ['Pain relief and sedation: what the sources print','sed'],
-      ['Reduction techniques: background from the sources','tech'],
+      ['Reduction techniques: see each one move','tech'],
       ['After reduction: sling, follow-up, recurrence','aft'],
       ['Refer: the department\'s route','ref']]},
 
@@ -1219,7 +1219,7 @@ P['shoulder-dislocation'] = {
       'After reduction: a film to confirm it (WikEM)',
       'A normal film with a strong clinical concern: treat on clinical grounds (RCEM)',
       esrc22(SH_WA + '; ' + SH_WS + '; ' + SH_R + '; ' + SH_RN)], next:'noq'},
-    noq:{check:'any', q:'Any of WikEM\'s reasons to involve orthopaedics before or instead of an ED reduction?', hint:'WikEM\'s anterior dislocation page. Whether an anterior dislocation with a fracture may be reduced in the ED is not in the sources read: WikEM lists a humeral neck or shaft fracture as a contraindication to closed reduction only on its inferior dislocation page. The department refers every dislocation to the on-call orthopaedic team either way. ' + esrc22(SH_WA + '; ' + SH_WI),
+    noq:{check:'any', q:'Any of WikEM\'s reasons to involve orthopaedics before or instead of an ED reduction?', hint:'WikEM\'s anterior dislocation page. With a fracture: a greater tuberosity fracture alone may be reduced under sedation, a surgical neck fracture not in the ED (one Irish ED audit, 2026; see Before you reduce). WikEM lists a humeral neck or shaft fracture as a contraindication to closed reduction only on its inferior dislocation page. The department refers every dislocation to the on-call orthopaedic team either way. ' + esrc22(SH_WA + '; ' + SH_WI),
       items:['Dislocated for over 4 weeks (chronic)','Dislocated for 3 to 4 weeks','An associated humeral fracture','A subacute dislocation','A reduction that has failed'],
       opts:[['One or more','noed'],['None','ref']]},
     noed:{end:'refer', title:'Shoulder dislocation: WikEM involves orthopaedics', items:[
@@ -1227,7 +1227,7 @@ P['shoulder-dislocation'] = {
       'Dislocated for 3 to 4 weeks: reduce only with orthopaedics, and likely in theatre (WikEM)',
       'An associated humeral fracture, a subacute dislocation, or a reduction by the emergency physician that has failed: WikEM indicates an orthopaedic consult',
       SH_DEPT_LINE],
-      links:[...SH_REF, SH_XR[0]], gap:SH_DEPT + ' ' + esrc22(SH_WA) + ' WikEM\'s pages give over 4 weeks, 3 to 4 weeks and (posterior) over 3 weeks: the cut-off is under Still to confirm. Not in the sources read: whether an anterior dislocation with a fracture may be reduced in the ED.'},
+      links:[...SH_REF, SH_XR[0]], gap:SH_DEPT + ' ' + esrc22(SH_WA) + ' WikEM\'s pages give over 4 weeks, 3 to 4 weeks and (posterior) over 3 weeks: the cut-off is under Still to confirm. With a fracture: see Before you reduce; the department\'s choice is under Still to confirm.'},
     ref:{end:'refer', title:'Shoulder dislocation: refer to the orthopaedic team on call', items:[
       SH_DEPT_LINE,
       'Make a formal referral: "opinion only" referrals are not accepted (the orthopaedic memo)',
@@ -1239,7 +1239,7 @@ P['shoulder-dislocation'] = {
     sed:{end:'neutral', title:'Shoulder dislocation: pain relief and sedation in the sources', items:[
       'The sooner it is diagnosed, the easier it is to reduce, often under Entonox or Penthrox alone (RCEM). Neither is on the ED pharmacy list or in the department\'s dosing and dilution guide',
       'Procedural sedation is often needed (WikEM); it should follow a locally approved policy, with monitoring (RCEM)',
-      'Where: reducing a dislocation of a major joint under these drugs belongs in a monitored clinical area, with enough staff, by clinicians with advanced airway skills and training in these drugs (MOH ETD pain guideline, printed p28)',
+      'Where: reducing a dislocation of a major joint under these drugs belongs in a monitored clinical area, with enough staff, by clinicians with advanced airway skills and training in these drugs (MOH ETD pain guideline, printed p31)',
       'Midazolam, adult IV: 0.5 to 2.5 mg as a slow bolus over 1 to 2 minutes, repeated every 2 to 5 minutes as needed; usual total 5 mg (dosing guide, printed p125). Over 60, or chronically ill or debilitated: start at 0.5 to 1 mg, then 0.5 mg doses, a total under 3.5 mg (RCEMLearning)',
       'Ketamine, adult IV: start at 1 mg/kg, where the dosing guide\'s 1 to 2 mg/kg over 1 to 2 minutes (printed p105; repeat 0.5 to 1 mg/kg every 5 to 10 minutes) and the MOH guideline\'s 0.5 to 1 mg/kg (then 0.25 to 0.5 mg/kg) meet. 65 and over: 0.25 to 0.5 mg/kg, then 0.25 mg/kg (MOH, Table 6, printed p40)',
       'Propofol, adult IV: 0.5 to 1 mg/kg over 1 minute, then 0.5 mg/kg. 65 and over: 0.5 mg/kg over 3 minutes, then 0.25 mg/kg (MOH, Table 6, printed p40)',
@@ -1261,7 +1261,7 @@ P['shoulder-dislocation'] = {
       'In it, FARES hurt less than Kocher, and FARES, Spaso, external rotation and Milch were more effective than Stimson. One humeral neck fracture was reported, in an 85-year-old woman, from Kocher with added traction: be cautious with rotation in the elderly (RCEM FOAMed)',
       'Usually without sedation (WikEM): FARES, Cunningham, Davos, Snowbird. Usually with sedation (WikEM): Kocher, Milch, scapular manipulation, Stimson, traction-countertraction',
       'Who reduces in the Green Zone is under Still to confirm: these are not the department\'s procedure',
-      esrc22(SH_R + '; ' + SH_RN + '; ' + SH_WA)], next:'techq'},
+      esrc22(SH_R + '; ' + SH_RN + '; ' + SH_WA)], next:'risk'}, /* risk and the one-method steps are in data52.js */
     techq:{q:'Which techniques?', opts:[['FARES, Cunningham, Davos, Snowbird and Spaso','tno'],['Kocher, Milch, scapular manipulation, Stimson and traction-countertraction','tsed']]},
     tno:{end:'neutral', title:'Shoulder dislocation: FARES, Cunningham, Davos, Snowbird, Spaso', items:[
       'FARES (WikEM; LITFL): the patient supine, hold the wrist; gently oscillate the arm up and down with gentle traction and slowly abduct; at 90 degrees externally rotate; it is usually reduced by about 120 degrees of abduction. LITFL\'s own case was a child, reduced with nitrous oxide',

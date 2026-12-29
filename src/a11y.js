@@ -32,6 +32,8 @@ const VIEWS = [
   /* the four topics of 28 Dec 2026: a question, a step, an outcome and a tab of each kind */
   ['heat-illness'], ['heat-illness--cool'], ['scabies'], ['scabies--treat'], ['hfmd'], ['hfmd--notify'], ['bells-palsy'], ['bells-palsy--ster'], ['bells-palsy--home'], ['bells-palsy', 'tabs'], ['tools'],
   /* 29 Dec 2026: a drug on the ED pharmacy list opened on its dose, and See it done on a step, a question and two outcomes, one with pictures */
+  /* the dislocations: the menu, a joint's types, a reduction with its steps, a checklist, an outcome, and the shoulder's */
+  ['dislocations'], ['dislocations--elb'], ['dislocations--elbm1'], ['dislocations--hipm1'], ['dislocations--mcpq'], ['dislocations--knea'], ['dislocations--jaw'], ['dislocations--jaw6'], ['shoulder-dislocation--techq'], ['shoulder-dislocation--mfares'],
   ['pharmacy', 'dose'], ['red-flags--dzbppv'], ['svt--vagal'], ['shoulder-dislocation--tsed'], ['abscess--us'], ['nosebleed-ent--efb'],
   ['electrolytes'], ['urticaria'], ['early-pregnancy'], ['uti'], ['needlestick'], ['zoster'], ['shoulder-dislocation'], ['abscess'], ['xray-guide--hp3'], ['xray-guide--ell'], ['xray-guide--sh2'], ['xray-guide--hd3']
 ];

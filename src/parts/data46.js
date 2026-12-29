@@ -86,6 +86,8 @@ const BESIDE = rows => rows.forEach(([at, pn, pl]) => { const [id, k] = at.split
   beside(N('acs', 'Low-risk chest pain'), 'Enoxaparin after a positive Trop T: ' + DDG + '49) prints 1 mg/kg twice daily for unstable angina and NSTEMI, and 40 mg once daily only for VTE prophylaxis. The ACS CPG prints 1 mg/kg twice daily too (Appendix X, p170). Which the ED gives is under Still to confirm.', [dgp(49, 'enoxaparin'), ['#acs-cpg--rxn', 'ACS CPG: anticoagulant']]);
   beside(N('dengue', 'Discharge criteria'), 'Pulse pressure of 21 to 29: it meets this list, but the dengue CPG (2026) counts under 30 mmHg as an unstable vital sign, Red Zone (Appendix 7, p108). Which stands for discharge is under Still to confirm.', [['#calc-dvitals', 'Check the vital signs: dengue CPG']]);
 }
+/* the orthopaedic steps, for a jaw (Krishna, 29 Dec 2026: "maxillofacial") */
+['ortho', 'orthoc'].forEach(k => beside(P['referral-rules'].nodes[k], 'A dislocated jaw goes to the maxillofacial team, not orthopaedics (the guide owner, 29 Dec 2026).', [['#dislocations--jaw', 'Jaw dislocation']]));
 /* @end light */
 {
   const PS = 'from the A&E Pharmacy with a PS signed by the EP', AV = 'At HKL (ED dosing guide, January 2026): ';

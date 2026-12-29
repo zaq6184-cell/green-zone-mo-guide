@@ -31,7 +31,8 @@ if (process.argv.includes('--draft')){
   fs.writeFileSync(path.join(M, 'draft.txt'), t); console.log(`${rows.length} manoeuvres on ${by.size} steps, ${rows.reduce((a, r) => a + (r.links || []).length, 0)} links, ${rows.reduce((a, r) => a + (r.open || []).length, 0)} open pictures; ${rows.filter(r => !(r.links || []).length).length} with no link`);
   return;
 }
-const src = fs.readFileSync(path.join(PARTS, 'data50.js'), 'utf8') + '\nthis.SEE = SEE;', box = {}; vm.runInNewContext(src, box);
+/* data52.js adds the dislocations' films to data50.js's list, so every data file is read */
+const src = fs.readdirSync(PARTS).filter(f => /^data\d*\.js$/.test(f)).sort((a, b) => (+a.slice(4, -3) || 0) - (+b.slice(4, -3) || 0)).map(f => fs.readFileSync(path.join(PARTS, f), 'utf8')).join('\n') + '\nthis.SEE = SEE;', box = {}; vm.runInNewContext(src, box);
 (async () => {
   const uses = new Map(); let bad = 0;
   Object.entries(box.SEE).forEach(([step, l]) => l.forEach(([name, links]) => links.forEach(k => { if (!uses.has(k[0])) uses.set(k[0], []); uses.get(k[0]).push([step, name, k]); })));

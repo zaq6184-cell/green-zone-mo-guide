@@ -1,0 +1,2374 @@
+{
+ "_": "The one record of each drawn reduction (29 Dec 2026). joint3d.py draws it, joint-pack.py packs it, the page shows it, test.js and the second reader check it. T: the film's own length, on which steps [start, words, rows in sources/edu/] sit. np: what none of the sources used prints, shown on the picture. num: [what, degrees, at] printed by the source, measured on the drawn bones by joint3d.py. One source per film; where a second fills a gap, src says which part.",
+ "fares": {
+  "j": "shoulder",
+  "t": "FARES",
+  "T": 23,
+  "c": "bl",
+  "unit": "out from the body",
+  "num": [
+   [
+    "abd",
+    90,
+    14
+   ],
+   [
+    "abd",
+    120,
+    22.5
+   ]
+  ],
+  "lab": {
+   "updown": "up and down"
+  },
+  "steps": [
+   [
+    0,
+    "Patient on the back, the arm beside the body. Hold the wrist.",
+    [
+     "S1",
+     "S2",
+     "LT1",
+     "G21"
+    ]
+   ],
+   [
+    1,
+    "Pull gently along the arm, with small movements up towards the ceiling and down. Keep both going to the end.",
+    [
+     "S3",
+     "S4",
+     "LT2"
+    ]
+   ],
+   [
+    3.4,
+    "Take the arm slowly out to the side.",
+    [
+     "S4",
+     "LT2"
+    ]
+   ],
+   [
+    13,
+    "At 90 degrees out, turn the arm outwards. Keep the pull and the small movements.",
+    [
+     "S5",
+     "LT3"
+    ]
+   ],
+   [
+    17,
+    "Go on out. It usually goes in at about 120 degrees; there may be a clunk.",
+    [
+     "S6",
+     "LT3"
+    ]
+   ]
+  ],
+  "np": [
+   "how bent the elbow is (drawn nearly straight)",
+   "how the forearm is turned",
+   "how big or fast the small movements are",
+   "how far to turn out",
+   "one hand or two"
+  ],
+  "src": "Steps: WikEM, Anterior shoulder dislocation; LITFL, FARES method."
+ },
+ "extrot": {
+  "j": "shoulder",
+  "t": "External rotation",
+  "T": 20,
+  "c": "br",
+  "unit": "turned out",
+  "num": [
+   [
+    "elbow",
+    90,
+    2
+   ],
+   [
+    "flex",
+    20,
+    2
+   ],
+   [
+    "elbow",
+    90,
+    14
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    "Patient on the back, the upper arm against the side, elbow bent 90 degrees, shoulder 20 degrees forward. One hand on the elbow keeps it there; the other holds the wrist. No pull.",
+    [
+     "G23",
+     "G24",
+     "G25",
+     "G26"
+    ]
+   ],
+   [
+    3,
+    "Turn the forearm slowly outwards.",
+    [
+     "G28"
+    ]
+   ],
+   [
+    7,
+    "Any pain or spasm: stop, hold there, let the muscles relax, then go on.",
+    [
+     "G27",
+     "G28"
+    ]
+   ],
+   [
+    9.5,
+    "It usually goes in between 70 and 110 degrees, before the forearm lies flat out to the side. Often nothing is felt.",
+    [
+     "G29",
+     "G30"
+    ]
+   ],
+   [
+    15.5,
+    "Bring the forearm back in, for the sling.",
+    [
+     "shoulder.md 103"
+    ]
+   ]
+  ],
+  "np": [
+   "how long each pause lasts",
+   "where you stand",
+   "where zero degrees is"
+  ],
+  "src": "Steps: Janitzky, Medicine 2015 (CC BY-NC-SA); the 20 degrees: Batur, Jt Dis Relat Surg 2023 (CC BY-NC); the sling, arm in and turned in: WikEM."
+ },
+ "cunningham": {
+  "j": "shoulder",
+  "t": "Cunningham",
+  "T": 18,
+  "c": "tr",
+  "num": [
+   [
+    "elbow",
+    90,
+    6
+   ]
+  ],
+  "lab": {
+   "pull": "the weight of your forearm"
+  },
+  "steps": [
+   [
+    0,
+    "Patient sitting upright, best on a chair with no wheels and no arm rests. Support the arm while it is moved into place.",
+    [
+     "S7",
+     "S8"
+    ]
+   ],
+   [
+    2,
+    "The arm at the side pointing straight down, elbow bent 90 degrees, forearm level and pointing forward. Squat or kneel at the side, facing the other way; the patient's hand rests on your upper arm.",
+    [
+     "S9",
+     "S10",
+     "S11"
+    ]
+   ],
+   [
+    4,
+    "Let only the weight of your forearm act, straight down, all the time. No pulling. Spasm or pain: stop.",
+    [
+     "S12",
+     "shoulder.md 65"
+    ]
+   ],
+   [
+    6,
+    "Your other hand kneads trapezius, then deltoid, then biceps, and again, mostly biceps: thumb in front, fingers behind.",
+    [
+     "S13",
+     "S14"
+    ]
+   ],
+   [
+    13,
+    "It usually goes in without a clunk. Watch the step at the shoulder disappear.",
+    [
+     "S15"
+    ]
+   ]
+  ],
+  "np": [
+   "how long it takes",
+   "which is your right hand and which your left"
+  ],
+  "src": "Steps: LITFL, Cunningham Shoulder Technique."
+ },
+ "stimson": {
+  "j": "shoulder",
+  "t": "Stimson, face down",
+  "T": 14,
+  "c": "bl",
+  "num": [
+   [
+    "flex",
+    90,
+    5
+   ]
+  ],
+  "lab": {
+   "pull": "weight"
+  },
+  "say": "WikEM calls it not ideal: a sedated patient lies face down and may suffocate.",
+  "steps": [
+   [
+    0,
+    "Patient face down, the injured shoulder at the edge of the bed, the arm hanging straight down.",
+    [
+     "S48",
+     "S49"
+    ]
+   ],
+   [
+    2,
+    "Fix the weight to the wrist: 5 kg for 20 to 30 minutes (WikEM); a review prints 10 to 20 minutes.",
+    [
+     "S50",
+     "G80",
+     "shoulder.md 79"
+    ]
+   ],
+   [
+    8,
+    "WikEM adds: turn the arm gently out and in, or push the shoulder blade.",
+    [
+     "S50"
+    ]
+   ],
+   [
+    11,
+    "Once the muscles have let go, take the weight off. The head slides back in.",
+    [
+     "G81"
+    ]
+   ]
+  ],
+  "np": [
+   "what is felt when it goes in",
+   "how bent the elbow is"
+  ],
+  "src": "Steps: WikEM, Anterior shoulder dislocation; the wrist, 10 to 20 minutes and taking the weight off: Front Med 2026 (CC BY).",
+  "sr": [
+   "shoulder.md 79"
+  ]
+ },
+ "scapular": {
+  "j": "shoulder",
+  "t": "Scapular manipulation, face down",
+  "T": 14,
+  "c": "br",
+  "num": [
+   [
+    "flex",
+    90,
+    5
+   ]
+  ],
+  "lab": {
+   "hold": "steady the top"
+  },
+  "steps": [
+   [
+    0,
+    "Patient face down, the arm hanging at 90 degrees.",
+    [
+     "G68"
+    ]
+   ],
+   [
+    2,
+    "The arm is pulled down. Steady the top of the shoulder with your fingers.",
+    [
+     "G68",
+     "S47"
+    ]
+   ],
+   [
+    4,
+    "Push the lower tip of the shoulder blade towards the spine.",
+    [
+     "G68",
+     "shoulder.md 78"
+    ]
+   ]
+  ],
+  "np": [
+   "how far the tip moves",
+   "who pulls the arm, and for how long, face down",
+   "what is felt, face down"
+  ],
+  "src": "Steps: Dutch multidisciplinary guideline, Acta Orthop 2026 (CC BY); the fingers: WikEM, Anterior shoulder dislocation.",
+  "say": "A sedated patient lying face down can lose the airway. The sources differ on the second direction of the push: upwards (Dutch guideline), backwards (WikEM) or downwards (S Afr Fam Pract 2023).",
+  "sr": [
+   "shoulder.md 73",
+   "shoulder.md 79",
+   "G131a",
+   "G68",
+   "shoulder.md 78"
+  ]
+ },
+ "spaso": {
+  "j": "shoulder",
+  "t": "Spaso",
+  "T": 18,
+  "c": "tr",
+  "num": [
+   [
+    "flex",
+    90,
+    8
+   ],
+   [
+    "elbow",
+    0,
+    8
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    "Patient on the back. Hold the wrist or lower forearm.",
+    [
+     "S30",
+     "G49"
+    ]
+   ],
+   [
+    1.5,
+    "Lift the arm straight up, 90 degrees to the bed, elbow straight.",
+    [
+     "G49"
+    ]
+   ],
+   [
+    6,
+    "Pull straight up: the shoulder blade lifts off the bed. Hold the pull until it settles back.",
+    [
+     "G49",
+     "G50"
+    ]
+   ],
+   [
+    12.5,
+    "Still pulling, turn the arm gently outwards. A clunk is heard or felt.",
+    [
+     "G51",
+     "S31",
+     "S32"
+    ]
+   ]
+  ],
+  "np": [
+   "how far to turn out (\"gently\")"
+  ],
+  "src": "Steps: Rezende, Acta Ortop Bras 2015 (CC BY-NC); the hold and the clunk: Guler, J Orthop Surg Res 2015 (CC BY)."
+ },
+ "milch": {
+  "j": "shoulder",
+  "t": "Milch, sitting",
+  "T": 21,
+  "c": "tr",
+  "unit": "out from the body",
+  "num": [
+   [
+    "elbow",
+    0,
+    8
+   ]
+  ],
+  "lab": {
+   "press": "thumb in the armpit"
+  },
+  "steps": [
+   [
+    0,
+    "Patient sitting, the arm straight and turned out, a little out and forward. Your thumb in the armpit stops the head sliding inwards. No pull: keep the arm at its length.",
+    [
+     "G42",
+     "G44",
+     "G45"
+    ]
+   ],
+   [
+    2,
+    "Take the arm slowly out and up. If it hurts, go slower or move the path a little forward or back.",
+    [
+     "G43",
+     "G46"
+    ]
+   ],
+   [
+    10,
+    "It often goes in at around 140 to 160 degrees.",
+    [
+     "G43"
+    ]
+   ],
+   [
+    12.5,
+    "Go on to 180 degrees, then bring the arm down in front.",
+    [
+     "G45"
+    ]
+   ]
+  ],
+  "np": [
+   "where your first hand holds in the sitting way",
+   "how long to take",
+   "what is felt"
+  ],
+  "src": "Steps: the BRASD trial, Int J Emerg Med 2023 (CC BY)."
+ },
+ "kocher": {
+  "j": "shoulder",
+  "t": "Kocher",
+  "T": 20,
+  "c": "br",
+  "unit": "turned out",
+  "num": [
+   [
+    "elbow",
+    90,
+    3
+   ]
+  ],
+  "say": "Leverage: fractures of the humerus have followed it, in a patient of 83, and in one of 85 with a pull added, and it is linked with axillary nerve injury. Never force it.",
+  "steps": [
+   [
+    0,
+    "Patient on the back, the upper arm against the body, elbow bent 90 degrees. Hold the wrist and the point of the elbow. No pull.",
+    [
+     "S40",
+     "S41",
+     "S44",
+     "G35"
+    ]
+   ],
+   [
+    2.5,
+    "Turn the forearm slowly outwards, 70 to 85 degrees, until it resists.",
+    [
+     "S42"
+    ]
+   ],
+   [
+    9,
+    "Keep the turn and lift the upper arm forward as far as it goes.",
+    [
+     "S43",
+     "G38"
+    ]
+   ],
+   [
+    13.5,
+    "Turn inwards, the hand towards the other shoulder. The head slips back.",
+    [
+     "S43",
+     "S39"
+    ]
+   ]
+  ],
+  "np": [
+   "how many degrees to lift forward",
+   "how fast"
+  ],
+  "src": "Steps: Guler, J Orthop Surg Res 2015 (CC BY); on the back: Rezende 2015; the end sign: WikEM.",
+  "sr": [
+   "G39",
+   "G40",
+   "shoulder.md 59",
+   "shoulder.md 75"
+  ]
+ },
+ "traction": {
+  "j": "shoulder",
+  "t": "Traction and countertraction",
+  "T": 16,
+  "c": "bl",
+  "num": [
+   [
+    "abd",
+    90,
+    6
+   ]
+  ],
+  "lab": {
+   "counter": "helper pulls the sheet"
+  },
+  "say": "The most painful of the three methods in its trial. In one hospital's series of 89 first dislocations, all tried this way, ten broke at the neck of the humerus; 37 of the 89 already had a tuberosity fracture. No foot in the armpit.",
+  "steps": [
+   [
+    0,
+    "Patient on the back with a sheet round the chest, the arm 90 degrees out. Hold the wrist.",
+    [
+     "G55",
+     "G56"
+    ]
+   ],
+   [
+    2,
+    "A helper holds the sheet and pulls the other way.",
+    [
+     "G55",
+     "shoulder.md 80"
+    ]
+   ],
+   [
+    4,
+    "Pull along the arm, building up slowly.",
+    [
+     "G56"
+    ]
+   ],
+   [
+    6,
+    "Keep pulling, with small gentle turns in and out.",
+    [
+     "G56"
+    ]
+   ]
+  ],
+  "np": [
+   "how bent the elbow is in this version (drawn straight; others print 90 degrees)",
+   "how hard to pull",
+   "where the helper stands in this version"
+  ],
+  "src": "Steps: Batur, Jt Dis Relat Surg 2023 (CC BY-NC); the sheet: WikEM, Anterior shoulder dislocation; the breaks: Medicina 2024 (CC BY), PMC11596267; the armpit: Front Med 2026 (CC BY) and RCEMLearning.",
+  "sr": [
+   "G62",
+   "G120",
+   "G40",
+   "shoulder.md 81"
+  ]
+ },
+ "elbow_up": {
+  "j": "elbow",
+  "t": "On the back, palm up",
+  "T": 16,
+  "c": "br",
+  "num": [
+   [
+    "elbow",
+    25,
+    5
+   ]
+  ],
+  "say": "No one source prints all of these steps. RCEMLearning turns the palm down and bends the elbow to 60 degrees instead: no study that was read compares the two.",
+  "steps": [
+   [
+    0,
+    "Patient on the back. One hand on the wrist, the other under the elbow. Put any sideways shift right first.",
+    [
+     "EG16",
+     "EG18"
+    ]
+   ],
+   [
+    3.5,
+    "Elbow bent about 25 degrees, palm up. Pull along the forearm while a helper holds back the upper arm.",
+    [
+     "EG18",
+     "EG19"
+    ]
+   ],
+   [
+    8,
+    "Keep pulling on the forearm, and slowly bend the elbow as you pull. Push the tip of the olecranon down the arm and forwards.",
+    [
+     "EG20",
+     "EG19"
+    ]
+   ],
+   [
+    12.5,
+    "A clunk says it is in.",
+    [
+     "EG17"
+    ]
+   ]
+  ],
+  "np": [
+   "how hard or how long to pull",
+   "which is your right hand and which your left",
+   "how far to bend it"
+  ],
+  "src": "Steps: Open Orthop J 2017 and Medicine 2025 (both CC BY); the hands and the clunk: UK Ministry of Defence, Joint dislocations, 2026; the push on the olecranon: WHO.",
+  "sr": [
+   "E32",
+   "EG16",
+   "EG18",
+   "EG19",
+   "EG20"
+  ]
+ },
+ "elbow_lever": {
+  "j": "elbow",
+  "t": "Lever the olecranon, palm down",
+  "T": 14,
+  "c": "tr",
+  "num": [
+   [
+    "elbow",
+    60,
+    4
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    "Elbow bent to 60 degrees, forearm turned palm down.",
+    [
+     "E32"
+    ]
+   ],
+   [
+    2,
+    "Pull on the forearm. Hold back the upper arm just above the elbow (a helper is drawn).",
+    [
+     "E32"
+    ]
+   ],
+   [
+    7,
+    "Keep pulling and lever the olecranon forwards.",
+    [
+     "E33"
+    ]
+   ],
+   [
+    11.5,
+    "A clunk you can feel says it is in. The point of the elbow and the two epicondyles make an even triangle again.",
+    [
+     "E44"
+    ]
+   ]
+  ],
+  "np": [
+   "how the patient lies",
+   "where exactly your hands go",
+   "how hard or how long to pull"
+  ],
+  "src": "Steps: RCEMLearning, Traumatic elbow injuries; the end sign: LITFL, Elbow dislocation."
+ },
+ "elbow_prone": {
+  "j": "elbow",
+  "t": "Face down with a weight",
+  "T": 14,
+  "c": "tr",
+  "num": [
+   [
+    "elbow",
+    90,
+    4
+   ]
+  ],
+  "lab": {
+   "pull": "weight"
+  },
+  "say": "A sedated patient lying face down can fall or lose the airway (printed for the hip).",
+  "steps": [
+   [
+    0,
+    "Patient face down at the edge of the bed, elbow bent 90 degrees.",
+    [
+     "E36"
+    ]
+   ],
+   [
+    2,
+    "Hang a weight from the hand.",
+    [
+     "E37"
+    ]
+   ],
+   [
+    6.5,
+    "If it is needed, push the olecranon into place.",
+    [
+     "E37"
+    ]
+   ],
+   [
+    11.5,
+    "A clunk you can feel says it is in.",
+    [
+     "E44"
+    ]
+   ]
+  ],
+  "np": [
+   "how heavy the weight is",
+   "how long to wait (10 minutes, with no weight, in one case of a sideways dislocation)",
+   "which way the palm faces with a weight (drawn palm down)"
+  ],
+  "src": "Steps: WikEM, Elbow dislocation; the 10 minutes: one case, J Med Case Rep 2008 (CC BY), PMC2409352; the end sign: LITFL.",
+  "sr": [
+   "JH10"
+  ]
+ },
+ "pulled_pron": {
+  "j": "pulled",
+  "t": "Turn the palm down",
+  "T": 12,
+  "c": "tr",
+  "num": [
+   [
+    "elbow",
+    90,
+    3
+   ]
+  ],
+  "lab": {
+   "press": "thumb here"
+  },
+  "steps": [
+   [
+    0,
+    "The child sits on the parent's lap, facing you. Hold the elbow at 90 degrees, your thumb over the radial head.",
+    [
+     "PG1",
+     "P13",
+     "P14"
+    ]
+   ],
+   [
+    2.5,
+    "Your other hand holds the lower forearm.",
+    [
+     "PG2"
+    ]
+   ],
+   [
+    4.5,
+    "Turn the palm down as far as it goes.",
+    [
+     "P15",
+     "PG4"
+    ]
+   ],
+   [
+    8,
+    "A click under your thumb says it is in. No click: about two in three are not in yet. Look again in 15 minutes: is the child using the arm?",
+    [
+     "PG8",
+     "PG12"
+    ]
+   ]
+  ],
+  "np": [
+   "how many degrees to turn",
+   "where you sit"
+  ],
+  "src": "Steps: WikEM, Radial head subluxation; the lap, the hands and the click: Indian J Orthop 2019 (CC BY-NC-SA); the 15 minutes: NHS Greater Glasgow and Clyde; no click, two in three: Adv J Emerg Med 2018 (CC BY-NC), PMC6549051.",
+  "say": "NHS Greater Glasgow and Clyde straightens the elbow as the palm turns down; others keep it at 90 degrees, as drawn.",
+  "sr": [
+   "PG4"
+  ]
+ },
+ "pulled_sup": {
+  "j": "pulled",
+  "t": "Turn the palm up, then bend",
+  "T": 12,
+  "c": "tl",
+  "num": [
+   [
+    "elbow",
+    90,
+    2
+   ]
+  ],
+  "lab": {
+   "press": "thumb here"
+  },
+  "steps": [
+   [
+    0,
+    "The same hold: elbow at 90 degrees, your thumb over the radial head, your other hand on the lower forearm.",
+    [
+     "P16",
+     "PG2"
+    ]
+   ],
+   [
+    3.5,
+    "Turn the palm up.",
+    [
+     "P17",
+     "PG5"
+    ]
+   ],
+   [
+    6.5,
+    "Then bend the elbow all the way.",
+    [
+     "P17",
+     "PG5"
+    ]
+   ],
+   [
+    9.5,
+    "A click under your thumb says it is in. Look again in 15 minutes.",
+    [
+     "PG8",
+     "PG12"
+    ]
+   ]
+  ],
+  "np": [
+   "how many degrees to turn",
+   "where you sit"
+  ],
+  "src": "Steps: WikEM, Radial head subluxation; the hands and the click: Indian J Orthop 2019 (CC BY-NC-SA); the 15 minutes: NHS Greater Glasgow and Clyde."
+ },
+ "pip_dorsal": {
+  "j": "finger",
+  "t": "Middle joint, bone at the back",
+  "T": 16,
+  "c": "br",
+  "say": "Two orders are printed. Clyde's emergency departments only pull and push, with no bending back.",
+  "steps": [
+   [
+    0,
+    "After the film and the ring block. Hand palm down. One hand holds the first bone of the finger still, the other holds the middle bone.",
+    [
+     "FG15",
+     "FG16",
+     "FG3"
+    ]
+   ],
+   [
+    2.5,
+    "Pull along the finger.",
+    [
+     "FG17"
+    ]
+   ],
+   [
+    4.5,
+    "Still pulling, bend the joint further back.",
+    [
+     "FG17"
+    ]
+   ],
+   [
+    9,
+    "Push the base of the middle bone towards the fingertip and the palm, from the back.",
+    [
+     "FG17",
+     "FG20"
+    ]
+   ],
+   [
+    13,
+    "Bend it gently. The step has gone and it moves well: film it again.",
+    [
+     "FG17",
+     "FG5",
+     "FG6"
+    ]
+   ]
+  ],
+  "np": [
+   "how far to bend it back",
+   "which bone each hand holds"
+  ],
+  "src": "Steps: Clin Pract Cases Emerg Med 2020 (CC BY), PMC7219985; the palm-down hand: a teaching model, West J Emerg Med 2023 (CC BY), PMC10527832.",
+  "sr": [
+   "FG19"
+  ]
+ },
+ "pip_volar": {
+  "j": "finger",
+  "t": "Middle joint, bone at the front",
+  "T": 16,
+  "c": "br",
+  "say": "It often needs an operation. Never splint it slightly bent: a boutonniere is likely.",
+  "steps": [
+   [
+    0,
+    "After the film and the ring block. Hand palm down. One hand holds the first bone of the finger, the other the middle bone.",
+    [
+     "FG15",
+     "FG16",
+     "FG3"
+    ]
+   ],
+   [
+    2.5,
+    "Bend the joint a little further.",
+    [
+     "FG30",
+     "FG32"
+    ]
+   ],
+   [
+    5,
+    "Pull gently along the finger.",
+    [
+     "FG32"
+    ]
+   ],
+   [
+    8,
+    "Push the base of the middle bone towards the back of the finger, from the palm side.",
+    [
+     "FG31"
+    ]
+   ],
+   [
+    11.5,
+    "Bring it out straight. Splint it fully straight, and refer it to the ortho MO on call.",
+    [
+     "FG30",
+     "FG33"
+    ]
+   ]
+  ],
+  "np": [
+   "how far to bend it",
+   "which bone each hand holds"
+  ],
+  "src": "Steps: Cureus 2026 (CC BY), PMC13492034; the palm-down hand: a teaching model, West J Emerg Med 2023 (CC BY), PMC10527832; the push: UK Ministry of Defence, Joint dislocations, 2026; the splint: Eplasty 2016 (CC BY).",
+  "sr": [
+   "F34",
+   "FG33"
+  ]
+ },
+ "mcp_simple": {
+  "j": "finger",
+  "t": "Knuckle, a simple one only",
+  "T": 14,
+  "c": "br",
+  "say": "Never pull along the hand: it can turn a simple one into one that needs an operation.",
+  "steps": [
+   [
+    0,
+    "First look at the palm: a dimple, a lump, or a finger that will not bend means it is complex. Do not try. Refer.",
+    [
+     "FG59",
+     "FG60",
+     "FG61"
+    ]
+   ],
+   [
+    1,
+    "Simple: hold the hand and keep the wrist bent towards the palm.",
+    [
+     "FG46",
+     "FG47"
+    ]
+   ],
+   [
+    4,
+    "Press on the back of the base of the finger's first bone.",
+    [
+     "FG48"
+    ]
+   ],
+   [
+    5,
+    "Slide it towards the fingertip and the palm, over the head of the metacarpal.",
+    [
+     "FG49"
+    ]
+   ],
+   [
+    10.5,
+    "The step goes and the joint bends again. One try only.",
+    [
+     "FG5",
+     "FG59",
+     "FG58"
+    ]
+   ]
+  ],
+  "np": [
+   "how many degrees to bend the wrist (one source says slightly)",
+   "whether to bend the joint back first: the sources disagree",
+   "what you do once it slides in",
+   "which finger presses (drawn as the thumb)"
+  ],
+  "src": "Steps: NHS Highland, Hand injuries, 2025, and Cureus 2025 (CC BY), PMC12477520; no pull along the hand: J Orthop Case Rep 2021 and 2022 (CC BY-NC-SA).",
+  "sr": [
+   "FG52"
+  ]
+ },
+ "toe_mtp": {
+  "j": "toe",
+  "t": "Toe, at the ball of the foot",
+  "T": 14,
+  "c": "bl",
+  "say": "It worked in one patient, a 3rd toe. A big toe often needs theatre. One author bends the toe back and presses, with no pull, so that nothing is caught.",
+  "steps": [
+   [
+    0,
+    "After the film and the block. One hand steadies the foot, the other holds the toe.",
+    [
+     "JT1",
+     "T3",
+     "T4",
+     "TG20"
+    ]
+   ],
+   [
+    3,
+    "Pull along the toe.",
+    [
+     "TG1"
+    ]
+   ],
+   [
+    5.5,
+    "Still pulling, push the head of the metatarsal up, from the sole.",
+    [
+     "TG1"
+    ]
+   ],
+   [
+    11,
+    "The toe looks straight at once. Film it again.",
+    [
+     "TG6",
+     "T3"
+    ]
+   ]
+  ],
+  "np": [
+   "how hard or how long to pull",
+   "how many tries"
+  ],
+  "src": "Steps: a letter, Malays Orthop J 2022 (CC BY), PMC9791904; the block and the film: RCEMLearning; no pull: Cureus 2023 (CC BY), PMC10579970; the end sign, and theatre for a big toe: Cureus 2025 (CC BY), PMC12640513.",
+  "sr": [
+   "TG1",
+   "TG8",
+   "TG4"
+  ]
+ },
+ "allis": {
+  "j": "hip",
+  "t": "Allis",
+  "T": 18,
+  "c": "tr",
+  "num": [
+   [
+    "hip",
+    90,
+    8
+   ],
+   [
+    "knee",
+    90,
+    8
+   ]
+  ],
+  "leave": "Call orthopaedics first",
+  "say": "No try before the film and the nerve check. A broken femoral neck forbids it. Turning in and out, and turning out as it goes in, come from two papers.",
+  "steps": [
+   [
+    0,
+    "Patient on the back, sedated. A helper pushes down on both front points of the pelvis.",
+    [
+     "GH2",
+     "H22"
+    ]
+   ],
+   [
+    3,
+    "Stand beside the bed. Bend the hip and the knee to 90 degrees, pulling along the thigh all the way.",
+    [
+     "GH1",
+     "GH6",
+     "JH3"
+    ]
+   ],
+   [
+    7,
+    "Pull straight up to the ceiling and hold it.",
+    [
+     "GH4"
+    ]
+   ],
+   [
+    9,
+    "Still pulling, turn it gently in and out.",
+    [
+     "GH5"
+    ]
+   ],
+   [
+    11.7,
+    "As it goes in, gently straighten the hip and turn the leg out. A clunk, felt or heard, says it is in.",
+    [
+     "JH3",
+     "GH7"
+    ]
+   ]
+  ],
+  "np": [
+   "how far to turn it",
+   "how hard or how long to pull"
+  ],
+  "src": "Steps: Life 2025 (CC BY) and Orthop Rev 2016 (CC BY-NC); the helper and the neck: WikEM, Hip dislocation; the film and nerve check first: EFORT Open Rev 2021 (CC BY-NC), PMC8631236.",
+  "sr": [
+   "GH32",
+   "GH34",
+   "GH5",
+   "JH3"
+  ]
+ },
+ "captain": {
+  "j": "hip",
+  "t": "Captain Morgan",
+  "T": 18,
+  "c": "bl",
+  "num": [
+   [
+    "hip",
+    90,
+    8
+   ],
+   [
+    "knee",
+    90,
+    8
+   ]
+  ],
+  "leave": "Call orthopaedics first",
+  "say": "No try before the film and the nerve check. A broken femoral neck forbids it.",
+  "steps": [
+   [
+    0,
+    "Patient on the back on a board, the pelvis strapped down.",
+    [
+     "JH5",
+     "GH8"
+    ]
+   ],
+   [
+    1.5,
+    "Put your foot nearest the patient's hip up on the board.",
+    [
+     "JH5",
+     "GH8"
+    ]
+   ],
+   [
+    3,
+    "Bring the leg over your thigh, hip and knee at 90 degrees. One hand on the ankle, one under the knee.",
+    [
+     "JH4",
+     "JH5",
+     "GH8"
+    ]
+   ],
+   [
+    7,
+    "Push up on your toes and lift with the hand behind the knee. Lift: levering at the knee risks its ligaments.",
+    [
+     "GH9",
+     "H25"
+    ]
+   ],
+   [
+    9,
+    "Turn it in and out with the ankle hand until it goes in.",
+    [
+     "GH10"
+    ]
+   ]
+  ],
+  "np": [
+   "how far to turn it",
+   "what you feel when it goes in"
+  ],
+  "src": "Steps: Orthop Rev 2016 (CC BY-NC); 90 degrees: Clin Pract Cases Emerg Med 2019 (CC BY); lift, do not lever, and the neck: WikEM, Hip dislocation; the film and nerve check first: EFORT Open Rev 2021 (CC BY-NC), PMC8631236.",
+  "sr": [
+   "GH32",
+   "GH34"
+  ]
+ },
+ "hip_stimson": {
+  "j": "hip",
+  "t": "Stimson, face down",
+  "T": 16,
+  "c": "br",
+  "num": [
+   [
+    "hip",
+    90,
+    8
+   ],
+   [
+    "knee",
+    90,
+    8
+   ]
+  ],
+  "leave": "Call orthopaedics first",
+  "say": "Danger: a sedated patient lying face down can fall or lose the airway.",
+  "steps": [
+   [
+    0,
+    "Patient face down, both hips at 90 degrees over the end of the trolley. One person holds the patient on it, one watches the airway.",
+    [
+     "JH9",
+     "JH10"
+    ]
+   ],
+   [
+    1,
+    "Bend the knee to 90 degrees.",
+    [
+     "JH9"
+    ]
+   ],
+   [
+    4,
+    "Push down on the lower leg.",
+    [
+     "JH9",
+     "GH13"
+    ]
+   ],
+   [
+    6,
+    "Keep pushing and turn it gently in and out by the ankle.",
+    [
+     "JH9",
+     "GH14"
+    ]
+   ],
+   [
+    12,
+    "Turn the patient over, check the nerves and pulses, and film it.",
+    [
+     "GH28",
+     "GH40"
+    ]
+   ]
+  ],
+  "np": [
+   "how hard or how long to push",
+   "how far to turn it",
+   "who does the watching",
+   "where on the lower leg to push (drawn just below the knee)",
+   "what you feel when it goes in"
+  ],
+  "src": "Steps: Orthop Rev 2016 (CC BY-NC); the nerves after: Cureus 2023 (CC BY), PMC10810627; the film after: EFORT Open Rev 2021 (CC BY-NC), PMC8631236.",
+  "sr": [
+   "JH10"
+  ]
+ },
+ "knee_post": {
+  "j": "knee",
+  "t": "Tibia behind the femur",
+  "T": 14,
+  "c": "tr",
+  "leave": "No pulse: at once. Otherwise orthopaedics first",
+  "say": "A dimple in the skin on the inner side of the knee: do not try. It needs an operation.",
+  "steps": [
+   [
+    0,
+    "Patient on the back, a helper on the pelvis. Hold the upper tibia, never pressing behind the knee. A second helper holds the lower thigh.",
+    [
+     "GK1",
+     "K29",
+     "K30",
+     "GK4"
+    ]
+   ],
+   [
+    3.5,
+    "Pull slowly along the leg.",
+    [
+     "K31",
+     "GK2"
+    ]
+   ],
+   [
+    7,
+    "Still pulling, bring the upper tibia forwards.",
+    [
+     "K32"
+    ]
+   ],
+   [
+    11,
+    "Gently straighten the knee, if it goes easily. At once: pulses, the ABPI, foot up and toe up, then the splint and a film.",
+    [
+     "GK3",
+     "GK13",
+     "GK20"
+    ]
+   ]
+  ],
+  "np": [
+   "how bent the knee is (drawn at about 20 degrees)",
+   "what you feel when it goes in"
+  ],
+  "src": "Steps: WikEM, Knee dislocation; the pelvis and the hollow behind the knee: UK Ministry of Defence, Joint dislocations, 2026; the end: Indian J Orthop 2017 (CC BY-NC-SA).",
+  "sr": [
+   "GK8"
+  ]
+ },
+ "knee_ant": {
+  "j": "knee",
+  "t": "Tibia in front of the femur",
+  "T": 14,
+  "c": "tr",
+  "leave": "No pulse: at once. Otherwise orthopaedics first",
+  "say": "A dimple in the skin on the inner side of the knee: do not try. It needs an operation.",
+  "steps": [
+   [
+    0,
+    "The holds swap. You hold the lower femur, a helper holds the upper tibia. Press nothing behind the knee.",
+    [
+     "K35",
+     "K36",
+     "GK4"
+    ]
+   ],
+   [
+    3.5,
+    "Pull the femur towards the hip while the helper pulls gently the other way.",
+    [
+     "K36",
+     "K37"
+    ]
+   ],
+   [
+    7,
+    "Still pulling, bring the lower femur forwards.",
+    [
+     "K38"
+    ]
+   ],
+   [
+    11,
+    "At once: pulses, the ABPI, foot up and toe up, then the splint and a film.",
+    [
+     "GK13",
+     "GK20"
+    ]
+   ]
+  ],
+  "np": [
+   "how bent the knee is (drawn at about 20 degrees)",
+   "what you feel when it goes in"
+  ],
+  "src": "Steps: WikEM, Knee dislocation; the hollow behind the knee: UK Ministry of Defence, Joint dislocations, 2026.",
+  "sr": [
+   "GK8"
+  ]
+ },
+ "patella": {
+  "j": "patella",
+  "t": "Kneecap, pushed outwards",
+  "T": 12,
+  "c": "tr",
+  "say": "Turned on its edge, or it does not move: stop and call orthopaedics. Do not force the knee to bend while the kneecap is stuck.",
+  "steps": [
+   [
+    0,
+    "Raise the head of the bed so that the hip bends a little. Stand on the outer side. One hand on the kneecap, one on the lower leg.",
+    [
+     "P8",
+     "GP1",
+     "P9"
+    ]
+   ],
+   [
+    3.5,
+    "Slowly straighten the knee and, with it, push the kneecap back towards the middle and a little forwards.",
+    [
+     "P9",
+     "GP6",
+     "GP7"
+    ]
+   ],
+   [
+    9,
+    "A clunk says it is in. Film it: front, side and skyline. Then ask for a straight leg raise.",
+    [
+     "GP8",
+     "GP9",
+     "GP10"
+    ]
+   ]
+  ],
+  "np": [
+   "the angles (the knee is drawn starting at 45 degrees)",
+   "where the second hand holds the leg"
+  ],
+  "src": "Steps: WikEM, Patella dislocation; where to stand and the leg raise: RCEMLearning, Paedsy procedures; the clunk: UK Ministry of Defence, Joint dislocations, 2026; the films: British Orthopaedic Association; when to stop: Acute Med Surg 2025 (CC BY-NC), PMC12248621, and J Surg Case Rep 2017 (CC BY-NC), PMC5400437, on a kneecap stuck upwards.",
+  "sr": [
+   "GP17",
+   "GP19"
+  ]
+ },
+ "ankle_post": {
+  "j": "ankle",
+  "t": "Foot behind the leg",
+  "T": 14,
+  "c": "tl",
+  "leave": "No pulse, or skin tented or tight: at once. Otherwise orthopaedics first",
+  "num": [
+   [
+    "knee",
+    90,
+    5
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    "Hip and knee bent to about 90 degrees. One hand cups the heel, the other holds the top of the foot.",
+    [
+     "GA1",
+     "GA2",
+     "JA1"
+    ]
+   ],
+   [
+    2,
+    "Bend the foot down a little to free the talus. A helper holds the leg back at the knee and lower thigh.",
+    [
+     "GA11",
+     "A14"
+    ]
+   ],
+   [
+    4,
+    "Pull along the leg.",
+    [
+     "A15",
+     "GA12"
+    ]
+   ],
+   [
+    7.5,
+    "Still pulling, bring the heel and foot forwards.",
+    [
+     "A15",
+     "GA12"
+    ]
+   ],
+   [
+    11.5,
+    "Bring the ankle to a right angle and hold it there for the slab. Check the pulses again and film it.",
+    [
+     "GA8",
+     "GA9"
+    ]
+   ]
+  ],
+  "np": [
+   "how far to bend the foot down",
+   "how long to pull",
+   "a clunk as the end sign"
+  ],
+  "src": "Steps: UK Ministry of Defence, Joint dislocations, 2026; the helper: WikEM, Ankle dislocation; hip and knee at 90 degrees: Cureus 2026 (CC BY)."
+ },
+ "ankle_ant": {
+  "j": "ankle",
+  "t": "Foot in front of the leg",
+  "T": 14,
+  "c": "bl",
+  "leave": "No pulse, or skin tented or tight: at once. Otherwise orthopaedics first",
+  "say": "One case report bent the foot down instead.",
+  "steps": [
+   [
+    0,
+    "Patient on the back, the knee slightly bent. One hand on the forefoot, the other on the heel.",
+    [
+     "GA14"
+    ]
+   ],
+   [
+    1.5,
+    "Bend the foot up to free the talus.",
+    [
+     "A18",
+     "GA14"
+    ]
+   ],
+   [
+    4.5,
+    "Pull along the leg while a helper pulls the shin the other way.",
+    [
+     "A19",
+     "GA15"
+    ]
+   ],
+   [
+    7.5,
+    "Push the foot back while the helper brings the shin forwards.",
+    [
+     "A20"
+    ]
+   ],
+   [
+    11.5,
+    "Bring the ankle to a right angle. Check the pulses again, splint and film it.",
+    [
+     "GA8",
+     "GA9"
+    ]
+   ]
+  ],
+  "np": [
+   "how far to bend the foot up",
+   "how long to pull (a couple of minutes in one case)",
+   "what the helper brings forwards (the shin is implied)"
+  ],
+  "src": "Steps: WikEM, Ankle dislocation, and UK Ministry of Defence, Joint dislocations, 2026; the foot bent down: one case, Diabet Foot Ankle 2012 (CC BY-NC), PMC3369671.",
+  "sr": [
+   "GA16"
+  ]
+ },
+ "subtalar_med": {
+  "j": "subtalar",
+  "t": "Foot turned in (medial)",
+  "T": 16,
+  "c": "tr",
+  "leave": "No pulse, or skin tented or tight: at once. Otherwise orthopaedics first",
+  "num": [
+   [
+    "knee",
+    90,
+    5
+   ]
+  ],
+  "say": "Do not force it again and again: it goes to theatre.",
+  "steps": [
+   [
+    0,
+    "Knee at 90 degrees, a helper holding the leg back. One hand on the heel, the other on the top of the foot.",
+    [
+     "JS1",
+     "GS1",
+     "JS3"
+    ]
+   ],
+   [
+    3,
+    "Point the toes down and turn the heel in, a little worse than it lies, to unlock it.",
+    [
+     "JS1"
+    ]
+   ],
+   [
+    5.5,
+    "Pull the heel along the leg.",
+    [
+     "JS1",
+     "GS2"
+    ]
+   ],
+   [
+    8.5,
+    "Still pulling, swing the foot out, then up, pressing gently on the head of the talus.",
+    [
+     "JS1",
+     "GS3"
+    ]
+   ],
+   [
+    12,
+    "A click says it is in. Backslab, pulses, film, then a CT.",
+    [
+     "GS6",
+     "GS17",
+     "GS18"
+    ]
+   ]
+  ],
+  "np": [
+   "how far to turn it",
+   "how the hip lies (drawn at 90 degrees)",
+   "which hand goes where (printed for the outward type only)"
+  ],
+  "src": "Steps: J Am Acad Orthop Surg Glob Res Rev 2021 (CC BY); do not force it: J Orthop Traumatol 2011 (CC BY), PMC3052431; the backslab: World J Orthop 2023 (CC BY-NC), PMC10292063.",
+  "sr": [
+   "GS15"
+  ]
+ },
+ "subtalar_lat": {
+  "j": "subtalar",
+  "t": "Foot turned out (lateral)",
+  "T": 16,
+  "c": "br",
+  "leave": "No pulse, or skin tented or tight: at once. Otherwise orthopaedics first",
+  "num": [
+   [
+    "knee",
+    90,
+    5
+   ]
+  ],
+  "say": "Up to 60 in 100 may not go back closed. Do not force it: it goes to theatre. The hands' own paper starts with the foot pointed down.",
+  "steps": [
+   [
+    0,
+    "Hip and knee at 90 degrees, a helper holding the thigh. Your stronger hand on the heel, the other on the top of the foot.",
+    [
+     "GS7",
+     "JS3"
+    ]
+   ],
+   [
+    3,
+    "Bring the toes up and turn the heel out, a little worse than it lies, to unlock it.",
+    [
+     "JS2",
+     "GS8"
+    ]
+   ],
+   [
+    5.5,
+    "Pull the heel along the leg.",
+    [
+     "JS2",
+     "GS7"
+    ]
+   ],
+   [
+    8.5,
+    "Still pulling, swing the foot in, then down, pressing on the head of the talus.",
+    [
+     "JS2",
+     "GS10"
+    ]
+   ],
+   [
+    12,
+    "Backslab, pulses, film, then a CT.",
+    [
+     "GS17",
+     "GS18"
+    ]
+   ]
+  ],
+  "np": [
+   "how far to turn it",
+   "what you feel when it goes in"
+  ],
+  "src": "Steps: J Am Acad Orthop Surg Glob Res Rev 2021 (CC BY); the hands: J Educ Teach Emerg Med 2024 (CC BY); the hip and the thigh: J Orthop Case Rep 2021 (CC BY-NC-SA), PMC8930367; do not force it: J Orthop Traumatol 2011 (CC BY), PMC3052431; the backslab: World J Orthop 2023 (CC BY-NC), PMC10292063.",
+  "sr": [
+   "GS16",
+   "GS15",
+   "GS9"
+  ]
+ },
+ "inferior": {
+  "j": "shoulder",
+  "t": "Inferior, in two steps",
+  "T": 20,
+  "c": "br",
+  "say": "It will not come: stop. The head may be through a hole in the capsule, which needs an operation.",
+  "sr": [
+   "G108"
+  ],
+  "leave": "Call orthopaedics first",
+  "steps": [
+   [
+    0,
+    "Patient on the back, sedated or under anaesthetic. Stand beside the arm. One hand on the back and outer side of the mid upper arm, the other on the inner side of the elbow.",
+    [
+     "G100",
+     "G101"
+    ]
+   ],
+   [
+    2,
+    "Step 1. The hand at the elbow pulls gently and abducts the arm.",
+    [
+     "G102"
+    ]
+   ],
+   [
+    4,
+    "With it, the hand on the upper arm levers the head from below to the front.",
+    [
+     "G102"
+    ]
+   ],
+   [
+    8,
+    "The head can now be felt in front and the arm comes down to the side.",
+    [
+     "G103",
+     "G104"
+    ]
+   ],
+   [
+    12.5,
+    "Step 2. One hand holds the arm in against the body, the other holds the forearm.",
+    [
+     "G105"
+    ]
+   ],
+   [
+    13.5,
+    "Turn the forearm outwards. The head goes in.",
+    [
+     "G105"
+    ]
+   ]
+  ],
+  "np": [
+   "how bent the elbow is",
+   "how far to turn out"
+  ],
+  "src": "Steps: J Orthop Surg Res 2009 (CC BY), PMC2775722; the arm coming down: Cureus 2024 (CC BY), PMC11462781; when to stop: West J Emerg Med 2010 (CC BY-NC), PMC2850849."
+ },
+ "types_shoulder": {
+  "j": "shoulder",
+  "t": "Three ways a shoulder goes out",
+  "types": [
+   {
+    "k": "t_sh_ant",
+    "t": "Forwards",
+    "s": "Anterior. The ball lies in front of the socket. The arm is held out and turned out. 90 to 98 in 100."
+   },
+   {
+    "k": "t_sh_post",
+    "t": "Backwards",
+    "s": "Posterior. The ball lies behind the socket. The arm is held in and turned in, and will not turn out. About half are missed at first."
+   },
+   {
+    "k": "t_sh_inf",
+    "t": "Downwards",
+    "s": "Inferior. The ball lies below the socket. The arm is held right up, the hand on or behind the head. Under 1 in 100."
+   }
+  ],
+  "np": [],
+  "src": "Types: WikEM, shoulder dislocation pages; LITFL, Posterior shoulder dislocation; RCEMLearning, Shoulder and brachial plexus injury.",
+  "rows": [
+   "shoulder.md 2",
+   "shoulder.md 4",
+   "shoulder.md 8",
+   "shoulder.md 93",
+   "S59",
+   "shoulder.md 1",
+   "shoulder.md 89",
+   "shoulder.md 92"
+  ]
+ },
+ "types_elbow": {
+  "j": "elbow",
+  "t": "Two ways an elbow goes out",
+  "types": [
+   {
+    "k": "t_el_post",
+    "t": "Backwards",
+    "s": "Posterior. The radius and ulna lie behind the humerus, and the point of the elbow stands out. Held bent at about 45 degrees. About 90 in 100."
+   },
+   {
+    "k": "t_el_ant",
+    "t": "Forwards",
+    "s": "Anterior. The radius and ulna lie in front of the humerus. Held straight. Rare."
+   }
+  ],
+  "np": [],
+  "src": "Types: WikEM and LITFL, Elbow dislocation.",
+  "rows": [
+   "E2",
+   "E4",
+   "E8",
+   "E9",
+   "E27"
+  ]
+ },
+ "types_finger": {
+  "j": "finger",
+  "t": "Two ways a middle finger joint goes out",
+  "types": [
+   {
+    "k": "t_fi_dors",
+    "t": "Bone at the back",
+    "s": "Dorsal. The middle bone stands up behind the joint, after a blow that bends the finger back. By far the commonest."
+   },
+   {
+    "k": "t_fi_vol",
+    "t": "Bone in front",
+    "s": "Volar. The middle bone lies on the palm side. Rare: 2 of 74. It can tear the central slip."
+   }
+  ],
+  "np": [],
+  "src": "Types: WikEM, PIP dislocation; J Hand Surg Eur 2026, a series of 74 joints (CC BY), PMC13090553; RCEMLearning, Hand injuries.",
+  "rows": [
+   "F1",
+   "F2",
+   "F14",
+   "FG27"
+  ]
+ },
+ "types_hip": {
+  "j": "hip",
+  "t": "Three ways a hip goes out",
+  "types": [
+   {
+    "k": "t_hi_post",
+    "t": "Backwards",
+    "s": "Posterior. The ball lies above and behind the socket. The leg is short, turned in and held in. About 90 in 100."
+   },
+   {
+    "k": "t_hi_sup",
+    "t": "Forwards, high",
+    "s": "Anterior, superior. The leg lies straight, turned out and held away from the middle."
+   },
+   {
+    "k": "t_hi_inf",
+    "t": "Forwards, low",
+    "s": "Anterior, inferior. The ball lies by the obturator foramen. The leg is bent, turned out and held away from the middle."
+   }
+  ],
+  "np": [],
+  "src": "Types: WikEM, Hip dislocation.",
+  "rows": [
+   "H1",
+   "H2",
+   "H3",
+   "H4",
+   "H16",
+   "H17"
+  ]
+ },
+ "types_knee": {
+  "j": "knee",
+  "t": "Four ways a knee goes out",
+  "types": [
+   {
+    "k": "t_kn_ant",
+    "t": "Forwards",
+    "s": "Anterior. The tibia lies in front of the femur, after the knee is bent too far back. 40 in 100."
+   },
+   {
+    "k": "t_kn_post",
+    "t": "Backwards",
+    "s": "Posterior. The tibia lies behind the femur, usually a dashboard injury. The artery is often hurt. 33 in 100."
+   },
+   {
+    "k": "t_kn_lat",
+    "t": "Outwards",
+    "s": "Lateral. The tibia lies to the outer side. 18 in 100."
+   },
+   {
+    "k": "t_kn_med",
+    "t": "Inwards",
+    "s": "Medial. The tibia lies to the inner side. 4 in 100."
+   }
+  ],
+  "np": [],
+  "src": "Types: WikEM, Knee dislocation. They are named by where the tibia goes.",
+  "rows": [
+   "K1",
+   "K2",
+   "K3"
+  ]
+ },
+ "types_patella": {
+  "j": "patella",
+  "t": "The way a kneecap goes out",
+  "types": [
+   {
+    "k": "t_pa_lat",
+    "t": "Outwards",
+    "s": "Lateral. The kneecap usually lies on the outer side of the knee. The knee is held bent."
+   }
+  ],
+  "np": [],
+  "src": "Type: WikEM, Patella dislocation.",
+  "rows": [
+   "P1"
+  ]
+ },
+ "types_ankle": {
+  "j": "ankle",
+  "t": "Three ways an ankle goes out",
+  "types": [
+   {
+    "k": "t_an_post",
+    "t": "Backwards",
+    "s": "Posterior. The foot lies behind the leg."
+   },
+   {
+    "k": "t_an_ant",
+    "t": "Forwards",
+    "s": "Anterior. The foot lies in front of the leg."
+   },
+   {
+    "k": "t_an_lat",
+    "t": "Outwards",
+    "s": "Lateral. The foot lies to the outer side, usually with a fracture, which is not drawn."
+   }
+  ],
+  "np": [],
+  "src": "Types: WikEM, Ankle dislocation; UK Ministry of Defence, Joint dislocations, 2026.",
+  "rows": [
+   "A1",
+   "A2",
+   "A3",
+   "GA17"
+  ]
+ },
+ "types_subtalar": {
+  "j": "subtalar",
+  "t": "Two ways the heel goes out",
+  "types": [
+   {
+    "k": "t_st_med",
+    "t": "Inwards",
+    "s": "Medial. The heel and foot go inwards under the talus, like a club foot. About 80 in 100."
+   },
+   {
+    "k": "t_st_lat",
+    "t": "Outwards",
+    "s": "Lateral. The heel and foot go outwards, like a flat foot. More often an open wound."
+   }
+  ],
+  "np": [],
+  "src": "Types: WikEM, Subtalar dislocation; the shape of the foot: J Am Acad Orthop Surg Glob Res Rev 2021 (CC BY).",
+  "rows": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "types_jaw": {
+  "j": "jaw",
+  "t": "Five ways a jaw goes out",
+  "types": [
+   {
+    "k": "t_ja_both",
+    "t": "Forwards, both sides",
+    "s": "The common one: a yawn, a meal, often no cause found. Both condyles sit in front of the bony ridge. The mouth stays open, the chin in the middle, with a hollow in front of the ear."
+   },
+   {
+    "k": "t_ja_one",
+    "t": "Forwards, one side",
+    "s": "The right joint is out. The chin swings to the patient's left, away from it, and the bite crosses there. A broken condyle does the opposite: the chin goes towards the broken side as the mouth opens and closes."
+   },
+   {
+    "k": "t_ja_post",
+    "t": "Backwards",
+    "s": "Rare, from a blow to the chin. The condyle goes back, towards the ear canal: look in the ear. Not for the ED."
+   },
+   {
+    "k": "t_ja_lat",
+    "t": "Sideways",
+    "s": "Up and outwards, here hooked over the cheekbone's arch, with the chin broken. A hard bump in front of the ear, and the jaw hardly moves. Not for the ED."
+   },
+   {
+    "k": "t_ja_sup",
+    "t": "Upwards",
+    "s": "Rare, from a blow to a partly open mouth. The condyle goes through the roof of its socket into the skull. The mouth hardly opens. Do not pull: CT, and a neurosurgeon first."
+   }
+  ],
+  "np": [
+   "how wide the mouth is stuck open in a fresh one"
+  ],
+  "src": "Types: Open Access Emerg Med 2018 (CC BY-NC), PMC6214416; Medicina 2025 (CC BY), PMC12471310; Head Face Med 2011 (CC BY), PMC3127760; J Clin Med 2023 (CC BY), PMC10253349; J Korean Assoc Oral Maxillofac Surg 2013 and 2022 (CC BY-NC), PMC3858138 and PMC9247446; the broken condyle: Ministry of Health Malaysia, Management of Mandibular Condyle Fractures, 2nd edition, 2019, p3; look in the ear: WikEM; not for the ED: RCEMLearning.",
+  "rows": [
+   "M4",
+   "M44",
+   "J1",
+   "J2",
+   "J3",
+   "J4",
+   "J5",
+   "J7",
+   "J8",
+   "J10",
+   "J15",
+   "J16",
+   "J19",
+   "J22",
+   "J23",
+   "J24"
+  ]
+ },
+ "jaw_hippo": {
+  "j": "jaw",
+  "t": "Thumbs inside the mouth",
+  "T": 22,
+  "c": "tr",
+  "lab": {
+   "down": "press down",
+   "back": "push back",
+   "up": "chin up"
+  },
+  "steps": [
+   [
+    0,
+    "Patient sitting, the head held steady. You stand in front, thick gloves on, thumbs wrapped.",
+    [
+     "GJ2",
+     "M33",
+     "M34",
+     "M35",
+     "J74"
+    ]
+   ],
+   [
+    3.4,
+    "Thumbs on the bony ridge beside and behind the last lower molars, not on the teeth. Fingers outside, hooked round the angle of the jaw.",
+    [
+     "GJ4",
+     "GJ6"
+    ]
+   ],
+   [
+    6,
+    "One side first: press down, steadily. The mouth opens a little more.",
+    [
+     "GJ7",
+     "GJ9",
+     "J70"
+    ]
+   ],
+   [
+    9,
+    "Still pressing down, push that side back while the fingers tip the chin up.",
+    [
+     "GJ7",
+     "GJ8"
+    ]
+   ],
+   [
+    12.6,
+    "Then the other side, the same way.",
+    [
+     "GJ9",
+     "M18"
+    ]
+   ],
+   [
+    17,
+    "It snaps shut: keep the thumbs off the biting surface.",
+    [
+     "M35",
+     "GJ4"
+    ]
+   ]
+  ],
+  "np": [
+   "how hard, how long and how far to press"
+  ],
+  "src": "Steps: European Society of TMJ Surgeons, J Clin Med 2021 (CC BY), PMC8584777; Contemp Clin Dent 2017 (CC BY-NC-SA), PMC5426151; Natl J Maxillofac Surg 2015 (CC BY-NC-SA), PMC4668726; Pan Afr Med J 2010 (CC BY), PMC3032625; gloves and the snap: RCEMLearning; one side at a time: WikEM.",
+  "say": "Only for a jaw that went forwards with no injury.",
+  "sr": [
+   "M18",
+   "M35",
+   "J82"
+  ]
+ },
+ "jaw_flat": {
+  "j": "jaw",
+  "t": "Patient lying flat, you behind the head",
+  "T": 13,
+  "c": "tr",
+  "lab": {
+   "push": "down and back"
+  },
+  "steps": [
+   [
+    0,
+    "Patient flat on the back, the head on a firm cushion and held by a helper. You stand behind the head.",
+    [
+     "J30",
+     "J37",
+     "M33"
+    ]
+   ],
+   [
+    2.2,
+    "Both thumbs inside, on the ridge of the lower jaw: beside and behind the last molars, not on the teeth. Fingers outside, round the jaw.",
+    [
+     "J31",
+     "GJ4"
+    ]
+   ],
+   [
+    4.6,
+    "One firm, steady push until it goes in: down, towards the feet, and back, towards the bed, both together.",
+    [
+     "J32"
+    ]
+   ],
+   [
+    10,
+    "Look again before the patient goes: it can come straight out again.",
+    [
+     "J33"
+    ]
+   ]
+  ],
+  "np": [
+   "how hard and how long to push",
+   "whether one side goes first",
+   "how high the bed is"
+  ],
+  "say": "Only for a jaw that went forwards with no injury. Printed from one patient, with one side out and no teeth, done by maxillofacial surgeons: it came out again within minutes, and two more tries failed.",
+  "sr": [
+   "M18",
+   "J82",
+   "J30",
+   "J31",
+   "J33"
+  ],
+  "src": "Steps: Indian J Palliat Care 2015, one case (CC BY-NC-SA), PMC4617045; where the thumbs lie: European Society of TMJ Surgeons, J Clin Med 2021 (CC BY), PMC8584777; you behind the head: WikEM; the head held: Cureus 2025 (CC BY), PMC12543415."
+ },
+ "jaw_wrist": {
+  "j": "jaw",
+  "t": "Wrist pivot",
+  "T": 15,
+  "c": "tr",
+  "lab": {
+   "down": "fingers down",
+   "up": "thumbs up",
+   "turn": "turn the wrists"
+  },
+  "steps": [
+   [
+    0,
+    "Patient sitting, you facing.",
+    [
+     "M22",
+     "M23"
+    ]
+   ],
+   [
+    3,
+    "Both thumbs under the point of the chin. Wrapped, gloved fingers on the lower molars.",
+    [
+     "M23",
+     "M24",
+     "GJ11"
+    ]
+   ],
+   [
+    4.6,
+    "Thumbs push up and fingers push down, both sides together and alike.",
+    [
+     "M25",
+     "GJ11",
+     "GJ13"
+    ]
+   ],
+   [
+    8,
+    "Keep both forces and turn the wrists.",
+    [
+     "M26",
+     "GJ11",
+     "GJ12"
+    ]
+   ],
+   [
+    11.4,
+    "The mouth closes, with your fingers between the teeth: keep them wrapped and gloved.",
+    [
+     "M35"
+    ]
+   ]
+  ],
+  "np": [
+   "which way and how far the wrists turn (drawn to follow the two forces)",
+   "how hard to press"
+  ],
+  "say": "Only for a jaw that went forwards with no injury. Press on both sides alike, or it may break.",
+  "sr": [
+   "M18",
+   "J82",
+   "GJ13"
+  ],
+  "src": "Steps: WikEM, Mandible dislocation; Clin Pract Cases Emerg Med 2017 (CC BY), PMC5965220, and 2023 (CC BY), PMC10247171; the bite: RCEMLearning."
+ },
+ "jaw_muscle": {
+  "j": "jaw",
+  "t": "Muscle release",
+  "T": 15,
+  "c": "tr",
+  "lab": {
+   "rub": "press and rub"
+  },
+  "steps": [
+   [
+    0,
+    "Patient sitting upright, the head supported, lower than your shoulders. You stand in front, gloves and a face mask on.",
+    [
+     "J46"
+    ]
+   ],
+   [
+    2.4,
+    "Thumb inside, in front of the upper gum, then slid back into the pouch between the last upper molar and the cheek.",
+    [
+     "J47"
+    ]
+   ],
+   [
+    4.6,
+    "Index finger outside, just under the outer end of the cheekbone's arch.",
+    [
+     "J48"
+    ]
+   ],
+   [
+    6.6,
+    "Press and rub the muscle between them for a few seconds. No push on the jaw.",
+    [
+     "J49",
+     "J53"
+    ]
+   ],
+   [
+    9.6,
+    "The patient's own muscles close the jaw. One side or both. At most two tries, 2 minutes each.",
+    [
+     "J49",
+     "J50"
+    ]
+   ]
+  ],
+  "np": [
+   "how hard to press",
+   "which hand for which side (drawn with one hand on each)"
+  ],
+  "say": "Only for a jaw that went forwards with no injury. Eight patients: six went in. Not with a broken jaw, earlier jaw surgery, an infection in the mouth or jaw, or if the patient cannot cooperate.",
+  "sr": [
+   "J51",
+   "J52"
+  ],
+  "src": "Steps: Emerg Med J 2026, a series of 8 patients (CC BY-NC), PMC13691688."
+ },
+ "jaw_outside": {
+  "j": "jaw",
+  "t": "From outside the mouth",
+  "T": 15,
+  "c": "tr",
+  "lab": {
+   "push": "push back",
+   "pull": "pull forwards",
+   "hold": "",
+   "hold2": ""
+  },
+  "steps": [
+   [
+    0,
+    "Patient sitting, you in front. No hand goes into the mouth.",
+    [
+     "M27",
+     "GJ18"
+    ]
+   ],
+   [
+    3.2,
+    "Pulling hand: thumb on the cheekbone, fingers behind the angle of the jaw. Pushing hand, on the other side: thumb on the coronoid, felt through the cheek, fingers behind the ear.",
+    [
+     "M28",
+     "M29",
+     "GJ18"
+    ]
+   ],
+   [
+    6,
+    "At the same time, pull the angle forwards and push the coronoid backwards.",
+    [
+     "GJ16",
+     "M30",
+     "M31"
+    ]
+   ],
+   [
+    10,
+    "The side you push goes in first. The other often follows; if not, swap hands.",
+    [
+     "GJ17",
+     "M32"
+    ]
+   ]
+  ],
+  "np": [
+   "how hard and how long to push",
+   "where you stand (drawn in front)"
+  ],
+  "src": "Steps: Clin Pract Cases Emerg Med 2017 (CC BY), PMC5965220, and 2023 (CC BY), PMC10247171; WikEM, Mandible dislocation.",
+  "say": "Only for a jaw that went forwards with no injury. Harder for the doctor than the ways inside the mouth (a letter, 2023).",
+  "sr": [
+   "M18",
+   "J82",
+   "GJ19"
+  ]
+ },
+ "jaw_syringe": {
+  "j": "jaw",
+  "t": "Syringe between the teeth",
+  "T": 14,
+  "c": "br",
+  "lab": {
+   "updown": "roll"
+  },
+  "steps": [
+   [
+    0,
+    "The patient must be fully awake and able to follow what you ask: if sedated, wait.",
+    [
+     "GJ21"
+    ]
+   ],
+   [
+    3,
+    "An empty 5 or 10 ml syringe goes between the upper and lower back teeth on the affected side.",
+    [
+     "M19",
+     "GJ20"
+    ]
+   ],
+   [
+    5,
+    "The patient bites on it and rolls it forwards and back with the teeth, until the jaw goes in.",
+    [
+     "M20",
+     "GJ20"
+    ]
+   ],
+   [
+    11,
+    "The other side usually follows. If not, repeat it there.",
+    [
+     "M21"
+    ]
+   ]
+  ],
+  "np": [
+   "how the patient sits",
+   "how the syringe lies",
+   "how many rolls, or how long"
+  ],
+  "src": "Steps: Clin Pract Cases Emerg Med 2017 (CC BY), PMC5965220; WikEM, Mandible dislocation.",
+  "say": "Only for a jaw that went forwards with no injury.",
+  "sr": [
+   "M18",
+   "J82"
+  ]
+ }
+}

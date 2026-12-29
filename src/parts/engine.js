@@ -75,8 +75,9 @@ const MORE_RULES = [['#gz-rules--flow','Patient flow and the green slip'],['#gz-
 
 /* Version 8: the redesign, for the home card and What's new */
 /* The version line in the footer and Settings: change it with each round */
-const APP_VER = 'Version 8, updated 29 Dec 2026';
+const APP_VER = 'Version 8, updated 30 Dec 2026';
 const V8 = [
+  [`Dislocations: every type and how it is reduced, moving on real bones`, `Pick a joint: shoulder, elbow, a child's pulled elbow, finger and thumb, the lunate, hip, knee, kneecap, ankle, heel, toe and jaw. Each has its types shown on real bones, what not to miss, the reductions, and what comes after. 35 reductions move step by step, with arrows for each hand, a close-up of the joint and a slider; tap a step and it plays that part. Each picture says what its sources do not print. The facts are from WikEM, RCEMLearning, LITFL and St Emlyn's, foreign guidelines and openly licensed journal articles, each named. No Malaysian guideline on reducing a joint was found: the department's rule leads on every page, the orthopaedic MO on call, before or after reduction, and the maxillofacial team for a jaw, whose six reductions and five types move on a real skull.`, [['#dislocations', 'Dislocations'], ['#shoulder-dislocation--techq', 'Ten shoulder reductions'], ['#dislocations--fin', 'Finger or thumb']], ['#dislocations', '#shoulder-dislocation']],
   [`See it done: films of the manoeuvres`, `Steps that describe a manoeuvre now link to it being done: more than 50 steps, from each way of reducing a shoulder, the Dix-Hallpike, the Epley and HINTS, to the modified Valsalva, cardioversion, the finger block, eye irrigation, nose packing, replanting a tooth and the Ottawa rules. Tap See it done under the step's heading. Most are short films by emergency physicians, hospitals and colleges, each with its maker, and its length where the page gives it, on their own sites, so they need a signal; nine openly licensed pictures are shown in the web app. Each page's description was read against the step, and still frames of each YouTube film were looked at, but no film was watched through: a note says where one is known to differ, and the step leads.`, [['#shoulder-dislocation--tno', 'Shoulder: without sedation'], ['#shoulder-dislocation--tsed', 'Shoulder: with sedation'], ['#red-flags--dzbppv', 'Dix-Hallpike and Epley'], ['#svt--vagal', 'Modified Valsalva']], []],
   [`A dose and how often, for each drug on the ED pharmacy list`, `Open a drug on the ED pharmacy list and its dose comes first: for whom, for what, how much, how often, and who should not have it. The Ministry's pharmacy site, which each drug linked, was under maintenance on 29 Dec 2026, so the facts are here now, from the Ministry's own formulary (MyFormulary), in the guide's own words. The antivenoms and a few others follow the ED dosing guide or the Ministry's antidotes guide, and each drug names its source. Three drugs have no dose in any document read, and say so. Where a step of this guide gives a dose for its condition, follow the step. Search knows more everyday names too, such as aspirin, Lasix and Buscopan, and opens the list on the dose.`, [['#pharmacy', 'ED pharmacy list'], ['#dilution', 'Dosing and dilution'], ['#calc-poral', 'A child\'s medicines']], []],
   [`Drips and emergency drugs by weight`, `Pick a drip, type the dose and the weight, and read the pump's rate in ml an hour, or turn a running rate back into its dose: 41 drips. Pick an emergency (cardiac arrest, anaphylaxis and asthma, intubation, fits, a fast or slow heart, high potassium, thrombolysis, bleeding, poisoning) and read what to draw up, in mg and ml. Every figure is from the ED dosing and dilution guide of January 2026, its printed page a tap away, and a second reader checked them against the pages. A dose over the most the page prints gives no rate, and the weight asked for is the one the page names. A child's inotropes follow the Ministry's protocol.`, [['#calc-drip', 'Drips'], ['#calc-resus', 'Emergency drugs'], ['#calc-pino', 'A child\'s inotropes']], []],
@@ -362,6 +363,7 @@ const V7 = [
   ['IPR admission criteria','Who can be transferred to IPR, the exclusions and the specialist on-call line.',[['#referral-rules--ipr','Transfer to IPR'],['#numbers','Numbers']]]
 ];
 const CONFIRM = [
+  'From the pages on dislocations (29 Dec 2026; teaching sites, foreign guidelines and open journals, since no Malaysian guideline on reducing a joint was found). Still to confirm with Orthopaedics, and for the jaw with the maxillofacial team: (1) Elbow: which reduction does the team teach, palm up with the elbow slightly bent, or palm down and bent 60 degrees? (2) An elbow, or an anterior shoulder, dislocated with a fracture: may it be reduced in the ED, and which ones? (3) Who reduces a joint when the orthopaedic team cannot come at once (the orthopaedic memo\'s point 2.1.1), and which joints may the ED do itself? (4) Pulled elbow: does the Green Zone reduce it, or does every child go to PED HTA? (5) Jaw: it goes to the maxillofacial team (the guide owner, 29 Dec 2026). Still to ask them: their number and hours, whether they want the call before or after a simple reduction, whether every one needs a film after, and whether the ED may use the muscle release or the gag reflex. (6) Kneecap: a splint that lets the knee bend, or a knee immobiliser? (7) Finger: which splint for the middle and the end joint, for how long, and who sees the patient? (8) Thumb: is the metacarpal held in towards the palm or out to the side? NHS Highland and WikEM print opposite words. (9) Toe: who follows it up?',
   'Which doses lead where they differ, the ebook\'s or the ED dosing guide\'s? The ebook is of 2025 and the dosing guide (3rd edition) of January 2026, and both are the department\'s own; the ebook\'s SVT page names the ED\'s 2018 "Quick Dosing & Dilution Guide" among its sources (p56). The step or table that prints the ebook\'s dose says what the other prints (27 Dec 2026). The ebook first in each: (1) Verapamil in SVT, first dose: 2 to 2.5 mg over 2 minutes; 5 to 10 mg over 2 to 3 minutes (p224). (2) Amiodarone 150 mg in SVT: over 30 minutes; over 10 to 30 minutes (p10). (3) Hydrocortisone in acute asthma: 200 mg, then 100 mg TDS; 100 mg stat, then 50 mg QID (p85). In adrenal insufficiency: 100 mg QID; 100 mg stat, then 50 mg 6 hourly (p85). (4) Dextrose 20%: 75 to 100 ml over 20 minutes; 125 ml over 15 minutes, prepared from D10% (p31). (5) Diclofenac: 200 mg a day at most, by mouth or IM; for the injection, 150 mg a day at most, for 2 days at most, and contraindicated with a ClCr under 30 or in liver failure (p36). (6) Tramadol in the elderly: 50 mg to start, 300 mg a day at most, to be avoided if possible; 25 mg IV (p219, which also limits a ClCr under 30 to 200 mg a day and cirrhosis to 50 mg twice a day, where the ebook prints no such limits). (7) Fentanyl for severe pain: 50 to 100 mcg; 25 to 50 mcg (p59). (8) Haloperidol for agitation: 5 to 10 mg by mouth or IM every 30 to 60 minutes, 20 mg a day at most; 2 to 10 mg IV or IM every 15 minutes or more, 30 mg a day at most, 0.5 to 1 mg to start in the elderly, and in hyperactive delirium 5 mg a day at most (p75). (9) Midazolam for agitation: 0.07 to 0.1 mg/kg IM, usually 5 mg; 2.5 to 5 mg IV or IM (p125). (10) Cefuroxime: 750 mg QID for a scrotal abscess; 1.5 g stat, then 750 mg to 1.5 g every 8 hours, less often with a CrCl of 30 or less, for no named use (ED antimicrobial guide, February 2024). (11) Flumazenil for an overdose: 0.2 mg again each minute; 0.2, then 0.3, then 0.5 mg, its routine use called controversial (p62). (12) Glucagon in anaphylaxis, for a patient on a beta-blocker in both: 1 mg every 5 minutes; 1 to 5 mg over 5 minutes, when refractory to adrenaline (p72). (13) Adrenaline by infusion: 1 mg in 500 ml for anaphylaxis; 3 mg or 6 mg in 50 ml for shock and symptomatic bradycardia, 30 or 60 times stronger (p2): should one strength be used? (14) IV morphine for severe pain: 0.5 or 1 mg every 5 minutes; 1 to 4 mg every 1 to 4 hours, and up to 10 mg every 4 hours only at low risk of respiratory depression (p128).',
   'Where two of the department\'s documents send a patient differently (27 Dec 2026). Still to confirm: (1) Sepsis in the tent: may a stable patient under 85 with sepsis wait there? The memo of 27 Aug 2026 bars only those of 85 and over; the memo of 30 May 2024 uptriages every patient diagnosed with sepsis. (2) The tent, a companion at 65 and over: its age line advises one, and its term 3 does not allow one for a patient who can walk. (3) Dengue, going home: does the SOP\'s pulse pressure "over 20" still stand, when the dengue CPG (2026) counts under 30 as an unstable vital sign? (4) A positive Trop T after low-risk chest pain: enoxaparin 40 mg SC (the department note), or 1 mg/kg twice daily (dosing guide, p49; ACS CPG, Appendix X)? (5) Enoxaparin over 120 kg: a ceiling of 120 or 150 mg a dose (dosing guide, p49), or none (VTE CPG, 2013, p87 to 88)? (6) PCC for a major bleed on warfarin: HKL\'s form (dosing guide, p69), or the VTE CPG\'s doses (2013)? (7) Cholecystitis without jaundice: Gastroenterology (ebook, p24), or General Surgery (the Combined Endoscopy Unit\'s letter, Dec 2018)? (8) Renal colic in pregnancy: urology first (ebook, p53), or O&G (the ureteric colic pathway)? (9) Psychiatry in office hours: the clinic or a KK (ebook), or the MO on call (minutes, 7 Feb 2023)? (10) Suspected Nipah, unstable: the Decon Room, or R1 cubicle 1 or 2? (11) MAU: does the exclusion "Acute myocardial infarction" mean STEMI only? (12) EM Watch: does it take pneumonia, gastroenteritis, syncope and scrotal pain, as the ebook offers? (13) A child\'s weight from age: (age + 4) × 2, or 3 × age + 7? (14) Asthma: home on 4 to 6 puffs as needed (ebook), or 4 puffs every 4 to 6 hours for a day, then 2 as needed (Asthma Zone); reassess after 15 to 20 minutes, or 10; and what "uptriage to SARI" is called now. (15) A patient referred for non-urgent scrotal pain and not yet seen: tell the EP at 2 hours (memo, 30 Apr 2026), or give the team the ebook\'s 4 hours first (p61)?',
   'From the doses on the ED pharmacy list (29 Dec 2026; the MOH Medicines Formulary through MyFormulary, data of 10 Dec 2026). Still to confirm with the Pharmacy: (1) Rabies vaccine: the formulary prints 1 ml IM, the HKL rabies protocol and the ED dosing guide (p184, Verorab 2.5 units) 0.5 ml IM or 0.1 ml into the skin at each site: the page gives HKL\'s. Is Verorab still what the Pharmacy holds? The immunoglobulin too: 1 vial at most at HKL (p181), or 20 to 40 IU/kg (the formulary)? (2) Three drugs on the list have no dose in any document read: gamma benzene hexachloride 0.1% lotion (the formulary lists only the 1%), the menthol in spirit inhalation and the sodium dihydrogen orthophosphate sachet. What are they supplied for, and at what dose? (3) Amitriptyline for depression: the starting dose is printed "25mg 3 times a day in the evening". (4) Three doses for a child leave out "a day": cloxacillin 50 to 100 mg/kg, erythromycin 30 to 50 mg/kg, and penicillin V 25 to 50 mg/kg to prevent rheumatic fever, which is also more than its adult dose. (5) Activated charcoal for an adult: 50 to 100 g (the formulary), or 1 g/kg and at most 50 g (the MOH antidotes guide, p11)? (6) Chloramphenicol ear drops: a perforated eardrum is printed both as a use and as a reason against. (7) Potassium permanganate 1.5%: how much water brings it to 1 in 10,000?',
@@ -943,7 +945,7 @@ const memoSrc = (k, n, dir) => typeof n === 'number' ? `${dir}/${k}-p${n}` : n =
 const memoHTML = k => { const m = MEMOS[k], dir = m.dir || 'memo', sp = dir !== 'memo';
   return `<div class="fig figmemo${sp ? ' mm-sp' : ''}"><div class="mm-h"><span class="mm-chip">${svg(sp ? 'link' : 'rule')}${esc(m.kind || 'Department memo')}</span><span class="mm-ref">${esc(m.ref)} · ${esc(m.date)}</span></div>
     <p class="mm-t" lang="ms">${esc(m.t)}</p>
-    <div class="mm-p">${m.pages.map(([n, l]) => `<button type="button" class="pill" data-ppage="${memoSrc(k, n, dir)}" data-pname="${esc((sp ? m.t : m.kind ? m.ref : 'Memo ' + m.ref) + ' · ' + l)}">${svg('poster')}${esc(l)}</button>`).join('')}${m.list === false ? '' : `<a class="pill" href="${m.list || MEMO_LIST}" target="_blank" rel="noopener noreferrer">${esc(m.lname || 'The department\'s memo list')}${svg('ext')}</a>`}</div>
+    <div class="mm-p">${m.pages.map(([n, l]) => m.web && DG_REMOTE ? `<a class="pill" href="${APP_URL}${memoSrc(k, n, dir)}.webp" target="_blank" rel="noopener noreferrer" aria-label="${esc(l + ', opens from the web app')}">${svg('poster')}${esc(l)}${svg('ext')}</a>` : `<button type="button" class="pill" data-ppage="${memoSrc(k, n, dir)}" data-pname="${esc((sp ? m.t : m.kind ? m.ref : 'Memo ' + m.ref) + ' · ' + l)}">${svg('poster')}${esc(l)}</button>`).join('')}${m.list === false ? '' : `<a class="pill" href="${m.list || MEMO_LIST}" target="_blank" rel="noopener noreferrer">${esc(m.lname || 'The department\'s memo list')}${svg('ext')}</a>`}</div>
     <p class="fig-cap">${esc(m.cap || 'The memo as scanned, a page at a tap: signatures, registration numbers and any incident background are covered. The department\'s own list holds every memo.')}</p></div>`; };
 if (typeof MEMOS !== 'undefined') Object.keys(MEMOS).forEach(k => { FIGS['memo-' + k] = () => memoHTML(k); });
 /* Several sources on one step (the starter pack, data20.js): their cards one after another */
@@ -1193,6 +1195,86 @@ Object.assign(SPIN_INFO, {
     hint:'Drag sideways to turn the shoulder, or tap a number.',
     cap:'The right shoulder from the front, as an AP film shows it. Each point says what the shoulder steps say about it; their places are a guide. ' + BP3D_CREDIT}, spinPtsInfo('shoulder'))
 });
+/* ================= Dislocations on real bones (29 Dec 2026) =================
+   DIS (data51.js, made by joint-pack.py from joint-spec.json): each way of putting a joint back as a short film of the bones, a step at a time,
+   with the joint close up in a corner, and each joint's types from in joint to out. The arrows are worked out in 3D by joint3d.py and drawn here
+   from data/dis.json. What the sources do not print stands on the picture itself. Nothing loads before a tap. The web app fetches the film whole
+   first, so its worker keeps it, then plays it from its address (Safari's engine on Windows plays no film from memory). The artifact serves no
+   byte ranges and counts its files: there four films come in one file (p), each is cut out of it (o, b) and played from memory. */
+const disOK = k => typeof DIS !== 'undefined' && DIS[k];
+let DIS_A = null, disAp = null, disT = 0; const DIS_B = {}, disPk = {};
+const disGet = (u, how) => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r[how](); });
+const disArrows = () => disAp || (disAp = disGet('data/dis.json', 'json').then(j => { DIS_A = j; }).catch(e => { disAp = null; throw e; }));
+const disPack = j => disPk[j] || (disPk[j] = disGet(`dis/pack-${j}.mp4`, 'blob').catch(e => { delete disPk[j]; throw e; }));
+const disFilm = k => DIS_B[k] || (DIS_B[k] = (DG_REMOTE ? disPack(DIS[k].p).then(b => URL.createObjectURL(b.slice(DIS[k].o, DIS[k].o + DIS[k].b, 'video/mp4'))) : disGet(`dis/${k}.mp4`, 'blob').then(() => `dis/${k}.mp4`)).catch(e => { delete DIS_B[k]; throw e; }));
+/* what a first tap downloads: the film, or in the claude.ai copy the pack it comes in */
+const disKB = D => Math.round((DG_REMOTE ? Object.values(DIS).filter(x => x.p === D.p).reduce((n, x) => n + x.b, 0) : D.b) / 1024);
+const DIS_LAB = {hold:'hold', hold2:'hold', counter:'helper holds back', pull:'pull', push:'push', turn:'turn', press:'thumb here', rub:'knead', updown:'up and down', move:''};
+const DIS_DEPT = 'Department route: refer every joint dislocation to the ortho MO on call, before or after reduction. This is teaching background, not the department\'s procedure.';
+/* a jaw goes to another team (Krishna, 29 Dec 2026: "maxillofacial") */
+const DIS_DEPT_JAW = 'Department route: a dislocated jaw goes to the maxillofacial team (the guide owner, 29 Dec 2026). This is teaching background, not the department\'s procedure.';
+function disHTML(k){
+  if (!disOK(k)) return '';
+  const D = DIS[k], [c, r] = DIS_POST, x = D.i % c, y = Math.floor(D.i / c), S = D.types || D.steps, ty = !!D.types;
+  return `<figure class="fig spin dis${ty ? ' dis-types dis-in' : ''}" data-dis="${k}" data-f="0" data-s="0"><div class="spin-bar"><b>${esc(D.t)}</b><button type="button" class="sm spin-go" data-dis-play>${svg('play')}<span>${ty ? 'Show it' : 'Play the steps'}</span><small>${disKB(D)} KB</small></button></div>` +
+    `<div class="dis-frame">${D.leave ? `<p class="dis-leave">${esc(D.leave)}</p>` : ''}<div class="dis-stage" style="aspect-ratio:${D.w}/${D.h}" role="img" aria-label="${esc(D.t + (ty ? ': the bones in joint and out of joint' : ': the bones moving through the steps written on this page'))}"><div class="dis-post" style="background-image:url(dis/posters.webp);background-size:${c * 100}% ${r * 100}%;background-position:${c > 1 ? x / (c - 1) * 100 : 0}% ${r > 1 ? y / (r - 1) * 100 : 0}%"></div><video class="dis-v" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><svg class="dis-ar" viewBox="0 0 ${D.w} ${D.h}" aria-hidden="true"></svg>` +
+    '</div>' + (D.np.length ? `<p class="dis-np"><b>Not printed in the sources used:</b> ${esc(D.np.join('; '))}</p>` : '') + '</div>' +
+    `<div class="dis-row">${ty ? '' : '<span class="dis-deg" aria-hidden="true"></span>'}<span class="dis-st"><i></i><b>${ty ? 'In joint' : 'Out of joint'}</b></span></div>` +
+    `<label class="spin-turn"><span>Move</span><input type="range" min="${ty ? S[0][2] : 0}" max="${ty ? S[0][3] : D.n - 1}" step="1" value="0" data-dis-at aria-label="${ty ? 'Move the bone out of joint and back' : 'Move through the method'}"></label>` +
+    `<div class="dis-steps" role="group" aria-label="${ty ? 'Types' : 'Steps'}">${S.map((s, i) => `<button type="button" data-dis-step="${i}"${i ? '' : ' aria-current="step"'}${ty ? '' : ` aria-label="Step ${i + 1}: ${esc(s[2])}"`}>${ty ? esc(s[0]) : i + 1}</button>`).join('')}</div>` +
+    `<p class="dis-cap" aria-live="polite">${disCap(D, 0)}</p>${D.say ? `<p class="dis-say">${esc(D.say)}</p>` : ''}<p class="dis-dept">${esc(D.j === 'jaw' ? DIS_DEPT_JAW : DIS_DEPT)}</p><figcaption>${esc(D.src + ' ' + (ty ? 'How far the bone goes is drawn, not measured.' : 'Arrows show the direction, not how hard.') + (D.j === 'jaw' ? (ty ? ' The teeth are drawn by the guide.' : ' The teeth and the hands are drawn by the guide.') : '') + ' ' + BP3D_CREDIT)}</figcaption></figure>`;
+}
+const disCap = (D, i) => D.types ? `<b>${esc(D.types[i][0])}.</b> ${esc(D.types[i][1])}` : `<b>Step ${i + 1} of ${D.steps.length}.</b> ${esc(D.steps[i][2])}`;
+const disFigs = () => { if (typeof DIS !== 'undefined') Object.keys(DIS).forEach(k => { FIGS['dis-' + k] = () => disHTML(k); }); };
+disFigs(); MORE_DO.push(disFigs);
+/* A film left behind lets go of its player: a phone has only a few (29 Dec 2026) */
+const disHeld = new Set();
+const disFree = () => disHeld.forEach(x => { if (x.isConnected) return; disHeld.delete(x); const v = x.querySelector('.dis-v'); v.onerror = v.onloadeddata = v.onseeked = null; v.removeAttribute('src'); v.load(); });
+addEventListener('hashchange', () => setTimeout(disFree, 600));
+function disLoad(fig){
+  if (fig._on) return fig._on;
+  disFree(); disHeld.add(fig);
+  const k = fig.dataset.dis, v = fig.querySelector('.dis-v'); fig.classList.add('dis-wait');
+  return fig._on = Promise.all([disFilm(k), DIS[k].types ? 0 : disArrows()]).then(([u]) => new Promise((ok, no) => {
+    v.onloadeddata = () => { const p = v.play(); /* an iPhone draws no picture until it has played once */ (p && p.then ? p.then(() => v.pause()) : Promise.resolve()).catch(() => {}).then(ok); };
+    v.onerror = no; v.onseeked = () => { fig.classList.add('dis-on'); if (fig._want !== undefined && fig._want !== fig._at) disSeek(fig, fig._want); }; v.src = u; v.load();
+  })).then(() => fig.classList.remove('dis-wait'), e => { fig._on = null; fig.classList.remove('dis-wait'); toast('The film did not load. Check the connection and tap again'); throw e; });
+}
+function disSeek(fig, f){ const v = fig.querySelector('.dis-v'); fig._want = f; if (v.seeking) return; fig._at = f; v.currentTime = (f + .5) / 24; }
+const disStep = (D, f) => { const S = D.types || D.steps, o = D.types ? 2 : 0; let i = S.findIndex(s => f >= s[o] && f <= s[o + 1]); return i < 0 ? S.length - 1 : i; };
+function disArrow(id, p, D, used){
+  const lab = (D.lab && D.lab[id] !== undefined) ? D.lab[id] : DIS_LAB[id.replace(/2$/, '')] || '', c = /^(pull|counter)/.test(id) ? id.replace(/\d$/, '') : 'go', e = p[p.length - 1], end = e[0] > D.w * .7;
+  /* a word stays on the picture (about 15 px a letter), and two close together are set one under the other */
+  const tx = (x, y) => { if (!lab) return ''; const w = lab.length * 15, hit = v => used.some(u => l < u[0] + u[2] && u[0] < l + w && Math.abs(u[1] - v) < 29); let l = Math.max(6, Math.min(D.w - w - 6, end ? x - w : x));
+    y = Math.max(32, Math.min(D.h - 12, y)); const y0 = y; while (hit(y) && y < D.h - 40) y += 29; if (hit(y)){ y = y0; while (hit(y) && y > 60) y -= 29; } used.push([l, y, w]);
+    return `<text x="${end ? l + w : l}" y="${y}"${end ? ' text-anchor="end"' : ''}>${esc(lab)}</text>`; };
+  if (p.length === 1) return `<circle class="dis-a ${c}" cx="${e[0]}" cy="${e[1]}" r="30"/>` + tx(e[0] + (end ? -40 : 40), e[1] + 8);
+  const head = (a, b) => { const g = Math.atan2(b[1] - a[1], b[0] - a[0]), q = t => `${(b[0] - 21 * Math.cos(g + t)).toFixed(1)} ${(b[1] - 21 * Math.sin(g + t)).toFixed(1)}`; return `<path class="dis-a ${c}" d="M${q(.6)}L${b[0]} ${b[1]}L${q(-.6)}"/>`; };
+  return `<path class="dis-a ${c}${id === 'updown' ? '' : ' dash'}" d="M${p.map(q => q.join(' ')).join('L')}"/>` + head(p[p.length - 2], e) + (id === 'updown' ? head(p[1], p[0]) : '') + tx(e[0] + (end ? -22 : 22), e[1] + (p[0][1] < e[1] ? 26 : -8));
+}
+function disDraw(fig, f, keep){
+  const k = fig.dataset.dis, D = DIS[k], i = disStep(D, f), m = !D.types && DIS_A && DIS_A[k] && DIS_A[k][f], rg = fig.querySelector('[data-dis-at]');
+  fig.dataset.f = f; if (fig._on) disSeek(fig, f); if (+rg.value !== f) rg.value = f;
+  const inn = D.types ? f - D.types[i][2] < 3 : m && m.in; fig.classList.toggle('dis-in', !!inn); fig.querySelector('.dis-st b').textContent = inn ? (D.types ? 'In joint' : 'Back in joint') : 'Out of joint';
+  if (!D.types){ fig.querySelector('.dis-ar').innerHTML = m ? (u => Object.entries(m.a).map(([id, p]) => disArrow(id, p, D, u)).join(''))([]) : ''; fig.querySelector('.dis-deg').innerHTML = m && m.r !== null && D.unit ? `<b>${m.r}°</b> ${esc(D.unit)}` : ''; }
+  rg.setAttribute('aria-valuetext', (D.types ? D.types[i][0] + ', ' : `Step ${i + 1} of ${D.steps.length}, `) + (inn ? 'in joint' : 'out of joint'));
+  if (+fig.dataset.s !== i || keep){ fig.dataset.s = i; fig.querySelector('.dis-cap').innerHTML = disCap(D, i); fig.querySelectorAll('[data-dis-step]').forEach((b, j) => j === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); if (D.types){ rg.min = D.types[i][2]; rg.max = D.types[i][3]; rg.value = f; } }
+}
+function disStop(){ clearTimeout(disT); disT = 0; $$('.dis.dis-run').forEach(x => { x.classList.remove('dis-run'); x.querySelector('[data-dis-play] span').textContent = DIS[x.dataset.dis].types ? 'Show it' : 'Play the steps'; }); }
+/* Plays a step, then waits long enough to read it; with reduced motion it goes from step to step */
+function disPlay(fig, to){
+  const D = DIS[fig.dataset.dis], still = matchMedia('(prefers-reduced-motion: reduce)').matches; disStop(); fig.classList.add('dis-run'); fig.querySelector('[data-dis-play] span').textContent = 'Pause';
+  const tick = () => { if (!fig.isConnected || !fig.classList.contains('dis-run')) return disStop(); const f = +fig.dataset.f, i = disStep(D, f), s = D.types ? D.types[i] : D.steps[i], b = D.types ? s[3] : s[1];
+    if (f >= to) return disStop();
+    const n = still && f < b ? Math.min(b, to) : f + 1; disDraw(fig, n); disT = setTimeout(tick, D.types ? 90 : n === b || still ? Math.min(4200, 900 + 38 * s[2].length) : 70); };
+  disT = setTimeout(tick, D.types ? 250 : 600);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-dis-play],[data-dis-step]'); if (!b) return; const fig = b.closest('[data-dis]'), D = DIS[fig.dataset.dis], run = fig.classList.contains('dis-run'), play = b.hasAttribute('data-dis-play'); disStop(); if (play && run) return;
+  disLoad(fig).then(() => { if (D.types){ const i = play ? disStep(D, +fig.dataset.f) : +b.dataset.disStep; disDraw(fig, D.types[i][2], true); disPlay(fig, D.types[i][3]); return; }
+    if (play){ disDraw(fig, +fig.dataset.f >= D.n - 1 ? 0 : +fig.dataset.f, true); disPlay(fig, D.n - 1); } else { const s = D.steps[+b.dataset.disStep]; disDraw(fig, s[0], true); disPlay(fig, s[1]); } }, () => {});
+});
+document.addEventListener('input', e => { const r = e.target; if (!r.matches || !r.matches('[data-dis-at]')) return; const fig = r.closest('[data-dis]'), f = +r.value; disStop(); fig._drag = f; disLoad(fig).then(() => disDraw(fig, fig._drag), () => {}); });
 /* A 3D figure whose zones tick a checklist goes under that checklist, so the question and its ticks stay at the top of a phone screen */
 const figLate = n => !!(n.check && n.fig && /^spin-/.test(n.fig));
 /* A figure may show part of another scene's points (22 Dec 2026): SPIN_INFO[k].src names the scene whose picture and views it uses,
@@ -1479,7 +1561,7 @@ const CATS = [
   {k:'infect', t:'Infection and skin', s:'Infection', ic:'virus', c:'c-infect', j:'t-bronze', ids:['dengue','dengue-cpg','cellulitis','tb-cpg','hfmd','scabies','zoster','abscess','needlestick'], also:['infection-alerts','pneumonia','uti','sore-throat-cpg','diabetic-foot-cpg','perio-cpg']},
   {k:'meta', t:'Sugar, salts and joints', s:'Sugar and salts', ic:'droplet', c:'c-meta', j:'t-indigo', ids:['hyperglycaemia','hypoglycaemia','t2dm-cpg','diabetic-foot-cpg','gout-cpg','electrolytes']},
   {k:'tox', t:'Poisoning, bites and heat', s:'Poisoning, bites', ic:'flask', c:'c-prot', j:'t-obsidian', ids:['paracetamol-overdose','snakebite-moh','heat-illness'], also:['animal-bites','needlestick','anaphylaxis']},
-  {k:'injury', t:'Injuries, teeth and pain', s:'Injuries and pain', ic:'bone', c:'c-injury', j:'t-slate', ids:['wounds','xray-guide','shoulder-dislocation','hip-fracture-cpg','avulsed-tooth-cpg','perio-cpg','pain','cancer-pain-cpg'], also:['trauma-walkins','missed-fractures','mild-tbi','head-injury-cpg']},
+  {k:'injury', t:'Injuries, teeth and pain', s:'Injuries and pain', ic:'bone', c:'c-injury', j:'t-slate', ids:['wounds','xray-guide','dislocations','shoulder-dislocation','hip-fracture-cpg','avulsed-tooth-cpg','perio-cpg','pain','cancer-pain-cpg'], also:['trauma-walkins','missed-fractures','mild-tbi','head-injury-cpg']},
   {k:'eent', t:'Eye, ear, nose and throat', s:'Eye and ENT', ic:'eye', c:'c-breath', j:'t-teal', ids:['eye-red','nosebleed-ent','sinusitis-cpg','sore-throat-cpg'], also:['bells-palsy','zoster']},
   {k:'kids', t:'Children', s:'Children', ic:'kid', c:'c-infect', j:'t-champagne', ids:['paeds-scores','paeds-oral','children','fb-children-cpg'], also:['hfmd','oscc','testicular-torsion','avulsed-tooth-cpg']},
   {k:'scores', t:'Scores and triage', s:'Scores and triage', ic:'scale', c:'c-flow', j:'t-sapphire', ids:['ed-scores'], also:['mts-2022','paeds-scores']},
@@ -1569,12 +1651,13 @@ const applyKw = () => [...Object.entries(KW_MORE), ...Object.entries(KW_PATH).ma
   const id = id0.trim(); if (P[id] && !kwDone.has(id0)){ kwDone.add(id0); P[id].kw = ((P[id].kw || '') + ' ' + w).trim(); } });
 applyKw(); MORE_DO.push(applyKw);
 const IDX = [];
-/* Each entry's search lines: the entry, and on a rule or guideline whose first question is a menu, each of its topics */
+/* Each entry's search lines: the entry, and on a rule or guideline whose first question is a menu, each of its topics; a step's own search name (st)
+   where its key in the menu is one everyday word (29 Dec 2026: "Jaw" came first for "chest pain radiating to jaw") */
 function entItems(id){
   const p = P[id], c = catOf(id), out = [{href:'#' + id, title:p.title, kind:kindOf(p), meta:metaOf(p), body:pathWords(p).join(' · '), kw:p.kw || '', ic:c.ic, c:c.c, j:c.j}];
   const m = p.nodes[p.start];
   if ((p.grp === 'rules' || p.grp === 'cpg') && m.opts && m.opts.length > 2 && id !== 'paeds-oral') m.opts.forEach(([label, to]) => {
-    out.push({href:`#${id}--${to}`, title:label, kind:kindOf(p), meta:p.title, body:nodeWords(p.nodes[to]).join(' · '), ic:c.ic, c:c.c, j:c.j});
+    out.push({href:`#${id}--${to}`, title:p.nodes[to].st || label, kind:kindOf(p), meta:p.title, body:nodeWords(p.nodes[to]).join(' · '), ic:c.ic, c:c.c, j:c.j});
   });
   return out;
 }
@@ -1687,7 +1770,11 @@ const kidPg = e => /^#(paeds-scores|paeds-oral|children)(--|$)/.test(e.href) || 
 /* The triage course's case discussions are for teaching: after the working pages, unless a case is asked for (27 Dec 2026: "diabetic foot
    ulcer" opened one before the guideline) */
 const CASE_Q = /(^|[^a-z])(cases?|cbd|kes)([^a-z]|$)/i, casePg = e => e.href.startsWith('#cbd-2');
-const lateFor = q => { if (SIX) return () => 0; const a = !KID_Q.test(q) && !kidAge(q), c = !CASE_Q.test(q), ts = terms(q); return e => c && casePg(e) ? .2 : a && kidPg(e) ? .1 : e.dk && !dkAsk(e, ts, q) && !(e.dk.startsWith('r-') && ts.length > 1 && ts.every(w => wholeIn(w, e.kw))) ? .12 : 0; };
+/* A pain on its own is not a dislocation (29 Dec 2026): the dislocation page comes after the pages for pain, the heart and gout, unless the
+   words say the joint is out, stuck, reduced or hurt ("jaw pain sweating" had opened the jaw dislocation before the ACS guideline) */
+const PAIN_Q = /(^|[^a-z])(pains?|painful|sakit|aches?|aching|sore|nyeri)([^a-z]|$)/i, OUT_Q = /(^|[^a-z])(dislocat\w*|terkehel|out|stuck|lock\w*|reduc\w*|relocat\w*|injur\w*|fell|fall|pulled|deform\w*|foosh)([^a-z]|$)/i;
+const disPg = e => /^#dislocations(--|$)/.test(e.href);
+const lateFor = q => { if (SIX) return () => 0; const d = PAIN_Q.test(q) && !OUT_Q.test(q), a = !KID_Q.test(q) && !kidAge(q), c = !CASE_Q.test(q), ts = terms(q); return e => c && casePg(e) ? .2 : d && disPg(e) ? .2 : a && kidPg(e) ? .1 : e.dk && !dkAsk(e, ts, q) && !(e.dk.startsWith('r-') && ts.length > 1 && ts.every(w => wholeIn(w, e.kw))) ? .12 : 0; };
 let SIX = null;
 const inIndex = (ix, f) => { const was = SIX; SIX = ix; try { return f(); } finally { SIX = was; } };
 const LIM = () => SIX ? 200 : 14;
@@ -1712,6 +1799,7 @@ const ALIASES = [
   ['kepala terhantuk', 'head injury'], ['kecederaan kepala', 'head injury'], ['pengsan', 'syncope'], ['gula rendah', 'hypoglycaemia'], ['kencing manis', 'diabetes'],
   ['darah tinggi', 'hypertensive'], ['sakit tekak', 'sore throat'], ['resdung', 'rhinosinusitis'], ['gigi tercabut', 'avulsed tooth'], ['tertelan', 'ingestion'],
   ['alahan', 'anaphylaxis'], ['buah zakar', 'scrotal'], ['angin ahmar', 'stroke'], ['strok', 'stroke'], ['serangan jantung', 'acute coronary syndrome'], ['sakit sendi', 'gout'],
+  ['siku terkehel', 'elbow dislocation'], ['bahu terkehel', 'shoulder dislocation'], ['jari terkehel', 'finger dislocation'], ['pinggul terkehel', 'hip dislocation'], ['lutut terkehel', 'knee dislocation'], ['tempurung lutut', 'kneecap'], ['rahang terkehel', 'jaw dislocation'], ['mulut tak boleh tutup', 'jaw dislocation'], ['mouth stuck open', 'jaw dislocation'], ['cannot close mouth', 'jaw dislocation'], ['mouth won\'t close', 'jaw dislocation'], ['mouth wont close', 'jaw dislocation'], ['rahang', 'jaw'],
   ['jangkitan kulit', 'cellulitis'], ['keracunan', 'poisoning'], ['terlebih dos', 'overdose'],
   /* 13 Nov 2026, from 30 Malay searches: each points at the guide's own words */
   ['muntah darah', 'gi bleed'], ['berak hitam', 'gi bleed'], ['lemah sebelah badan', 'stroke'], ['lemah sebelah', 'stroke'], ['buah pinggang', 'kidney'], ['kaki bengkak', 'swollen leg'],
@@ -1743,7 +1831,7 @@ ALIASES.push(...[['sawan demam', 'febrile seizure'], ['febrile fit', 'febrile se
   ['tertelan duit syiling', 'swallowed coin'], ['duit syiling', 'coin'], ['tertelan bateri', 'swallowed battery'], ['anak', 'child'], ['batuk berdarah', 'haemoptysis'], ['fitting now', 'seizure drug'], ['still fitting', 'seizure drug'], ['status epilepticus', 'seizure drug'],
   ['slurring', 'stroke'], ['weak arm', 'stroke'], ['arm weakness', 'stroke'], ['face drooping', 'stroke'], ['face droop', 'stroke'], ['cakap pelat', 'stroke'], ['tangan lemah', 'stroke'], ['kebas sebelah', 'stroke'],
   ['panadol syrup', 'child paracetamol'], ['pcm syrup', 'child paracetamol'], ['paracetamol syrup', 'child paracetamol'], ['sirap pcm', 'child paracetamol'],
-  ['jatuh motor', 'motorbike accident'], ['luka', 'wound'], ['terkehel', 'dislocation'], ['popped out', 'dislocation'], ['bitten', 'bite'], ['scratched', 'scratch'], ['positive upt', 'early pregnancy'], ['upt positive', 'early pregnancy'],
+  ['jatuh motor', 'motorbike accident'], ['luka', 'wound'], ['terkehel', 'dislocation'], ['popped out', 'dislocation'], ['fell on outstretched hand', 'wrist fracture'], ['fell on an outstretched hand', 'wrist fracture'], ['fall on outstretched hand', 'wrist fracture'], ['fall on an outstretched hand', 'wrist fracture'], ['outstretched hand', 'wrist fracture'], ['foosh', 'wrist fracture'], ['bitten', 'bite'], ['scratched', 'scratch'], ['positive upt', 'early pregnancy'], ['upt positive', 'early pregnancy'],
   /* 27 Dec 2026, from the review: what opened the wrong page or nothing */
   ['low bp', 'level from vital signs'], ['bp low', 'level from vital signs'], ['low blood pressure', 'level from vital signs'], ['hypotensive', 'level from vital signs'], ['tekanan darah rendah', 'level from vital signs'],
   ['ugib', 'gi bleed'], ['lgib', 'gi bleed'], ['pr bleed', 'gi bleed'], ['melaena', 'gi bleed'], ['malaena', 'gi bleed'], ['malena', 'gi bleed'], ['melena', 'gi bleed'], ['haematemesis', 'gi bleed'], ['hematemesis', 'gi bleed'], ['vomiting blood', 'gi bleed'], ['muntah darah', 'gi bleed'], ['berak darah', 'gi bleed'],
@@ -3788,7 +3876,7 @@ let readScrolled = 0;
    stay where they exist. */
 const TTS = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
 const SAY_BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,th,td,figcaption,blockquote,.res-k,.res-s,label > span';
-const SAY_SKIP = 'button,kbd,svg,.vh,.seeit,.flagrow,.res-f,.pbar,.lsn,.lfilm,.ptab-bar,.ptab-say,.leaf-lang,[aria-hidden="true"]';
+const SAY_SKIP = 'button,kbd,svg,.vh,.seeit,.flagrow,.res-f,.pbar,.lsn,.lfilm,.ptab-bar,.ptab-say,.leaf-lang,.dis-cap,.dis figcaption,[aria-hidden="true"]'; /* a moving picture's steps are read from the list under it */
 let sayOn = null;
 function sayLines(el){
   const all = [...el.querySelectorAll(SAY_BLOCK)].filter(x => !x.closest(SAY_SKIP) && x.offsetParent !== null), set = new Set(all);
@@ -7402,13 +7490,15 @@ function setupTour(){
     if (Math.abs(t - lastSave) > 2){ lastSave = t; store.set(T.key, v.duration && t > v.duration - 3 ? 0 : Math.floor(t)); }
   });
   v.addEventListener('ended', () => store.set(TOUR_LANGS[L].key, 0));
-  /* If this browser cannot stream the MP4, load it whole and try again */
+  /* If this browser cannot stream the MP4, or the signal breaks it off, load it whole and go on from the same place (it began
+     again at the start until 29 Dec 2026) */
   v.addEventListener('error', async () => {
     if (retried){ $('#vmsg').hidden = false; return; }
-    retried = true;
+    retried = true; const at = startAt || v.currentTime || 0, was = shown;
     try {
-      const r = await fetch(film(TOUR_LANGS[L]).src); if (!r.ok) throw new Error(r.status);
-      v.src = URL.createObjectURL(await r.blob()); v.load(); v.play().catch(() => {});
+      const r = await fetch(was); if (!r.ok) throw new Error(r.status); const b = await r.blob();
+      if (shown !== was) return; /* another language or other colours were chosen meanwhile */
+      v.src = URL.createObjectURL(b); startAt = at; v.load(); v.play().catch(() => {});
     } catch(e){ $('#vmsg').hidden = false; }
   });
 }

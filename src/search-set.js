@@ -618,5 +618,54 @@ dec28:[
    dec26 10 and 11, now 58 and 60; dec27 30 and 42, now 46 and 50. Every list has been looked at by now, so none is untuned */
 /* on 28 Dec 2026: dec28 scored once with the pages in and nothing tuned for it, 35 and 37 of 40; now 40 and 40. Everyday words tried beside it
    ("penyakit kencing manis", "lemah kaki", "hand infection", "run over by car") had opened the new pages through single words of their own search words, so those hold no everyday word now */
-floor:{own:[224, 233], heldout:[41, 42], fresh:[35, 40], dec7:[40, 42], dec26:[58, 60], dec27:[46, 50], resus:[56, 56], dec28:[40, 40]}
+/* dec29: 45 searches for the dislocations round, their right pages set down on 29 Dec 2026 before the list was scored, by the session that
+   wrote the pages (not an independent reader); the last six are injuries and pains that must still open the older pages */
+dec29:[
+  ["dislocated elbow",["dislocations"]],
+  ["elbow popped out",["dislocations"]],
+  ["child not using arm after being pulled",["dislocations"]],
+  ["nursemaid elbow",["dislocations"]],
+  ["pulled elbow reduction",["dislocations"]],
+  ["finger dislocation",["dislocations"]],
+  ["jammed finger bent backwards",["dislocations","xray-guide","missed-fractures"]],
+  ["pip joint dislocation",["dislocations"]],
+  ["mcp dislocation dimple",["dislocations"]],
+  ["thumb dislocation",["dislocations"]],
+  ["lunate dislocation",["dislocations","xray-guide"]],
+  ["perilunate",["dislocations","xray-guide","missed-fractures"]],
+  ["hip dislocation",["dislocations"]],
+  ["dislocated hip replacement",["dislocations"]],
+  ["hip short and turned in",["dislocations"]],
+  ["captain morgan technique",["dislocations"]],
+  ["allis",["dislocations"]],
+  ["knee dislocation pulses",["dislocations"]],
+  ["abpi knee",["dislocations"]],
+  ["patella dislocation",["dislocations"]],
+  ["kneecap out",["dislocations"]],
+  ["ankle dislocation no pulse",["dislocations"]],
+  ["subtalar dislocation",["dislocations"]],
+  ["toe dislocation",["dislocations"]],
+  ["lisfranc",["dislocations","xray-guide","missed-fractures"]],
+  ["jaw dislocation",["dislocations"]],
+  ["mouth stuck open",["dislocations"]],
+  ["tmj reduction syringe",["dislocations"]],
+  ["rahang terkehel",["dislocations"]],
+  ["lutut terkehel",["dislocations"]],
+  ["jari terkehel",["dislocations"]],
+  ["shoulder reduction",["shoulder-dislocation"]],
+  ["fares method",["shoulder-dislocation"]],
+  ["cunningham",["shoulder-dislocation"]],
+  ["spaso",["shoulder-dislocation"]],
+  ["external rotation method",["shoulder-dislocation"]],
+  ["scapular manipulation",["shoulder-dislocation"]],
+  ["posterior shoulder dislocation",["shoulder-dislocation"]],
+  ["arm stuck above head",["shoulder-dislocation"]],
+  ["foosh",["xray-guide","missed-fractures","shoulder-dislocation"]],
+  ["ankle sprain",["xray-guide","calc-ottawa"]],
+  ["knee injury",["xray-guide","calc-ottawa"]],
+  ["hip pain after fall",["hip-fracture-cpg","xray-guide"]],
+  ["jaw pain sweating",["acs","acs-cpg"]],
+  ["swollen red toe",["gout-cpg","gz-rules--gout","cellulitis"]]
+],
+floor:{own:[224, 233], heldout:[41, 42], fresh:[35, 40], dec7:[40, 42], dec26:[58, 60], dec27:[46, 50], resus:[56, 56], dec28:[40, 40], dec29:[43, 45]}
 };
