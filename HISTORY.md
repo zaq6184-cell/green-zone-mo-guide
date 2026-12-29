@@ -207,7 +207,8 @@ Moved from `CLAUDE.md` on 10 Nov 2026, so that the instructions every session lo
     - 35 reductions and 25 types in 44 films. The claude.ai copy is then at its limit of 511 files.
     - Checked on the final build (f8735cb5d12a, page 628bd7a1482f, 30 Dec 2026): the content check, all fourteen parts of the test, `node a11y.js` (153 views by day and by night, no violations), the guard scan (nothing new) and `node moves.js` (134 links, all answered). Safari's engine: two full runs with no problems and two that stalled, each with the home page's own pictures and the alerts file open for over a minute before a dislocation page was opened; another program was rendering at the time of one of them, and the version then live, run once beside it as a control, did not finish in seven minutes. The stall is the one recorded since 18 Nov 2026; its cause is not established.
     - Weight: the page is 4045320 bytes, 1232420 with gzip; the 44 films are 12864707 bytes, the jaw's about 480 KB each (a bright skull), and none loads before a tap.
-    - Not verified: no clinician has read the pages or watched the films, and nothing was tried on a real phone.
+    - Live on 30 Dec 2026: the web app from commit 91dd421 (deployed at the first try; the served page, `sw.js`, `data/dis.json`, a film and the first pictures match the build; a fresh Chromium saved all 100 files and played two films with no errors), then the artifact as version 1798564435-4e18, 511 files: the page, `dis/pack-0.mp4` to `pack-10.mp4`, `dis/posters.webp` and `data/dis.json` added, `memo/kpk-aor-p1.webp` to `p13.webp` removed; read back, every new file matches, and it opens on a jaw page for a visitor who is not signed in.
+    - Not verified: no clinician has read the pages or watched the films; nothing was tried on a real phone; a film was not played inside claude.ai's own frame (the test plays the packed films in the artifact's copy).
 
 ## Paid generation so far (standing rule 2)
 
