@@ -137,7 +137,9 @@ const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
     const urls = [...new Set((page.match(/https:\/\/[A-Za-z0-9./?=_%:&#~+()-]+/g) || []).map(trimUrl))]
       .filter(u => !/fonts\.(googleapis|gstatic)|cdn\.jsdelivr|huggingface|claude\.ai|w3\.org/.test(u) && !/\/(file\/d|forms\/d\/e|calc)\/?$/.test(u));
     const dead = [], refused = []; let i = 0;
-    await Promise.all(Array.from({length:6}, async () => { while (i < urls.length){ const u = urls[i++]; const r = await get(u); if (r.status === 404 || r.status === 410 || r.err === 'ENOTFOUND') dead.push(`${u} (${r.status || r.err})`); else if ([401, 403, 429].includes(r.status)) refused.push(u); } }));
+    /* a YouTube address that is gone still opens a page: the films of See it done are asked for by title (moves.js, 29 Dec 2026) */
+    const {look, ytId} = require('./moves.js');
+    await Promise.all(Array.from({length:6}, async () => { while (i < urls.length){ const u = urls[i++]; const r = ytId(u) ? await look(u).then(x => ({status:x.gone ? 404 : x.ok ? 200 : 403})) : await get(u); if (r.status === 404 || r.status === 410 || r.err === 'ENOTFOUND') dead.push(`${u} (${r.status || r.err})`); else if ([401, 403, 429].includes(r.status)) refused.push(u); } }));
     report.push(`- ${urls.length} checked: ${dead.length} gone, ${refused.length} refuse scripted requests (not checkable).`);
     dead.forEach(d => report.push(`  - Gone: ${d}`));
     if (dead.length) summary.push(`${dead.length} outside link(s) gone`);

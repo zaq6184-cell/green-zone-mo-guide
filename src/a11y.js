@@ -31,6 +31,8 @@ const VIEWS = [
   ['calc-drip-norad', 'drip'], ['calc-resus-rsi', 'resus'], ['calc-resus-tox', 'resus'], ['calc-pino', 'pino'], ['arrest'], ['arrest', 'running'], ['arrest', 'late'], ['arrest', 'answered'], ['arrest', 'pulse'], ['calc-news2', 'note'], ['search', 'dripq'],
   /* the four topics of 28 Dec 2026: a question, a step, an outcome and a tab of each kind */
   ['heat-illness'], ['heat-illness--cool'], ['scabies'], ['scabies--treat'], ['hfmd'], ['hfmd--notify'], ['bells-palsy'], ['bells-palsy--ster'], ['bells-palsy--home'], ['bells-palsy', 'tabs'], ['tools'],
+  /* 29 Dec 2026: a drug on the ED pharmacy list opened on its dose, and See it done on a step, a question and two outcomes, one with pictures */
+  ['pharmacy', 'dose'], ['red-flags--dzbppv'], ['svt--vagal'], ['shoulder-dislocation--tsed'], ['abscess--us'], ['nosebleed-ent--efb'],
   ['electrolytes'], ['urticaria'], ['early-pregnancy'], ['uti'], ['needlestick'], ['zoster'], ['shoulder-dislocation'], ['abscess'], ['xray-guide--hp3'], ['xray-guide--ell'], ['xray-guide--sh2'], ['xray-guide--hd3']
 ];
 /* Day and night, each in two halves, at the same time in one browser (one-browser.js) and on ports of their own (27 Dec 2026), then one report */
@@ -86,6 +88,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       if (act === 'use') { await typed('vf'); await p.waitForTimeout(400); }
       if (act === 'signs') { await typed('bp 88/54 hr 122 rr 24 spo2 94'); await p.waitForTimeout(400); }
       if (act === 'nopage') { await typed('malaria'); await p.waitForTimeout(400); }
+      if (act === 'dose') { await p.fill('#rxq', 'metformin'); await p.waitForTimeout(500); await p.evaluate(() => { const o = [...document.querySelectorAll('#v-pharmacy .phx.rx .phx-o')].find(x => x.offsetParent); if (o.getAttribute('aria-expanded') !== 'true') o.click(); document.querySelector('#v-pharmacy .rxd').scrollIntoView(); }); await p.waitForTimeout(400); }
       if (act === 'dripq') { await typed('noradrenaline drip'); await p.waitForTimeout(400); }
       if (act === 'drip') { await p.evaluate(() => { cPut('drip', 'iw', '60'); cPut('drip', 'dose', '0.1'); renderCalc(); }); await p.waitForTimeout(300); }
       if (act === 'resus') { await p.evaluate(() => { cPut('resus', 'wt', '70'); renderCalc(); }); await p.waitForTimeout(300); }

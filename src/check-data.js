@@ -14,8 +14,8 @@ const fs = require('fs');
 const path = require('path');
 
 const dir = path.resolve(process.argv[2] || path.join(__dirname, 'parts'));
-const parts = ['data.js', 'data2.js', 'data3.js', 'data4.js', 'data5.js', 'data6.js', 'data7.js', 'data8.js', 'data9.js', 'data10.js', 'data11.js', 'data12.js', 'data13.js', 'data14.js', 'data15.js', 'data16.js', 'data17.js', 'data18.js', 'data19.js', 'data20.js', 'data21.js', 'data22.js', 'data23.js', 'data24.js', 'data25.js', 'data26.js', 'data27.js', 'data28.js', 'data30.js', 'data31.js', 'data32.js', 'data33.js', 'data34.js', 'data35.js', 'data36.js', 'data37.js', 'data38.js', 'data39.js', 'data40.js', 'data41.js', 'data42.js', 'data43.js', 'data44.js', 'data45.js', 'data46.js', 'data47.js', 'data48.js'].filter(f => fs.existsSync(path.join(dir, f)));
-const src = parts.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nmodule.exports = P; module.drip = DRIP; module.resus = RESUS;';
+const parts = ['data.js', 'data2.js', 'data3.js', 'data4.js', 'data5.js', 'data6.js', 'data7.js', 'data8.js', 'data9.js', 'data10.js', 'data11.js', 'data12.js', 'data13.js', 'data14.js', 'data15.js', 'data16.js', 'data17.js', 'data18.js', 'data19.js', 'data20.js', 'data21.js', 'data22.js', 'data23.js', 'data24.js', 'data25.js', 'data26.js', 'data27.js', 'data28.js', 'data30.js', 'data31.js', 'data32.js', 'data33.js', 'data34.js', 'data35.js', 'data36.js', 'data37.js', 'data38.js', 'data39.js', 'data40.js', 'data41.js', 'data42.js', 'data43.js', 'data44.js', 'data45.js', 'data46.js', 'data47.js', 'data48.js', 'data49.js', 'data50.js'].filter(f => fs.existsSync(path.join(dir, f)));
+const src = parts.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nmodule.exports = P; module.drip = DRIP; module.resus = RESUS; module.rxd = RXD; module.edrx = EDRX; module.see = SEE;';
 const m = {exports: {}};
 new Function('module', src)(m);
 const P = m.exports;
@@ -67,6 +67,26 @@ for (const [id, p] of Object.entries(P)) {
   }
   Object.keys(p.nodes).forEach(k => { if (!seen.has(k)) errs.push(`${id}.${k}: unreachable`); });
 }
+
+/* Dose and frequency (data49.js, 29 Dec 2026): every drug on the ED pharmacy list has a row, with a dose or the words that none was found */
+const RXD = m.rxd, ED = m.edrx.items;
+ED.forEach(([n, t]) => {
+  const e = RXD[n]; if (!e) return errs.push(`dose ${n} ${t}: no row`);
+  if (!e.x === !(e.d && e.d.length)) errs.push(`dose ${n} ${t}: needs a dose, or x:1 with none`);
+  (e.d || []).forEach(d => { if (d.length !== 3 || !d[2]) errs.push(`dose ${n} ${t}: a row without its dose`); });
+  if (e.x && !/Ask the pharmacist/.test(e.n || '')) errs.push(`dose ${n} ${t}: no dose, and no way on`);
+  (e.l || []).forEach(l => { if (!okHref(l[0]) && !/^https:\/\/(dermnetnz\.org|patient\.info|calculators\.dermnetnz\.org)\//.test(l[0])) errs.push(`dose ${n} ${t}: bad link ${l[0]}`); });
+});
+Object.keys(RXD).forEach(n => { if (!ED.some(i => i[0] === +n)) errs.push(`dose ${n}: no such drug on the list`); });
+/* See it done (data50.js): each step exists, and each film has its site, its kind and a safe address. node moves.js asks the sites themselves */
+Object.entries(m.see).forEach(([s, l]) => {
+  const [id, k] = s.split('--'); if (!P[id] || !P[id].nodes[k]) errs.push(`see it done: no step ${s}`);
+  if (!l.length) errs.push(`see it done ${s}: nothing to see`);
+  const seen = new Set();
+  l.forEach(([name, links, pics]) => { if (!name || !links || !links.length) errs.push(`see it done ${s}: ${name || 'no name'} has no link`);
+    (links || []).forEach(([u, by, kind, mins]) => { if (!/^https:\/\/[\w.-]+\//.test(u) || seen.has(u + name)) errs.push(`see it done ${s}: bad or repeated link ${u}`); seen.add(u + name); if (!by || !/^(video|animation|pictures)$/.test(kind)) errs.push(`see it done ${s}: ${u} needs its site and kind`); if (mins && !/^\d+:\d\d$/.test(mins)) errs.push(`see it done ${s}: length "${mins}"`); });
+    (pics || []).forEach(p => { if (p.length !== 6 || !/^https:\/\//.test(p[3]) || !fs.existsSync(path.join(__dirname, '..', 'app', 'see', p[0] + '.webp'))) errs.push(`see it done ${s}: picture ${p[0]}`); }); });
+});
 
 console.log(Object.keys(P).length + ' entries; rules: ' + Object.values(P).filter(p => p.grp === 'rules').length);
 console.log(errs.length ? errs.join('\n') : 'no errors');

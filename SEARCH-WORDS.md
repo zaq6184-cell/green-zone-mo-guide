@@ -196,6 +196,7 @@ Search words only (rule 8). For Krishna's eye.
 | lemah separuh badan, lemah sebelah badan, sebelah badan; kaki lemah, lemah kaki, weak leg | stroke, then cauda equina | is "lemah kaki" right here? |
 | infant not feeding, baby not feeding | the children's PEWS+ score | the hand, foot and mouth page had taken it over |
 | a drug's name with drip, infusion, ml/h, pump or a weight | that drug's drip, before anything else; a child's inotropes when a child is named | |
+| aspirin, aciclovir, furosemide, lasix, gtn, buscopan, hyoscine butylbromide, rig, ors, co-trimoxazole, bactrim, kalimate, ebb, lidocaine, piriton, cefalexin, penicillin v, lomotil, stemetil, daflon, postinor (29 Dec 2026) | the drug as the ED pharmacy list prints it, opened on its dose | brand names point only; is each the brand your ED means? |
 
 The new pages hold no everyday word among their own search words: tried beside the list, "penyakit kencing manis" had opened heat illness, "lemah kaki" facial weakness, "run over by car" heat illness and "hand infection" HFMD.
 

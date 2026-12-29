@@ -3602,6 +3602,62 @@ html:has(#v-arrest:not([hidden]) .arr.on) :is(.rmd,.toast.upd){display:none}
 .ptk-l p{margin:2px 0 0;font-size:var(--fs-sm);line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
 .ptk-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:14px 0}
 .ptk-e{margin:4px 0 14px;line-height:1.5;color:var(--ink-2)}
+/* ================= The 29 Dec 2026 round: dose and frequency on the ED pharmacy list ================= */
+.phx.rx{grid-template-columns:minmax(0,1fr)}
+.phx.rx .phx-o{padding-right:12px}
+.rxd{display:grid;gap:7px;padding:12px 13px 13px;border-radius:var(--r-ic);background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 26%,transparent)}
+.rxd h3{display:flex;align-items:center;gap:8px;margin:0 0 1px;font:800 var(--fs-sm)/1.25 var(--body);color:var(--ink)}
+.rxd h3 svg{width:17px;height:17px;color:var(--accent)}
+.rxd h4{margin:5px 0 -2px;font:800 var(--fs-cap)/1.3 var(--body);color:var(--accent)}
+.rxd hr{width:100%;height:1px;margin:4px 0 1px;border:0;background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.rxd-r{display:grid;gap:1px;max-width:33em}
+.rxd-r + .rxd-r{margin-top:2px}
+.rxd-r span{font-size:var(--fs-sm);line-height:1.35;color:var(--ink-2)}
+.rxd-r b{font-weight:700;font-size:1rem;line-height:1.42;color:var(--ink);font-variant-numeric:tabular-nums}
+.rxd-r .nb{font:inherit;color:inherit}
+.rxd-c{display:flex;gap:8px;margin:4px 0 0;padding:9px 11px;border-radius:var(--r-sm);background:var(--observe-soft);color:var(--ink);font-size:var(--fs-sm);line-height:1.42;max-width:33em}
+.rxd-c svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--observe)}
+.rxd-c b{font-weight:800}
+.rxd-n{display:flex;gap:8px;margin:3px 0 0;font-size:var(--fs-sm);line-height:1.42;color:var(--ink);max-width:33em}
+.rxd-n svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--observe)}
+.rxd .links{margin:2px 0 0;gap:7px}
+.rxd .pill{min-height:40px;font-size:var(--fs-cap)}
+.rxd-s{margin:2px 0 0;font-size:var(--fs-cap);line-height:1.4;color:var(--ink-2);max-width:36em}
+.rxd-none{margin:0;font-weight:800;color:var(--ink)}
+.rxd-p{justify-self:start;padding:4px 2px;font-size:var(--fs-cap);line-height:1.4;color:var(--ink-2)}
+.dc-r .v small{display:block;margin-top:1px;font:500 var(--fs-meta)/1.3 var(--body);color:var(--muted)}
+/* See it done: films and pictures of a manoeuvre, on their own sites (29 Dec 2026) */
+.pill.seego{margin:2px 0 12px;min-height:40px;border:0;cursor:pointer}
+.pill.seego svg{color:var(--accent)}
+.res .see-go{margin:0 0 10px}
+.res .see-go .pill.seego{margin:0}
+.res .see-go .pill.seego svg{color:inherit}
+.seeit{margin:16px 0 0;padding:13px 13px 12px;border-radius:var(--r-md);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2);scroll-margin:76px 0 110px}
+.seeit:focus{outline:none}
+.seeit:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.seeit h3{display:flex;align-items:center;gap:8px;margin:0 0 9px;font:800 var(--fs-sm)/1.25 var(--body);color:var(--ink)}
+.seeit h3 svg{width:16px;height:16px;color:var(--accent)}
+.seeit ul{display:grid;gap:7px;margin:0 0 7px;padding:0;list-style:none}
+.seeit li{margin:0;padding:0}
+.seeit li::before{content:none}
+.seeit li a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;min-height:52px;padding:8px 12px 8px 8px;border-radius:var(--r-btn);background:var(--key);box-shadow:var(--rim);color:var(--ink);text-decoration:none}
+.seeit li a:hover{box-shadow:var(--rim),inset 0 0 0 1.5px var(--accent)}
+.seeit li a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.seeit li a > svg{width:15px;height:15px;color:var(--muted)}
+.see-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-ic);background:var(--accent-soft);color:var(--accent)}
+.see-ic svg{width:17px;height:17px}
+.see-t b{display:block;font:800 var(--fs-sm)/1.3 var(--body)}
+.see-t small{display:block;margin-top:1px;font:500 var(--fs-cap)/1.38 var(--body);color:var(--ink-2)}
+.see-t .see-d{color:var(--ink)}
+.see-f{margin:3px 0 0;font-size:var(--fs-cap);line-height:1.4;color:var(--ink-2)}
+.see-ps{display:grid;gap:10px;margin:0 0 9px}
+.see-ps.two{grid-template-columns:1fr 1fr}
+.see-p{margin:0;min-width:0}
+.see-p button{display:block;width:100%;padding:0;border:0;border-radius:var(--r-ic);overflow:hidden;background:#fff;cursor:zoom-in}
+.see-p img{display:block;width:100%;height:auto;max-height:270px;object-fit:contain}
+.see-p figcaption{margin-top:5px;font-size:var(--fs-cap);line-height:1.38;color:var(--ink-2);overflow-wrap:break-word}
+.see-p figcaption b{color:var(--ink);font-weight:600}
+.res .seeit{margin:0 14px 12px;color:var(--ink)}
 </style>
 
 <div class="boot" id="gzboot" role="progressbar" aria-label="Getting the guide ready"></div>
@@ -3851,7 +3907,7 @@ html:has(#v-arrest:not([hidden]) .arr.on) :is(.rmd,.toast.upd){display:none}
       <!-- ED pharmacy drug list (12 Nov 2026): data19.js, built by src/edrx.js -->
       <section class="view" data-view="pharmacy" id="v-pharmacy" hidden aria-labelledby="h-pharmacy"><div class="vw">
         <header class="vhead"><div><h1 id="h-pharmacy">ED pharmacy drug list</h1>
-          <p><span class="vkey">Find a drug before you write it on a discharge prescription.</span> <span class="vmore">What the Emergency Pharmacy supplies, as its own list prints it, with each drug's prescriber category in the MOH Medicines Formulary. Nothing here is stored.</span> <button type="button" class="vmore-b" data-vmore aria-expanded="false">More</button></p></div></header>
+          <p><span class="vkey">Find a drug before you write it on a discharge prescription.</span> <span class="vmore">What the Emergency Pharmacy supplies, as its own list prints it, with each drug's dose, frequency and prescriber category from the MOH Medicines Formulary. Nothing here is stored.</span> <button type="button" class="vmore-b" data-vmore aria-expanded="false">More</button></p></div></header>
         <nav class="dsw" data-dsw aria-label="Drug lists"></nav>
         <div class="tile t-emerald phx-hero" id="rxhero"></div>
                 <div class="seg phx-f" id="rxf" role="group" aria-label="Show by prescriber category"></div>
@@ -3929,6 +3985,7 @@ html:has(#v-arrest:not([hidden]) .arr.on) :is(.rmd,.toast.upd){display:none}
           <p>Voice search uses your browser's own speech service, and Ask in your own words (in the claude.ai copy) sends your question to Claude under your own account: say or type a topic, never a patient's name or details. A patient's QR code holds only the address of the advice, and the patient's page keeps nothing about them. A report from Something wrong on this step? goes only where you send it.</p>
           <p>Smart search runs on your own phone: what you type is never sent anywhere. It uses Model2Vec potion-retrieval-32M by Minish Lab (Stephan Tulkens and Thomas van Dongen), cut to its first 128 dimensions, under the MIT licence (<a href="ai/LICENSE.txt" target="_blank" rel="noopener noreferrer">licence</a>), and, for searches in Malay, Model2Vec potion-multilingual-128M by the same authors (distilled from BAAI bge-m3), cut to 65,989 word pieces and 128 dimensions, also MIT (<a href="ai/LICENSE-ms.txt" target="_blank" rel="noopener noreferrer">licence</a>). It only finds and orders the guide's own pages; it writes nothing. On Android Chrome the phone's own language detector may also tell a Malay search apart; it runs on the phone and sends nothing.</p>
           <p>The bones in the 3D figures of Reading X-rays are BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution 4.0 International</a>, cut and rendered in Blender for this guide.</p>
+          <p>The films, animations and pictures under See it done belong to their makers and open on their own sites; the guide copies none of them. The nine pictures it shows there are openly licensed, resized, each with its author, licence and page under it. They help you see a manoeuvre; the step's own sources lead.</p>
           <p>Some children's doses and tools use numbers from <a href="https://pemcalc.com/" target="_blank" rel="noopener noreferrer">PEMCalc</a>, a reference tool by Dr Kiran Nesarajah, read on 27 Dec 2026 and written here in the guide's own words. Each one carries PEMCalc's name, beside the Ministry of Health's own dose where there is one. PEMCalc has not checked or endorsed this guide. Check any dose against your hospital's own protocol before you prescribe.</p>
           <p>Illustrations and clips are generated artwork and show no real staff or patients. Department documents are cited by title and date; personal phone numbers, registration numbers and patient details in them are left out.</p></div>
       </div></section>

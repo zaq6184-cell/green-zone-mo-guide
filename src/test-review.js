@@ -132,7 +132,7 @@ exports.use = async T => {
     const bare = await p.evaluate(() => { const W = /verapamil|amiodarone|hydrocortisone|\bD20|diclofenac|tramadol|fentanyl|haloperidol|midazolam|cefuroxime|flumazenil|glucagon|adrenaline|morphine/i, D = /\d\s?(?:mg|mcg|ml|%)/i, same = ['pain--mp']; /* its 1 mg/ml is the dosing guide's own strength (p128) */
       const out = []; for (const id in P) if (!P[id].grp) for (const k in P[id].nodes){ const n = P[id].nodes[k], t = [n.q, n.step, n.title, n.hint, ...(n.items || []), ...(n.info || [])].flat().some(x => typeof x === 'string' && W.test(x) && D.test(x)); if (t && !n.pn && !same.includes(id + '--' + k)) out.push(id + '--' + k); } return out; });
     const cf = await p.evaluate(async () => { const d = document.createElement('div'), k = t => t.replace(/[\s()\d]/g, ''), was = document.documentElement.dataset.theme;
-      const lost = CONFIRM.filter(c => { d.innerHTML = cfPoints(c); return k(d.textContent) !== k(c); }).length, n = (cfPoints(CONFIRM[0]).match(/<li>/g) || []).length;
+      const lost = CONFIRM.filter(c => { d.innerHTML = cfPoints(c); return k(d.textContent) !== k(c); }).length, n = (cfPoints(CONFIRM.find(c => /ED dosing guide/i.test(c) && /\(14\)/.test(c)) || '').match(/<li>/g) || []).length;
       location.hash = '#new'; await new Promise(r => setTimeout(r, 400)); document.documentElement.dataset.theme = 'dark';
       const nw = [...document.querySelectorAll('.confirm .nw')].find(x => x.querySelector('.cf-pts')); nw.open = true;
       const ink = q => getComputedStyle(nw.querySelector(q)).color, same = ink('.cf-pts') === ink('p'); if (was) document.documentElement.dataset.theme = was; else delete document.documentElement.dataset.theme; return {lost, n, same}; });
