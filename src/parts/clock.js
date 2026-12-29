@@ -174,12 +174,20 @@ function arrSync(){
 }
 /* Spoken one after another, never one over the other */
 const arrSay = t => { if (!TTS) return; try { const u = new SpeechSynthesisUtterance(t), v = sayVoice('en'); u.lang = 'en-GB'; if (v) u.voice = v; TTS.speak(u); } catch(e){} };
+/* What has something to say now, the rhythm first */
+const arrUp = d => [d.rh, d.adr, d.am].filter(c => c && c.say);
+/* The voice turned on part-way: what is due and was called before it could speak is said now, since each call is made once. What is still to
+   be called comes with the next tick, within a quarter of a second, and a call that says everything again leaves nothing to say here */
+function arrTell(){
+  arrSay('Prompts on.'); const s = arrFold(); if (!s.on) return;
+  const up = arrUp(arrNow(s, Date.now())); if (!up.some(c => c.all && !arrRang[c.id])) up.filter(c => arrRang[c.id]).forEach(c => arrSay(c.say));
+}
 /* One call for all that is due, the rhythm first. Each two-minute call and each rhythm check logged says again a drug still waiting; any other
    call says only what is new. Only where it can be heard: what fell due while the phone was in another app or locked comes on return, the latest of each. After
    twenty minutes with no tap the calls stop: the last one says so, and so do the face and the tray */
 function arrTick(){
   const s = arrFold(), now = Date.now(); if (!s.on) return;
-  const d = arrNow(s, now), up = [d.rh, d.adr, d.am].filter(c => c && c.say), fresh = up.filter(c => !arrRang[c.id]), left = ARR.quiet * 1000 - (now - arrSeen);
+  const d = arrNow(s, now), up = arrUp(d), fresh = up.filter(c => !arrRang[c.id]), left = ARR.quiet * 1000 - (now - arrSeen);
   if (fresh.length && document.visibilityState === 'visible' && left > 0){
     const two = fresh.some(c => c.all), say = (two ? up : fresh).map(c => c.say), l = $('#rmdlive'); up.forEach(c => { arrRang[c.id] = 1; });
     if (two && left <= ARR.cyc * 1000) say.push(`No tap for ${Math.floor((now - arrSeen) / 60000)} minutes: these calls stop now.`);
@@ -251,7 +259,7 @@ const ARR_SRC = [
   ['Other arrests', 'After alteplase for a pulmonary embolism: consider CPR for 60 to 90 minutes (the ALS manual, p89; LITFL). After heart surgery: adrenaline only on senior advice, in amounts such as 50 micrograms (LITFL). An arterial line already in: the UK guideline (2025) starts with 50 to 100 micrograms.'],
   ['When to stop', 'A team decision, and no one factor settles it (RCEMLearning). For asystole with no reversible cause left, sources print different times: 20 to 25 minutes if it was the first rhythm and the team is highly trained (the ALS manual, p103), 20 minutes (European guideline, 2025), at least 45 minutes (UK guideline, 2025). This clock never says stop.'],
   ['Does a clock help?', 'Three trials, all in simulation. Two scored better with an app that kept time; the third found no clear gain, and in its VF case compressions began later with it (18 seconds against 12). So: compressions first, the clock second.'],
-  ['This clock\'s own rules', 'No source prints these: amber for the last 15 seconds, a late call at 30, a call every two minutes until something is logged, a drug still due said again at each rhythm check logged, no calls after 20 minutes without a tap, a second touch in the same place within a second not counted, a question when the same shock or drug is tapped again within 20 seconds, another amount of adrenaline starting the three minutes again, PEA or asystole left out of the timing when VF is logged within 20 seconds of it, the rhythm asked for first when CPR starts again two minutes or more after the last check, and the team leader deciding on adrenaline in VF after a pulse has come and gone. After those 20 seconds a dose under three minutes from the last, 150 mg with no shock since the 300 mg, or a shock within a minute of the last is logged, and so is VF within 20 seconds of PEA or asystole, or either of them within 20 seconds of VF: the clock says so beside Undo.']];
+  ['This clock\'s own rules', 'No source prints these: amber for the last 15 seconds, a late call at 30, a call every two minutes until something is logged, a drug still due said again at each rhythm check logged and when the voice is turned on, no calls after 20 minutes without a tap, a second touch in the same place within a second not counted, a question when the same shock or drug is tapped again within 20 seconds, another amount of adrenaline starting the three minutes again, PEA or asystole left out of the timing when VF is logged within 20 seconds of it, the rhythm asked for first when CPR starts again two minutes or more after the last check, and the team leader deciding on adrenaline in VF after a pulse has come and gone. After those 20 seconds a dose under three minutes from the last, 150 mg with no shock since the 300 mg, or a shock within a minute of the last is logged, and so is VF within 20 seconds of PEA or asystole, or either of them within 20 seconds of VF: the clock says so beside Undo.']];
 const ARR_ROSC = ['Oxygen saturation 94 to 98%, PaCO2 35 to 45 mmHg', 'Systolic above 90 or MAP above 65 mmHg, higher in known hypertension (the ALS manual). RCEMLearning: MAP 65 to 100 mmHg, allowing for the usual blood pressure', '12-lead ECG, repeated often if ischaemia, infarction or an arrhythmia is suspected', 'Temperature: 32 to 36\u00a0°C for at least 24 hours (the ALS manual), or, if still comatose, no fever above 37.7\u00a0°C for at least 72 hours (RCEMLearning). Which one is under Still to confirm', 'Any more adrenaline now in small, titrated doses: even 50 to 100 micrograms can bring on VT or VF (the ALS manual, p70)'];
 function arrPaint(){
   const box = $('#arrbox'); if (!box) return;
@@ -325,7 +333,7 @@ document.addEventListener('click', e => {
   if (k === 'note') return ptAdd({h:'#arrest', l:'Cardiac arrest log', x:arrText()}, b);
   if (k === 'wake') return arrTick();
   if (k === 'beat'){ arrOpt.beat = !arrOpt.beat; arrBeat(arrFold().on); return arrPaint(); }
-  if (k === 'say'){ arrOpt.say = !arrOpt.say; if (arrOpt.say) arrSay('Prompts on.'); else if (TTS) TTS.cancel(); return arrPaint(); }
+  if (k === 'say'){ arrOpt.say = !arrOpt.say; if (arrOpt.say) arrTell(); else if (TTS) TTS.cancel(); return arrPaint(); }
   const refocus = f => { const c = [...$$('#arrbox .chip')].find(f) || $('#arrbox [data-ar="vf"]'); if (c) c.focus({preventScroll:true}); };
   if (k === 'prex'){ arrRe = true; arrPaint(); return refocus(c => c.dataset.ar === 'pre'); }
   if (k === 'cause'){ const x = b.dataset.x; if (!arrCause.delete(x)) arrCause.add(x); buzz('tick'); arrPaint(); return refocus(c => c.dataset.x === x); }
