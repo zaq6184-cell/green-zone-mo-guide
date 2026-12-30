@@ -204,3 +204,15 @@ Search words only (rule 8). For Krishna's eye.
 The new pages hold no everyday word among their own search words: tried beside the list, "penyakit kencing manis" had opened heat illness, "lemah kaki" facial weakness, "run over by car" heat illness and "hand infection" HFMD.
 
 **Measured** (right page first, and in the top three): 40 new searches written before the topics went in and before any word was added: 35 and 37 on the first try, 40 and 40 now. The seven older lists keep their marks, none lost. 45 searches for the dislocations round (29 Dec 2026), their pages set down before scoring: 42 and 45 on the first try, 43 and 45 now; the eight older lists keep their marks. A pain on its own ("jaw pain", "heel pain", "sakit lutut") no longer opens the dislocation page before the pages for pain, the heart and gout.
+
+## 30 Dec 2026: procedural sedation
+
+Search words only (rule 8). For Krishna's eye.
+
+| Typed | Opens | Check |
+|---|---|---|
+| psa, procedural sedation, conscious sedation, sedasi, penenang, ketofol, laryngospasm, emergence reaction, agitated after ketamine, asa class, sedation form | procedural sedation | |
+| sedation for agitation, sedate aggressive patient | the ebook's behavioural disturbance | it had opened the new topic |
+| ubat tidur untuk prosedur | nothing of use yet | what would you type in Malay? |
+
+**Measured** (right page first, and in the top three): 34 new searches, their answers set down before scoring: 30 and 32 on the first try, 31 and 33 now. The nine older lists keep their marks, none lost: "rectal diazepam" had gone to the new topic and was given back to the child's seizure doses by a line in `ALIASES`.
