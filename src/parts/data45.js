@@ -239,7 +239,7 @@ const PD_BMS = [['Bacteria on the CSF Gram stain', 2], ['CSF neutrophils of 1,00
         'Painful procedure: local anaesthetic first, such as EMLA for 60 minutes; then fentanyl, a benzodiazepine or ketamine (p743)',
         ...PD_SED.map(r => 'MOH protocol. ' + pdLine(r)), 'PEMCalc\'s doses are for ASA Class I or II children, by trained staff, with no difficult airway expected and no active cold or stridor', ...PD_SEDP.map(r => 'PEMCalc. ' + pdLine(r)),
         'Breathing slows: bag and mask while the reversal works (p743)',
-        'Home when the vital signs and SpO2 are normal and the child is rousable, talks and follows commands as before, and sits alone if old enough (p743); after a reversal drug, no sooner than 30 minutes after its last dose (PEMCalc)'],
+        'Home when the vital signs and SpO2 are normal and the child is rousable, talks and follows commands as before, and sits alone if old enough (p743); after a reversal drug, no sooner than 30 minutes after its last dose (PEMCalc). RCEM (2022, p14) waits 2 hours, and so does RCEMLearning for an adult, since the reversal may wear off first. Which the department uses is under Still to confirm'],
       links:[['#calc-psed', 'Doses by weight']], gap:pdsrc7('p741 to p744', 1) + ' No morphine dose is given: p744 prints 200 to 500 micrograms/kg over 1 year, against 100 to 200 on the protocol\'s own p232 (hypercyanotic spell) and p747 (intubation) and on PEMCalc. It is under Still to confirm.'},
 
     finf:{end:'refer', title:'Fever in the first 60 days of life: three rules', items:[

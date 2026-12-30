@@ -667,5 +667,43 @@ dec29:[
   ["jaw pain sweating",["acs","acs-cpg"]],
   ["swollen red toe",["gout-cpg","gz-rules--gout","cellulitis"]]
 ],
-floor:{own:[224, 233], heldout:[41, 42], fresh:[35, 40], dec7:[40, 42], dec26:[58, 60], dec27:[46, 50], resus:[56, 56], dec28:[40, 40], dec29:[43, 45]}
+/* dec30: 34 searches for the sedation round (PSA), their right pages set down on 30 Dec 2026 before the list was scored, by the session that
+   wrote the pages (not an independent reader); the last eight must still open the older pages */
+dec30:[
+  ["psa",["psa"]],
+  ["procedural sedation",["psa"]],
+  ["sedation before reduction",["psa"]],
+  ["sedate patient for shoulder",["psa","shoulder-dislocation"]],
+  ["ketamine dose sedation",["calc-psa","psa"]],
+  ["propofol dose elderly",["calc-psa","psa"]],
+  ["midazolam before cardioversion",["psa","calc-psa","svt"]],
+  ["fentanyl and midazolam together",["psa"]],
+  ["ketofol",["psa"]],
+  ["ketamine contraindications",["psa"]],
+  ["propofol egg allergy",["psa"]],
+  ["ketamine side effects",["psa"]],
+  ["laryngospasm",["psa"]],
+  ["stopped breathing after midazolam",["psa"]],
+  ["low bp after propofol",["psa"]],
+  ["agitated after ketamine",["psa"]],
+  ["stiff chest fentanyl",["psa"]],
+  ["fasting before sedation",["psa"]],
+  ["can patient drive after sedation",["psa"]],
+  ["discharge after sedation",["psa"]],
+  ["sedation form",["psa","yellow-zone"]],
+  ["ubat tidur untuk prosedur",["psa"]],
+  ["sedation pregnant",["psa"]],
+  ["asa class",["psa"]],
+  ["conscious sedation",["psa"]],
+  ["reverse midazolam",["psa","antidotes"]],
+  ["mouth stuck open",["dislocations"]],
+  ["jaw reduction",["dislocations"]],
+  ["sedate child for stitches",["paeds-scores","calc-psed"]],
+  ["sedation for agitation",["behavioural-disturbance"]],
+  ["aggressive patient sedation",["behavioural-disturbance"]],
+  ["anaphylaxis adrenaline",["anaphylaxis","calc-anaph","calc-resus"]],
+  ["chest pain",["acs","acs-cpg"]],
+  ["chest stiff and short of breath",["acs","acs-cpg","asthma"]]
+],
+floor:{own:[224, 233], heldout:[41, 42], fresh:[35, 40], dec7:[40, 42], dec26:[58, 60], dec27:[46, 50], resus:[56, 56], dec28:[40, 40], dec29:[43, 45], dec30:[31, 33]}
 };

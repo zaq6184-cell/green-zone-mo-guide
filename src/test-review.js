@@ -136,7 +136,7 @@ exports.use = async T => {
       location.hash = '#new'; await new Promise(r => setTimeout(r, 400)); document.documentElement.dataset.theme = 'dark';
       const nw = [...document.querySelectorAll('.confirm .nw')].find(x => x.querySelector('.cf-pts')); nw.open = true;
       const ink = q => getComputedStyle(nw.querySelector(q)).color, same = ink('.cf-pts') === ink('p'); if (was) document.documentElement.dataset.theme = was; else delete document.documentElement.dataset.theme; return {lost, n, same}; });
-    ok(!cf.lost && cf.n === 14 && cf.same, `Still to confirm: numbered points read as a list, with every word kept, in the card's own ink by night (${JSON.stringify(cf)})`);
+    ok(!cf.lost && cf.n === 15 && cf.same, `Still to confirm: numbered points read as a list, with every word kept, in the card's own ink by night (${JSON.stringify(cf)})`);
     ok(!bare.length, 'no step of the ebook gives one of the differing drugs without the other guide\'s dose beside it' + (bare.length ? ': ' + bare.join(', ') : ''));
     ok(two.every(Boolean), 'each step or table whose dose the ED dosing guide prints differently says so: ' + two.map(x => x ? 1 : 0).join(''));
     /* words stay inside their buttons and cards at phone width: seven snakes in one row ran into each other */

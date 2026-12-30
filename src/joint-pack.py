@@ -20,7 +20,12 @@ def frames(k, S):
             for i in range(m['n']): yield Image.open(os.path.join(d, 'f%02d.png' % i)).convert('RGB'), None
         return
     d = os.path.join(SRC, k); m = json.load(open(os.path.join(d, 'meta.json')))
-    for i in range(m['n']): yield inset(Image.open(os.path.join(d, 'f%02d.png' % i)).convert('RGB'), Image.open(os.path.join(d, 'n%02d.png' % i)), S.get('c', 'br')), m['f'][i]
+    # flip: drawn on the patient's right, turned over to show the left, with the hands on the sides their paper prints
+    FL = (lambda im: im.transpose(Image.FLIP_LEFT_RIGHT)) if S.get('flip') else (lambda im: im)
+    for i in range(m['n']):
+        q = m['f'][i]
+        if S.get('flip'): q = {**q, 'a': {k_: [[m['w'] - x, y] for x, y in v] for k_, v in q['a'].items()}}
+        yield inset(FL(Image.open(os.path.join(d, 'f%02d.png' % i)).convert('RGB')), FL(Image.open(os.path.join(d, 'n%02d.png' % i))), S.get('c', 'br')), q
 def film(k, S):
     out = os.path.join(OUT, k + '.mp4'); p = None; F = []; first = None
     for im, m in frames(k, S):
@@ -50,9 +55,23 @@ cols = 5; sheet = Image.new('RGB', (360 * cols, 310 * -(-len(done) // cols)), (6
 for i, k in enumerate(done): sheet.paste(Image.open(os.path.join(SRC, 'poster-%s.png' % k)), (360 * (i % cols), 310 * (i // cols)))
 sheet.save(os.path.join(OUT, 'posters.webp'), quality=74, method=6)
 D, A = {}, {}; packs = {}
-# the claude.ai copy may hold 511 files, so there four films go in one file (dis/pack-<n>.mp4, published only there), joint by joint, each joint's types first
+# the claude.ai copy may hold 511 files, so there the films go in eleven (dis/pack-<n>.mp4, published only there), joint by joint, each joint's types first, cut where
+# the largest file is smallest, since a first tap there downloads a whole one (30 Dec 2026: until then four films to a file, which 48 films no longer fit)
+PACKS = 11
 JO = ['shoulder', 'elbow', 'pulled', 'finger', 'hip', 'knee', 'patella', 'ankle', 'subtalar', 'toe', 'jaw']
-for x, k in enumerate(sorted(done, key=lambda k: (JO.index(SPEC[k]['j']), 'types' not in SPEC[k], done.index(k)))): packs.setdefault(x // 4, []).append(k)
+LINE = sorted(done, key=lambda k: (JO.index(SPEC[k]['j']), 'types' not in SPEC[k], done.index(k))); SZ = [P[k]['b'] for k in LINE]
+def cut(cap):
+    out, now = [[]], 0
+    for k, b in zip(LINE, SZ):
+        if out[-1] and now + b > cap: out.append([]); now = 0
+        out[-1].append(k); now += b
+    return out
+lo, hi = max(SZ), sum(SZ)
+while lo < hi:
+    mid = (lo + hi) // 2
+    if len(cut(mid)) <= PACKS: hi = mid
+    else: lo = mid + 1
+packs = dict(enumerate(cut(lo)))
 AT = {k: (j, sum(P[y]['b'] for y in ks[:ks.index(k)])) for j, ks in packs.items() for k in ks}
 for i, k in enumerate(done):
     S, q = SPEC[k], P[k]; n = q['n']; d = {'t': S['t'], 'j': S['j'], 'n': n, 'w': q['w'], 'h': q['h'], 'b': q['b'], 'i': i}; d['p'], d['o'] = AT[k]

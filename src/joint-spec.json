@@ -2370,5 +2370,311 @@
    "M18",
    "J82"
   ]
+ },
+ "jaw_same": {
+  "j": "jaw",
+  "t": "Both hands on the same side",
+  "T": 18,
+  "c": "br",
+  "flip": true,
+  "lab": {
+   "down": "press down",
+   "push": "push back and down"
+  },
+  "steps": [
+   [
+    0,
+    "One side at a time, with both hands on that side.",
+    [
+     "A2.1"
+    ]
+   ],
+   [
+    2.6,
+    "One thumb inside, at the lower molars. From outside, the other thumb on the coronoid of the same side.",
+    [
+     "A2.2",
+     "A2.3a",
+     "A3"
+    ]
+   ],
+   [
+    5.2,
+    "Together: the inside thumb presses down while the outside one pushes back and down.",
+    [
+     "A2.2",
+     "A2.3"
+    ]
+   ],
+   [
+    9.6,
+    "Then the other side, the same way.",
+    [
+     "A2.4"
+    ]
+   ]
+  ],
+  "np": [
+   "how the patient sits and where you stand (drawn sitting, you in front)",
+   "which hand goes inside, and what makes the outside push (both drawn as in the paper's photograph)",
+   "which side first, and the hands for the second side (drawn left first, then as a mirror)",
+  "a third arrow in the photograph, forwards and down at the angle of the jaw (not explained there, not drawn here)",
+  "the angle, how hard and how long",
+   "the sign that it is in"
+  ],
+  "say": "Only for a jaw that went forwards with no injury. The paper puts the inside thumb on the biting surface. This guide draws it beside and behind the molars, so that it is not bitten. Nobody in the paper was treated this way. It comes from a 2006 series of 24, read only as an abstract, where it was the last thing tried and was used once.",
+  "sr": [
+   "A1",
+   "A2.2a",
+   "A6"
+  ],
+  "src": "Steps: BMJ Case Rep 2009, PMC3029635 (a review of four ways beside one case; not openly licensed: facts only, in the guide's own words)."
+ },
+ "jaw_lever": {
+  "j": "jaw",
+  "t": "One side at a time, as a lever",
+  "T": 18,
+  "c": "tl",
+  "flip": true,
+  "lab": {
+   "down": "press down",
+   "up": "chin up",
+   "back": "chin back",
+   "hold": "hold",
+   "updown": "rock"
+  },
+  "steps": [
+   [
+    0,
+    "Shown for the patient's left. Patient sitting or half lying, head resting lightly on a wall or chair back, the lower teeth at your elbow's height. You stand in front, to the patient's left.",
+    [
+     "B2.1a",
+     "B2.1b",
+     "B2.1c",
+     "B2.3"
+    ]
+   ],
+   [
+    2,
+    "Left hand, gloved: thumb inside, on the left lower molars or the pad behind them, as far back as it goes; index and middle fingers curled round the jaw and chin.",
+    [
+     "B2.3a",
+     "B2.3b",
+     "B2.3c"
+    ]
+   ],
+   [
+    2.9,
+    "Right hand outside: thumb tip on top of the condyle, just under the cheekbone's arch; the other fingers spread over the crown and back of the head.",
+    [
+     "B2.3d",
+     "B2.3e"
+    ]
+   ],
+   [
+    3.8,
+    "Rock the jaw up and down with the left hand until nothing resists. The right thumb only feels the condyle.",
+    [
+     "B2.3f",
+     "B2.3g",
+     "B2.3h"
+    ]
+   ],
+   [
+    7.4,
+    "The left thumb is the pivot: press down on it while the fingers lift the chin. The condyle drops. The right hand keeps the head from nodding.",
+    [
+     "B2.4",
+     "B2.4a",
+     "B2.4b",
+     "B2.4d"
+    ]
+   ],
+   [
+    10.4,
+    "It has dropped and starts back: the right thumb now presses gently straight inwards, only to hold it there. Slide the left thumb out to the groove between cheek and gum, and push the chin gently back as the patient gently closes.",
+    [
+     "B2.5",
+     "B2.5a",
+     "B2.5b",
+     "B2.6",
+     "B2.6a",
+     "B2.6b"
+    ]
+   ],
+   [
+    14,
+    "If the left bite is fully back, the right side has gone in too: check it. If the mouth still cannot close, do the right side the same way.",
+    [
+     "B2.7",
+     "B2.7a",
+     "B2.7b",
+     "B2.7c"
+    ]
+   ]
+  ],
+  "np": [
+   "which hands, and where you stand, for the right side",
+   "whether the thumb rests on the biting surface",
+   "how hard, beyond \"light\"",
+   "which side to do first (only the left is drawn out)"
+  ],
+  "say": "Only for a jaw that went forwards with no injury. One Chinese paper of 87 patients, translated for this guide by two AI readers, not by a clinician. It does less well in a patient who cannot cooperate or relax, or in an old dislocation.",
+  "sr": [
+   "B1",
+   "B7"
+  ],
+  "src": "Steps: West China J Stomatol 2019, in Chinese, PMC7030094 (87 patients; not openly licensed: facts only, in the guide's own words)."
+ },
+ "jaw_steady": {
+  "j": "jaw",
+  "t": "A steady push while the patient moves",
+  "T": 20,
+  "c": "tr",
+  "lab": {
+   "push": "45 degrees",
+   "updown": "patient opens and closes",
+   "side": "patient side to side"
+  },
+  "steps": [
+   [
+    0,
+    "Patient sitting. You stand in front.",
+    [
+     "C2.1",
+     "C2.2"
+    ]
+   ],
+   [
+    2.4,
+    "Both thumbs inside, behind the last lower molars, not on the biting surface. If only one side is out, still put both thumbs in, but push only the side that is out.",
+    [
+     "C2.3",
+     "C2.3a",
+     "C2 one side out"
+    ]
+   ],
+   [
+    4.4,
+    "Push gently and steadily down and back, at 45 degrees. Do not change how hard or which way. Keep talking to the patient.",
+    [
+     "C2.4",
+     "C2.4a",
+     "C2.5",
+     "C2.5a"
+    ]
+   ],
+   [
+    6.4,
+    "Still pushing: the patient opens and closes the mouth, up to 5 times.",
+    [
+     "C2.6"
+    ]
+   ],
+   [
+    11.6,
+    "Then, still pushing: the patient moves the jaw from side to side, up to 5 times. The paper calls these movements, with the push kept on, the most important step.",
+    [
+     "C2.7",
+     "C2.7a"
+    ]
+   ],
+   [
+    16,
+    "The condyles go back by themselves during these movements, with the push still on.",
+    [
+     "C2.4",
+     "C2.7a"
+    ]
+   ],
+   [
+    17.8,
+    "Not in: one more round of movements at once. Still not in: rest about 1 minute, then start again.",
+    [
+     "C2.8",
+     "C2.9"
+    ]
+   ]
+  ],
+  "np": [
+   "how the head is held",
+   "where the fingers go, and gloves (the words say neither; the photograph shows gloves, and the fingers outside round the back of the jaw)",
+   "what the 45 degrees is measured from (drawn midway between straight down and straight back)",
+   "the sign that it is in"
+  ],
+  "say": "Only for a jaw that went forwards with no injury. One emergency physician at a dental school, 42 patients, none out for more than 3 hours, and nothing to compare it with.",
+  "sr": [
+   "C1",
+   "C7"
+  ],
+  "src": "Steps: J Man Manip Ther 2020, PMC8550524 (42 patients; not openly licensed: facts only, in the guide's own words)."
+ },
+ "jaw_head": {
+  "j": "jaw",
+  "t": "The patient's own head does the work",
+  "T": 15,
+  "c": "tr",
+  "lab": {
+   "down": "gently down",
+   "raise": "head up",
+   "lower": "head down"
+  },
+  "steps": [
+   [
+    0,
+    "Patient sitting, facing you, the jaw at your elbow's height.",
+    [
+     "D2.1",
+     "D2.1a"
+    ]
+   ],
+   [
+    2.2,
+    "Both thumbs inside, as far back as they go, on the ridge outside the lower molars. Fingers outside, to steady.",
+    [
+     "D2.2",
+     "D2.2a"
+    ]
+   ],
+   [
+    4.4,
+    "The patient opens the mouth and raises the head, while your thumbs pull gently and steadily down.",
+    [
+     "D2.3",
+     "D2.3a",
+     "D2.3b"
+    ]
+   ],
+   [
+    8.4,
+    "Then the patient closes the mouth and lowers the head. The condyle glides in: you feel or hear it.",
+    [
+     "D2.4",
+     "D2.4a",
+     "D2.5",
+     "D2.5a"
+    ]
+   ],
+   [
+    12,
+    "Once it is in, take the thumbs out slowly.",
+    [
+     "D2.6"
+    ]
+   ]
+  ],
+  "np": [
+   "how far the head tips",
+   "where on the outside the fingers rest, and gloves",
+   "how long the first step lasts",
+   "when to ease off: only the paper's summary keeps the pull on as the mouth closes",
+   "what to do for one side out"
+  ],
+  "say": "Only for a jaw that went forwards with no injury. After any injury: a scan and the maxillofacial team, not this. Nor with a suspected fracture, a jaw out for a long time, a jaw joint with past surgery, a tumour or joint disease, a patient under 16, or one who cannot follow instructions. One senior jaw surgeon did them all: it may not carry over to other settings, and is not yet tested in beginners.",
+  "sr": [
+   "D1",
+   "D7"
+  ],
+  "src": "Steps: BMC Oral Health 2026, PMC13238142 (83 patients; its licence allows no adapted copies: facts only, in the guide's own words)."
  }
 }

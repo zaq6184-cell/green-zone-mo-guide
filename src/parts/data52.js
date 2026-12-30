@@ -11,6 +11,10 @@ const ORTH = 'The department: every joint dislocation goes to the ortho MO on ca
 const REF = [['#referral-rules--orthoc', 'Refer to the orthopaedic team on call'], ['#referral-rules--ortho', 'Orthopaedics: on call or clinic?']];
 /* the jaw (30 Dec 2026): Krishna, 29 Dec 2026, on which team takes it: "maxillofacial" */
 const DJ = t => 'Source: ' + t + '. In the guide\'s own words; read 29 and 30 Dec 2026.', JAWT = 'The department: a dislocated jaw goes to the maxillofacial team (the guide owner, 29 Dec 2026)';
+/* 30 Dec 2026, his answers: "Yes need to call maxillofacial team after reduction. Yes need x-ray after reduction" and "The reduction is under ... Procedural sedation and analgesia (PSA)" */
+const JAWAKE = 'It needs a patient awake enough to help, and the department reduces a jaw under PSA: ask the EP which comes first. Still to confirm';
+/* 30 Dec 2026, "Add the 4 more method": four papers that are not openly licensed, facts only, in the guide's own words (sources/edu/jaw-four.md) */
+const JMOVE = 'The patient\'s own movements put the jaw back, so it does not fit a patient too sedated to follow what you ask. The department reduces a jaw under PSA: ask the EP which comes first. Still to confirm';
 const JESG = 'European Society of TMJ Surgeons, J Clin Med 2021 (CC BY), PMC8584777', JCPG = 'Ministry of Health Malaysia, Management of Mandibular Condyle Fractures, 2nd edition, 2019';
 const WK = 'WikEM', RC = 'RCEMLearning', LF = 'LITFL', MOD = 'UK Ministry of Defence, Joint dislocations, 2026';
 /* the steps of a drawn method, from data51.js */
@@ -47,9 +51,9 @@ P['dislocations'] = {
       'Any other joint with no pulse: call orthopaedics and the EP now. It may need reducing at once (NSW Emergency Care Institute, for the elbow), but a hip in a conscious patient is examined and filmed first (EFORT Open Rev 2021)',
       'A pulse that can be felt does not rule out compartment syndrome (WikEM), or an injured artery at the knee (EFORT Open Rev 2026)',
       'Open wound over the joint, no pulse, a nerve sign, a fracture, or it will not go in: orthopaedics now (WikEM). A jaw: the maxillofacial team',
-      'A major joint under sedation: only in a monitored area, with enough staff, by clinicians with advanced airway skills and training in these drugs (MOH ETD pain guideline, printed p31)',
+      'A major joint under sedation: only in a monitored area, with enough staff, by clinicians with advanced airway skills and training in these drugs (MOH ETD pain guideline, 2nd edition, 2020, p28)',
       'Do not force it. Repeated tries add harm: if it does not go in, stop and call orthopaedics (a jaw: the maxillofacial team)',
-      'Film again after it goes in. A pulled elbow in use again needs none; for the jaw see its page'],
+      'Film again after it goes in, a jaw too (the guide owner, 30 Dec 2026). A pulled elbow in use again needs none'],
       gap:D('WikEM, the page of each joint, and Compartment syndrome; RCEMLearning, Foot injuries part 1; St Emlyn\'s, procedure stations, and Should we X-ray before manipulating a displaced ankle fracture?; NSW Emergency Care Institute, Elbow dislocation, 2025; EFORT Open Rev 2026 (CC BY-NC), PMC13150330, and 2021 (CC BY-NC), PMC8631236') + ' Malaysia: MOH, Pain Management in Emergency & Trauma Department, 2nd ed., 2020, cited only.', next:'ref'},
     ref:{end:'refer', title:'Dislocation: refer to the orthopaedic team on call', items:[
       ORTH,
@@ -409,27 +413,58 @@ P['dislocations'] = {
       'The mouth hardly opens (J Clin Med 2023), or a hard bump in front of the ear where the dip should be (J Korean Assoc Oral Maxillofac Surg 2013)',
       'A numb lip or chin (RCEM), or another nerve sign (WikEM)',
       'Out for over 2 weeks (Head Face Med 2011)'],
-      opts:[['One or more: the maxillofacial team','jawr'],['None: a simple one','jawq']]},
-    jawq:{q:'Jaw: which reduction?', hint:'The European guideline starts with the traditional way. By hand with no medicine, whichever way was used, was enough in 69% in Helsinki and 61% in Bern. The sooner, the better the chance (European guideline).', opts:[
+      opts:[['One or more: the maxillofacial team','jawr'],['None: a simple one','jawp']]},
+    jawp:{step:'Jaw: the department\'s route for a simple one', items:[
+      'Reduce it under procedural sedation and analgesia, PSA (the guide owner, 30 Dec 2026)',
+      'Fill in the PSA form. A high-risk patient: ask the Emergency Physician first (PSA memo, 10 May 2021)',
+      'Where: the form lists the Red Zone, the Yellow Zone and the IC ward, not the Green Zone (form PSA/JKT/HKL/2013)',
+      'Two doctors, one who only watches the patient. A death from aspiration has been reported when a jaw was reduced under sedation (BMJ Case Rep 2009)',
+      'Propofol: take care. Its yawns have been linked with a jaw coming out, and out again (the same paper)',
+      'Ketamine: a procedure in the mouth or throat is on the UK list of reasons against it in a child (RCEM, 2020, pp5 and 6). No sedation trial, and no recommended dose, for a jaw was found: ask the EP which drug. One man of 78 had midazolam 1 mg IV (BMJ Case Rep 2009): one case, not a dose to copy',
+      'After it is in: X-ray every one, and call the maxillofacial team (the guide owner, 30 Dec 2026)',
+      'It will not go in: stop, and call them'],
+      pl:[['#yellow-zone--psa', 'The PSA memo and form'], ['#psa', 'PSA: ready, drugs, doses, trouble']], gap:'Department: the guide owner, 29 and 30 Dec 2026; memo HKL/JK/98/188/3(13)2021, 10 May 2021, and its form. Under sedation: BMJ Case Rep 2009, PMC3029635. The maxillofacial team\'s number and hours are not in any document given: Still to confirm.', next:'jawq'},
+    jawq:{q:'Jaw: which reduction?', hint:'The department: under PSA (30 Dec 2026). The European guideline starts with the traditional way, the first try with no medicine: by hand alone was enough in 69% in Helsinki and 61% in Bern. The sooner, the better the chance.', opts:[
       ['Traditional: thumbs inside','jaw1'],
       ['Patient lying flat, you behind the head','jaw5'],
       ['Syringe between the teeth','jaw2'],
       ['Wrist pivot','jaw3'],
       ['Muscle release, no push on the jaw','jaw6'],
       ['From outside the mouth','jaw4'],
-      ['Standing behind, or the gag reflex','jawo'],
+      ['More ways, one paper each','jawm'],
       ['It is in: what next','jawa'],
       ['It will not go in','jawr']]},
     jaw1:method('jaw_hippo', 'Jaw: thumbs inside the mouth', 'jawa', [
       'A bite block may also be used (RCEM). One side at a time satisfies every source read; the European guideline also allows both together',
       'The head: some European surgeons hold it against their breastbone (European guideline, which does not say where they stand)',
-      'The first try may be made with no medicine; then pain relief or a muscle relaxant, then sedation or a general anaesthetic (European guideline). RCEM: an opioid and a sedative such as midazolam are common practice',
+      'Medicine: the department uses PSA (the guide owner, 30 Dec 2026). RCEM: an opioid and a sedative such as midazolam are common practice. The European guideline makes the first try with none, then pain relief or a muscle relaxant, then sedation or a general anaesthetic',
       'Midazolam: two patients over 60 had low oxygen for a short time, within 10 minutes (Emerg Care J 2023)'], DJ),
     jaw5:method('jaw_flat', 'Jaw: the patient lying flat', 'jawa', ['The German guideline prefers the patient sitting; the European one leaves it open'], DJ),
-    jaw2:method('jaw_syringe', 'Jaw: roll a syringe between the teeth', 'jawa', [], DJ),
+    jaw2:method('jaw_syringe', 'Jaw: roll a syringe between the teeth', 'jawa', [JAWAKE], DJ),
     jaw3:method('jaw_wrist', 'Jaw: wrist pivot', 'jawa', ['The European guideline: published studies put it at least level with the traditional way, but its members had no experience of it and did not recommend it'], DJ),
-    jaw6:method('jaw_muscle', 'Jaw: muscle release', 'jawa', [], DJ),
+    jaw6:method('jaw_muscle', 'Jaw: muscle release', 'jawa', [JAWAKE], DJ),
     jaw4:method('jaw_outside', 'Jaw: from outside the mouth', 'jawa', ['For one side out, the European guideline allows it when the patient may have an infectious disease or dementia: no hand goes into the mouth', 'One side out: the pushing hand goes on that side (Clin Pract Cases Emerg Med 2017)'], DJ),
+    jawm:{q:'Jaw: more ways to reduce it', hint:'Each rests on one paper, with little or nothing to compare it with. All are only for a jaw that went forwards with no injury.', opts:[
+      ['A steady push while the patient moves','jaw9'],
+      ['The patient\'s own head does the work','jaw10'],
+      ['One side at a time, as a lever','jaw8'],
+      ['Both hands on the same side','jaw7'],
+      ['Standing behind, or the gag reflex','jawo']]},
+    jaw9:method('jaw_steady', 'Jaw: a steady push while the patient moves', 'jawa', [
+      JMOVE,
+      'One round takes 1 to 2 minutes. It went in for all 42: 40 in 1.5 to 7 minutes, the other two in up to 15. 14 needed it repeated, two of them up to six times. None had sedation, and jaws out after an injury were left out'], DJ),
+    jaw10:method('jaw_head', 'Jaw: the patient\'s own head does the work', 'jawa', [
+      JMOVE,
+      'Not in by 5 minutes: change to the usual way, with a local anaesthetic or sedation (the paper\'s own limit)',
+      'All 81 with no fracture went in, with no sedation. All 83 took 28 to 280 seconds. 21 of the 83 had gone sideways or backwards: this guide does not use it for those. Two with a broken condyle were only lined up before their operation',
+      'Afterwards the paper gave soft food for 2 weeks and a hand under the chin to yawn'], DJ),
+    jaw8:method('jaw_lever', 'Jaw: one side at a time, as a lever', 'jawa', [
+      JAWAKE,
+      'It went in at the first try for 79 of 87. With both sides out, the other side went in by itself in 17 of 72. The three out for 2 to 3 weeks did not go in at the first try and needed more than hands, or many tries: a nerve block, or traction between the jaws. An old one goes to the maxillofacial team',
+      'Afterwards the paper limited jaw movement for 20 days; how is not printed. It does not say to bind the jaw shut: follow the steps for after it is in'], DJ),
+    jaw7:method('jaw_same', 'Jaw: both hands on the same side', 'jawa', [
+      'It asks nothing of the patient (this guide\'s reasoning), and the paper says conscious sedation can be used with every way it lists',
+      'The paper lists it beside three other ways, after one patient who was reduced the traditional way'], DJ),
     jawo:{step:'Jaw: standing behind, or the gag reflex', items:[
       'Only for a jaw that went forwards with no injury (RCEM; WikEM; European guideline)',
       'Standing behind the patient: thumbs inside as in the traditional way, wrapped (Clin Pract Cases Emerg Med 2017). That paper puts them on the molars; this guide keeps them beside and behind, off the teeth, as the European guideline does',
@@ -439,13 +474,16 @@ P['dislocations'] = {
       'Not in a drowsy patient (this guide\'s own caution): ask the maxillofacial team. How the patient sits, how many touches and who must not have it are not printed'],
       gap:DJ('Clin Pract Cases Emerg Med 2017 (CC BY), PMC5965220; ' + JESG + '; Head Face Med 2011 (CC BY), PMC3127760; Natl J Maxillofac Surg 2015 (CC BY-NC-SA), PMC4668726; Emerg Care J 2023 (CC BY-NC)') + ' Teaching background, not the department\'s procedure.', next:'jawa'},
     jawa:{end:'neutral', title:'Jaw dislocation: after it is in', items:[
+      'The department: X-ray every one, and call the maxillofacial team (the guide owner, 30 Dec 2026)',
+      'After PSA: vital signs every 15 minutes until fully conscious (the PSA form)',
       'The mouth closes. Look again before the patient goes: one jaw came out again within minutes (Indian J Palliat Care 2015), one two days later on a yawn (Ann Ib Postgrad Med 2017)',
-      'Film: RCEM films every one after. The European guideline does not ask for one; it allows films later, to look for the cause',
+      'Which film: no view is named for the department. RCEM, which films every one too, calls an OPG the best first plain film. The European guideline asks for none',
       'Soft food for the first days. No wide opening for 2 weeks (RCEM), no more than 2 cm (WikEM). A hand under the chin to yawn or laugh',
       'A bandage or chin strap is optional; consider one if it keeps coming out or was out for long (European guideline). RCEM: usually only for a patient who cannot follow the advice',
       'It often comes out again: 4 to 6 in 10 of the patients seen had had it before (three hospitals, 2018 to 2023). If it keeps coming out, call the maxillofacial team (J Med Case Rep 2013)',
-      JAWT + ', for follow-up too (RCEM). When to come back is not printed'],
-      gap:DJ('RCEMLearning, Mandibular and temporomandibular joint injuries; WikEM, Mandible dislocation; ' + JESG + '; PMC4617045, PMC5846181, PMC10329618, PMC6214416 and PMC4016029, openly licensed; Emerg Care J 2023 (CC BY-NC)') + ' Whether the ED films every one, and when the team wants to be called, are under Still to confirm.'},
+      'Follow-up: the maxillofacial team (RCEM). When to come back is not printed: ask them when you call'],
+      links:[['#yellow-zone--psaf', 'The PSA form']],
+      gap:DJ('RCEMLearning, Mandibular and temporomandibular joint injuries; WikEM, Mandible dislocation; ' + JESG + '; PMC4617045, PMC5846181, PMC10329618, PMC6214416 and PMC4016029, openly licensed; Emerg Care J 2023 (CC BY-NC)') + ' The department\'s lines: the guide owner, 30 Dec 2026, and the PSA form (PSA/JKT/HKL/2013). The team\'s number and hours are under Still to confirm.'},
     jawr:{end:'refer', title:'Jaw dislocation: the maxillofacial team', items:[
       JAWT,
       'An injury or a fracture; backwards, sideways or upwards; an open one; a nerve sign (RCEM; WikEM). It will not go in, or it keeps coming out (J Med Case Rep 2013)',
@@ -474,7 +512,7 @@ P['dislocations'] = {
         'Kneecap: no cast and walk at once (British Orthopaedic Association) against a knee immobiliser (WikEM) or a plaster (LITFL)',
         'Ankle: the commonest is backwards (WikEM) or outwards (UK Ministry of Defence)',
         'Toe: pull and push (Malays Orthop J 2022) against press with no pull (one author)',
-        'Jaw: thumbs beside and behind the molars (European guideline; RCEM), or on or beside them (WikEM). Patient sitting (the German guideline) or lying flat (newer papers), both as the European one cites them; WikEM allows either. First try with no medicine (European guideline), or an opioid and a sedative as common practice (RCEM). A film after in everyone (RCEM), or not asked for (European guideline). Both sides in about 9 of 10 (RCEM) or 6 of 10 (three hospitals)']}]},
+        'Jaw: thumbs beside and behind the molars (European guideline; RCEM), or on or beside them (WikEM). Four more papers: on the biting surface (BMJ Case Rep 2009), on the back molars or the pad behind them (West China J Stomatol 2019), behind the last molar (J Man Manip Ther 2020), or on the ridge outside (BMC Oral Health 2026). Afterwards: jaw movement limited for 20 days (West China J Stomatol) or soft food for 2 weeks (BMC Oral Health). Patient sitting (the German guideline) or lying flat (newer papers), both as the European one cites them; WikEM allows either. First try with no medicine (European guideline), or an opioid and a sedative as common practice (RCEM): the department uses PSA (30 Dec 2026). A film after in everyone (RCEM), or not asked for (European guideline): the department films every one (30 Dec 2026). Both sides in about 9 of 10 (RCEM) or 6 of 10 (three hospitals)']}]},
     {l:'Sources', notes:[
       {h:'Educational sites (admitted 26 Nov 2026, facts only)', src:'Read ' + DR, items:[
         'WikEM, wikem.org, CC BY-SA 4.0; RCEMLearning, rcemlearning.co.uk, CC BY-NC 3.0, its module pages with no licence line; LITFL, litfl.com, CC BY-NC-SA 4.0; St Emlyn\'s, stemlynsblog.org, CC BY-NC-SA 4.0',
@@ -486,8 +524,9 @@ P['dislocations'] = {
         'British Orthopaedic Association standards: first-time patellar dislocation; ankle fractures; arterial injuries. NSW Emergency Care Institute: hip and elbow dislocation',
         'NHS Highland, Hand injuries (Nov 2025); NHS Greater Glasgow and Clyde, Pulled elbow (May 2026); Clyde Emergency Departments, Fracture guidelines; leaflets of James Paget Hospital and East Sussex Healthcare',
         'These are British and Australian hospital documents, not Malaysian ones. No Malaysian document with reduction steps was found',
+        'Four more ways to reduce a jaw, added at the guide owner\'s request (30 Dec 2026), come from papers that are not openly licensed, or whose licence allows no adapted copy: BMJ Case Rep 2009; West China J Stomatol 2019, in Chinese and translated by one reader; J Man Manip Ther 2020; BMC Oral Health 2026. Facts only: no text or picture of theirs is copied',
         'Malaysian, for the jaw: Ministry of Health, Management of Mandibular Condyle Fractures, 2nd edition, 2019. Its signs and films only; it does not cover a dislocated jaw'],
-        refs:[['Ministry of Health Malaysia, Management of Mandibular Condyle Fractures, 2nd edition','https://drive.google.com/file/d/17zgBeoMbAiyRuPTSnnBhgDAoQ_wi6iRE/view'],['UK Ministry of Defence, Joint dislocations','https://cgo.mod.uk/clinical-guidelines-for-operations/treatment-guidelines/musculoskeletal/joint-dislocations/'],['British Orthopaedic Association, patella','https://www.boa.ac.uk/resource/boast-assessment-and-management-of-first-time-lateral-patellar-dislocation.html'],['British Orthopaedic Association, ankle','https://www.boa.ac.uk/resource/boast-12-pdf.html'],['British Orthopaedic Association, arteries','https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html'],['NSW Emergency Care Institute, hip','https://aci.health.nsw.gov.au/networks/eci/clinical/tools/hip-dislocation'],['NSW Emergency Care Institute, elbow','https://aci.health.nsw.gov.au/networks/eci/clinical/tools/elbow-dislocation']]},
+        refs:[['Jaw, four ways beside one patient, BMJ Case Rep 2009','https://pmc.ncbi.nlm.nih.gov/articles/PMC3029635/'],['Jaw, as a lever (in Chinese), West China J Stomatol 2019','https://pmc.ncbi.nlm.nih.gov/articles/PMC7030094/'],['Jaw, a steady push, J Man Manip Ther 2020','https://pmc.ncbi.nlm.nih.gov/articles/PMC8550524/'],['Jaw, the patient\'s own head, BMC Oral Health 2026','https://pmc.ncbi.nlm.nih.gov/articles/PMC13238142/'],['Ministry of Health Malaysia, Management of Mandibular Condyle Fractures, 2nd edition','https://drive.google.com/file/d/17zgBeoMbAiyRuPTSnnBhgDAoQ_wi6iRE/view'],['UK Ministry of Defence, Joint dislocations','https://cgo.mod.uk/clinical-guidelines-for-operations/treatment-guidelines/musculoskeletal/joint-dislocations/'],['British Orthopaedic Association, patella','https://www.boa.ac.uk/resource/boast-assessment-and-management-of-first-time-lateral-patellar-dislocation.html'],['British Orthopaedic Association, ankle','https://www.boa.ac.uk/resource/boast-12-pdf.html'],['British Orthopaedic Association, arteries','https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html'],['NSW Emergency Care Institute, hip','https://aci.health.nsw.gov.au/networks/eci/clinical/tools/hip-dislocation'],['NSW Emergency Care Institute, elbow','https://aci.health.nsw.gov.au/networks/eci/clinical/tools/elbow-dislocation']]},
       {h:'Openly licensed journal articles (admitted 29 Dec 2026)', src:'Read on PubMed Central, ' + DR, items:[
         'Each is named with its PMC number in the source line of the page that uses it. Some are single case reports: the page says so where it matters'],
         refs:[['Simple elbow dislocations, Open Orthop J 2017','https://pmc.ncbi.nlm.nih.gov/articles/PMC5721315/'],['Children\'s elbows, Open Orthop J 2017','https://pmc.ncbi.nlm.nih.gov/articles/PMC5721346/'],['Pulled elbow trial, Indian J Orthop 2019','https://pmc.ncbi.nlm.nih.gov/articles/PMC6394198/'],['Finger, middle joint, Clin Pract Cases Emerg Med 2020','https://pmc.ncbi.nlm.nih.gov/articles/PMC7219985/'],['Knuckle, Cureus 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12477520/'],['Hip reductions, Orthop Rev 2016','https://pmc.ncbi.nlm.nih.gov/articles/PMC4821229/'],['Hip, Allis, Life 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12028609/'],['Knee, EFORT Open Rev 2026','https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/'],['Ankle, Cureus 2026','https://pmc.ncbi.nlm.nih.gov/articles/PMC13663405/'],['Subtalar, J Am Acad Orthop Surg Glob Res Rev 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8701958/'],['Toe, Malays Orthop J 2022','https://pmc.ncbi.nlm.nih.gov/articles/PMC9791904/'],['Jaw, European guideline, J Clin Med 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8584777/'],['Jaw, five ways in one paper, Clin Pract Cases Emerg Med 2017','https://pmc.ncbi.nlm.nih.gov/articles/PMC5965220/'],['Jaw, 260 patients in Helsinki, Clin Oral Investig 2023','https://pmc.ncbi.nlm.nih.gov/articles/PMC10329618/'],['Jaw, 32 patients in Bern, Open Access Emerg Med 2018','https://pmc.ncbi.nlm.nih.gov/articles/PMC6214416/'],['Jaw, 175 patients in an Indian ED, Emerg Care J 2023','https://doi.org/10.4081/ecj.2023.11643'],['Jaw, muscle release, Emerg Med J 2026','https://pmc.ncbi.nlm.nih.gov/articles/PMC13691688/'],['Jaw, up into the skull, J Clin Med 2023','https://pmc.ncbi.nlm.nih.gov/articles/PMC10253349/'],['Jaw, inside the cheekbone, Case Rep Dent 2019','https://pmc.ncbi.nlm.nih.gov/articles/PMC6536950/']]}]}],

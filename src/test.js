@@ -21,16 +21,16 @@ const guardRe = k => GUARD && GUARD[k] ? GUARD[k].map(s => s.replace(/[.*+?^${}(
 const root = path.resolve(process.argv[2] || path.join(__dirname, '..', 'app'));
 const out = path.resolve(process.argv[3] || path.join(__dirname, 'shots'));
 const PORT = Number(process.env.PORT) || 8765;
-/* Fourteen parts that need nothing from each other (27 Dec 2026): desktop (1; 6 from the 21 Nov 2026 round on; 7, the calculators; 8, the printed
+/* Fifteen parts that need nothing from each other (27 Dec 2026): desktop (1; 6 from the 21 Nov 2026 round on; 7, the calculators; 8, the printed
    pages, memos, drug lists and starter pack); the phone by day (2, and 5 from
    the vibration checks on); the phone by night, the tablet, the tour and the web app (3); the rounds since 23 Nov 2026 (4); and the faults the review of 27 Dec 2026 found, in the calculators and the pathways (9) and in use (10), both in
-   test-review.js; and in test-live.js the drips and resuscitation drugs (11) the arrest clock, the patient's note and the alerts' file (12) and the clock under real touches (13); and the dislocations on real bones (14), in test-dis.js. "node test.js" runs them at the same time, each in its own process on its own ports (PORT, +10, up to +130), in contexts of their own inside one browser (one-browser.js says why one), and prints them in order with one result; PART=2 runs one
+   test-review.js; and in test-live.js the drips and resuscitation drugs (11) the arrest clock, the patient's note and the alerts' file (12) and the clock under real touches (13); the dislocations on real bones (14), in test-dis.js; and procedural sedation (15), in test-psa.js. "node test.js" runs them at the same time, each in its own process on its own ports (PORT, +10, up to +130), in contexts of their own inside one browser (one-browser.js says why one), and prints them in order with one result; PART=2 runs one
    part, ONLY=12,13 those parts at the same time, PART=all runs them one after another in this process, as before. */
 const PART = process.env.PART || '';
 if (!PART){
   const {spawn} = require('child_process'), {oneBrowser} = require('./one-browser.js'), t0 = Date.now(), got = [];
   oneBrowser('chromium').then(srv => {
-  const queue = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], run = n => new Promise(res => {
+  const queue = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], run = n => new Promise(res => {
     const c = spawn(process.execPath, [__filename, ...process.argv.slice(2)], {env:{...process.env, PART:String(n), PORT:String(PORT + (n - 1) * 10), WS:srv.wsEndpoint()}});
     let o = ''; c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); c.on('close', code => { got[n - 1] = {o, code, s:Math.round((Date.now() - t0) / 1000)}; res(); });
   }), lane = async () => { while (queue.length) await run(queue.shift()); };
@@ -108,6 +108,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   if (part(12)){ const L = require('./test-live.js'), X = {b, U, PORT, root, ok, go, pic}; await L.clock(X); await L.alerts(X); }
   if (part(13)) await require('./test-live.js').touch({b, U, PORT, root, ok, go, pic});
   if (part(14)) await require('./test-dis.js').dis({b, U, PORT, root, ok, go, pic});
+  if (part(15)) await require('./test-psa.js').psa({b, U, PORT, root, ok, go, pic});
   if (part(1)){
   /* ---------- Desktop, light ---------- */
   p = await mk({viewport:{width:1366, height:900}, colorScheme:'light'}, 'desk');
@@ -525,7 +526,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   }
   await go(p, '#calc', 500);
   ok(await p.evaluate(() => document.querySelector('#calcbox').hidden), 'the calculators hub opens with no calculator open');
-  ok(await p.evaluate(() => document.querySelectorAll('#cxlist .cxc').length === 92 && new Set([...document.querySelectorAll('#cxlist .cxc')].map(r => r.dataset.id)).size === 92 && document.querySelectorAll('#cxlist a.cxl').length === 9), 'the hub lists 92 calculators, each once, and 9 outside links (8 PEMCalc, 1 MDCalc: the QTc)');
+  ok(await p.evaluate(() => document.querySelectorAll('#cxlist .cxc').length === 93 && new Set([...document.querySelectorAll('#cxlist .cxc')].map(r => r.dataset.id)).size === 93 && document.querySelectorAll('#cxlist a.cxl').length === 9), 'the hub lists 92 calculators, each once, and 9 outside links (8 PEMCalc, 1 MDCalc: the QTc)');
   ok(await p.evaluate(() => [...document.querySelectorAll('#cxlist a.cxl')].every(a => a.target === '_blank' && /noopener/.test(a.rel) && (a.href.startsWith('https://pemcalc.com/') || a.href.startsWith('https://www.mdcalc.com/calc/')) && /opens (PEMCalc|MDCalc), an outside site/.test(a.textContent) && /Not from the ebook or a department document/.test(a.closest('.cx-more').textContent))), 'the PEMCalc and MDCalc links open in a new tab, say they are an outside site, and that they are not the department\'s');
   ok(await p.evaluate(() => document.querySelectorAll('#cxcats button').length === 13 && document.querySelectorAll('#cxcats .tm img').length === 13), 'the twelve group tiles, and All, have their pictures');
   ok(await p.evaluate(() => document.querySelectorAll('#cxcats .tm video').length > 0), 'the calculator group tiles start their loops');
@@ -1462,7 +1463,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
   await p.tap('#pmclose'); await p.waitForTimeout(250);
   /* 17 Nov 2026: the thumb bar, bedside reminders, pins, the drug finder card and the folded library */
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('.thumbbar')).display === 'grid' && getComputedStyle(document.querySelector('.run-acts')).display === 'none' && document.querySelectorAll('.thumbbar button').length === 5 && document.querySelector('.thumbbar').getBoundingClientRect().top > 844 * 0.3), 'phone: Save, Pin, Map, Link and Again sit in the thumb bar under the step, not at the top');
-  ok(await p.evaluate(() => Object.keys(REMIND).length === 27 && Object.entries(REMIND).every(([a, rs]) => { const [id, k] = a.split('--'), n = P[id] && P[id].nodes[k]; return !!n && rs.every(([m, ph, c]) => m > 0 && m <= (c ? 360 : 60) && JSON.stringify(n).includes(ph) && (c && m > 60 ? new RegExp('\\b(' + m / 60 + '|' + (m === 120 ? 'two' : m / 60) + ') hours').test(ph) : new RegExp('\\b' + m + ' (to \\d+ )?minutes').test(ph))); })), 'every reminder and referral clock is on its own step, its time printed in the step\'s own words (27 steps)');
+  ok(await p.evaluate(() => Object.keys(REMIND).length === 29 && Object.entries(REMIND).every(([a, rs]) => { const [id, k] = a.split('--'), n = P[id] && P[id].nodes[k]; return !!n && rs.every(([m, ph, c]) => m > 0 && m <= (c ? 360 : 60) && JSON.stringify(n).includes(ph) && (c && m > 60 ? new RegExp('\\b(' + m / 60 + '|' + (m === 120 ? 'two' : m / 60) + ') hours').test(ph) : new RegExp('\\b' + m + ' (to \\d+ )?minutes').test(ph))); })), 'every reminder and referral clock is on its own step, its time printed in the step\'s own words (27 steps)');
   await go(p, '#asthma--m1', 500);
   ok(await p.evaluate(() => !chimeGet && !performance.getEntriesByType('resource').some(e => /audio\/chime/.test(e.name))), 'nothing of the reminder chime has loaded before a reminder is started');
   await p.tap('[data-remind]'); await p.waitForTimeout(200);
@@ -1893,13 +1894,13 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
           const i = r.findIndex(h => ok.some(o => h === '#' + o || h.startsWith('#' + o + '--')));
           return i < 0 ? 99 : i + 1;
         };
-        return {own:sets.own.map(x => [x[0], one(x)]), heldout:sets.heldout.map(x => [x[0], one(x)]), fresh:sets.fresh.map(x => [x[0], one(x)]), dec7:sets.dec7.map(x => [x[0], one(x)]), dec26:sets.dec26.map(x => [x[0], one(x)]), dec27:sets.dec27.map(x => [x[0], one(x)]), resus:sets.resus.map(x => [x[0], one(x)]), dec28:sets.dec28.map(x => [x[0], one(x)]), dec29:sets.dec29.map(x => [x[0], one(x)])};
-      }, {own:SS.own, heldout:SS.heldout, fresh:SS.fresh, dec7:SS.dec7, dec26:SS.dec26, dec27:SS.dec27, resus:SS.resus, dec28:SS.dec28, dec29:SS.dec29});
-      for (const k of ['own', 'heldout', 'fresh', 'dec7', 'dec26', 'dec27', 'resus', 'dec28', 'dec29']){
+        return Object.fromEntries(Object.entries(sets).map(([k, l]) => [k, l.map(x => [x[0], one(x)])]));
+      }, Object.fromEntries(Object.keys(SS.floor).map(k => [k, SS[k]])));
+      for (const k of Object.keys(SS.floor)){
         const r1 = rank[k].filter(x => x[1] === 1).length, r3 = rank[k].filter(x => x[1] <= 3).length;
         ok(r1 >= SS.floor[k][0] && r3 >= SS.floor[k][1], `search review (${k}, ${rank[k].length} searches): ${r1} right first and ${r3} in the top three, at least ${SS.floor[k][0]} and ${SS.floor[k][1]}`);
       }
-      const all = new Map([...rank.own, ...rank.heldout, ...rank.fresh, ...rank.dec7, ...rank.dec26, ...rank.dec27, ...rank.resus, ...rank.dec28, ...rank.dec29]), lost = [...SS.first, ...SS.first27].filter(q => all.get(q) !== 1);
+      const all = new Map(Object.keys(SS.floor).flatMap(k => rank[k])), lost = [...SS.first, ...SS.first27].filter(q => all.get(q) !== 1);
       ok(lost.length === 0, 'search review: every search right first on 30 Nov, 7 Dec or 27 Dec 2026 still is' + (lost.length ? ': ' + lost.map(q => q + ' (' + all.get(q) + ')').join(', ') : ''));
       /* A drug typed on its own: the guide's pages first, the child's row after them and only for the medicine named; with a child it leads */
       const bare = await aq.evaluate(() => { const bad = [], go = q => { const kw = findMore(q), s = smartFind(q, kw); return s ? s.r : kw.r; };
@@ -3230,7 +3231,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
     await go(whq, '#perio-cpg--sys', 400); await whq.tap('#cur .checks label'); await whq.waitForTimeout(200);
     const px = await whq.evaluate(() => ({s:document.querySelectorAll('#cur button.opt.sugg').length, bar:document.querySelector('#ansbar') ? document.querySelector('#ansbar').hidden : true}));
     ok(px.s === 0 && px.bar, 'a tick on a checklist with three answers points to none of them (fever alone no longer offers "life threatening")');
-    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.keys(P).filter(k => P[k].isnew).sort().join() === 'bells-palsy,dislocations,heat-illness,hfmd,scabies' && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the newest rounds\' entries; the quiz says 18 or over');
+    ok(await whq.evaluate(() => P['stroke-tia'].nodes.abcd.opts[0][1] === 'tiahi' && /^TIA, high score: start aspirin and statin, neuromedical review$/.test(P['stroke-tia'].nodes.tiahi.title) && Object.keys(P).filter(k => P[k].isnew).sort().join() === 'bells-palsy,dislocations,heat-illness,hfmd,psa,scabies' && !/over 18 who/.test(QUIZ.map(x => x.why).join())), 'content check: a high ABCD2 score ends on a TIA, not a CVA; New marks only the newest rounds\' entries; the quiz says 18 or over');
     /* The code check of 13 Dec 2026: hands-free, the dengue verdict, burns, 0 ml, and the typing guards */
     const hfp = await whq.evaluate(() => { const say = (i, k, t) => { const n = P[i].nodes[k], r = hfPick(t, n); return r ? (r.cmd || n.opts[r.i][0]) : null; };
       const wrong = [], WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
@@ -3336,7 +3337,7 @@ const ok = (cond, msg) => { checks++; console.log((cond ? 'ok   ' : 'FAIL ') + m
       o.keys = Object.entries(P).flatMap(([id, p]) => Object.entries(p.nodes).filter(([, n]) => n.calc).map(([k, n]) => [id + '--' + k, n.calc])); o.badkey = o.keys.filter(([, c]) => !CALCS[c]);
       o.also = CATS.flatMap(c => (c.also || []).filter(id => !P[id])); o.pem = CALC_LINKS.filter(l => l.site === 'PEMCalc').length; o.pram = !CALCS.pram && CALC_LINKS.some(l => /PRAM/.test(l.t));
       o.name = (s => gv.some(v => s.includes(v)))(JSON.stringify([P['paeds-scores'], P['mts-2022'], P.children])); o.pages = JSON.stringify(P['paeds-scores']).includes('memo-'); o.conf = CONFIRM.some(c => /^From the PEWS\+ chart/.test(c)); return o; }, gv);
-    ok(g.n === 92 && !g.own.length && !g.lost.length && !g.none.length && !g.also.length, 'calculator groups: 92 calculators, each in its own group, none lost, and every shared entry exists' + (g.own.length || g.none.length ? ' ' + JSON.stringify([g.own, g.lost, g.none]) : ''));
+    ok(g.n === 93 && !g.own.length && !g.lost.length && !g.none.length && !g.also.length, 'calculator groups: 93 calculators, each in its own group, none lost, and every shared entry exists' + (g.own.length || g.none.length ? ' ' + JSON.stringify([g.own, g.lost, g.none]) : ''));
     ok(!g.facts.length && g.keys.length >= 15 && !g.badkey.length, `every number a calculator uses is still printed in its step, and ${g.keys.length} scoring steps open their calculator` + (g.facts.length ? ': ' + JSON.stringify(g.facts).slice(0, 300) : ''));
     ok(g.pem === 8 && g.pram && !g.name && !g.pages && g.conf, 'PRAM stays a link (its author\'s permission), the Paediatric Protocols are cited with no page picture and no name, and the chart\'s open questions are under Still to confirm');
 

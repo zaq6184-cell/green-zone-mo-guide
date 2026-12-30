@@ -49,18 +49,22 @@ def jaw_checks(j):
     d = j.pose(open=25)[1]['chin'] - p0['chin']; say('open, the chin goes down', d.z < -20, d)
     d = j.pose(r=OUT_JAW, open=OPEN)[1]['condR'] - p0['condR']; say('out, the condyle is in front', d.y < -15, d)
     d = j.pose(r=OUT_JAW, l=(0, 0, 0), open=12)[1]['chin'] - p0['chin']; say('right side out, the chin goes to the left', d.x > 5, d); return o
-HELPM = None
-def ghost_hand(name, wrist, fore, thumb, fingers, mirror=False, attach=None):
+HELPM = None; HELPS = None
+def ghost_hand(name, wrist, fore, thumb, fingers, mirror=False, attach=None, strong=False):
     """an operator's hand in outline, mm on the closed jaw: wrist, forearm, the thumb's joints and each finger's, knuckle first"""
     global HELPM
     if HELPM is None:
         HELPM = shell('helper', .5); q = next(n for n in HELPM.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); q.inputs['Base Color'].default_value = (.5, .7, .95, 1); q.inputs['Emission Color'].default_value = (.4, .6, .95, 1)
+    if strong:   # a hand that lies on the white skull needs more colour to be seen
+        global HELPS
+        if HELPS is None:
+            HELPS = shell('helper strong', .35); q = next(n for n in HELPS.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); q.inputs['Base Color'].default_value = (.12, .38, .85, 1); q.inputs['Emission Color'].default_value = (.12, .4, .95, 1); q.inputs['Emission Strength'].default_value = .22; next(n for n in HELPS.node_tree.nodes if n.type == 'MATH').inputs[2].default_value = .5
     f = (lambda p: (-p[0], p[1], p[2])) if mirror else tuple; J = {'w': f(wrist), 'f': f(fore)}; R = {'w': (21, 15), 'f': (30, 26)}; E = [('f', 'w')]
     pc = tuple(sum(x) / len(fingers) for x in zip(*[g[0] for g in fingers])); J['p'] = f(tuple(lerp(a, b, .55) for a, b in zip(wrist, pc))); R['p'] = (26, 14); E.append(('w', 'p'))
     for i, g in enumerate([thumb] + fingers):
         prev = 'w' if i == 0 else 'p'
         for k, q in enumerate(g): n = '%d%d' % (i, k); J[n] = f(q); r = (10.5 if i == 0 else 9) - .7 * k; R[n] = (r, r); E.append((prev, n)); prev = n
-    O[name] = S3['skin_body'](name, J, R, E, HELPM, sub=2); HANDJ[name] = (list(J), [Vector(J[n]) for n in J]); return O[name]
+    O[name] = S3['skin_body'](name, J, R, E, HELPS if strong else HELPM, sub=2); HANDJ[name] = (list(J), [Vector(J[n]) for n in J]); return O[name]
 HANDJ = {}
 def reach(name, off):
     """moves some joints of a hand, mm: a finger that follows the jaw while the rest of the hand stays"""
@@ -201,3 +205,87 @@ def jaw_muscle():
     def arrows(u, p):
         s = u * 15; return {'rub': [BASE @ Vector((-58, -130, 1485))]} if 6.6 <= s < 12 else {}
     return dict(at=at_, far=far, near=near, home=lambda u: track(u * 15, [(12, 0), (12.6, 1)]), read=None, arrows=arrows)
+# Four more (30 Dec 2026, Krishna: "Add the 4 more method"), each from one paper that is not openly licensed: facts only (sources/edu/jaw-four.md, papers A to D)
+AWAY = T(Vector((0, -9000, 0)))   # a hand not in use yet stands out of the picture
+CHEEK = [(-104, -196, 1536), (-92, -180, 1519), (-75, -163, 1506), (-53, -148, 1496)]   # the outside thumb, down the cheek onto the coronoid; its fingers over the temple and behind the top of the ear: both as in paper A's photograph (its words give neither)
+TEMPLE = [[(-94, -160, 1584), (-86, -132, 1600), (-78, -106, 1602), (-68, -84, 1596)], [(-97, -146, 1574), (-91, -110, 1582), (-83, -80, 1578), (-71, -56, 1568)], [(-98, -136, 1562), (-94, -98, 1564), (-86, -66, 1556), (-73, -44, 1544)], [(-97, -130, 1549), (-94, -96, 1546), (-87, -70, 1537), (-75, -52, 1526)]]
+@method
+def jaw_same():
+    """Paper A (BMJ Case Rep 2009): one side at a time, both hands on it: a thumb inside presses down and, at the same time, a push from outside on the coronoid of the same side goes back and down; then the other side.
+    Its photograph is of the patient's left, right hand in and left hand out: drawn on the right and turned over (joint-spec.json, flip). It puts the inside thumb on the biting surface; the guide keeps it on the ridge beside and behind the molars, and says so"""
+    j = Jaw(); far, near = head_scene(j, at=(.3, -.6, -.1), cam=(-5.6, -9.0, 1.0), lens=84, rest=False); c0 = {'R': Vector(j.P['corR']), 'L': Vector(j.P['corL'])}
+    for d, mi in (('R', False), ('L', True)):
+        ghost_hand('hand in ' + d, (-68, -250, 1428), (-92, -345, 1400), THUMB_IN, HOOK, mirror=mi); ghost_hand('hand out ' + d, (-114, -208, 1560), (-150, -296, 1572), CHEEK, TEMPLE, mirror=mi, strong=True)
+    def par(u): s = u * 18; return dict(r=way(s, 5.6, 7.4, 8.8), l=way(s, 12.2, 13.8, 15.2), open=track(s, [(5.6, OPEN), (7.4, OPEN - 2), (9.4, 14), (12.2, 14), (13.8, 14), (15.8, 9), (17, 0)]))
+    def at_(u):
+        s = u * 18; m, p = j.pose(**par(u)); o = {**m}
+        for d, a, b in (('R', .8, 9.4), ('L', 10, 16)):
+            k = track(s, [(a, 0), (a + 1.8, 1), (b, 1), (b + (.6 if d == 'R' else 1), 0)]); on = a < s < b + 1; sg = -1 if d == 'R' else 1; q = p['cor' + d] - c0[d]
+            o['hand in ' + d] = m['mandible'] @ T(Vector((0, -95 * (1 - k), -30 * (1 - k)))) if on else AWAY
+            reach('hand out ' + d, {'03': q, '02': q * .6, '01': q * .3}); o['hand out ' + d] = T(Vector((70 * sg * (1 - k), -60 * (1 - k), 20 * (1 - k)))) if on else AWAY
+        return o, p
+    def arrows(u, p):
+        s = u * 18
+        for a, b, d, sg in ((5.2, 9, 'R', -1), (11.8, 15.4, 'L', 1)):
+            if a <= s < b: q = p['ridge' + d]; c = p['cor' + d] + Vector((.1 * sg, 0, .02)); return {'down': [q + Vector((0, -.08, .66)), q + Vector((0, -.08, .04))], 'push': [c + Vector((.06 * sg, -.86, .4)), c + Vector((0, -.08, .02))]}
+        return {}
+    return dict(at=at_, far=far, near=near, home=lambda u: track(u * 18, [(14.4, 0), (15.4, 1)]), ringhome=lambda u: track(u * 18, [(8.6, 0), (9.4, 1)]), read=None, arrows=arrows, check=lambda: jaw_checks(j))
+@method
+def jaw_lever():
+    """Paper B (West China J Stomatol 2019): one side at a time. Paper B prints the patient's left; it is drawn on the right and the film is turned over (joint-spec.json, flip), so what is seen is the left, with the hands as printed.
+    Inside hand: thumb on the back molars or the pad behind them, index and middle finger curled round the jaw and chin. Outside hand: thumb tip on the condyle, under the cheekbone's arch, fingers spread over the crown and back of the head.
+    The inside hand rocks the jaw till nothing resists, the outside thumb only feeling; then the inside thumb is the pivot, pressing down while the fingers lift the chin; the condyle drops and starts back: the outside thumb presses, only to hold it there; the inside thumb slides to the groove between cheek and gum, the chin is pushed gently back and the patient gently closes"""
+    j = Jaw(); far, near = head_scene(j, at=(.14, -.42, .05), cam=(-8.4, -7.0, .9), lens=78); c0 = Vector(j.R)
+    # Drawn on the right and turned over, so here the inside hand is a right one and the outside hand a left one (the second reader, 30 Dec 2026: they had been the other way round). From the paper's photograph:
+    # palm up under the jaw, the first two fingers wrapped round from the chin to the jaw's outer edge; the outside hand comes from behind the head, its fingers forwards over the crown, its thumb down to the condyle
+    ghost_hand('hand 1', (8, -282, 1412), (-26, -378, 1388), [(4, -244, 1438), (-10, -208, 1458), (-25, -172, 1470), (-37, -141, 1474)], [[(4, -204, 1408), (-12, -172, 1408), (-32, -148, 1412), (-49, -134, 1434)], [(-6, -218, 1407), (-22, -190, 1404), (-36, -166, 1410), (-38, -155, 1424)], [(-16, -230, 1407), (-34, -210, 1400), (-42, -194, 1404), (-41, -184, 1414)], [(-26, -240, 1408), (-42, -226, 1401), (-50, -214, 1404), (-50, -205, 1412)]])
+    ghost_hand('hand 2', (-94, 18, 1560), (-128, 110, 1580), [(-92, -16, 1546), (-86, -54, 1530), (-74, -90, 1508), (-60, -116, 1498)], [[(-86, -66, 1570), (-80, -104, 1586), (-58, -130, 1601), (-44, -146, 1609)], [(-84, -56, 1584), (-74, -94, 1604), (-53, -118, 1617), (-36, -134, 1623)], [(-80, -48, 1597), (-64, -82, 1618), (-44, -104, 1630), (-26, -118, 1635)], [(-72, -42, 1608), (-57, -70, 1627), (-40, -88, 1636), (-26, -99, 1641)]], strong=True)
+    SW = lambda s: math.sin((s - 3.8) * 3.4) * track(s, [(3.8, 0), (4.2, 1), (7, 1), (7.4, 0)])
+    def par(u): s = u * 18; return dict(r=track(s, [(7.6, OUT_JAW), (10.4, (0, -21, -8)), (13, (0, -3, -7)), (13.6, (0, 0, 0))]), l=(0, 0, 0), open=track(s, [(7.6, 13), (10.4, 5), (13, 4), (15, 0)]) + 3.5 * SW(s))
+    def at_(u):
+        s = u * 18; m, p = j.pose(**par(u)); k = track(s, [(1, 0), (3.4, 1), (13.8, 1), (15.4, 0)]); q = p['condR'] - c0 - Vector(OUT_JAW); y = track(s, [(10.4, 0), (11.6, 1)])
+        reach('hand 1', {'03': Vector((-13, 3, 2)) * y, '02': Vector((-10, 2, 1)) * y}); reach('hand 2', {'03': q, '02': q * .55, '01': q * .25})
+        return {**m, 'hand 1': m['mandible'] @ T(Vector((0, -95 * (1 - k), -28 * (1 - k)))), 'hand 2': T(Vector((-90 * (1 - k), 30 * (1 - k), 0)))}, p
+    def arrows(u, p):
+        s = u * 18; q = p['ridgeR']; ch = p['under']
+        if 3.8 <= s < 7.2: return {'updown': [ch + Vector((-.1, -.4, .3)), ch + Vector((-.1, -.4, -.45))]}
+        if 7.4 <= s < 10.4: return {'down': [q + Vector((0, -.05, .64)), q + Vector((0, -.05, .04))], 'up': [ch + Vector((0, -.12, -.78)), ch + Vector((0, -.12, -.12))]}
+        if 10.4 <= s < 13.6: c = p['condR'] + Vector((-.16, 0, 0)); return {'hold': [c], 'back': [p['chin'] + Vector((0, -.8, 0)), p['chin'] + Vector((0, -.12, 0))]}
+        return {}
+    return dict(at=at_, far=far, near=near, home=lambda u: track(u * 18, [(13, 0), (13.6, 1)]), read=None, arrows=arrows)
+@method
+def jaw_steady():
+    """Paper C (J Man Manip Ther 2020): sitting, you in front; thumbs behind the last lower molars, not on them; a gentle push down and back at 45 degrees that never changes, 1 to 2 minutes; the patient opens and closes up to 5 times, then moves the jaw side to side up to 5 times"""
+    j = Jaw(); far, near = head_scene(j, cam=(-10.2, -3.4, .5), rest=False); W = 20
+    ghost_hand('hand 1', (-68, -250, 1428), (-92, -345, 1400), THUMB_IN, HOOK); ghost_hand('hand 2', (-68, -250, 1428), (-92, -345, 1400), THUMB_IN, HOOK, mirror=True)
+    OC = lambda s: math.sin((s - 6.4) * 3.6) * track(s, [(6.4, 0), (6.9, 1), (10.8, 1), (11.4, 0)]); SS_ = lambda s: math.sin((s - 11.6) * 3.6) * track(s, [(11.6, 0), (12.1, 1), (15.4, 1), (16, 0)])
+    def par(u):
+        s = u * W; w = Vector(track(s, [(4.4, OUT_JAW), (16, (0, -20, -3)), (17, (0, -3, -7)), (17.6, (0, 0, 0))])); d = Vector((0, 3.4, 0)) * SS_(s); return dict(r=w + d, l=w - d, open=track(s, [(16, OPEN - 2), (17, 13), (17.8, 11), (19.2, 0)]) + 4.5 * OC(s))
+    def at_(u):
+        s = u * W; m, p = j.pose(**par(u)); k = track(s, [(1.2, 0), (3.6, 1), (17.4, 1), (18.8, 0)]); H = m['mandible'] @ T(Vector((0, -95 * (1 - k), -26 * (1 - k)))); return {**m, 'hand 1': H, 'hand 2': H}, p
+    def arrows(u, p):
+        s = u * W; o = {}; q = p['ridgeR']; d = Vector((0, 1, -1)).normalized()
+        if 4.2 <= s < 17.4: o['push'] = [q - d * .92, q - d * .06]
+        if 6.4 <= s < 11.4: c = p['under'] + Vector((-.05, -.5, .2)); o['updown'] = [c + Vector((0, 0, .34)), c + Vector((0, 0, -.42))]
+        if 11.6 <= s < 16: c = p['chin'] + Vector((0, -.3, -.02)); o['side'] = [c + Vector((-1.05, 0, 0)), c + Vector((1.05, 0, 0))]   # seen almost end on, so drawn long
+        return o
+    def ck():
+        d = Vector((0, 1, -1)); return ['%s the push is %.0f degrees down from straight back' % ('ok ' if abs(math.degrees(math.atan2(-d.z, d.y)) - 45) < 1 else 'BAD', math.degrees(math.atan2(-d.z, d.y)))]
+    return dict(at=at_, far=far, near=near, home=lambda u: track(u * W, [(17, 0), (17.6, 1)]), read=None, arrows=arrows, check=ck)
+@method
+def jaw_head():
+    """Paper D (BMC Oral Health 2026): sitting, facing you; thumbs far back on the ridge outside the molars; the patient opens the mouth and raises the head while your thumbs pull gently and steadily down, then closes the mouth and lowers the head. Only the paper's summary keeps the pull on in the second step, so the picture says that when to ease off is not printed; no backward push is printed, so none is drawn"""
+    j = Jaw(); far, near = head_scene(j, at=(.14, -.6, -.2), cam=(-10.2, -3.6, .5), lens=84, rest=False); W = 15; NECK = Vector((0, -66, 1468)); n0 = Vector((0, .15, -1)); r0 = j.R + Vector((0, 2, 9))
+    ghost_hand('hand 1', (-68, -250, 1428), (-92, -345, 1400), THUMB_IN, HOOK); ghost_hand('hand 2', (-68, -250, 1428), (-92, -345, 1400), THUMB_IN, HOOK, mirror=True)
+    def tip(u): return track(u * W, [(4.4, 0), (7.8, -13), (8.4, -13), (12.6, 12), (13.4, 12), (14.8, 0)])
+    def par(u): s = u * W; return dict(r=track(s, [(4.4, OUT_JAW), (7.8, (0, -20, -6)), (8.6, (0, -20, -8)), (11.2, (0, -3, -7)), (11.9, (0, 0, 0))]), open=track(s, [(4.4, OPEN - 4), (7.8, OPEN + 7), (8.4, OPEN + 7), (11.9, 7), (13, 0)]))
+    def at_(u):
+        s = u * W; m, p = j.pose(**par(u)); G = about(NECK, 'X', tip(u)); k = track(s, [(1.2, 0), (3.6, 1), (12, 1), (13.2, 0)]); H = G @ m['mandible'] @ T(Vector((0, -95 * (1 - k), -26 * (1 - k))))
+        return {**{n: G @ M for n, M in m.items()}, 'hand 1': H, 'hand 2': H}, {**{n: G @ v for n, v in p.items()}, 'brow': G @ Vector((0, -178, 1562)), 'crown': G @ Vector((-20, -90, 1652))}
+    def arrows(u, p):
+        s = u * W; o = {}; q = p['ridgeR']; N = BASE @ NECK
+        if 4.2 <= s < 11.9: o['down'] = [q + Vector((0, -.05, .62)), q + Vector((0, -.05, .02))]
+        if 4.4 <= s < 7.9: o['raise'] = arc(N, p['brow'], 'X', 0, -26, 1.16)
+        if 8.4 <= s < 12.6: o['lower'] = arc(N, p['brow'], 'X', 0, 26, 1.16)
+        return o
+    return dict(at=at_, far=far, near=near, follow='sockR', ringat=lambda u, p: (about(NECK, 'X', tip(u)) @ r0, about(NECK, 'X', tip(u)).to_3x3() @ n0), home=lambda u: track(u * W, [(11.2, 0), (11.9, 1)]), read=None, arrows=arrows)
