@@ -34,7 +34,7 @@ const VIEWS = [
   /* 29 Dec 2026: a drug on the ED pharmacy list opened on its dose, and See it done on a step, a question and two outcomes, one with pictures */
   /* the dislocations: the menu, a joint's types, a reduction with its steps, a checklist, an outcome, and the shoulder's */
   ['psa'], ['psa--fit'], ['psa--drug'], ['psa--ket'], ['psa--mid'], ['psa--lev'], ['psa--dur'], ['psa--bla'], ['calc-psa'], ['dislocations--jawm'], ['dislocations--jaw10'],
-  ['dislocations'], ['dislocations--elb'], ['dislocations--elbm1'], ['dislocations--hipm1'], ['dislocations--mcpq'], ['dislocations--knea'], ['dislocations--jaw'], ['dislocations--jaw6'], ['shoulder-dislocation--techq'], ['shoulder-dislocation--mfares'],
+  ['dislocations'], ['dislocations--elb'], ['dislocations--elbm1'], ['dislocations--hipm1'], ['dislocations--mcpq'], ['dislocations--knea'], ['dislocations--jaw'], ['dislocations--jaw6'], ['dislocations--psa'], ['dislocations--pulq'], ['dislocations--ankq'], ['shoulder-dislocation--techq'], ['shoulder-dislocation--mfares'],
   ['pharmacy', 'dose'], ['red-flags--dzbppv'], ['svt--vagal'], ['shoulder-dislocation--tsed'], ['abscess--us'], ['nosebleed-ent--efb'],
   ['electrolytes'], ['urticaria'], ['early-pregnancy'], ['uti'], ['needlestick'], ['zoster'], ['shoulder-dislocation'], ['abscess'], ['xray-guide--hp3'], ['xray-guide--ell'], ['xray-guide--sh2'], ['xray-guide--hd3']
 ];

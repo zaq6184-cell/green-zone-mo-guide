@@ -16,6 +16,17 @@ const JAWAKE = 'It needs a patient awake enough to help, and the department redu
 /* 30 Dec 2026, "Add the 4 more method": four papers that are not openly licensed, facts only, in the guide's own words (sources/edu/jaw-four.md) */
 const JMOVE = 'The patient\'s own movements put the jaw back, so it does not fit a patient too sedated to follow what you ask. The department reduces a jaw under PSA: ask the EP which comes first. Still to confirm';
 const JESG = 'European Society of TMJ Surgeons, J Clin Med 2021 (CC BY), PMC8584777', JCPG = 'Ministry of Health Malaysia, Management of Mandibular Condyle Fractures, 2nd edition, 2019';
+/* 30 Dec 2026: asked "I applied your 'reduce under PSA' rule to the jaw only. Should it stay jaw only, or cover all the other joints too?" he answered "All joints".
+   It says how a joint is reduced, not who reduces it, nor whether: the referral rule still leads, and a page that gives no method gains none. Where a source uses a block or
+   nothing (finger, toe, kneecap, pulled elbow) both stand and the page says to ask the EP; a limb with no pulse is told to go on at once, as its sources say: all under Still to confirm. */
+const PSAR = 'The department: when a joint is reduced, it is under PSA, whichever joint it is (the guide owner, 30 Dec 2026)', PSAH = 'The department: when a joint is reduced, it is under PSA (30 Dec 2026).';
+/* a limb in danger: the note ends on what the sources do, never on a question (the second reader, 30 Dec 2026: "ask the EP" last, just above the answers, could make it wait) */
+const PSAN = ' No pulse: what to give for pain or sedation is under Still to confirm, and the sources reduce the knee at once (WikEM), while someone calls vascular, orthopaedics and the EP', PSAT = ' No pulse, or skin tented or stretched tight: what to give for pain or sedation is under Still to confirm, and the sources straighten ';
+const PSAF = PSAT + 'the ankle at once (WikEM; RCEM), while someone calls orthopaedics and the EP', PSAS = PSAT + 'the foot at once, before the film if need be (J Am Acad Orthop Surg Glob Res Rev 2021; RCEM), while someone calls orthopaedics and the EP';
+const PSAB = PSAR + '. The sources use a block here: ask the EP. Still to confirm', PSAV = 'After PSA: vital signs every 15 minutes until fully conscious (the PSA form)';
+const PSAL = [['#dislocations--psa', 'PSA: the department\'s rule']];
+/* a way that needs the patient awake: this guide's own reasoning, as for the jaw */
+const PSAW = 'The patient sits up for it or takes part, so it does not fit one too sedated to do so (this guide\'s reasoning). When a joint is reduced, the department has it under PSA: ask the EP which comes first. Still to confirm';
 const WK = 'WikEM', RC = 'RCEMLearning', LF = 'LITFL', MOD = 'UK Ministry of Defence, Joint dislocations, 2026';
 /* the steps of a drawn method, from data51.js */
 const steps = k => (typeof DIS !== 'undefined' && DIS[k] ? DIS[k].steps.map(s => s[2]) : []), src = k => (typeof DIS !== 'undefined' && DIS[k] ? DIS[k].src.replace(/^Steps: /, '').replace(/\.$/, '') : '');
@@ -25,11 +36,11 @@ const method = (k, title, next, more, d) => ({step:title, fig:'dis-' + k, items:
 P['dislocations'] = {
   title:'Dislocations: types and how each is reduced', grp:'cpg', own:true,
   src:'WikEM, RCEMLearning, LITFL, St Emlyn\'s and open journals, in the guide\'s own words; the department\'s referral rules lead',
-  lead:'Elbow, pulled elbow, finger, thumb, wrist, hip, knee, kneecap, ankle, heel, toe and jaw: the types shown on real bones, what not to miss, how each is reduced step by step, and what comes after. Read on 29 and 30 Dec 2026. The department\'s route leads: every joint dislocation goes to the orthopaedic MO on call, before or after reduction, and a dislocated jaw to the maxillofacial team. The methods are teaching background, not the department\'s procedure.',
+  lead:'Elbow, pulled elbow, finger, thumb, wrist, hip, knee, kneecap, ankle, heel, toe and jaw: the types shown on real bones, what not to miss, how each is reduced step by step, and what comes after. Read on 29 and 30 Dec 2026. The department\'s route leads: every joint dislocation goes to the orthopaedic MO on call, before or after reduction, and a dislocated jaw to the maxillofacial team; when a joint is reduced, it is under PSA. The methods are teaching background, not the department\'s procedure.',
   kw:'dislocation dislocated dislocate terkehel sendi terkehel reduction reduce relocate relocation closed reduction elbow dislocation olecranon pulled elbow nursemaid hyperpronation finger dislocation thumb dislocation pip dip mcp interphalangeal metacarpophalangeal lunate perilunate hip dislocation prosthetic hip allis captain morgan stimson whistler waddell knee dislocation tibiofemoral popliteal abpi patella dislocation kneecap ankle dislocation subtalar talus toe dislocation hallux lisfranc jaw dislocation tmj temporomandibular mandible condyle rahang terkehel siku terkehel lutut terkehel',
   isnew:true, start:'menu',
   nodes:{
-    menu:{q:'Which joint?', hint:'The department\'s route: refer every joint dislocation to the ortho MO on call 1 or 2, before or after reduction, not to the clinic. A dislocated jaw goes to the maxillofacial team. No pulse, skin tented or stretched tight, or an open wound: call now.', opts:[
+    menu:{q:'Which joint?', hint:'The department\'s route: refer every joint dislocation to the ortho MO on call 1 or 2, before or after reduction, not to the clinic. A dislocated jaw goes to the maxillofacial team. When a joint is reduced, it is under PSA (30 Dec 2026). No pulse, skin tented or stretched tight, or an open wound: call now.', opts:[
       ['Shoulder','shl'],
       ['Elbow','elb'],
       ['Pulled elbow, a young child','pul'],
@@ -51,10 +62,25 @@ P['dislocations'] = {
       'Any other joint with no pulse: call orthopaedics and the EP now. It may need reducing at once (NSW Emergency Care Institute, for the elbow), but a hip in a conscious patient is examined and filmed first (EFORT Open Rev 2021)',
       'A pulse that can be felt does not rule out compartment syndrome (WikEM), or an injured artery at the knee (EFORT Open Rev 2026)',
       'Open wound over the joint, no pulse, a nerve sign, a fracture, or it will not go in: orthopaedics now (WikEM). A jaw: the maxillofacial team',
-      'A major joint under sedation: only in a monitored area, with enough staff, by clinicians with advanced airway skills and training in these drugs (MOH ETD pain guideline, 2nd edition, 2020, p28)',
+      PSAR + '. The next step has the place and the form. No pulse: act now, as above for that joint',
       'Do not force it. Repeated tries add harm: if it does not go in, stop and call orthopaedics (a jaw: the maxillofacial team)',
       'Film again after it goes in, a jaw too (the guide owner, 30 Dec 2026). A pulled elbow in use again needs none'],
-      gap:D('WikEM, the page of each joint, and Compartment syndrome; RCEMLearning, Foot injuries part 1; St Emlyn\'s, procedure stations, and Should we X-ray before manipulating a displaced ankle fracture?; NSW Emergency Care Institute, Elbow dislocation, 2025; EFORT Open Rev 2026 (CC BY-NC), PMC13150330, and 2021 (CC BY-NC), PMC8631236') + ' Malaysia: MOH, Pain Management in Emergency & Trauma Department, 2nd ed., 2020, cited only.', next:'ref'},
+      gap:D('WikEM, the page of each joint, and Compartment syndrome; RCEMLearning, Foot injuries part 1; St Emlyn\'s, procedure stations, and Should we X-ray before manipulating a displaced ankle fracture?; NSW Emergency Care Institute, Elbow dislocation, 2025; EFORT Open Rev 2026 (CC BY-NC), PMC13150330, and 2021 (CC BY-NC), PMC8631236'), next:'psa'},
+    psa:{st:'PSA when a joint is reduced', step:'Reducing a joint: the department\'s rule on PSA', items:[
+      'No pulse at a knee, ankle or foot, or an ankle or foot with skin tented or stretched tight: the sources straighten it at once (WikEM; RCEM), while someone calls orthopaedics and the EP, and vascular for a knee. Any other joint with no pulse: call orthopaedics and the EP now; an elbow may need reducing at once (NSW Emergency Care Institute)',
+      'When a joint is reduced, it is under procedural sedation and analgesia, PSA, whichever joint it is (the guide owner, 30 Dec 2026). What to give for pain or sedation when there is no pulse is under Still to confirm',
+      'The rule does not say who reduces it. Every joint dislocation still goes to the ortho MO on call, and a jaw to the maxillofacial team',
+      'The PSA for a closed manual reduction (CMR) is given by the ED team (the orthopaedic memo, 17 May 2024, point 2.1.3)',
+      'Fill in the PSA form. A high-risk patient (PSA memo, 10 May 2021), or ASA 3 or more (MOH keeps sedation in the ED to ASA 1 and 2: 2020, p35): ask the Emergency Physician first',
+      'Where: the form lists the Red Zone, the Yellow Zone and the IC ward, not the Green Zone (form PSA/JKT/HKL/2013)',
+      'A major joint: only in a monitored area, with enough staff, by clinicians with advanced airway skills and training in these drugs (MOH ETD pain guideline, 2nd edition, 2020, p28)',
+      'Face down, a sedated patient can fall or lose the airway (Orthop Rev 2016, of a hip) or suffocate (WikEM, of a shoulder). For a sedated try at a shoulder, one paper asks for a way done on the back, for the airway (S Afr Fam Pract 2023, of its third try)',
+      'A way the patient sits up for or takes part in does not fit one too sedated to do so (this guide\'s reasoning): ask the EP which comes first',
+      'The sources use a block for a finger (WikEM; Clyde emergency departments) or a toe (RCEM; Clyde emergency departments), seldom sedate for a kneecap (WikEM), and say a pulled elbow needs no sedation (LITFL). Whether the rule means these too is under Still to confirm: ask the EP, above all before you sedate a child',
+      'MOH also lists local anaesthetic, with or without sedation, or pain relief alone for a closed reduction (2020, p37), and the PSA page has you think of another way first. The rule names no other way: ask the EP',
+      'Afterwards: vital signs every 15 minutes until fully conscious (the PSA form)'],
+      pl:[['#yellow-zone--psa', 'The PSA memo and form'], ['#psa', 'PSA: ready, drugs, doses, trouble'], ['#calc-psa', 'An adult\'s dose'], ['#paeds-scores--sed', 'A child: sedation']],
+      gap:'Department: the rule for every joint is the guide owner\'s word, 30 Dec 2026; no memo or form read prints it. PSA memo HKL/JK/98/188/3(13)2021, 10 May 2021, and its form; orthopaedic referral memo HKL/JK/98/188/3(8)24, 17 May 2024; joint dislocation reminder, 26 Jun 2023. ' + D('WikEM, the finger, knee, kneecap and ankle dislocation pages; RCEMLearning, Foot injuries part 1; Clyde Emergency Departments, Fracture guidelines; LITFL, The hurty elbow; NSW Emergency Care Institute, Elbow dislocation, 2025; WikEM, Anterior shoulder dislocation; Orthop Rev 2016 (CC BY-NC), PMC4821229; S Afr Fam Pract 2023 (CC BY), PMC10331046') + ' Malaysia: MOH, Pain Management in Emergency & Trauma Department, 2nd ed., 2020, cited only.', next:'ref'},
     ref:{end:'refer', title:'Dislocation: refer to the orthopaedic team on call', items:[
       ORTH,
       'A dislocated jaw goes to the maxillofacial team instead (the guide owner, 29 Dec 2026)',
@@ -78,7 +104,7 @@ P['dislocations'] = {
       'With a fracture the sources differ: Clyde\'s emergency departments do not reduce it in the ED, LITFL reduces it first. Call orthopaedics before you pull',
       'A child: orthopaedics for the reduction (WikEM). Look for the inner epicondyle: up to 18% of its fractures are caught in the joint. Over 5 years old and not seen on the AP film: take it that it is in the joint until shown otherwise (Open Orthop J 2017)'],
       gap:D('WikEM, Elbow dislocation; LITFL, Elbow dislocation; RCEMLearning, Traumatic elbow injuries; St Emlyn\'s; ' + MOD + '; Clyde Emergency Departments, Fracture guidelines; Open Orthop J 2017 (CC BY), PMC5721346'), next:'elbq'},
-    elbq:{q:'Elbow: which reduction?', hint:'Pain relief first: Entonox or Penthrox may do, some need sedation or a general anaesthetic (RCEM). Both ways of turning the palm are printed, and no study that was read compares them. No pulse: call orthopaedics and the EP now, as it may need reducing at once (NSW Emergency Care Institute).', opts:[
+    elbq:{q:'Elbow: which reduction?', pn:PSAH, pl:PSAL, hint:'Pain relief first: Entonox or Penthrox may do, some need sedation or a general anaesthetic (RCEM). Both ways of turning the palm are printed, and no study that was read compares them. No pulse: call orthopaedics and the EP now, as it may need reducing at once (NSW Emergency Care Institute).', opts:[
       ['On the back, palm up','elbm1'],
       ['Palm down, lever the olecranon','elbm2'],
       ['Face down with a weight','elbm3'],
@@ -89,6 +115,7 @@ P['dislocations'] = {
     elbm3:method('elbow_prone', 'Elbow: face down with a weight', 'elba'),
     elba:{end:'refer', title:'Elbow dislocation: after it is in', items:[
       'Nerves and pulses again at once, then AP and lateral films. A wide joint space may be a trapped piece of bone (RCEM; LITFL)',
+      PSAV,
       'Straighten it slowly and write down the angle at which it starts to slip. If it slips, test it again with the palm down (LITFL; Open Orthop J 2017)',
       'Still slipping palm down with the elbow bent more than 45 degrees: early surgery (Open Orthop J 2017)',
       'Backslab with the elbow at 90 degrees (LITFL; UK Ministry of Defence). No full plaster (Open Orthop J 2017)',
@@ -106,7 +133,7 @@ P['dislocations'] = {
       'Check nerves and pulses before and after (WikEM)',
       'A child goes where the department\'s paediatric triage sends them'],
       gap:D('WikEM, Radial head subluxation; RCEMLearning, Traumatic elbow injuries, and Paedsy procedures; NHS Greater Glasgow and Clyde, Pulled elbow, 2026'), next:'pulq'},
-    pulq:{q:'Pulled elbow: which way first?', hint:'Palm down worked at the first try in 48 of 56 children against 32 of 60 for palm up (Indian J Orthop 2019), and hurts less (NHS Greater Glasgow and Clyde). Either is accepted.', opts:[
+    pulq:{q:'Pulled elbow: which way first?', pn:PSAH + ' LITFL: neither way of doing this one needs sedation. Ask the EP before you sedate a child for it. Still to confirm.', pl:PSAL, hint:'Palm down worked at the first try in 48 of 56 children against 32 of 60 for palm up (Indian J Orthop 2019), and hurts less (NHS Greater Glasgow and Clyde). Either is accepted.', opts:[
       ['Turn the palm down','pulm1'],
       ['Turn the palm up, then bend','pulm2'],
       ['Using the arm again','pula'],
@@ -136,7 +163,7 @@ P['dislocations'] = {
       'At the knuckle, look at the palm first: a dimple, a lump, or a finger that will not bend means do not force it',
       'Middle joint: over 30% of the joint surface broken may be unstable; over half needs surgery (J Orthop Surg Res 2016)'],
       gap:D('WikEM, Finger dislocation pages; NHS Highland, Hand injuries, 2025; Clyde Emergency Departments, Fracture guidelines; ' + MOD + '; J Orthop Surg Res 2016 (CC BY), PMC5025579'), next:'finq'},
-    finq:{q:'Which joint, and which way?', opts:[
+    finq:{q:'Which joint, and which way?', pn:PSAH + ' The sources use a block: a ring block for the finger\'s own joints, a metacarpal block for the knuckle or the thumb. Ask the EP. Still to confirm.', pl:PSAL, opts:[
       ['Middle joint, the bone stands up at the back','finm1'],
       ['Middle joint, the bone lies in front','finm2'],
       ['End joint','find'],
@@ -150,12 +177,14 @@ P['dislocations'] = {
       'A straight pull is often enough (Cureus 2019)',
       'If not, keep pulling, bend the end joint further back, then press on the base of the end bone, from the back, to bring it back into place (Cureus 2019; UK Ministry of Defence)',
       'It will not go: the deep flexor tendon or the volar plate is caught. Open, or will not go in: hand surgery (Cureus 2019; WikEM)',
-      'The hands are not printed by any source read, so there is no moving picture'],
+      'The hands are not printed by any source read, so there is no moving picture',
+      PSAB],
       gap:D('Cureus 2019 (CC BY), PMC6609283; ' + MOD + '; WikEM, DIP dislocation'), next:'fina'},
     fins:{step:'A finger bent sideways', items:[
       'Film before you touch it: usually a fracture with a torn side ligament (Clyde emergency departments)',
       'No fracture: pull along the finger to part the bones, then press the bone back to the middle (NHS Highland, in general words; no open source prints the hands)',
-      'Film it again. Clyde\'s emergency departments send these to a hand clinic; here, the ortho MO on call'],
+      'Film it again. Clyde\'s emergency departments send these to a hand clinic; here, the ortho MO on call',
+      PSAB],
       gap:D('Clyde Emergency Departments, Fracture guidelines and referral guide; NHS Highland, Hand injuries, 2025'), next:'fina'},
     mcpq:{check:'any', q:'Knuckle: any sign that it is complex?', hint:'In a complex one the volar plate is caught in the joint. It looks less bent back than a simple one. Mostly the index finger. Clyde\'s emergency departments refer every knuckle dislocation without a try.',
       items:['A dimple or pucker in the palm over the joint','A lump in the palm: the head of the metacarpal','The finger will not bend at the knuckle','A sesamoid bone inside the joint on the film'],
@@ -173,10 +202,12 @@ P['dislocations'] = {
       'The two sources differ on one word, the metacarpal adducted (NHS Highland) or abducted (WikEM), so there is no moving picture. It is under Still to confirm',
       'It will not go: theatre',
       'After: test the inner side ligament (the ulnar collateral) once the film is clear. Opening over 35 degrees, or 15 more than the other thumb, is a complete tear (WikEM)',
-      'End joint of the thumb: reduced as the end joint of a finger. Often open (WikEM)'],
+      'End joint of the thumb: reduced as the end joint of a finger. Often open (WikEM)',
+      PSAB],
       gap:D('NHS Highland, Hand injuries, 2025; WikEM, Thumb MCP dislocation, Thumb IP dislocation, and Ulnar collateral ligament injury'), next:'fina'},
     fina:{end:'refer', title:'Finger or thumb dislocation: after it is in', items:[
       'It moves well and the step has gone. Film it again, every time (NHS Highland; J Orthop Surg Res 2016)',
+      PSAV,
       'Middle joint: test the central slip. Bend the joint 90 degrees over a table edge and ask the patient to straighten it against your finger. No force there with a stiff, straight end joint is a complete tear (RCEM)',
       'Middle joint, bone was at the back: strap to the next finger (NHS Highland), or splint bent 20 to 30 degrees (WikEM). Too long in a splint stiffens it',
       'Middle joint, bone was in front: splint it fully straight for 3 weeks (WikEM)',
@@ -209,7 +240,7 @@ P['dislocations'] = {
       'Feel the femoral, popliteal and both foot pulses (UK Ministry of Defence)',
       'Think of a knee film: a dashboard is one cause (WikEM)'],
       gap:D('WikEM, Hip dislocation; NSW Emergency Care Institute, Hip dislocation, 2025; EFORT Open Rev 2026 (CC BY-NC), PMC12974760, and 2021 (CC BY-NC), PMC8631236; Cureus 2023 (CC BY), PMC10810627; ' + MOD), next:'hipq'},
-    hipq:{q:'Hip: which one?', hint:'Orthopaedics first. These are teaching pictures for a posterior dislocation, reduced under sedation in a monitored area with enough staff, or in theatre.', opts:[
+    hipq:{q:'Hip: which one?', pn:PSAH, pl:PSAL, hint:'Orthopaedics first. These are teaching pictures for a posterior dislocation, reduced under sedation in a monitored area with enough staff, or in theatre.', opts:[
       ['Posterior: Allis','hipm1'],
       ['Posterior: Captain Morgan','hipm2'],
       ['Posterior: Stimson, face down','hipm3'],
@@ -222,6 +253,7 @@ P['dislocations'] = {
     hipm3:method('hip_stimson', 'Hip: Stimson, face down', 'hipa'),
     hipw:{step:'Hip: Whistler and Waddell', items:[
       'Whistler: on the back, both knees bent. Your arm nearest the head goes under the bad knee, its hand on top of the good knee. The other hand pushes the ankle down, so that your forearm lifts the thigh, and turns it in and out. No angle is printed (Orthop Rev 2016)',
+      PSAR,
       'Waddell: you are on the bed, over the patient. Hip at 60 to 90 degrees, knee at 90, the knee held close to your chest with your forearm under it. Lean back with a straight back while a helper holds the pelvis down. Tried on 20 hips, all of them replacements (Orthop Rev 2016)'],
       gap:D('Orthop Rev 2016 (CC BY-NC), PMC4821229') + ' Teaching background, not the department\'s procedure.', next:'hipa'},
     hipf:{end:'refer', title:'Anterior hip dislocation: orthopaedics, theatre', items:[
@@ -242,6 +274,7 @@ P['dislocations'] = {
     hipa:{end:'refer', title:'Hip dislocation: after it is in', items:[
       'A clunk, felt or heard. It can be faint if the back of the socket is broken (UK Ministry of Defence)',
       'Sciatic nerve and pulses again (Cureus 2023)',
+      PSAV,
       'New films, and a CT for a native hip, for a broken head or socket or a loose piece (EFORT Open Rev 2021 and 2026)',
       'A replaced hip: a pillow between the legs (NSW Emergency Care Institute), and a knee immobiliser helps stop the hip bending. Do not bend past 90 degrees, cross the midline or turn in (WikEM)',
       'Blood supply: bone death was 4.8% when reduced within 6 hours and 52.9% after, in one study of 98 adults (Cureus 2024). Not every study agrees that time decides it: reduce at once all the same',
@@ -258,7 +291,7 @@ P['dislocations'] = {
       'Peroneal nerve: foot up, big toe up, feeling in the first web space (WikEM)',
       'This is not a Green Zone patient: orthopaedics now'],
       gap:D('WikEM, Knee dislocation; EFORT Open Rev 2026 (CC BY-NC), PMC13150330; ' + MOD), next:'kneq'},
-    kneq:{q:'Knee: which way did the tibia go?', hint:'Never press in the hollow behind the knee: the artery is there (UK Ministry of Defence).', opts:[
+    kneq:{q:'Knee: which way did the tibia go?', pn:PSAH + PSAN + '.', pl:PSAL, hint:'No pulse: reduce it at once (WikEM), while someone calls vascular, orthopaedics and the EP. Never press in the hollow behind the knee: the artery is there (UK Ministry of Defence).', opts:[
       ['Behind the femur','knem1'],
       ['In front of the femur','knem2'],
       ['To the side','knes'],
@@ -268,7 +301,8 @@ P['dislocations'] = {
     knem2:method('knee_ant', 'Knee: the tibia is in front', 'knea'),
     knes:{step:'Knee: the tibia went to the side', items:[
       'No separate method is printed. Pull along the leg, then guide the upper tibia back towards the middle (UK Ministry of Defence)',
-      'It comes with a fracture of the tibial plateau more often than the other types: film it, orthopaedics (Open Orthop J 2014)'],
+      'It comes with a fracture of the tibial plateau more often than the other types: film it, orthopaedics (Open Orthop J 2014)',
+      PSAR + '.' + PSAN],
       gap:D(MOD + '; Open Orthop J 2014 (CC BY-NC), PMC4110394'), next:'knea'},
     kner:{end:'refer', title:'Knee dislocation that will not go in: theatre', items:[
       'Stop. More tries risk the skin, the nerves and the vessels (Eur J Orthop Surg Traumatol 2024)',
@@ -279,6 +313,7 @@ P['dislocations'] = {
     knea:{end:'admit', title:'Knee dislocation: after it is in', items:[
       'ABPI in every one, and in a knee that went back by itself (UK Ministry of Defence). Under 0.9: CT angiogram, vascular team (WikEM; UK Ministry of Defence)',
       'No pulse once it is in: theatre, to look at the artery (WikEM; UK Ministry of Defence)',
+      PSAV,
       'Blood flow back within 6 hours (St Emlyn\'s)',
       'Pulses again every 2 hours at the least (UK Ministry of Defence), for 48 hours in three sources and 72 in one. The artery can close days later (EFORT Open Rev 2026)',
       'WikEM\'s suggested algorithm admits even a knee with everything normal',
@@ -291,11 +326,13 @@ P['dislocations'] = {
       'It usually goes to the outer side, after a blow to a straight knee with the foot turned out, or a sudden cut or twist. The knee is held bent (WikEM)',
       'Diagnosed by looking. No film first unless you suspect a fracture (WikEM)',
       'Turned on its edge, with the skin tented over it, or stuck: do not keep trying. Film it and call orthopaedics first (Acute Med Surg 2025; Cureus 2023)',
-      'Sedation is seldom needed; one dose of pain relief may help (WikEM)'],
+      'Sedation is seldom needed; one dose of pain relief may help (WikEM)',
+      PSAR + '. Whether that means a kneecap too is under Still to confirm: ask the EP'], pl:PSAL,
       gap:D('WikEM, Patella dislocation; Acute Med Surg 2025 (CC BY-NC), PMC12248621; Cureus 2023 (CC BY), PMC10480685'), next:'patm'},
     patm:method('patella', 'Kneecap: straighten the knee and push it in', 'pata'),
     pata:{end:'refer', title:'Kneecap dislocation: after it is in', items:[
       'Straight leg raise (RCEM); nerves and vessels (LITFL)',
+      PSAV,
       'Films in everyone: AP, lateral and skyline (British Orthopaedic Association). Look for a loose piece of bone, the inner edge of the kneecap and the outer condyle (WikEM)',
       'Do not aspirate the swelling (British Orthopaedic Association)',
       'The splint differs. British Orthopaedic Association: no cast, a splint that lets the knee bend, for pain only, and walk on it at once. WikEM: a knee immobiliser, weight as tolerated',
@@ -310,7 +347,7 @@ P['dislocations'] = {
       'Pulses at the top of the foot and behind the inner ankle, refill, and feeling on the sole, the top of the foot and the first web space (UK Ministry of Defence)',
       'Open wound: do not wait. Orthopaedics now'],
       gap:D('WikEM, Ankle dislocation; RCEMLearning, Foot injuries part 1; British Orthopaedic Association, Ankle fractures and Arterial injuries; ' + MOD), next:'ankq'},
-    ankq:{q:'Ankle: which way did the foot go?', hint:'Bend the knee for every type: it slackens the calf.', opts:[
+    ankq:{q:'Ankle: which way did the foot go?', pn:PSAH + PSAF + '.', pl:PSAL, hint:'No pulse, or skin tented or stretched tight: straighten it at once (WikEM; RCEM), while someone calls orthopaedics and the EP. Bend the knee for every type: it slackens the calf.', opts:[
       ['Behind the leg','ankm1'],
       ['In front of the leg','ankm2'],
       ['Outwards, usually with a fracture','ankl'],
@@ -322,10 +359,12 @@ P['dislocations'] = {
       'One hand cups the heel, the other holds the top of the foot. Bend the foot down and pull along the leg (WikEM, the hands as for a foot that went behind)',
       'Still pulling, bring the foot in towards the midline and turn the sole in (Foot Ankle Orthop 2023)',
       'Hold it for the splint: one hand pushes inwards on the outer ankle and heel, the other steadies the inner side of the shin (Cureus 2026)',
-      'No source prints one whole method for this type, so there is no moving picture'],
+      'No source prints one whole method for this type, so there is no moving picture',
+      PSAR + '.' + PSAF],
       gap:D('WikEM, Ankle dislocation; Foot Ankle Orthop 2023 (CC BY-NC), PMC10423454; Cureus 2026 (CC BY), PMC13663405') + ' Teaching background, not the department\'s procedure.', next:'anka'},
     anka:{end:'refer', title:'Ankle dislocation: after it is in', items:[
       'Pulses, refill and feeling again after every try. No pulse: orthopaedics at once (WikEM)',
+      PSAV,
       'Below-knee backslab, with a sugar-tong splint (WikEM), the ankle at a right angle, leg up, no weight (WikEM; UK Ministry of Defence)',
       'Film again before the patient leaves the ED (British Orthopaedic Association)',
       'With a fracture, up to 43 to 50% need a second reduction (Eur J Trauma Emerg Surg 2025): film it again if anything changes',
@@ -340,7 +379,7 @@ P['dislocations'] = {
       'On the lateral film the head of the talus lies above the navicular in the inward type and below it in the outward type (WikEM)',
       'Orthopaedics now'],
       gap:D('WikEM, Subtalar dislocation; RCEMLearning, Foot injuries part 1; J Am Acad Orthop Surg Glob Res Rev 2021 (CC BY), PMC8701958; J Educ Teach Emerg Med 2024 (CC BY), PMC11312880'), next:'subq'},
-    subq:{q:'Which way did the foot go?', hint:'The rule: make it a little worse, pull, then reverse it.', opts:[
+    subq:{q:'Which way did the foot go?', pn:PSAH + PSAS + '.', pl:PSAL, hint:'No pulse, or skin tented or stretched tight: straighten it at once (J Am Acad Orthop Surg Glob Res Rev 2021), while someone calls orthopaedics and the EP. Nerves, vessels or skin at risk: do not wait for the film (RCEM; J Educ Teach Emerg Med 2024). How it goes back: make it a little worse, pull, then reverse it.', opts:[
       ['Inwards (medial)','subm1'],
       ['Outwards (lateral)','subm2'],
       ['It is in: what next','suba']]},
@@ -348,6 +387,7 @@ P['dislocations'] = {
     subm2:method('subtalar_lat', 'Heel: the foot is turned out', 'suba'),
     suba:{end:'refer', title:'Subtalar dislocation: after it is in', items:[
       'Pulses, feeling and a film. Nerves or vessels are hurt in about 70% of outward ones: keep checking (J Educ Teach Emerg Med 2024)',
+      PSAV,
       'Backslab, not a full cast (World J Orthop 2023)',
       'CT for everyone: another injury in up to 60% (J Am Acad Orthop Surg Glob Res Rev 2021)',
       'It did not go in: theatre. 32% needed an operation (Musculoskelet Surg 2022)',
@@ -362,7 +402,7 @@ P['dislocations'] = {
       'An open wound, as for any joint, or a toe that will not go in (Clyde emergency departments): orthopaedics',
       'Pain and swelling in the middle of the foot is another injury: do not miss a Lisfranc'],
       gap:D('RCEMLearning, Foot injuries part 1; Clyde Emergency Departments, Fracture guidelines'), next:'toeq'},
-    toeq:{q:'Toe: which joint?', opts:[
+    toeq:{q:'Toe: which joint?', pn:PSAH + ' The sources use a digital block for a toe: ask the EP. Still to confirm.', pl:PSAL, opts:[
       ['At the ball of the foot','toem'],
       ['End joint of the big toe','toeb'],
       ['A joint of a small toe','toes'],
@@ -373,15 +413,17 @@ P['dislocations'] = {
       'Bend it further back while you pull, then bend it down, still pulling. A click (Jt Dis Relat Surg 2020; Int J Surg Case Rep 2018)',
       'Or no pull at all: press on the base of the end bone only (J Orthop Case Rep 2023, whose author warns that a pull can trap tissue)',
       'It looks straight but is stiff, longer or still painful: a sesamoid is caught inside. Orthopaedics',
-      'So film it after, every time, and bend it to check'],
+      'So film it after, every time, and bend it to check',
+      PSAB],
       gap:D('Jt Dis Relat Surg 2020 (CC BY-NC), PMC7607927, and Int J Surg Case Rep 2018 (CC BY), PMC6260377, for the pull; J Orthop Case Rep 2023 (CC BY-NC-SA), PMC10465733, for no pull and for the trapped sesamoid') + ' Teaching background, not the department\'s procedure.', next:'toea'},
     toes:{step:'A joint of a small toe', items:[
       'Block, reduce, film, strap to the next toe (Clyde emergency departments)',
       'No source found prints the hands or the direction for these joints',
-      'A child\'s 4th or 5th toe: the reports are of ones that would not go in. Refer early'],
+      'A child\'s 4th or 5th toe: the reports are of ones that would not go in. Refer early',
+      PSAB],
       gap:D('Clyde Emergency Departments, Fracture guidelines; Cureus 2026 (CC BY), PMC13139776'), next:'toea'},
     toef:{end:'refer', title:'Midfoot dislocation: refer', items:[
-      'No method was found. No pulse, or skin about to die: straighten it at once, as for the ankle (RCEM)',
+      'No method was found. No pulse, or skin about to die: straighten it at once, as for the ankle (RCEM), while someone calls orthopaedics and the EP',
       'Tarsometatarsal (Lisfranc): orthopaedics. Most have a CT and are fixed (RCEM). About 20% are missed at the first visit (WikEM)',
       'Films: AP, oblique and lateral. CT if they look normal but the swelling does not fit (RCEM)',
       'Feel the pulse on the top of the foot (WikEM)',
@@ -389,6 +431,7 @@ P['dislocations'] = {
       links:[...REF, ['#xray-guide--ft', 'Foot films']], gap:D('RCEMLearning, Foot injuries part 1; WikEM, Lisfranc injury')},
     toea:{end:'refer', title:'Toe dislocation: after it is in', items:[
       'Film again (RCEM; Clyde emergency departments)',
+      PSAV,
       'Strap to the next toe, off after 3 weeks (East Sussex Healthcare leaflet, for a toe fracture or dislocation). At the ball of the foot, a slab or splint for 4 to 6 weeks in the case reports',
       'Walk as comfort allows, on the heel at first. 6 to 12 weeks to normal activity (the same leaflet)',
       'It will not go in (Clyde emergency departments), or the big toe is stiff, longer or still painful (J Orthop Case Rep 2023): orthopaedics',
@@ -501,6 +544,7 @@ P['dislocations'] = {
       {h:'Dislocations', src:'The sources on each step, read 29 and 30 Dec 2026', items:[
         'Elbow: palm up and bent about 25 degrees (Open Orthop J 2017 and others) against palm down and bent 60 (RCEM). No comparison was read',
         'Elbow with a fracture: do not reduce in the ED (Clyde emergency departments) against reduce first, then the inpatient team (LITFL)',
+        'Pain relief: Entonox or Penthrox may do for an elbow, some need sedation or a general anaesthetic (RCEM). A block for a finger (WikEM; Clyde emergency departments) or a toe (RCEM; Clyde emergency departments). Seldom sedation for a kneecap (WikEM). No sedation needed for a pulled elbow (LITFL). The department: when a joint is reduced, it is under PSA (30 Dec 2026)',
         'Pulled elbow: palm down first (WikEM; NHS Greater Glasgow and Clyde; a trial of 116). A 2020 trial, read only as an abstract, found palm up as good or better',
         'Finger, middle joint: bend it back first, then push (Clin Pract Cases Emerg Med 2020; WikEM) against only pull and push (Clyde emergency departments; NHS Highland)',
         'Finger, middle joint, splint: strapping (NHS Highland), bent 20 to 30 degrees for 3 weeks (WikEM), or a block at straight for 4 weeks (the Dutch guideline)',
@@ -518,7 +562,7 @@ P['dislocations'] = {
         'WikEM, wikem.org, CC BY-SA 4.0; RCEMLearning, rcemlearning.co.uk, CC BY-NC 3.0, its module pages with no licence line; LITFL, litfl.com, CC BY-NC-SA 4.0; St Emlyn\'s, stemlynsblog.org, CC BY-NC-SA 4.0',
         'Each in the guide\'s own words, credited to its source; none endorses this guide'],
         refs:[['WikEM, Elbow dislocation','https://wikem.org/wiki/Elbow_dislocation'],['WikEM, Radial head subluxation','https://wikem.org/wiki/Radial_head_subluxation'],['WikEM, Perilunate and lunate dislocations','https://wikem.org/wiki/Perilunate_and_lunate_dislocations'],['WikEM, Hip dislocation','https://wikem.org/wiki/Hip_dislocation'],['WikEM, Knee dislocation','https://wikem.org/wiki/Knee_dislocation'],['WikEM, Patella dislocation','https://wikem.org/wiki/Patella_dislocation'],['WikEM, Ankle dislocation','https://wikem.org/wiki/Ankle_dislocation'],['WikEM, Subtalar dislocation','https://wikem.org/wiki/Subtalar_dislocation'],['WikEM, Lisfranc injury','https://wikem.org/wiki/Lisfranc_injury'],['WikEM, Mandible dislocation','https://wikem.org/wiki/Mandible_dislocation'],['LITFL, Patellar dislocation','https://litfl.com/patellar-dislocation/'],['RCEMLearning, Foot injuries, part 1','https://www.rcemlearning.co.uk/modules/foot-injuries-and-foot-pain-part-1/lessons/injuries-to-the-subtalar-joint/topic/diagnosis-and-treatment-2/'],['St Emlyn\'s, X-ray before manipulating a displaced ankle fracture?','https://www.stemlynsblog.org/jc-x-ray-manipulating-displaced-ankle-fracture-st-emlyns/'],
-          ['LITFL, Elbow dislocation','https://litfl.com/elbow-dislocation/'],['RCEMLearning, Traumatic elbow injuries','https://www.rcemlearning.co.uk/reference/traumatic-elbow-injuries/'],['RCEMLearning, Paedsy procedures','https://www.rcemlearning.co.uk/foamed/paedsy-procedures/'],['RCEMLearning, Minor injuries: wrist','https://www.rcemlearning.co.uk/foamed/minor-injuries-wrist-injuries/'],['RCEMLearning, Toe dislocation','https://www.rcemlearning.co.uk/modules/foot-injuries-and-foot-pain-part-1/lessons/toe-injuries/topic/dislocation/'],['RCEMLearning, Mandibular and temporomandibular joint injuries','https://www.rcemlearning.co.uk/reference/mandibular-and-temporomandibular-joint-injuries/'],['St Emlyn\'s, TTL tips 14','https://www.stemlynsblog.org/ttl-tips-14-should-i-cta-this-limb-injury/']]},
+          ['LITFL, Elbow dislocation','https://litfl.com/elbow-dislocation/'],['LITFL, The hurty elbow','https://litfl.com/the-hurty-elbow/'],['RCEMLearning, Traumatic elbow injuries','https://www.rcemlearning.co.uk/reference/traumatic-elbow-injuries/'],['RCEMLearning, Paedsy procedures','https://www.rcemlearning.co.uk/foamed/paedsy-procedures/'],['RCEMLearning, Minor injuries: wrist','https://www.rcemlearning.co.uk/foamed/minor-injuries-wrist-injuries/'],['RCEMLearning, Toe dislocation','https://www.rcemlearning.co.uk/modules/foot-injuries-and-foot-pain-part-1/lessons/toe-injuries/topic/dislocation/'],['RCEMLearning, Mandibular and temporomandibular joint injuries','https://www.rcemlearning.co.uk/reference/mandibular-and-temporomandibular-joint-injuries/'],['St Emlyn\'s, TTL tips 14','https://www.stemlynsblog.org/ttl-tips-14-should-i-cta-this-limb-injury/']]},
       {h:'Guidelines and hospital papers (facts only, in the guide\'s own words)', src:'Read ' + DR, items:[
         'UK Ministry of Defence, Clinical Guidelines for Operations: Joint dislocations, v1.0, reviewed 21 May 2026 (Crown copyright). It is written for care where there may be no X-ray',
         'British Orthopaedic Association standards: first-time patellar dislocation; ankle fractures; arterial injuries. NSW Emergency Care Institute: hip and elbow dislocation',
@@ -540,6 +584,7 @@ eduSteps('dislocations');
 const S = P['shoulder-dislocation'], N = S.nodes;
 N.rec.fig = 'dis-types_shoulder';
 N.risk = {step:'Before you reduce: fracture, tries, and when to stop', items:[
+  PSAR + '. Some sources below count tries made without sedation',
   'A greater tuberosity fracture alone: one ED audit reduces it under sedation. A surgical neck fracture: not in the ED, a general anaesthetic (Ir J Med Sci 2026)',
   'With a tuberosity fracture on the film: CT before the reduction if over 50, or if the film hints at a neck fracture (the same audit: its authors\' opinion, 39 patients). The department\'s orthopaedic team decides',
   'The reduction itself can break the bone: mostly in patients over 40, mostly women who already have a greater tuberosity fracture (the Dutch guideline, 2026). 21 of 359 in one orthopaedic series (Eur J Med Res 2021)',
@@ -549,11 +594,12 @@ N.risk = {step:'Before you reduce: fracture, tries, and when to stop', items:[
   'Pulses before and after, every time (J Orthop Case Rep 2018). Nerve signs in 6% of one series, more in older patients and in a first dislocation (Musculoskelet Surg 2022)',
   'Use a method you know well (the Dutch guideline). Without sedation, three families of method work equally often, about 8 in 10 (Eur J Trauma Emerg Surg 2023)',
   D('Ir J Med Sci 2026 (CC BY), PMC13342023; the Dutch multidisciplinary guideline, Acta Orthop 2026 (CC BY), PMC13455169; Eur J Med Res 2021 (CC BY), PMC8274043; Unfallchirurgie 2026 (CC BY), PMC13796665; S Afr Fam Pract 2023 (CC BY), PMC10331046; J Orthop Case Rep 2018 (CC BY-NC), PMC6343555; Musculoskelet Surg 2022 (CC BY), PMC10432320; Eur J Trauma Emerg Surg 2023 (CC BY), PMC10229450')], next:'techq'};
+/* the shoulder's own way in to the rule */
 const sm = (k, t, more) => { const n = method(k, t, 'aft', more); n.items = [...n.items, n.gap]; delete n.gap; return n; };
-N.mfares = sm('fares', 'Shoulder: FARES', ['Often without sedation (WikEM)']);
+N.mfares = sm('fares', 'Shoulder: FARES', ['Often without sedation (WikEM). The department: when a joint is reduced, it is under PSA (30 Dec 2026)']);
 N.mext = sm('extrot', 'Shoulder: external rotation');
-N.mcun = sm('cunningham', 'Shoulder: Cunningham', ['Often without sedation (WikEM)']);
-N.mmil = sm('milch', 'Shoulder: Milch, sitting');
+N.mcun = sm('cunningham', 'Shoulder: Cunningham', ['Often without sedation (WikEM)', PSAW]);
+N.mmil = sm('milch', 'Shoulder: Milch, sitting', ['WikEM lists Milch among the ways that usually need sedation; here it is drawn sitting', PSAW]);
 N.mscap = sm('scapular', 'Shoulder: scapular manipulation');
 N.mstim = sm('stimson', 'Shoulder: Stimson');
 N.mspaso = sm('spaso', 'Shoulder: Spaso');
@@ -561,7 +607,7 @@ N.mtrac = sm('traction', 'Shoulder: traction and countertraction');
 N.mkoch = sm('kocher', 'Shoulder: Kocher');
 N.minf = {...sm('inferior', 'Shoulder, inferior: in two steps'), next:'inf'};
 N.noed.links = [['#shoulder-dislocation--risk', 'Before you reduce: fracture and when to stop'], ...N.noed.links];
-N.techq = {q:'Which reduction?', hint:'No method is proven best (RCEM), though FARES, Spaso, external rotation and Milch did better than Stimson in one analysis (RCEM FOAMed). Use one you know. Tap one to see it move on real bones.', opts:[
+N.techq = {q:'Which reduction?', pn:PSAH + ' Under sedation, face down is the risk: the patient may suffocate (WikEM, of Stimson). One paper asks for a way done on the back, for the airway (S Afr Fam Pract 2023, of a third try, the one it sedates).', pl:PSAL, hint:'No method is proven best (RCEM), though FARES, Spaso, external rotation and Milch did better than Stimson in one analysis (RCEM FOAMed). Use one you know. Tap one to see it move on real bones.', opts:[
   ['FARES: on the back','mfares'],
   ['External rotation: on the back, no pull','mext'],
   ['Cunningham: sitting, massage','mcun'],
@@ -584,6 +630,8 @@ S.notes[0].notes[0].items.push(
   'Stimson: the weight for 20 to 30 minutes (WikEM) against 10 to 20 (Front Med 2026)',
   'Traction and countertraction: the arm 90 degrees out (Jt Dis Relat Surg 2023), or less in other versions. That paper does not print the bend of the elbow (it is drawn straight); three others bend it to 90',
   'When it fails once: a CT before the next try (the Dutch guideline); two tries, then a CT or an anaesthetic (Unfallchirurgie 2026); or a third under sedation (S Afr Fam Pract 2023)');
+N.tno.items = [...N.tno.items, 'Cunningham, Davos and Snowbird: ' + PSAW[0].toLowerCase() + PSAW.slice(1)];
+N.aft.items = [...N.aft.items.slice(0, 1), PSAV, ...N.aft.items.slice(1)];
 S.kw += ' external rotation method leidelmeyer hennepin';
 S.see = [...(S.see || []), ['#dislocations', 'Dislocations of every other joint']];
 }

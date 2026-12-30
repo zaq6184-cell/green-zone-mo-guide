@@ -54,7 +54,7 @@
   R.nodes.orthoc = {end:'refer', title:'Refer to the orthopaedic team on call', items:[
     'Make a formal referral: "opinion only" referrals are not accepted',
     'Joint dislocation, including the shoulder: refer to the ortho MO on call 1 or 2, before or after reduction, not to the clinic',
-    'A fracture that needs closed manipulation and reduction (CMR): ortho should do it within 2 hours; if not, tell the EP on duty. The ED does the procedural sedation (PSA)',
+    'A fracture that needs closed manipulation and reduction (CMR): ortho should do it within 2 hours; if not, tell the EP on duty. The ED team gives the procedural sedation (PSA) for a CMR',
     'Declined although the case meets Lampiran 1? Show the memo itself: it says every referral to the orthopaedic MO on call is a formal referral, and that every fracture is referred to the orthopaedic team (Lampiran 1)'],
     links:[['https://drive.google.com/file/d/1KNToAW7LBSnZ3ckP3XHyZj6slNuothGQ/view','Show the memo (PDF)'],['https://drive.google.com/uc?export=download&id=1KNToAW7LBSnZ3ckP3XHyZj6slNuothGQ','Download the memo']],
     gap:'Sources: orthopaedic referral memo HKL/JK/98/188/3(8)24, 17 May 2024 (Lampiran 1); joint dislocation reminder, 26 Jun 2023. Showing the memo when a referral is declined is the guide owner\'s note, 10 Nov 2026.'};

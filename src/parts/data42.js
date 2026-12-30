@@ -1150,6 +1150,8 @@ const SH_MOH = 'MOH Standard Practice Guidelines for Assistant Medical Officers 
 const SH_DEPT = 'Department: joint dislocation reminder, 26 Jun 2023; Orthopaedic Department letter, 17 Jan 2018; orthopaedic referral memo HKL/JK/98/188/3(8)24, 17 May 2024 (the guide\'s referral rules).';
 const SH_DEPT_LINE = 'The department: every joint dislocation, the shoulder included, goes to the ortho MO on call 1 or 2, before or after reduction, not to the orthopaedic clinic';
 const SH_DOSE = 'the department\'s dosing and dilution guide (3rd ed., Jan 2026), printed pp 105, 125, 126 and 174; MOH, Pain Management in Emergency & Trauma Department, 2nd ed., 2020, printed pp 28, 37 and 40 (in the guide\'s own words: its copyright reserves all rights); RCEM Best Practice Guideline, Procedural Sedation in the Emergency Department (Aug 2022), p31; ' + SH_RP + '. Doses read 24 and 30 Dec 2026';
+/* "All joints" (Krishna, 30 Dec 2026): how, not who */
+const SH_PSA = 'The department: when a joint is reduced, the shoulder included, it is under PSA (the guide owner, 30 Dec 2026)';
 const SH_REF = [['#referral-rules--orthoc','Refer to the orthopaedic team on call'],['#referral-rules--ortho','Orthopaedics: on call or clinic?']];
 const SH_XR = [['#xray-guide--sh','Shoulder films: two views'],['#xray-guide--sh2','Where is the humeral head? (the shoulder in 3D)'],['#xray-guide--sh3','Do not miss a posterior dislocation']];
 
@@ -1160,7 +1162,7 @@ P['shoulder-dislocation'] = {
   kw:'shoulder dislocation dislocated shoulder shoulder reduction reduction bahu terkehel terkehel luxatio erecta glenohumeral anterior posterior relocation relocate fares cunningham davos snowbird spaso kocher milch stimson countertraction hill-sachs bankart axillary nerve military patch intra-articular entonox penthrox sling immobiliser',
   start:'menu',
   nodes:{
-    menu:{q:'What do you need?', hint:'The department\'s route: refer every joint dislocation, the shoulder included, to the on-call orthopaedic team (the ortho MO on call 1 or 2), before or after reduction, not to the clinic. Who reduces when the orthopaedic team cannot do it at once (the orthopaedic memo\'s point 2.1.1) is under Still to confirm. The pain relief and technique steps are teaching background from the sources.', opts:[
+    menu:{q:'What do you need?', hint:'The department\'s route: refer every joint dislocation, the shoulder included, to the on-call orthopaedic team (the ortho MO on call 1 or 2), before or after reduction, not to the clinic. When it is reduced, it is under PSA (the guide owner, 30 Dec 2026). Who reduces when the orthopaedic team cannot do it at once (the orthopaedic memo\'s point 2.1.1) is under Still to confirm. The pain relief and technique steps are teaching background from the sources.', opts:[
       ['Is it dislocated, and which way?','rec'],
       ['Nerves and vessels: before and after','nv'],
       ['Films: before and after','film'],
@@ -1190,7 +1192,8 @@ P['shoulder-dislocation'] = {
     postend:{end:'refer', title:'Shoulder dislocation, posterior: refer to the orthopaedic team on call', items:[
       SH_DEPT_LINE,
       'How it is reduced differs: WikEM, most need procedural sedation, with the arm adducted, traction along the humerus while an assistant pushes the head forward, and films afterwards; LITFL, a closed reduction under general anaesthetic where the impression fracture is under 25% of the humeral head and it is diagnosed within 6 weeks of injury',
-      'Afterwards: WikEM, a sling (with or without a swathe) or immobiliser in adduction and internal rotation until orthopaedic follow-up, and, among its reasons for surgery, an articular defect over 25% or a dislocation over 3 weeks; LITFL, immobilised in a neutral or externally rotated position for 4 weeks'],
+      'Afterwards: WikEM, a sling (with or without a swathe) or immobiliser in adduction and internal rotation until orthopaedic follow-up, and, among its reasons for surgery, an articular defect over 25% or a dislocation over 3 weeks; LITFL, immobilised in a neutral or externally rotated position for 4 weeks',
+      SH_PSA + '. It does not mention a general anaesthetic, which some sources ask for here'],
       links:[...SH_REF, SH_XR[2], SH_XR[0]], gap:SH_DEPT + ' ' + esrc22(SH_WP + '; ' + SH_LP) + ' Where they differ is under Still to confirm.'},
 
     inf:{end:'refer', title:'Shoulder dislocation, inferior (luxatio erecta): refer', items:[
@@ -1232,11 +1235,13 @@ P['shoulder-dislocation'] = {
       SH_DEPT_LINE,
       'Make a formal referral: "opinion only" referrals are not accepted (the orthopaedic memo)',
       'Who reduces a shoulder when the orthopaedic team cannot do it at once (the orthopaedic memo\'s point 2.1.1) is not yet in the guide: it is under Still to confirm',
+      SH_PSA + '. It does not say who reduces it',
       'Check and record nerves and vessels before and after any reduction (St Emlyn\'s; WikEM)',
       'The pain relief, sedation and technique steps of this entry are teaching background from the sources, not the department\'s procedure'],
       links:[...SH_REF, ['#referral-rules--orthmemo','The orthopaedic memo\'s other points'], ...SH_XR], gap:SH_DEPT + ' ' + esrc22(SH_SP + '; ' + SH_WA)},
 
     sed:{end:'neutral', title:'Shoulder dislocation: pain relief and sedation in the sources', items:[
+      SH_PSA + '. The orthopaedic memo has the ED team give the PSA for a closed manual reduction, CMR (its point 2.1.3). Who reduces a dislocation (2.1.1) is under Still to confirm. Entonox, Penthrox or lignocaine into the joint alone, below: ask the EP whether the rule allows it',
       'The sooner it is diagnosed, the easier it is to reduce, often under Entonox or Penthrox alone (RCEM). Neither is on the ED pharmacy list or in the department\'s dosing and dilution guide',
       'Procedural sedation is often needed (WikEM); it should follow a locally approved policy, with monitoring (RCEM)',
       'Where: reducing a dislocation of a major joint under these drugs belongs in a monitored clinical area, with enough staff, by clinicians with advanced airway skills and training in these drugs (MOH ETD pain guideline, 2nd edition, 2020, p28)',
@@ -1251,15 +1256,15 @@ P['shoulder-dislocation'] = {
       'Fasting: no clear evidence that breaking elective fasting rules raises the risk of aspiration (RCEM); home with written advice after sedation, and a responsible adult (RCEM)',
       'Intra-articular lignocaine instead of sedation: 20 ml of 1% (200 mg), with fewer complications, equal pain control and a shorter stay than sedation (WikEM, shoulder page, from a trial it cites); RCEM: reported to be useful, though at operation on an acute dislocation the injection is often found misplaced',
       'Check the strength: the dosing guide\'s lignocaine is 2% (100 mg in 5 ml, printed p115), and 20 ml of 2% is 400 mg, twice that dose. The maximum for this use is under Still to confirm with Pharmacy; check the dose against the calculator and know the toxicity step',
-      'The department: the orthopaedic memo has the ED do the procedural sedation for a fracture that needs closed manipulation (CMR); it says nothing specific on shoulder dislocations',
       'A UK department set up a "shoulder bench" after finding it sedated more than half its patients and did not meet RCEM\'s standard of 75% within 2 hours (St Emlyn\'s, a conference report)'],
       links:[['#dilution','ED dosing and dilution guide'],['#calc-lamax','Local anaesthetic: maximum dose calculator'],['#wounds--la','Local anaesthetic: how much'],['#wounds--last','Local anaesthetic toxicity'],SH_REF[0]],
-      gap:esrc22(SH_R + '; ' + SH_WA + '; ' + SH_WS + '; ' + SH_WSED + '; ' + SH_RA + '; ' + SH_RP + '; ' + SH_SN) + ' Doses: ' + SH_DOSE + '. The Malaysian anaesthesia medication guideline (' + MY_ANS + ') is cited in this guide for local anaesthetic only (Wounds), and was not read for sedation. Who sedates, with what staff, and the lignocaine maximum for this use are under Still to confirm.'},
+      gap:esrc22(SH_R + '; ' + SH_WA + '; ' + SH_WS + '; ' + SH_WSED + '; ' + SH_RA + '; ' + SH_RP + '; ' + SH_SN) + ' Doses: ' + SH_DOSE + '. The Malaysian anaesthesia medication guideline (' + MY_ANS + ') is cited in this guide for local anaesthetic only (Wounds), and was not read for sedation. Who in the ED team sedates, with what staff, and the lignocaine maximum for this use are under Still to confirm.'},
 
     tech:{step:'Reduction techniques: background from the sources', items:[
       'No technique is proven better than another (RCEM). A network meta-analysis of 14 studies and 1189 patients found no significant difference in success against Kocher, the reference method (RCEM FOAMed)',
       'In it, FARES hurt less than Kocher, and FARES, Spaso, external rotation and Milch were more effective than Stimson. One humeral neck fracture was reported, in an 85-year-old woman, from Kocher with added traction: be cautious with rotation in the elderly (RCEM FOAMed)',
       'Usually without sedation (WikEM): FARES, Cunningham, Davos, Snowbird. Usually with sedation (WikEM): Kocher, Milch, scapular manipulation, Stimson, traction-countertraction',
+      SH_PSA,
       'Who reduces in the Green Zone is under Still to confirm: these are not the department\'s procedure',
       esrc22(SH_R + '; ' + SH_RN + '; ' + SH_WA)], next:'risk'}, /* risk and the one-method steps are in data52.js */
     techq:{q:'Which techniques?', opts:[['FARES, Cunningham, Davos, Snowbird and Spaso','tno'],['Kocher, Milch, scapular manipulation, Stimson and traction-countertraction','tsed']]},
@@ -1271,6 +1276,7 @@ P['shoulder-dislocation'] = {
       'Spaso (RCEM; WikEM does not group it): the arm held externally rotated, in traction, then gradually flexed, up to 180 degrees if needed; RCEM calls it safe and easy. Described in 1998 by Spaso Miljesic, a nurse specialist (LITFL)'],
       links:[SH_REF[0]], gap:esrc22(SH_WA + '; ' + SH_LF + '; ' + SH_LC + '; ' + SH_LW + '; ' + SH_R + '; ' + SH_LS) + ' Teaching background, not the department\'s procedure.'},
     tsed:{end:'neutral', title:'Shoulder dislocation: Kocher, Milch, scapular, Stimson, traction', items:[
+      SH_PSA,
       'Kocher (WikEM): adduct, the elbow at 90 degrees; externally rotate (70 to 85 degrees) until resistance is felt; lift the arm forward as far as it goes; then internally rotate, the hand toward the other shoulder. RCEM: it carries a risk of an intra-articular or spiral humeral shaft fracture. A modified Kocher reduces by external rotation alone (WikEM)',
       'Milch (WikEM): slowly abduct and externally rotate the arm to overhead, then push the humeral head up and out with the free hand',
       'Scapular manipulation (WikEM): from behind the patient, push the lower tip of the scapula toward the midline and back with the thumbs',
@@ -1294,6 +1300,7 @@ P['shoulder-dislocation'] = {
         'Axillary nerve injury: 42% (WikEM\'s background, from StatPearls) against up to 14% (WikEM\'s complications, the same page)',
         'Views: three with a modified axillary, the Y view to tell anterior from posterior (WikEM); two, AP and modified axial, the axial preferred and the Y view not recommended for a posterior dislocation (RCEM)',
         'A film before reduction: may be skipped in some patients (WikEM) against always in older patients or with any hint of trauma (RCEM FOAMed, the reviewer\'s bottom line)',
+        'With or without sedation: often under Entonox or Penthrox alone if seen early (RCEM), and FARES, Cunningham, Davos and Snowbird usually without sedation (WikEM). The department: when a joint is reduced, it is under PSA (30 Dec 2026)',
         'Sedation: an opiate with a benzodiazepine together is not safe practice (RCEMLearning) against fentanyl with midazolam, fentanyl first (WikEM), and the pair listed for closed manual reduction (MOH ETD pain guideline, p37)',
         'Midazolam: 2 to 2.5 mg at first, then 1 mg doses after 2 to 5 minutes (RCEMLearning), against 0.5 to 2.5 mg, usual total 5 mg (the dosing guide, p125), 1 to 2 mg with fentanyl (WikEM) and 0.02 to 0.03 mg/kg, then 0.01 to 0.02 mg/kg (MOH, p40)',
         'Ketamine: 1 to 2 mg/kg (the dosing guide, p105; WikEM) against 0.5 to 1 mg/kg (MOH, p40); the step starts at 1 mg/kg, where they meet',
